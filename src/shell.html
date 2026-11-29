@@ -665,9 +665,9 @@
         <div>
           <div class="modal-header-title">
             <h3>Consoles, Theme & Docker Settings</h3>
-            <span id="version-badge" class="version-badge">v1.8.2</span>
+            <span id="version-badge" class="version-badge">v1.8.3</span>
           </div>
-          <span class="modal-hint">Ctrl+K palette • Per-tab CSS & auto-reload • Saved profiles • Shared Drive updates</span>
+          <span class="modal-hint">Ctrl+K palette • Per-tab CSS & auto-reload • Saved profiles • GitHub auto-updates</span>
         </div>
         <button id="modal-close" class="icon-btn" title="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -716,11 +716,11 @@
 
         <div class="section-card">
           <div class="section-head">
-            <span class="section-title">Shared Cloud Updates (Google Drive / OneDrive / Direct URL)</span>
-            <span class="section-sub">Point to latest.json or a shared installer link</span>
+            <span class="section-title">GitHub / Cloud Auto-Updates</span>
+            <span class="section-sub">Automatically downloads, verifies SHA-256, and launches the installer</span>
           </div>
           <div class="update-row">
-            <input id="update-url-input" class="field-input" type="text" placeholder="https://drive.google.com/file/d/... or OneDrive/direct link" />
+            <input id="update-url-input" class="field-input" type="text" placeholder="https://github.com/minuzle/Mace-Command/releases/latest/download/latest.json" />
             <button id="btn-check-update" type="button" class="btn btn-secondary">Check Now</button>
           </div>
           <div id="update-status-box" class="update-status-box" style="display:none;">
@@ -733,6 +733,10 @@
           <div class="toggle-row">
             <span class="toggle-title">Check for Updates Automatically on Launch</span>
             <input id="toggle-auto-update" type="checkbox" />
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-title">Automatically Download & Run Installer When Update Found</span>
+            <input id="toggle-auto-install" type="checkbox" />
           </div>
         </div>
 
@@ -791,7 +795,7 @@
         </div>
 
         <div class="about-strip">
-          <span><strong>Mace Command</strong> — <span id="about-runtime">v1.8.2</span></span>
+          <span><strong>Mace Command</strong> — <span id="about-runtime">v1.8.3</span></span>
           <div class="btn-row" style="margin-top:0;">
             <button id="btn-export-cfg" class="btn btn-secondary" style="height:26px;padding:0 9px;font-size:11px;">Copy Config JSON</button>
             <button id="btn-toggle-import" class="btn btn-secondary" style="height:26px;padding:0 9px;font-size:11px;">Import JSON</button>
@@ -822,7 +826,7 @@
         <div>
           <div class="modal-header-title">
             <h3 id="readme-modal-title">Mace Command Release Notes</h3>
-            <span id="readme-version-badge" class="version-badge">v1.8.2</span>
+            <span id="readme-version-badge" class="version-badge">v1.8.3</span>
           </div>
           <span id="readme-subtitle" class="modal-hint">README.md — Styled with your active theme</span>
         </div>
@@ -955,7 +959,6 @@
       const surfLum = relativeLuminance(t.bgSurface);
       const isLightTheme = Math.max(barLum, surfLum) > 0.35;
 
-      // High-contrast dynamic badge colors independent of theme hue
       const pillBg = isLightTheme ? '#0f172a' : '#f8fafc';
       const pillText = isLightTheme ? '#f8fafc' : '#0f172a';
       const pillBorder = isLightTheme ? 'rgba(248, 250, 252, 0.28)' : 'rgba(15, 23, 42, 0.28)';
@@ -1079,7 +1082,7 @@
 
     let currentConfig = { tabs: [], activeTab: 'network', theaterMode: false, theme: { ...DEFAULT_THEME }, profiles: {} };
     let cachedReadme = '';
-    let cachedVersion = '1.8.2';
+    let cachedVersion = '1.8.3';
     let draftTabs = [];
     let draftTheme = { ...DEFAULT_THEME };
     let activeThemeModeFilter = 'all';
@@ -1147,7 +1150,7 @@
         { label: 'Pop-Out Protect', meta: 'Always on Top', run: () => window.unifiAPI.openPip() },
         { label: 'Pause / Resume SABnzbd', meta: 'Queue', run: () => window.unifiAPI.sabTogglePause() },
         { label: 'Refresh Status & Telemetry', meta: 'Poll now', run: () => window.unifiAPI.refreshStatuses() },
-        { label: 'Check for Updates', meta: 'Cloud manifest', run: () => window.unifiAPI.checkForUpdates() },
+        { label: 'Check for Updates', meta: 'GitHub Releases', run: () => window.unifiAPI.checkForUpdates() },
         { label: 'Tabs, Theme & Settings', meta: 'Ctrl+,', run: () => openSettings(true) },
         { label: 'Release Notes (README.md)', meta: `v${cachedVersion}`, run: () => openReadmeModal({ postInstall: false }) },
         { label: 'Exit Mace Command', meta: 'Ctrl+Q', run: () => window.unifiAPI.windowControl('quit') }
@@ -1222,15 +1225,18 @@
         return;
       }
 
-      updateStatusText.textContent = `Update available: v${info.latestVersion} (current v${info.currentVersion})${info.notes ? ' — ' + info.notes : ''}`;
+      const autoInstallOn = document.getElementById('toggle-auto-install').checked;
+      updateStatusText.textContent = autoInstallOn
+        ? `Update v${info.latestVersion} found — downloading and launching installer automatically...`
+        : `Update available: v${info.latestVersion} (current v${info.currentVersion})${info.notes ? ' — ' + info.notes : ''}`;
 
-      if (info.downloadUrl) {
+      if (info.downloadUrl && !autoInstallOn) {
         const dlBtn = document.createElement('button');
         dlBtn.type = 'button';
         dlBtn.className = 'btn btn-primary';
         dlBtn.style.height = '27px';
         dlBtn.style.fontSize = '11.5px';
-        dlBtn.textContent = `Download v${info.latestVersion}`;
+        dlBtn.textContent = `Download & Install v${info.latestVersion}`;
         dlBtn.addEventListener('click', async () => {
           dlBtn.disabled = true;
           dlBtn.textContent = 'Downloading...';
@@ -1238,21 +1244,12 @@
           const res = await window.unifiAPI.downloadUpdate({
             url: info.downloadUrl,
             version: info.latestVersion,
-            sha256: info.sha256 || ''
+            sha256: info.sha256 || '',
+            autoRun: true
           });
           dlBtn.disabled = false;
-          dlBtn.textContent = `Download v${info.latestVersion}`;
-          if (res && res.ok) {
-            updateActionRow.innerHTML = '';
-            const runBtn = document.createElement('button');
-            runBtn.type = 'button';
-            runBtn.className = 'btn btn-primary';
-            runBtn.style.height = '27px';
-            runBtn.style.fontSize = '11.5px';
-            runBtn.textContent = `Run ${res.fileName}`;
-            runBtn.addEventListener('click', () => window.unifiAPI.openDownloadedFile(res.filePath));
-            updateActionRow.appendChild(runBtn);
-          } else {
+          dlBtn.textContent = `Download & Install v${info.latestVersion}`;
+          if (!res || !res.ok) {
             showToast((res && res.error) || 'Download failed');
           }
         });
@@ -1738,6 +1735,7 @@
         document.getElementById('key-seerr').value = keys.seerr || '';
         document.getElementById('update-url-input').value = currentConfig.updateUrl || '';
         document.getElementById('toggle-auto-update').checked = currentConfig.autoCheckUpdates !== false;
+        document.getElementById('toggle-auto-install').checked = currentConfig.autoInstallUpdates !== false;
         document.getElementById('toggle-telemetry').checked = currentConfig.telemetryEnabled !== false;
         document.getElementById('toggle-status-dots').checked = currentConfig.statusDotsEnabled !== false;
         document.getElementById('toggle-hotkey').checked = currentConfig.globalShortcutEnabled !== false;
@@ -1872,6 +1870,7 @@
         theme: draftTheme,
         updateUrl: document.getElementById('update-url-input').value,
         autoCheckUpdates: document.getElementById('toggle-auto-update').checked,
+        autoInstallUpdates: document.getElementById('toggle-auto-install').checked,
         apiKeys: {
           sabnzbd: document.getElementById('key-sabnzbd').value,
           tautulli: document.getElementById('key-tautulli').value,
@@ -1951,7 +1950,6 @@
     });
 
     window.unifiAPI.onUpdateAvailable((info) => {
-      showToast(`Mace Command v${info.latestVersion} available`);
       if (modal.classList.contains('open')) {
         renderUpdateResult(info);
       }

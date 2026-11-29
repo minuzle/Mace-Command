@@ -26,6 +26,7 @@ const GLOBAL_HOTKEY = 'CommandOrControl+Alt+M';
 const STATUS_POLL_MS = 45000;
 const TELEMETRY_POLL_MS = 5000;
 const SAB_POLL_MS = 3000;
+const UPDATE_CHECK_POLL_MS = 2 * 60 * 60 * 1000;
 const CHROME_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36';
 
@@ -66,7 +67,8 @@ const DEFAULT_CONFIG = {
   statusDotsEnabled: true,
   telemetryEnabled: true,
   autoCheckUpdates: true,
-  updateUrl: '',
+  autoInstallUpdates: true,
+  updateUrl: 'https://github.com/minuzle/Mace-Command/releases/latest/download/latest.json',
   firstSetupCompleted: false,
   lastSeenReadmeVersion: '',
   theme: { ...DEFAULT_THEME },
@@ -91,7 +93,9 @@ let tray = null;
 let statusTimer = null;
 let telemetryTimer = null;
 let sabTimer = null;
+let updateTimer = null;
 let isQuitting = false;
+let isInstallingUpdate = false;
 let modalOpen = false;
 let piholeSid = '';
 let piholeSidExpires = 0;
@@ -329,9 +333,61 @@ function computeFileSha256(filePath) {
   });
 }
 
-async function checkForUpdates(customUrl = '') {
+async function downloadAndInstallUpdate({ url, version, sha256, autoRun = false }) {
+  if (isInstallingUpdate) {
+    return { ok: false, error: 'Update download already in progress.' };
+  }
+  const downloadUrl = resolveCloudDownloadUrl(url);
+  if (!downloadUrl) {
+    return { ok: false, error: 'No download URL provided in update info.' };
+  }
+
+  isInstallingUpdate = true;
+  const safeVer = String(version || 'latest').replace(/[^0-9A-Za-z._-]/g, '');
+  const downloadsDir = app.getPath('downloads');
+  const fileName = `Mace-Command-Setup-${safeVer}.exe`;
+  const destPath = path.join(downloadsDir, fileName);
+
+  try {
+    toast(autoRun ? `Downloading v${safeVer} update...` : `Downloading ${fileName}...`);
+    await downloadFileFollowingRedirects(downloadUrl, destPath);
+
+    if (sha256) {
+      const actualHash = await computeFileSha256(destPath);
+      if (actualHash !== String(sha256).trim().toLowerCase()) {
+        fs.unlink(destPath, () => {});
+        isInstallingUpdate = false;
+        return { ok: false, error: 'SHA-256 checksum mismatch — file removed for safety.' };
+      }
+    }
+
+    if (autoRun) {
+      toast(`Launching v${safeVer} installer...`);
+      const errMsg = await shell.openPath(destPath);
+      if (errMsg) {
+        isInstallingUpdate = false;
+        return { ok: false, error: errMsg };
+      }
+      setTimeout(() => {
+        quitApp();
+      }, 900);
+      return { ok: true, filePath: destPath, fileName, launched: true };
+    }
+
+    isInstallingUpdate = false;
+    toast(`Saved to Downloads: ${fileName}`);
+    return { ok: true, filePath: destPath, fileName, launched: false };
+  } catch (err) {
+    isInstallingUpdate = false;
+    return { ok: false, error: err.message || 'Download failed' };
+  }
+}
+
+async function checkForUpdates(customUrl = '', options = {}) {
   const rawSource = String(customUrl || config.updateUrl || '').trim();
   const currentVersion = app.getVersion();
+  const allowAutoInstall = Boolean(options.autoInstall && config.autoInstallUpdates !== false);
+
   if (!rawSource) {
     return {
       ok: false,
@@ -355,6 +411,14 @@ async function checkForUpdates(customUrl = '') {
       sha256: ''
     };
     sendToShell('update-available', result);
+    if (allowAutoInstall) {
+      await downloadAndInstallUpdate({
+        url: result.downloadUrl,
+        version: result.latestVersion,
+        sha256: '',
+        autoRun: true
+      });
+    }
     return result;
   }
 
@@ -382,11 +446,38 @@ async function checkForUpdates(customUrl = '') {
     };
     if (updateAvailable) {
       sendToShell('update-available', result);
+      if (allowAutoInstall && downloadUrl) {
+        const installRes = await downloadAndInstallUpdate({
+          url: downloadUrl,
+          version: latestVersion,
+          sha256,
+          autoRun: true
+        });
+        if (!installRes.ok) {
+          toast(`Auto-update failed: ${installRes.error}`);
+        }
+      }
     }
     return result;
   } catch (err) {
     return { ok: false, currentVersion, error: err.message || 'Could not reach update manifest.' };
   }
+}
+
+function stopUpdatePolling() {
+  if (updateTimer) {
+    clearInterval(updateTimer);
+    updateTimer = null;
+  }
+}
+
+function startUpdatePolling() {
+  stopUpdatePolling();
+  if (isQuitting || !config.autoCheckUpdates || !config.updateUrl) return;
+  updateTimer = setInterval(() => {
+    if (isQuitting || isInstallingUpdate || !config.autoCheckUpdates || !config.updateUrl) return;
+    checkForUpdates('', { autoInstall: true }).catch(() => {});
+  }, UPDATE_CHECK_POLL_MS);
 }
 
 function sanitizeHex(val, fallback) {
@@ -524,6 +615,7 @@ function quitApp() {
   if (statusTimer) clearInterval(statusTimer);
   if (telemetryTimer) clearInterval(telemetryTimer);
   if (sabTimer) clearInterval(sabTimer);
+  stopUpdatePolling();
   app.quit();
 }
 
@@ -1617,6 +1709,7 @@ function createMainWindow() {
     sendToShell('zoom-changed', { key: config.activeTab, zoom: getTabZoom(config.activeTab) });
     startStatusPolling();
     startTelemetryPolling();
+    startUpdatePolling();
 
     const currentVer = app.getVersion();
     if (!config.firstSetupCompleted) {
@@ -1635,7 +1728,7 @@ function createMainWindow() {
 
     if (config.autoCheckUpdates && config.updateUrl) {
       setTimeout(() => {
-        checkForUpdates().catch(() => {});
+        checkForUpdates('', { autoInstall: true }).catch(() => {});
       }, 2500);
     }
   });
@@ -1700,6 +1793,7 @@ ipcMain.handle('save-config', async (event, updates) => {
   config.statusDotsEnabled = Boolean(updates.statusDotsEnabled);
   config.telemetryEnabled = Boolean(updates.telemetryEnabled);
   config.autoCheckUpdates = Boolean(updates.autoCheckUpdates);
+  config.autoInstallUpdates = Boolean(updates.autoInstallUpdates);
   config.updateUrl = String(updates.updateUrl || '').trim();
 
   if (updates.apiKeys && typeof updates.apiKeys === 'object') {
@@ -1733,6 +1827,7 @@ ipcMain.handle('save-config', async (event, updates) => {
   app.setLoginItemSettings({ openAtLogin: config.launchAtLogin });
   syncGlobalShortcut();
   syncTabReloadTimers();
+  startUpdatePolling();
   saveConfig();
 
   for (const tab of config.tabs) {
@@ -1806,34 +1901,18 @@ ipcMain.handle('delete-profile', (event, rawName) => {
   return { ok: true, config: { ...config } };
 });
 
-ipcMain.handle('check-for-updates', (event, customUrl) => checkForUpdates(customUrl));
+ipcMain.handle('check-for-updates', (event, customUrl) =>
+  checkForUpdates(customUrl, { autoInstall: true })
+);
 
 ipcMain.handle('download-update', async (event, payload) => {
-  const { url, version, sha256 } = payload || {};
-  const downloadUrl = resolveCloudDownloadUrl(url);
-  if (!downloadUrl) {
-    return { ok: false, error: 'No download URL provided in update info.' };
-  }
-  const safeVer = String(version || 'latest').replace(/[^0-9A-Za-z._-]/g, '');
-  const downloadsDir = app.getPath('downloads');
-  const fileName = `Mace-Command-Setup-${safeVer}.exe`;
-  const destPath = path.join(downloadsDir, fileName);
-
-  try {
-    toast(`Downloading ${fileName}...`);
-    await downloadFileFollowingRedirects(downloadUrl, destPath);
-    if (sha256) {
-      const actualHash = await computeFileSha256(destPath);
-      if (actualHash !== String(sha256).trim().toLowerCase()) {
-        fs.unlink(destPath, () => {});
-        return { ok: false, error: 'SHA-256 checksum mismatch — file removed for safety.' };
-      }
-    }
-    toast(`Saved to Downloads: ${fileName}`);
-    return { ok: true, filePath: destPath, fileName };
-  } catch (err) {
-    return { ok: false, error: err.message || 'Download failed' };
-  }
+  const { url, version, sha256, autoRun } = payload || {};
+  return downloadAndInstallUpdate({
+    url,
+    version,
+    sha256,
+    autoRun: Boolean(autoRun)
+  });
 });
 
 ipcMain.handle('open-downloaded-file', async (event, filePath) => {
@@ -1844,6 +1923,9 @@ ipcMain.handle('open-downloaded-file', async (event, filePath) => {
   if (errMsg) {
     return { ok: false, error: errMsg };
   }
+  setTimeout(() => {
+    quitApp();
+  }, 900);
   return { ok: true };
 });
 
@@ -1857,6 +1939,7 @@ ipcMain.handle('export-config', () => {
     globalShortcutEnabled: config.globalShortcutEnabled,
     minimizeToTray: config.minimizeToTray,
     autoCheckUpdates: config.autoCheckUpdates,
+    autoInstallUpdates: config.autoInstallUpdates,
     updateUrl: config.updateUrl
   };
   const json = JSON.stringify(payload, null, 2);
@@ -1883,7 +1966,11 @@ ipcMain.handle('import-config', (event, rawJson) => {
     if (typeof parsed.autoCheckUpdates === 'boolean') {
       config.autoCheckUpdates = parsed.autoCheckUpdates;
     }
+    if (typeof parsed.autoInstallUpdates === 'boolean') {
+      config.autoInstallUpdates = parsed.autoInstallUpdates;
+    }
     syncTabReloadTimers();
+    startUpdatePolling();
     saveConfig();
     toast('Config imported');
     return { ok: true, config: { ...config } };
@@ -1984,6 +2071,7 @@ app.on('will-quit', () => {
   if (statusTimer) clearInterval(statusTimer);
   if (telemetryTimer) clearInterval(telemetryTimer);
   if (sabTimer) clearInterval(sabTimer);
+  stopUpdatePolling();
 });
 
 app.on('before-quit', () => {

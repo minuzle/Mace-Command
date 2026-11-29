@@ -1,40 +1,16 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const readline = require('readline');
+const { execFileSync } = require('child_process');
 
 const projectRoot = path.resolve(__dirname, '..');
 const pkgPath = path.join(projectRoot, 'package.json');
 const distDir = path.join(projectRoot, 'dist');
 
-function parseArgs(argv) {
-  const args = {};
-  for (let i = 0; i < argv.length; i++) {
-    const token = argv[i];
-    if (token === '--notes' || token === '-n') {
-      args.notes = argv[++i] || '';
-    } else if (token.startsWith('--notes=')) {
-      args.notes = token.slice('--notes='.length);
-    } else if (token === '--url' || token === '-u') {
-      args.url = argv[++i] || '';
-    } else if (token.startsWith('--url=')) {
-      args.url = token.slice('--url='.length);
-    }
-  }
-  return args;
-}
+const GITHUB_OWNER = 'minuzle';
+const GITHUB_REPO = 'Mace-Command';
 
-function askQuestion(rl, promptText, defaultValue) {
-  return new Promise((resolve) => {
-    const suffix = defaultValue ? ` [${defaultValue}]` : '';
-    rl.question(`${promptText}${suffix}: `, (answer) => {
-      const trimmed = String(answer || '').trim();
-      resolve(trimmed || defaultValue || '');
-    });
-  });
-}
-
-async function run() {
+function run() {
   if (!fs.existsSync(pkgPath)) {
     console.error(`Post-build failed: package.json not found at ${pkgPath}`);
     process.exit(1);
@@ -42,6 +18,11 @@ async function run() {
 
   const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
   const version = String(pkg.version || '').trim();
+  if (!version) {
+    console.error('Post-build failed: version missing in package.json');
+    process.exit(1);
+  }
+
   const exeName = `Mace Command Setup ${version}.exe`;
   const exePath = path.join(distDir, exeName);
 
@@ -53,41 +34,17 @@ async function run() {
   const fileBuffer = fs.readFileSync(exePath);
   const sha256 = crypto.createHash('sha256').update(fileBuffer).digest('hex').toLowerCase();
 
-  const cliArgs = parseArgs(process.argv.slice(2));
-  const envNotes = process.env.MACE_UPDATE_NOTES ? String(process.env.MACE_UPDATE_NOTES).trim() : '';
-  const envUrl = process.env.MACE_UPDATE_DOWNLOAD_URL
-    ? String(process.env.MACE_UPDATE_DOWNLOAD_URL).trim()
-    : '';
+  const tag = `v${version}`;
+  const githubAssetName = exeName.replace(/\s+/g, '.');
+  const downloadUrl =
+    process.env.MACE_UPDATE_DOWNLOAD_URL && String(process.env.MACE_UPDATE_DOWNLOAD_URL).trim()
+      ? String(process.env.MACE_UPDATE_DOWNLOAD_URL).trim()
+      : `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/download/${tag}/${githubAssetName}`;
 
-  const fallbackNotes = cliArgs.notes || envNotes || `Mace Command v${version}`;
-  const fallbackUrl =
-    cliArgs.url ||
-    envUrl ||
-    `https://example.com/mace-command/${encodeURIComponent(exeName)}`;
-
-  let notes = fallbackNotes;
-  let downloadUrl = fallbackUrl;
-
-  const shouldPrompt =
-    !cliArgs.notes &&
-    !cliArgs.url &&
-    !envNotes &&
-    !envUrl &&
-    process.stdin.isTTY &&
-    process.stdout.isTTY;
-
-  if (shouldPrompt) {
-    const rl = readline.createInterface({
-      input: process.stdin,
-      output: process.stdout
-    });
-    try {
-      notes = await askQuestion(rl, 'Release notes', fallbackNotes);
-      downloadUrl = await askQuestion(rl, 'Direct installer downloadUrl', fallbackUrl);
-    } finally {
-      rl.close();
-    }
-  }
+  const notes =
+    process.env.MACE_UPDATE_NOTES && String(process.env.MACE_UPDATE_NOTES).trim()
+      ? String(process.env.MACE_UPDATE_NOTES).trim()
+      : `Mace Command ${tag}`;
 
   const manifest = {
     version,
@@ -98,14 +55,65 @@ async function run() {
 
   const latestJsonPath = path.join(distDir, 'latest.json');
   fs.writeFileSync(latestJsonPath, JSON.stringify(manifest, null, 2), 'utf8');
+
   console.log(`Generated ${latestJsonPath}`);
   console.log(`  version:     ${version}`);
   console.log(`  notes:       ${notes}`);
   console.log(`  downloadUrl: ${downloadUrl}`);
   console.log(`  sha256:      ${sha256}`);
+
+  const shouldPublish =
+    process.argv.includes('--publish') ||
+    ['1', 'true', 'yes'].includes(String(process.env.MACE_PUBLISH_RELEASE || '').toLowerCase());
+
+  if (!shouldPublish) {
+    return;
+  }
+
+  const repoSlug = `${GITHUB_OWNER}/${GITHUB_REPO}`;
+  let releaseExists = false;
+
+  try {
+    execFileSync('gh', ['release', 'view', tag, '--repo', repoSlug], {
+      cwd: projectRoot,
+      stdio: 'ignore'
+    });
+    releaseExists = true;
+  } catch {
+    releaseExists = false;
+  }
+
+  if (releaseExists) {
+    console.log(`Uploading assets to existing GitHub release ${tag}...`);
+    execFileSync('gh', ['release', 'upload', tag, exePath, latestJsonPath, '--repo', repoSlug, '--clobber'], {
+      cwd: projectRoot,
+      stdio: 'inherit'
+    });
+  } else {
+    console.log(`Creating GitHub release ${tag} and uploading assets...`);
+    execFileSync(
+      'gh',
+      [
+        'release',
+        'create',
+        tag,
+        exePath,
+        latestJsonPath,
+        '--repo',
+        repoSlug,
+        '--title',
+        `Mace Command ${tag}`,
+        '--notes',
+        notes
+      ],
+      {
+        cwd: projectRoot,
+        stdio: 'inherit'
+      }
+    );
+  }
+
+  console.log(`Published release ${tag} to https://github.com/${repoSlug}/releases/latest`);
 }
 
-run().catch((err) => {
-  console.error('Post-build error:', err);
-  process.exit(1);
-});
+run();
