@@ -1248,6 +1248,33 @@ function downloadFileWithHash(rawUrl, destPath, onProgress) {
 }
 
 async function performDownloadUpdate({ url, version, sha256, autoRun = false }) {
+  if (process.platform === 'darwin') {
+    try {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('download-progress', { percent: 15, receivedBytes: 0, totalBytes: 0 });
+      }
+      const macRes = await handleMacDmgUpdate({ downloadToDownloads: true });
+      const verLabel = macRes.version || version || app.getVersion();
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('download-progress', { percent: 100, receivedBytes: 1, totalBytes: 1 });
+      }
+      const promptPayload = {
+        ok: true,
+        updateAvailable: true,
+        downloaded: true,
+        currentVersion: app.getVersion(),
+        latestVersion: verLabel,
+        filePath: macRes.filePath
+      };
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('update-downloaded', promptPayload);
+        mainWindow.webContents.send('toast', `Downloaded Mace Command v${verLabel} (.dmg) to Downloads`);
+      }
+      return promptPayload;
+    } catch (err) {
+      return { ok: false, error: err && err.message ? err.message : 'macOS .dmg download failed.' };
+    }
+  }
   if (!url || !/^https?:\/\//i.test(url)) {
     return { ok: false, error: 'Invalid installer download URL.' };
   }

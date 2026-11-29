@@ -78,3 +78,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
    .\publish.ps1
    ```
    Publishing the release automatically triggers the GitHub Actions macOS workflow to build and attach `Mace.Command-<version>-arm64.dmg` using `assets/icon.icns`.
+
+## Changelog
+
+### v1.10.1
+- Fixed oversized macOS menu bar tray icon by scaling the tray image to 18x18 on macOS.
+- Wired the **Import JSON** button in Settings to Electron's native file picker dialog so you can select .json config files directly.
+- Fixed the App Lock Screen padlock button and startup lock initialization by deferring DOM bindings until DOMContentLoaded.

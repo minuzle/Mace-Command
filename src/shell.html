@@ -3200,7 +3200,7 @@
       }
     })();
   
-    (function initV195LockScreen() {
+    function initV195LockScreen() {
       const overlay = document.getElementById('lock-screen-overlay');
       const pinInput = document.getElementById('lock-pin-input');
       const errMsg = document.getElementById('lock-error-msg');
@@ -3300,7 +3300,12 @@
           if (lockEnabled) lockNow();
         });
       }
-    })();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initV195LockScreen);
+    } else {
+      initV195LockScreen();
+    }
   </script>
   <div id="split-picker-backdrop" class="modal-backdrop" style="display:none; z-index:9500;">
     <div class="modal-card" style="width:400px; max-width:92vw;">
