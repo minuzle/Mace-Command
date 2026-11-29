@@ -2,7 +2,10 @@
 
 Native Windows desktop control center built with Electron for managing UniFi Network, UniFi Protect, unRAID, and local Docker web UIs in a single unified window.
 
-## Current Version: v1.8.16
+## Current Version: v1.8.17
+
+### What's New in v1.8.17
+* **Release v1.8.17:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
 
 ### What's New in v1.8.16
 * **In-App OAuth & Login Popups:** Restored internal Electron popup handling for Plex, Seerr, and Tautulli so `app.plex.tv` and local login windows stay inside Mace Command with shared session cookies instead of opening externally.

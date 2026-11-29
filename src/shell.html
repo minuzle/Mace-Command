@@ -206,6 +206,14 @@
     .icon-btn:hover:not(:disabled) { background: var(--accent-soft); color: var(--text-primary); }
     .icon-btn.quit-btn:hover { background: rgba(244, 63, 94, 0.16); color: var(--offline); }
     .icon-btn:disabled { opacity: 0.32; cursor: default; }
+    .icon-btn.active { background: var(--accent-soft); color: var(--accent-hover); box-shadow: inset 0 0 0 1px var(--accent-border); }
+    .split-select {
+      height: 24px; max-width: 120px; padding: 0 6px; border-radius: 5px;
+      border: 1px solid var(--border-strong); background: var(--bg-elevated);
+      color: var(--text-primary); font-family: var(--font); font-size: 11px;
+      outline: none; cursor: pointer; margin-right: 3px;
+    }
+    .split-select:focus { border-color: var(--accent); }
     .icon-btn svg { width: 15px; height: 15px; }
 
     .win-controls { display: flex; align-items: center; height: 100%; }
@@ -609,6 +617,19 @@
     <button id="menu-sab-pause" class="brand-menu-item">
       <span>Pause / Resume SABnzbd</span>
     </button>
+    <button id="menu-pihole-5" class="brand-menu-item">
+      <span>Pause Pi-hole (5 min)</span>
+    </button>
+    <button id="menu-pihole-15" class="brand-menu-item">
+      <span>Pause Pi-hole (15 min)</span>
+    </button>
+    <button id="menu-pihole-on" class="brand-menu-item">
+      <span>Enable Pi-hole Blocking</span>
+    </button>
+    <button id="menu-split" class="brand-menu-item">
+      <span>Toggle Split View</span>
+      <span class="brand-menu-kbd">Ctrl+Shift+S</span>
+    </button>
     <button id="menu-check-update" class="brand-menu-item">
       <span>Check for Updates</span>
     </button>
@@ -666,6 +687,10 @@
         </button>
         <button id="btn-open-ext" class="icon-btn" title="Open Current Page in Default Browser">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </button>
+        <select id="split-tab-select" class="split-select" title="Right Split Pane Tab" style="display:none;"></select>
+        <button id="btn-split" class="icon-btn" title="Split View (Ctrl+Shift+S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
         </button>
         <button id="btn-theater" class="icon-btn" title="Theater Mode (Ctrl+T)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20"/></svg>
@@ -836,6 +861,10 @@
         <div class="toggle-row">
           <span class="toggle-title">Live Telemetry Badges on Tabs (SAB, Streams, Queue, Block %)</span>
           <input id="toggle-telemetry" type="checkbox" />
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-title">Native Windows Alert Notifications (Protect, unRAID, Seerr, SAB)</span>
+          <input id="toggle-notifications" type="checkbox" />
         </div>
         <div class="toggle-row">
           <span class="toggle-title">Live Online/Offline Status Dots & Latency on Tabs</span>
@@ -1165,6 +1194,8 @@
     const errorCard = document.getElementById('error-card');
     const errorMsg = document.getElementById('error-msg');
     const btnBack = document.getElementById('btn-back');
+    const btnSplit = document.getElementById('btn-split');
+    const splitTabSelect = document.getElementById('split-tab-select');
     const btnForward = document.getElementById('btn-forward');
     const zoomPill = document.getElementById('btn-zoom-pill');
     const toastEl = document.getElementById('toast');
@@ -1486,6 +1517,27 @@
       syncActiveState();
     }
 
+    function populateSplitSelect() {
+      const enabled = (currentConfig.tabs || []).filter((t) => t.enabled);
+      splitTabSelect.innerHTML = '';
+      enabled.forEach((tab) => {
+        if (tab.id === currentConfig.activeTab) return;
+        const opt = document.createElement('option');
+        opt.value = tab.id;
+        opt.textContent = tab.label;
+        if (tab.id === currentConfig.splitTab) opt.selected = true;
+        splitTabSelect.appendChild(opt);
+      });
+    }
+
+    function applySplitState(st) {
+      currentConfig.splitMode = Boolean(st && st.splitMode);
+      if (st && st.splitTab) currentConfig.splitTab = st.splitTab;
+      btnSplit.classList.toggle('active', currentConfig.splitMode);
+      splitTabSelect.style.display = currentConfig.splitMode ? 'inline-block' : 'none';
+      populateSplitSelect();
+    }
+
     function applyTheaterClass(on) {
       currentConfig.theaterMode = Boolean(on);
       document.body.classList.toggle('theater', currentConfig.theaterMode);
@@ -1599,6 +1651,7 @@
 
         applyAudioBadge(tab.id);
       });
+      populateSplitSelect();
       applyStatusDots();
       applyTelemetryBadges();
       syncActiveState();
@@ -1946,6 +1999,7 @@
         document.getElementById('toggle-auto-update').checked = currentConfig.autoCheckUpdates !== false;
         document.getElementById('toggle-auto-install').checked = currentConfig.autoInstallUpdates !== false;
         document.getElementById('toggle-telemetry').checked = currentConfig.telemetryEnabled !== false;
+        document.getElementById('toggle-notifications').checked = currentConfig.notificationsEnabled !== false;
         document.getElementById('toggle-status-dots').checked = currentConfig.statusDotsEnabled !== false;
         document.getElementById('toggle-hotkey').checked = currentConfig.globalShortcutEnabled !== false;
         document.getElementById('toggle-tray').checked = Boolean(currentConfig.minimizeToTray);
@@ -1980,6 +2034,24 @@
       setBrandMenuOpen(false);
       window.unifiAPI.sabTogglePause();
     });
+    document.getElementById('menu-pihole-5').addEventListener('click', () => {
+      setBrandMenuOpen(false);
+      window.unifiAPI.piholePause(300);
+    });
+    document.getElementById('menu-pihole-15').addEventListener('click', () => {
+      setBrandMenuOpen(false);
+      window.unifiAPI.piholePause(900);
+    });
+    document.getElementById('menu-pihole-on').addEventListener('click', () => {
+      setBrandMenuOpen(false);
+      window.unifiAPI.piholePause(0);
+    });
+    document.getElementById('menu-split').addEventListener('click', () => {
+      setBrandMenuOpen(false);
+      window.unifiAPI.toggleSplit();
+    });
+    btnSplit.addEventListener('click', () => window.unifiAPI.toggleSplit());
+    splitTabSelect.addEventListener('change', () => window.unifiAPI.setSplitTab(splitTabSelect.value));
     document.getElementById('menu-check-update').addEventListener('click', async () => {
       setBrandMenuOpen(false);
       showToast('Checking for updates...');
@@ -2094,6 +2166,7 @@
           seerr: document.getElementById('key-seerr').value
         },
         telemetryEnabled: document.getElementById('toggle-telemetry').checked,
+        notificationsEnabled: document.getElementById('toggle-notifications').checked,
         statusDotsEnabled: document.getElementById('toggle-status-dots').checked,
         globalShortcutEnabled: document.getElementById('toggle-hotkey').checked,
         minimizeToTray: document.getElementById('toggle-tray').checked,
@@ -2134,6 +2207,7 @@
     });
 
     window.unifiAPI.onTheaterModeChanged((on) => applyTheaterClass(on));
+    window.unifiAPI.onSplitStateChanged((st) => applySplitState(st));
     window.unifiAPI.onToast((msg) => showToast(msg));
 
     window.unifiAPI.onZoomChanged(({ key, zoom }) => {
@@ -2147,6 +2221,7 @@
 
     window.unifiAPI.onTabStatuses((map) => {
       tabStatuses = map || {};
+      populateSplitSelect();
       applyStatusDots();
     });
 
@@ -2247,6 +2322,10 @@
       }
       if (e.ctrlKey && e.key === ',') openSettings(true);
       if (e.ctrlKey && e.key.toLowerCase() === 't') window.unifiAPI.toggleTheater();
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        window.unifiAPI.toggleSplit();
+      }
       if (e.ctrlKey && /^[1-9]$/.test(e.key)) {
         const enabled = (currentConfig.tabs || []).filter((t) => t.enabled);
         const target = enabled[parseInt(e.key, 10) - 1];
@@ -2277,6 +2356,7 @@
         window.unifiAPI.setModalOpen(false);
       }
       applyTheaterClass(cfg.theaterMode);
+      applySplitState({ splitMode: cfg.splitMode, splitTab: cfg.splitTab });
       renderTopTabs();
     });
   </script>

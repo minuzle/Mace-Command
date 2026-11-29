@@ -1,7 +1,7 @@
 const {
   app,
   BrowserWindow,
-  BrowserView,
+  WebContentsView,
   ipcMain,
   Tray,
   Menu,
@@ -9,7 +9,9 @@ const {
   globalShortcut,
   shell,
   clipboard,
-  session
+  session,
+  Notification,
+  safeStorage
 } = require('electron');
 const path = require('path');
 const fs = require('fs');
@@ -19,6 +21,14 @@ const crypto = require('crypto');
 
 const CHROME_USER_AGENT = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${process.versions.chrome} Safari/537.36`;
 app.userAgentFallback = CHROME_USER_AGENT;
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.mace.command');
+}
+
+const gotTheLock = app.requestSingleInstanceLock();
+if (!gotTheLock) {
+  app.quit();
+}
 
 const CONFIG_PATH = path.join(app.getPath('userData'), 'unifi-config.json');
 const PENDING_UPDATE_FILE = path.join(app.getPath('userData'), 'pending-update.json');
@@ -26,6 +36,7 @@ const DEFAULT_UPDATE_URL = 'https://github.com/minuzle/Mace-Command/releases/lat
 const TOPBAR_HEIGHT = 44;
 const THEATER_STRIP_HEIGHT = 22;
 const UPDATE_CHECK_INTERVAL_MS = 2 * 60 * 60 * 1000;
+const ENC_PREFIX = 'enc:';
 
 const DEFAULT_THEME = {
   bgBar: '#141322',
@@ -57,6 +68,8 @@ const DEFAULT_CONFIG = {
   windowBounds: { width: 1440, height: 920 },
   isMaximized: false,
   theaterMode: false,
+  splitMode: false,
+  splitTab: 'protect',
   firstSetupCompleted: false,
   lastSeenReadmeVersion: '',
   updateUrl: DEFAULT_UPDATE_URL,
@@ -67,6 +80,7 @@ const DEFAULT_CONFIG = {
   globalShortcutEnabled: true,
   statusDotsEnabled: true,
   telemetryEnabled: true,
+  notificationsEnabled: true,
   activeTab: 'network',
   theme: { ...DEFAULT_THEME },
   profiles: {},
@@ -89,6 +103,7 @@ let mainWindow = null;
 let pipWindow = null;
 let tray = null;
 let config = loadConfig();
+let secretsReady = false;
 const views = new Map();
 const viewErrors = new Map();
 const reloadTimers = new Map();
@@ -99,10 +114,135 @@ let statusTimer = null;
 let updateTimer = null;
 let pendingUpdate = null;
 
+const alertState = {
+  initialized: false,
+  offlineCams: new Set(),
+  unraidHigh: false,
+  seerrPending: 0,
+  sabDownloading: false
+};
+
+if (gotTheLock) {
+  app.on('second-instance', () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.show();
+      mainWindow.focus();
+    }
+  });
+}
+
+function isLocalOrConfiguredHost(rawUrl) {
+  try {
+    const host = new URL(rawUrl).hostname.toLowerCase();
+    if (!host) return false;
+    if (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '::1' ||
+      host.endsWith('.local') ||
+      host.endsWith('.lan') ||
+      !host.includes('.') ||
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+    ) {
+      return true;
+    }
+    return (config.tabs || []).some((t) => {
+      try {
+        return new URL(t.url).hostname.toLowerCase() === host;
+      } catch (_) {
+        return false;
+      }
+    });
+  } catch (_) {
+    return false;
+  }
+}
+
 app.on('certificate-error', (event, webContents, url, error, certificate, callback) => {
-  event.preventDefault();
-  callback(true);
+  if (isLocalOrConfiguredHost(url)) {
+    event.preventDefault();
+    callback(true);
+  } else {
+    callback(false);
+  }
 });
+
+function canEncryptSecrets() {
+  try {
+    return app.isReady() && safeStorage && safeStorage.isEncryptionAvailable();
+  } catch (_) {
+    return false;
+  }
+}
+
+function encryptSecret(plain) {
+  const str = String(plain || '');
+  if (!str) return '';
+  if (str.startsWith(ENC_PREFIX)) return str;
+  if (!canEncryptSecrets()) return str;
+  try {
+    return ENC_PREFIX + safeStorage.encryptString(str).toString('base64');
+  } catch (_) {
+    return str;
+  }
+}
+
+function decryptSecret(stored) {
+  const str = String(stored || '');
+  if (!str) return '';
+  if (!str.startsWith(ENC_PREFIX)) return str;
+  if (!canEncryptSecrets()) return '';
+  try {
+    const buf = Buffer.from(str.slice(ENC_PREFIX.length), 'base64');
+    return safeStorage.decryptString(buf);
+  } catch (_) {
+    return '';
+  }
+}
+
+function initEncryptedApiKeys() {
+  if (secretsReady) return;
+  const keys = { ...DEFAULT_CONFIG.apiKeys, ...(config.apiKeys || {}) };
+  let hadPlaintext = false;
+  for (const k of Object.keys(keys)) {
+    const val = String(keys[k] || '');
+    if (!val) continue;
+    if (val.startsWith(ENC_PREFIX)) {
+      keys[k] = decryptSecret(val);
+    } else {
+      hadPlaintext = true;
+    }
+  }
+  config.apiKeys = keys;
+  secretsReady = true;
+  if (hadPlaintext && canEncryptSecrets()) {
+    saveConfig();
+  }
+}
+
+function sendDesktopNotification(title, body, tabId) {
+  if (config.notificationsEnabled === false) return;
+  try {
+    if (!Notification.isSupported()) return;
+    const notif = new Notification({
+      title,
+      body,
+      icon: getAppIcon()
+    });
+    notif.on('click', () => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        if (mainWindow.isMinimized()) mainWindow.restore();
+        mainWindow.show();
+        mainWindow.focus();
+      }
+      if (tabId) switchToTab(tabId);
+    });
+    notif.show();
+  } catch (_) {}
+}
 
 function formatCompact(num) {
   const n = Number(num) || 0;
@@ -173,6 +313,7 @@ async function launchDownloadedInstaller(filePath) {
   }
   return false;
 }
+
 async function checkAndApplyQueuedUpdateOnStartup() {
   try {
     if (!fs.existsSync(PENDING_UPDATE_FILE)) return false;
@@ -236,7 +377,13 @@ function loadConfig() {
 
 function saveConfig() {
   try {
-    fs.writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 2), 'utf8');
+    const toPersist = { ...config, apiKeys: { ...(config.apiKeys || {}) } };
+    if (secretsReady && canEncryptSecrets()) {
+      for (const k of Object.keys(toPersist.apiKeys)) {
+        toPersist.apiKeys[k] = encryptSecret(toPersist.apiKeys[k]);
+      }
+    }
+    fs.writeFileSync(CONFIG_PATH, JSON.stringify(toPersist, null, 2), 'utf8');
   } catch (_) {}
 }
 
@@ -293,6 +440,19 @@ function getActiveTabObj() {
   return enabled.find((t) => t.id === config.activeTab) || enabled[0];
 }
 
+function getSplitTabObj() {
+  if (!config.splitMode) return null;
+  const enabled = getEnabledTabs();
+  if (enabled.length < 2) return null;
+  const active = getActiveTabObj();
+  const activeId = active ? active.id : null;
+  let candidate = enabled.find((t) => t.id === config.splitTab && t.id !== activeId);
+  if (!candidate) {
+    candidate = enabled.find((t) => t.id !== activeId) || null;
+  }
+  return candidate;
+}
+
 function getViewBounds() {
   if (!mainWindow || mainWindow.isDestroyed()) {
     return { x: 0, y: TOPBAR_HEIGHT, width: 1200, height: 700 };
@@ -307,19 +467,71 @@ function getViewBounds() {
   };
 }
 
+function setViewHidden(view) {
+  try {
+    if (typeof view.setVisible === 'function') view.setVisible(false);
+    view.setBounds({ x: 0, y: 0, width: 0, height: 0 });
+  } catch (_) {}
+}
+
+function setViewVisibleBounds(view, bounds) {
+  try {
+    if (typeof view.setVisible === 'function') view.setVisible(true);
+    view.setBounds(bounds);
+  } catch (_) {}
+}
+
+function ensureViewLoaded(tab) {
+  if (!tab || !tab.enabled) return null;
+  let view = views.get(tab.id);
+  if (!view) {
+    view = createViewForTab(tab);
+  }
+  return view;
+}
+
 function layoutViews() {
   if (!mainWindow || mainWindow.isDestroyed()) return;
   const bounds = getViewBounds();
   const active = getActiveTabObj();
   const activeId = active ? active.id : null;
+  const split = getSplitTabObj();
+  const splitId = split ? split.id : null;
+
+  if (!modalOpen && active && !viewErrors.get(activeId)) {
+    ensureViewLoaded(active);
+  }
+  if (!modalOpen && split && !viewErrors.get(splitId)) {
+    ensureViewLoaded(split);
+  }
+
+  const useSplit = Boolean(splitId && splitId !== activeId && !modalOpen && !viewErrors.get(activeId));
+  const gap = 2;
+  const leftW = useSplit ? Math.floor((bounds.width - gap) / 2) : bounds.width;
+  const rightW = useSplit ? Math.max(0, bounds.width - leftW - gap) : 0;
 
   for (const [id, view] of views.entries()) {
-    if (modalOpen || id !== activeId || viewErrors.get(id)) {
-      view.setBounds({ x: 0, y: 0, width: 0, height: 0 });
+    if (modalOpen || viewErrors.get(id)) {
+      setViewHidden(view);
+      continue;
+    }
+    if (id === activeId) {
+      setViewVisibleBounds(view, { x: bounds.x, y: bounds.y, width: leftW, height: bounds.height });
+    } else if (useSplit && id === splitId) {
+      setViewVisibleBounds(view, { x: bounds.x + leftW + gap, y: bounds.y, width: rightW, height: bounds.height });
     } else {
-      view.setBounds(bounds);
+      setViewHidden(view);
     }
   }
+}
+
+function sendSplitState() {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  const split = getSplitTabObj();
+  mainWindow.webContents.send('split-state-changed', {
+    splitMode: Boolean(config.splitMode && split),
+    splitTab: split ? split.id : (config.splitTab || '')
+  });
 }
 
 function sendViewState(id, extra = {}) {
@@ -370,7 +582,7 @@ function setupReloadTimer(tab) {
 }
 
 function createViewForTab(tab) {
-  const view = new BrowserView({
+  const view = new WebContentsView({
     webPreferences: {
       partition: `persist:${tab.id}`,
       contextIsolation: true,
@@ -379,9 +591,58 @@ function createViewForTab(tab) {
     }
   });
 
+  try {
+    view.setBackgroundColor(config.theme.bgBar || '#141322');
+  } catch (_) {}
+
   view.webContents.setUserAgent(CHROME_USER_AGENT);
   const savedZoom = Number(config.tabZooms[tab.id]) || 1;
   view.webContents.setZoomFactor(savedZoom);
+
+  view.webContents.on('context-menu', (_, params) => {
+    if (!mainWindow || mainWindow.isDestroyed()) return;
+    const menuItems = [];
+    if (params.linkURL) {
+      menuItems.push(
+        { label: 'Open Link in Default Browser', click: () => shell.openExternal(params.linkURL) },
+        { label: 'Copy Link Address', click: () => clipboard.writeText(params.linkURL) },
+        { type: 'separator' }
+      );
+    }
+    if (params.isEditable) {
+      menuItems.push(
+        { role: 'cut', enabled: params.editFlags.canCut },
+        { role: 'copy', enabled: params.editFlags.canCopy },
+        { role: 'paste', enabled: params.editFlags.canPaste },
+        { role: 'selectAll', enabled: params.editFlags.canSelectAll },
+        { type: 'separator' }
+      );
+    } else if (params.selectionText && params.selectionText.trim()) {
+      menuItems.push(
+        { role: 'copy' },
+        { type: 'separator' }
+      );
+    }
+    menuItems.push(
+      { label: 'Back', enabled: view.webContents.canGoBack(), click: () => view.webContents.goBack() },
+      { label: 'Forward', enabled: view.webContents.canGoForward(), click: () => view.webContents.goForward() },
+      { label: 'Reload Tab', click: () => view.webContents.reload() },
+      { type: 'separator' },
+      {
+        label: 'Copy Page URL',
+        click: () => {
+          const u = view.webContents.getURL() || tab.url;
+          if (u) {
+            clipboard.writeText(u);
+            if (mainWindow && !mainWindow.isDestroyed()) {
+              mainWindow.webContents.send('toast', 'Copied current URL');
+            }
+          }
+        }
+      }
+    );
+    Menu.buildFromTemplate(menuItems).popup({ window: mainWindow });
+  });
 
   view.webContents.on('did-start-loading', () => {
     sendViewState(tab.id, { loading: true });
@@ -466,7 +727,7 @@ function createViewForTab(tab) {
   });
 
   views.set(tab.id, view);
-  mainWindow.addBrowserView(view);
+  mainWindow.contentView.addChildView(view);
   setupReloadTimer(tab);
 
   if (tab.url) {
@@ -475,41 +736,47 @@ function createViewForTab(tab) {
   return view;
 }
 
+function destroyView(id, view) {
+  try { mainWindow.contentView.removeChildView(view); } catch (_) {}
+  try {
+    if (!view.webContents.isDestroyed()) {
+      if (typeof view.webContents.close === 'function') view.webContents.close();
+      else if (typeof view.webContents.destroy === 'function') view.webContents.destroy();
+    }
+  } catch (_) {}
+  views.delete(id);
+  viewErrors.delete(id);
+  const t = reloadTimers.get(id);
+  if (t) { clearInterval(t); reloadTimers.delete(id); }
+}
+
 function ensureAllConfiguredViews() {
   if (!mainWindow || mainWindow.isDestroyed()) return;
   const desiredIds = new Set((config.tabs || []).map((t) => t.id));
 
   for (const [id, view] of views.entries()) {
     if (!desiredIds.has(id)) {
-      try { mainWindow.removeBrowserView(view); } catch (_) {}
-      try { view.webContents.destroy(); } catch (_) {}
-      views.delete(id);
-      viewErrors.delete(id);
-      const t = reloadTimers.get(id);
-      if (t) { clearInterval(t); reloadTimers.delete(id); }
+      destroyView(id, view);
     }
   }
 
+  // Update already-loaded views only (lazy-load inactive tabs on demand)
   for (const tab of config.tabs || []) {
+    const existing = views.get(tab.id);
     if (!tab.enabled) {
-      const existing = views.get(tab.id);
-      if (existing) {
-        existing.setBounds({ x: 0, y: 0, width: 0, height: 0 });
-      }
+      if (existing) setViewHidden(existing);
       const t = reloadTimers.get(tab.id);
       if (t) { clearInterval(t); reloadTimers.delete(tab.id); }
       continue;
     }
 
-    let view = views.get(tab.id);
-    if (!view) {
-      view = createViewForTab(tab);
-    } else {
-      view.webContents.setUserAgent(CHROME_USER_AGENT);
+    if (existing) {
+      try { existing.setBackgroundColor(config.theme.bgBar || '#141322'); } catch (_) {}
+      existing.webContents.setUserAgent(CHROME_USER_AGENT);
       setupReloadTimer(tab);
-      const currentUrl = view.webContents.getURL();
+      const currentUrl = existing.webContents.getURL();
       if (tab.url && currentUrl && currentUrl !== tab.url && !currentUrl.startsWith(tab.url)) {
-        view.webContents.loadURL(tab.url, { userAgent: CHROME_USER_AGENT }).catch(() => {});
+        existing.webContents.loadURL(tab.url, { userAgent: CHROME_USER_AGENT }).catch(() => {});
       }
       applyTabCss(tab.id, tab.customCss);
     }
@@ -521,18 +788,22 @@ function ensureAllConfiguredViews() {
     saveConfig();
   }
   layoutViews();
+  sendSplitState();
 }
 
 function switchToTab(id) {
   const tab = getEnabledTabs().find((t) => t.id === id);
   if (!tab) return;
+  const prevActive = config.activeTab;
   config.activeTab = tab.id;
-  saveConfig();
-  if (!views.has(tab.id)) {
-    createViewForTab(tab);
+  if (config.splitMode && config.splitTab === tab.id && prevActive && prevActive !== tab.id) {
+    config.splitTab = prevActive;
   }
+  saveConfig();
+  ensureViewLoaded(tab);
   layoutViews();
   sendViewState(tab.id);
+  sendSplitState();
   if (mainWindow && !mainWindow.isDestroyed()) {
     mainWindow.webContents.send('active-tab-changed', tab.id);
     mainWindow.webContents.send('zoom-changed', {
@@ -874,6 +1145,64 @@ function probeTabUrl(rawUrl, timeoutMs = 2500) {
   });
 }
 
+async function togglePiholeBlocking(seconds) {
+  const piholeTab = (config.tabs || []).find((t) => t.id === 'pihole');
+  if (!piholeTab || !piholeTab.url) return;
+  const key = (config.apiKeys && config.apiKeys.pihole) || '';
+  const sec = Number(seconds) || 0;
+  const enable = sec <= 0;
+  let success = false;
+
+  try {
+    const origin = new URL(piholeTab.url).origin;
+    const payload = enable ? { blocking: true } : { blocking: false, timer: sec };
+
+    // 1. Pi-hole v6 via password / app password
+    if (key && !success) {
+      try {
+        const auth = await httpPostJson(`${origin}/api/auth`, { password: key }, 3000);
+        const sid = auth && auth.session && auth.session.sid;
+        if (sid) {
+          await httpPostJson(`${origin}/api/dns/blocking`, payload, 3000, { 'X-FTL-SID': sid });
+          success = true;
+        }
+      } catch (_) {}
+    }
+
+    // 2. Pi-hole v6 via logged-in tab session
+    if (!success) {
+      try {
+        const piSes = session.fromPartition(`persist:${piholeTab.id}`);
+        const resp = await piSes.fetch(`${origin}/api/dns/blocking`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (resp && resp.ok) success = true;
+      } catch (_) {}
+    }
+
+    // 3. Pi-hole v5 fallback
+    if (key && !success) {
+      try {
+        const qs = enable ? `enable&auth=${encodeURIComponent(key)}` : `disable=${sec}&auth=${encodeURIComponent(key)}`;
+        await httpGetJson(`${origin}/admin/api.php?${qs}`, 3000);
+        success = true;
+      } catch (_) {}
+    }
+  } catch (_) {}
+
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    if (success) {
+      const msg = enable ? 'Pi-hole blocking enabled' : `Pi-hole paused for ${Math.round(sec / 60)} min`;
+      mainWindow.webContents.send('toast', msg);
+    } else {
+      mainWindow.webContents.send('toast', 'Pi-hole action failed (check Pi-hole password in Settings)');
+    }
+  }
+  pollStatusesAndTelemetry();
+}
+
 async function pollStatusesAndTelemetry() {
   if (!mainWindow || mainWindow.isDestroyed()) return;
   const enabled = getEnabledTabs();
@@ -895,7 +1224,7 @@ async function pollStatusesAndTelemetry() {
     const keys = config.apiKeys || {};
     const tasks = [];
 
-    // UniFi Network: Connected clients + WAN throughput (Session cookie + Integration API fallback)
+    // UniFi Network: Connected clients + WAN throughput
     const netTab = enabled.find((t) => t.id === 'network');
     if (netTab) {
       tasks.push((async () => {
@@ -904,7 +1233,6 @@ async function pollStatusesAndTelemetry() {
           let clientCount = null;
           let throughputBps = null;
 
-          // 1. Poll /stat/health using the logged-in Network tab session (gives clients + live WAN throughput)
           try {
             const netSes = session.fromPartition(`persist:${netTab.id}`);
             const resp = await netSes.fetch(`${origin}/proxy/network/api/s/default/stat/health`, {
@@ -926,7 +1254,6 @@ async function pollStatusesAndTelemetry() {
             }
           } catch (_) {}
 
-          // 2. Fallback to Integration API key for client count if session isn't logged in yet
           if (clientCount === null && keys.network) {
             try {
               const headers = { 'X-API-KEY': keys.network, Accept: 'application/json' };
@@ -957,6 +1284,7 @@ async function pollStatusesAndTelemetry() {
         } catch (_) {}
       })());
     }
+
     // UniFi Protect: Offline camera alert
     const protectTab = enabled.find((t) => t.id === 'protect');
     if (protectTab && keys.protect) {
@@ -971,8 +1299,21 @@ async function pollStatusesAndTelemetry() {
             if (st) return st !== 'CONNECTED';
             return c.isConnected === false;
           });
+          const offlineNames = new Set(offline.map((c) => c.name || c.id || 'Camera'));
+          if (alertState.initialized) {
+            const newlyOffline = [...offlineNames].filter((n) => !alertState.offlineCams.has(n));
+            if (newlyOffline.length > 0) {
+              sendDesktopNotification(
+                'UniFi Protect Alert',
+                `${newlyOffline.length} camera${newlyOffline.length === 1 ? '' : 's'} went offline: ${newlyOffline.join(', ')}`,
+                'protect'
+              );
+            }
+          }
+          alertState.offlineCams = offlineNames;
+
           if (offline.length > 0) {
-            const names = offline.map((c) => c.name || 'Camera').join(', ');
+            const names = [...offlineNames].join(', ');
             telemetryMap.protect = {
               text: `${offline.length} cam offline`,
               tone: 'danger',
@@ -997,9 +1338,15 @@ async function pollStatusesAndTelemetry() {
           const total = Number(cap && cap.total) || 0;
           if (total > 0) {
             const pct = Math.round((used / total) * 100);
+            const isHigh = pct >= 90;
+            if (alertState.initialized && isHigh && !alertState.unraidHigh) {
+              sendDesktopNotification('unRAID Storage Warning', `Array usage reached ${pct}%.`, 'unraid');
+            }
+            alertState.unraidHigh = isHigh;
+
             telemetryMap.unraid = {
               text: `Array ${pct}%`,
-              tone: pct >= 90 ? 'danger' : 'normal',
+              tone: isHigh ? 'danger' : 'normal',
               tooltip: `unRAID Array (${arr.state || 'started'}): ${pct}% used`
             };
           }
@@ -1019,6 +1366,12 @@ async function pollStatusesAndTelemetry() {
             const paused = Boolean(queueObj.paused);
             const rawSpeed = String(queueObj.speed || '').trim();
             const hasSpeed = rawSpeed && !/^0(\s*\.0+)?\s*(b|kb|mb|gb)?(\/s)?$/i.test(rawSpeed);
+            const isDownloading = !paused && hasSpeed;
+            if (alertState.initialized && alertState.sabDownloading && !isDownloading && !paused) {
+              sendDesktopNotification('SABnzbd Complete', 'Your download queue has finished.', 'sabnzbd');
+            }
+            alertState.sabDownloading = isDownloading;
+
             if (paused || hasSpeed) {
               const speedLabel = rawSpeed || '0 B/s';
               const sizeLeft = queueObj.sizeleft || '';
@@ -1098,6 +1451,16 @@ async function pollStatusesAndTelemetry() {
           const base = seerrTab.url.replace(/\/+$/, '');
           const res = await httpGetJson(`${base}/api/v1/request/count`, 3500, { 'X-Api-Key': keys.seerr });
           const pending = Number(res && res.pending) || 0;
+          if (alertState.initialized && pending > alertState.seerrPending) {
+            const diff = pending - alertState.seerrPending;
+            sendDesktopNotification(
+              'New Seerr Request',
+              `${diff} new request${diff === 1 ? '' : 's'} pending approval (${pending} total).`,
+              'seerr'
+            );
+          }
+          alertState.seerrPending = pending;
+
           if (pending > 0) {
             telemetryMap.seerr = {
               text: `${pending} pending`,
@@ -1119,7 +1482,6 @@ async function pollStatusesAndTelemetry() {
           let blocked = null;
           let domains = null;
 
-          // 1. Pi-hole v6 via password / app password (using X-FTL-SID + ?sid=)
           if (keys.pihole) {
             try {
               const auth = await httpPostJson(`${origin}/api/auth`, { password: keys.pihole }, 3000);
@@ -1140,7 +1502,6 @@ async function pollStatusesAndTelemetry() {
             } catch (_) {}
           }
 
-          // 2. Pi-hole v6 fallback using the logged-in Pi-hole tab session
           if (pct === null) {
             try {
               const piSes = session.fromPartition(`persist:${piholeTab.id}`);
@@ -1159,7 +1520,6 @@ async function pollStatusesAndTelemetry() {
             } catch (_) {}
           }
 
-          // 3. Pi-hole v5 fallback
           if (pct === null && keys.pihole) {
             try {
               const v5 = await httpGetJson(`${origin}/admin/api.php?summaryRaw&auth=${encodeURIComponent(keys.pihole)}`, 3000);
@@ -1183,7 +1543,9 @@ async function pollStatusesAndTelemetry() {
         } catch (_) {}
       })());
     }
+
     await Promise.all(tasks);
+    alertState.initialized = true;
     mainWindow.webContents.send('tab-telemetry', telemetryMap);
   } else {
     mainWindow.webContents.send('tab-telemetry', {});
@@ -1207,6 +1569,10 @@ function createTray() {
           mainWindow.focus();
         }
       }
+    },
+    {
+      label: 'Pause Pi-hole (5 min)',
+      click: () => togglePiholeBlocking(300)
     },
     {
       label: 'Check for Updates',
@@ -1453,8 +1819,37 @@ ipcMain.on('toggle-theater', (_, force) => {
   }
 });
 
+ipcMain.on('toggle-split', (_, force) => {
+  const enabled = getEnabledTabs();
+  if (enabled.length < 2) {
+    config.splitMode = false;
+  } else {
+    config.splitMode = typeof force === 'boolean' ? force : !config.splitMode;
+    if (config.splitMode) {
+      const split = getSplitTabObj();
+      if (split) config.splitTab = split.id;
+    }
+  }
+  saveConfig();
+  layoutViews();
+  sendSplitState();
+});
+
+ipcMain.on('set-split-tab', (_, id) => {
+  const tab = getEnabledTabs().find((t) => t.id === id);
+  if (!tab) return;
+  if (tab.id === config.activeTab) return;
+  config.splitTab = tab.id;
+  config.splitMode = true;
+  saveConfig();
+  ensureViewLoaded(tab);
+  layoutViews();
+  sendSplitState();
+});
+
 ipcMain.on('open-pip', () => openProtectPip());
 ipcMain.on('refresh-statuses', () => pollStatusesAndTelemetry());
+ipcMain.on('pihole-pause', (_, seconds) => togglePiholeBlocking(seconds));
 
 ipcMain.on('sab-toggle-pause', async () => {
   const sabTab = (config.tabs || []).find((t) => t.id === 'sabnzbd');
@@ -1553,10 +1948,13 @@ ipcMain.on('window-control', (_, cmd) => {
 });
 
 app.whenReady().then(async () => {
+  if (!gotTheLock) return;
+
   if (await checkAndApplyQueuedUpdateOnStartup()) {
     return;
   }
 
+  initEncryptedApiKeys();
   applyLoginItemSetting();
   createTray();
   createMainWindow();
