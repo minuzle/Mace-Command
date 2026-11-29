@@ -11,6 +11,7 @@ const {
   clipboard,
   session,
   Notification,
+  dialog,
   safeStorage
 } = require('electron');
 const path = require('path');
@@ -1231,6 +1232,15 @@ async function performUpdateCheck(overrideUrl, { interactive = false } = {}) {
     }
 
     const updateAvailable = compareVersions(latestVersion, currentVersion) > 0;
+    if (!updateAvailable && interactive) {
+      await dialog.showMessageBox(mainWindow || undefined, {
+        type: 'info',
+        title: 'Mace Command Updates',
+        message: 'You are already on the most current version',
+        detail: `Mace Command v${currentVersion} is up to date.`,
+        buttons: ['OK']
+      });
+    }
     const info = {
       ok: true,
       updateAvailable,
@@ -2770,7 +2780,7 @@ ipcMain.on('switch-tab', () => {
 // v194-webview-shortcuts: Intercept Ctrl+Shift+L, Ctrl+K, and Ctrl+Shift+D inside WebContentsView tabs
 app.on('web-contents-created', (_, wc) => {
   wc.on('before-input-event', (event, input) => {
-    if (input.type !== 'keyDown' || !input.control || input.alt || input.meta) return;
+    const hasPrimaryMod = input.control || input.meta; if (input.type !== 'keyDown' || !hasPrimaryMod || input.alt) return;
     if (!mainWindow || mainWindow.isDestroyed() || wc === mainWindow.webContents) return;
 
     const k = String(input.key || '').toLowerCase();
@@ -2785,4 +2795,49 @@ app.on('web-contents-created', (_, wc) => {
       mainWindow.webContents.executeJavaScript("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'd', ctrlKey: true, shiftKey: true, bubbles: true }))", true).catch(() => {});
     }
   });
+});
+
+// ============================================================================
+// v1.9.5: Optional App Lock Screen (SHA-256 Hashed PIN / Password)
+// ============================================================================
+function getLockFilePath() {
+  return path.join(app.getPath('userData'), 'lock.json');
+}
+
+function hashLockPin(pin) {
+  return crypto.createHash('sha256').update('mace-cmd-lock::' + String(pin || '')).digest('hex');
+}
+
+function loadLockStore() {
+  try {
+    const p = getLockFilePath();
+    if (!fs.existsSync(p)) return { enabled: false, pinHash: '' };
+    return JSON.parse(fs.readFileSync(p, 'utf8')) || { enabled: false, pinHash: '' };
+  } catch (_) {
+    return { enabled: false, pinHash: '' };
+  }
+}
+
+ipcMain.handle('get-lock-config', () => {
+  const s = loadLockStore();
+  return { enabled: Boolean(s.enabled && s.pinHash), hasPin: Boolean(s.pinHash) };
+});
+
+ipcMain.handle('save-lock-config', (_, payload) => {
+  const cur = loadLockStore();
+  const enabled = Boolean(payload && payload.enabled);
+  const newPin = String((payload && payload.pin) || '').trim();
+  const pinHash = newPin ? hashLockPin(newPin) : cur.pinHash;
+
+  if (enabled && !pinHash) {
+    return { ok: false, error: 'Set a PIN or password before enabling the lock screen.' };
+  }
+  fs.writeFileSync(getLockFilePath(), JSON.stringify({ enabled, pinHash }, null, 2), 'utf8');
+  return { ok: true, enabled, hasPin: Boolean(pinHash) };
+});
+
+ipcMain.handle('verify-lock-pin', (_, pin) => {
+  const cur = loadLockStore();
+  if (!cur.enabled || !cur.pinHash) return { ok: true };
+  return { ok: hashLockPin(String(pin || '').trim()) === cur.pinHash };
 });

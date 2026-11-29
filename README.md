@@ -2,84 +2,196 @@
 
 Native Windows desktop control center built with Electron for managing UniFi Network, UniFi Protect, unRAID, and local Docker web UIs in a single unified window.
 
-## Current Version: v1.9.4
+## Current Version: v1.9.5
 
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.2
 
 - **Password-Only Vault Support**: Credential Vault now allows saving password-only logins (such as Pi-hole) without requiring a username.
 - **1-Click Toolbar Auto-Fill (`🔑`)**: Added a dedicated key button to the top toolbar to fill saved vault credentials with a single click.
 - **Automatic Login-Page Prompt**: Automatically detects password fields on loaded tabs and displays a non-intrusive **"Auto-fill credentials?"** prompt banner whenever a saved login exists for that service.
 - **Improved unRAID Auto-Fill Compatibility**: Allows `*.myunraid.net` SSL redirects and shows clear toast feedback on auto-fill success or errors.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.1
 
 * **One-Click Windows Installer for Taskbar Pin Retention:** Switched the NSIS installer configuration in `package.json` to `oneClick: true` so updates install in-place without triggering the legacy uninstaller unpin routine, keeping your pinned Windows taskbar icon intact across future upgrades.
 
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.2
 
 - **Password-Only Vault Support**: Credential Vault now allows saving password-only logins (such as Pi-hole) without requiring a username.
 - **1-Click Toolbar Auto-Fill (`🔑`)**: Added a dedicated key button to the top toolbar to fill saved vault credentials with a single click.
 - **Automatic Login-Page Prompt**: Automatically detects password fields on loaded tabs and displays a non-intrusive **"Auto-fill credentials?"** prompt banner whenever a saved login exists for that service.
 - **Improved unRAID Auto-Fill Compatibility**: Allows `*.myunraid.net` SSL redirects and shows clear toast feedback on auto-fill success or errors.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.0
 
 * **4-Tab Settings Modal:** Reorganized Settings into **Connections & APIs**, **Telemetry & Alerts**, **Appearance & Profiles**, and **General & Updates** for fast navigation.
@@ -94,166 +206,390 @@ Native Windows desktop control center built with Electron for managing UniFi Net
 
 * **unRAID Docker Quick Actions Drawer (`Ctrl + Shift + D`):** Slide-over container drawer showing live unRAID Docker status with one-click **Start**, **Stop**, and **Restart** controls.
 
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.2
 
 - **Password-Only Vault Support**: Credential Vault now allows saving password-only logins (such as Pi-hole) without requiring a username.
 - **1-Click Toolbar Auto-Fill (`🔑`)**: Added a dedicated key button to the top toolbar to fill saved vault credentials with a single click.
 - **Automatic Login-Page Prompt**: Automatically detects password fields on loaded tabs and displays a non-intrusive **"Auto-fill credentials?"** prompt banner whenever a saved login exists for that service.
 - **Improved unRAID Auto-Fill Compatibility**: Allows `*.myunraid.net` SSL redirects and shows clear toast feedback on auto-fill success or errors.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.8.23
 
 * **Windows AppUserModelID Alignment:** Synchronized `app.setAppUserModelId()` in `src/main.js` with `build.appId` (`com.mace.command`) in `package.json` and locked the NSIS `shortcutName` to `Mace Command`.
 
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.2
 
 - **Password-Only Vault Support**: Credential Vault now allows saving password-only logins (such as Pi-hole) without requiring a username.
 - **1-Click Toolbar Auto-Fill (`🔑`)**: Added a dedicated key button to the top toolbar to fill saved vault credentials with a single click.
 - **Automatic Login-Page Prompt**: Automatically detects password fields on loaded tabs and displays a non-intrusive **"Auto-fill credentials?"** prompt banner whenever a saved login exists for that service.
 - **Improved unRAID Auto-Fill Compatibility**: Allows `*.myunraid.net` SSL redirects and shows clear toast feedback on auto-fill success or errors.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.8.22
 
 * **Per-App Telemetry Persistence Fixed:** Aligned all Per-App Telemetry checkboxes with `DEFAULT_TELEMETRY_PREFS` and wired **Save & Apply** to save `telemetryPrefs` directly, ensuring toggled metrics (such as unRAID Array %, Sonarr/Radarr Missing counts, and SABnzbd Show When Idle) persist across restarts and update the top bar immediately.
 
 * **Network Client Pill Label:** Updated the UniFi Network telemetry badge to include the `Clients` label (e.g., `80 Clients (66W/14L)`) for clearer context at a glance.
 
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.2
 
 - **Password-Only Vault Support**: Credential Vault now allows saving password-only logins (such as Pi-hole) without requiring a username.
 - **1-Click Toolbar Auto-Fill (`🔑`)**: Added a dedicated key button to the top toolbar to fill saved vault credentials with a single click.
 - **Automatic Login-Page Prompt**: Automatically detects password fields on loaded tabs and displays a non-intrusive **"Auto-fill credentials?"** prompt banner whenever a saved login exists for that service.
 - **Improved unRAID Auto-Fill Compatibility**: Allows `*.myunraid.net` SSL redirects and shows clear toast feedback on auto-fill success or errors.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.8.21
 
 * **Streamlined Telemetry Tabs:** Removed unused Plex telemetry polling and its Settings tab (Tautulli handles stream and bandwidth telemetry).
 
 * **README Subheader Rendering:** Added `<h4>` support to the built-in release notes viewer so subheaders render cleanly without raw `#` characters.
 
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.2
 
 - **Password-Only Vault Support**: Credential Vault now allows saving password-only logins (such as Pi-hole) without requiring a username.
 - **1-Click Toolbar Auto-Fill (`🔑`)**: Added a dedicated key button to the top toolbar to fill saved vault credentials with a single click.
 - **Automatic Login-Page Prompt**: Automatically detects password fields on loaded tabs and displays a non-intrusive **"Auto-fill credentials?"** prompt banner whenever a saved login exists for that service.
 - **Improved unRAID Auto-Fill Compatibility**: Allows `*.myunraid.net` SSL redirects and shows clear toast feedback on auto-fill success or errors.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.8.20
 
 * **Download Title & Poster Artwork Toasts:** When a SABnzbd download completes, Mace Command fetches the finished item's title and file size from SABnzbd history, looks up matching poster artwork through Seerr, and displays both in the native Windows toast notification.
@@ -264,42 +600,98 @@ Native Windows desktop control center built with Electron for managing UniFi Net
 
 * **Fixed Individual Per-Tab Telemetry Toggles:** Removed the duplicate empty telemetry card in Settings and fixed tab hydration so services render as individual clickable tabs.
 
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.2
 
 - **Password-Only Vault Support**: Credential Vault now allows saving password-only logins (such as Pi-hole) without requiring a username.
 - **1-Click Toolbar Auto-Fill (`🔑`)**: Added a dedicated key button to the top toolbar to fill saved vault credentials with a single click.
 - **Automatic Login-Page Prompt**: Automatically detects password fields on loaded tabs and displays a non-intrusive **"Auto-fill credentials?"** prompt banner whenever a saved login exists for that service.
 - **Improved unRAID Auto-Fill Compatibility**: Allows `*.myunraid.net` SSL redirects and shows clear toast feedback on auto-fill success or errors.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.3
 
 - **1-Second Real-Time SABnzbd Telemetry**: Automatically switches SABnzbd to a 1-second live polling loop while downloads are active so speed and remaining size update in real time, then backs off when idle.
 - **Toolbar Auto-Fill Prompt**: Moved the **"Auto-fill credentials?"** prompt directly into the top toolbar (above the web view) and added tab-switch login detection so it always appears visibly when landing on unRAID, Pi-hole, or other login pages.
 - **5-Minute Auto-Update Check**: Increased background GitHub release polling to every 5 minutes (12 requests/hour, safely within GitHub's 60 req/hr unauthenticated limit).
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.9.4
 
 - **Auto-Submit After Auto-Fill**: Credential Vault now automatically clicks the local Login / Sign In button (or submits the form) 120ms after filling credentials, while safely skipping SSO / Unraid.net buttons.
 - **In-Page Shortcut Interception**: `Ctrl + Shift + L` (Auto-Fill), `Ctrl + K` (Command Palette), and `Ctrl + Shift + D` (unRAID Docker Drawer) now work reliably even when your cursor is focused inside a web page or login field.
 - **Automatic GitHub Release Cleanup**: `publish.ps1` now automatically prunes older GitHub releases and tags after publishing, keeping the 5 most recent builds.
+### What's New in v1.9.5
+
+- **Optional Mace Command Login Screen**: Disabled by default for users who don't want it. When enabled in **Settings -> General & Updates**, shows the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar **Lock** button.
+- **Manual "Already Up to Date" Dialog**: Clicking **Check for Updates** manually now shows a native confirmation window (`You are already on the most current version`) when no newer release is available, while 5-minute background checks (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) stay quiet.
+- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches the `.dmg` installer whenever a release is published.
+  - **Browser download (replace `<VERSION>` with e.g. `1.9.5`):** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg`
+  - **macOS `wget` command:** `wget -O ~/Downloads/Mace-Command.dmg "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-<VERSION>-arm64.dmg"`
 ### What's New in v1.8.19
 
 * **Cached Pi-hole v6 `X-FTL-SID` Session Reuse:** Reuses authenticated Pi-hole v6 session tokens across poll cycles and only re-authenticates via `POST /api/auth` when missing or expired, preventing Pi-hole v6 session table exhaustion.

@@ -662,6 +662,26 @@
       font-size: 11.5px; color: var(--text-primary);
       -webkit-app-region: no-drag; white-space: nowrap;
     }
+      .lock-screen-overlay {
+      position: fixed; inset: 0; z-index: 10000;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at top, rgba(139,92,246,0.18), var(--bg, #0d1117) 65%);
+      backdrop-filter: blur(18px);
+    }
+    .lock-card {
+      width: 340px; max-width: 90vw; padding: 28px 24px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+    }
+    .lock-logo { width: 72px; height: 72px; border-radius: 14px; object-fit: contain; }
+    .lock-input {
+      width: 100%; box-sizing: border-box; height: 38px; padding: 0 12px;
+      border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text-primary);
+      font-size: 14px; text-align: center; letter-spacing: 2px; outline: none;
+    }
+    .lock-input:focus { border-color: var(--accent); }
   </style>
 </head>
 <body>
@@ -3107,14 +3127,14 @@
       });
 
       window.addEventListener('keydown', async (e) => {
-        if (e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
+        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'k') {
           e.preventDefault();
           if (cpBackdrop && cpBackdrop.style.display === 'flex') closePalette();
           else openPalette();
-        } else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'l') {
+        } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
           e.preventDefault();
           await window.unifiAPI.autofillActiveTab();
-        } else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'd') {
+        } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
           e.preventDefault();
           toggleDockerDrawer();
         }
@@ -3173,6 +3193,108 @@
         window.unifiAPI.onActiveTabChanged(() => hidePrompt());
       }
     })();
+  
+    (function initV195LockScreen() {
+      const overlay = document.getElementById('lock-screen-overlay');
+      const pinInput = document.getElementById('lock-pin-input');
+      const errMsg = document.getElementById('lock-error-msg');
+      const unlockBtn = document.getElementById('btn-unlock-app');
+      let lockEnabled = false;
+
+      function lockNow() {
+        if (!lockEnabled || !overlay) return;
+        overlay.style.display = 'flex';
+        if (pinInput) { pinInput.value = ''; setTimeout(() => pinInput.focus(), 30); }
+        if (errMsg) errMsg.textContent = '';
+        window.unifiAPI.setModalOpen(true);
+      }
+
+      async function tryUnlock() {
+        if (!pinInput || !window.unifiAPI.verifyLockPin) return;
+        const res = await window.unifiAPI.verifyLockPin(pinInput.value);
+        if (res && res.ok) {
+          overlay.style.display = 'none';
+          pinInput.value = '';
+          window.unifiAPI.setModalOpen(false);
+        } else {
+          if (errMsg) errMsg.textContent = 'Incorrect PIN or password.';
+          pinInput.select();
+        }
+      }
+
+      unlockBtn?.addEventListener('click', tryUnlock);
+      pinInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
+
+      // Add toolbar Lock button (hidden unless lock screen is enabled)
+      const settingsBtn = document.getElementById('btn-settings');
+      let lockBtn = document.getElementById('btn-lock-toolbar');
+      if (settingsBtn && !lockBtn) {
+        lockBtn = document.createElement('button');
+        lockBtn.id = 'btn-lock-toolbar';
+        lockBtn.type = 'button';
+        lockBtn.className = settingsBtn.className || 'icon-btn';
+        lockBtn.title = 'Lock Mace Command';
+        lockBtn.textContent = '🔒';
+        lockBtn.style.display = 'none';
+        lockBtn.style.fontSize = '13px';
+        lockBtn.addEventListener('click', lockNow);
+        settingsBtn.insertAdjacentElement('beforebegin', lockBtn);
+      }
+
+      // Add Lock Screen Settings card under General & Updates
+      const modalBody = document.querySelector('#settings-modal .modal-body, #settings-modal .settings-body');
+      if (modalBody && !document.getElementById('lock-settings-card')) {
+        const card = document.createElement('div');
+        card.id = 'lock-settings-card';
+        card.className = 'section-card';
+        card.dataset.settingsTab = 'general';
+        card.innerHTML = `
+          <div class="section-head">
+            <div>
+              <span class="section-title">App Lock Screen (Optional)</span>
+              <span class="section-sub">Require a PIN or password on launch and add a quick-lock button to the toolbar</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:8px;">
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; cursor:pointer;">
+              <input id="lock-enable-toggle" type="checkbox" /> Enable Lock Screen
+            </label>
+            <input id="lock-new-pin" type="password" placeholder="Set or change PIN / password" style="flex:1; min-width:180px; height:30px; padding:0 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface-2); color:var(--text-primary);" />
+            <button id="btn-save-lock" type="button" class="btn-primary" style="height:30px; padding:0 12px;">Save Lock</button>
+            <span id="lock-save-status" style="font-size:11.5px;"></span>
+          </div>
+        `;
+        modalBody.appendChild(card);
+
+        document.getElementById('btn-save-lock').addEventListener('click', async () => {
+          const enabled = document.getElementById('lock-enable-toggle').checked;
+          const pin = document.getElementById('lock-new-pin').value;
+          const st = document.getElementById('lock-save-status');
+          const res = await window.unifiAPI.saveLockConfig({ enabled, pin });
+          if (res && res.ok) {
+            lockEnabled = res.enabled;
+            if (lockBtn) lockBtn.style.display = lockEnabled ? '' : 'none';
+            document.getElementById('lock-new-pin').value = '';
+            st.textContent = lockEnabled ? 'Lock enabled' : 'Lock disabled';
+            st.style.color = '#4ade80';
+          } else {
+            st.textContent = (res && res.error) || 'Failed';
+            st.style.color = '#f87171';
+          }
+        });
+      }
+
+      // Initialize state on startup
+      if (window.unifiAPI && typeof window.unifiAPI.getLockConfig === 'function') {
+        window.unifiAPI.getLockConfig().then((cfg) => {
+          lockEnabled = Boolean(cfg && cfg.enabled);
+          const toggle = document.getElementById('lock-enable-toggle');
+          if (toggle) toggle.checked = lockEnabled;
+          if (lockBtn) lockBtn.style.display = lockEnabled ? '' : 'none';
+          if (lockEnabled) lockNow();
+        });
+      }
+    })();
   </script>
   <div id="split-picker-backdrop" class="modal-backdrop" style="display:none; z-index:9500;">
     <div class="modal-card" style="width:400px; max-width:92vw;">
@@ -3225,6 +3347,18 @@
     <span id="autofill-prompt-text">Auto-fill saved credentials?</span>
     <button id="btn-autofill-yes" type="button" class="btn-primary" style="padding:4px 10px; font-size:12px;">Auto-Fill</button>
     <button id="btn-autofill-no" type="button" class="icon-btn" title="Dismiss" style="padding:2px 6px;">✕</button>
+  </div>
+  <div id="lock-screen-overlay" class="lock-screen-overlay">
+    <div class="lock-card">
+      <img src="../assets/icon.ico" alt="Mace Command" class="lock-logo" onerror="this.style.display='none'" />
+      <div>
+        <div style="font-size:18px; font-weight:700; color:var(--text-primary);">Mace Command</div>
+        <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Sign in with your PIN or password</div>
+      </div>
+      <input id="lock-pin-input" type="password" class="lock-input" placeholder="••••••••" autocomplete="off" />
+      <div id="lock-error-msg" style="font-size:11.5px; color:#f87171; min-height:15px;"></div>
+      <button id="btn-unlock-app" type="button" class="btn-primary" style="width:100%; height:36px;">Unlock</button>
+    </div>
   </div>
 </body>
 </html>

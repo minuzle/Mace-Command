@@ -1,6 +1,6 @@
 {
     "name":  "mace-command",
-    "version":  "1.9.4",
+    "version":  "1.9.5",
     "description":  "Mace Command - Native Windows desktop control center for UniFi Network, Protect, unRAID, and Docker web UIs",
     "author":  "Justin Mace",
     "main":  "src/main.js",
@@ -35,7 +35,18 @@
                                "createStartMenuShortcut":  true,
                                "runAfterFinish":  true,
                                "shortcutName":  "Mace Command"
-                           }
+                           },
+                  "mac":  {
+                              "category":  "public.app-category.utilities",
+                              "target":  [
+                                             {
+                                                 "target":  "dmg",
+                                                 "arch":  [
+                                                              "arm64"
+                                                          ]
+                                             }
+                                         ]
+                          }
               },
     "devDependencies":  {
                             "electron":  "^35.0.0",
