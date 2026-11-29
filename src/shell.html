@@ -712,7 +712,7 @@
         <div>
           <div class="modal-header-title">
             <h3>Consoles, Theme & Docker Settings</h3>
-            <span id="version-badge" class="version-badge">v1.8.8</span>
+            <span id="version-badge" class="version-badge">v1.8.11</span>
           </div>
           <span class="modal-hint">Ctrl+K palette • Per-tab CSS & auto-reload • Saved profiles • GitHub auto-updates</span>
         </div>
@@ -842,7 +842,7 @@
         </div>
 
         <div class="about-strip">
-          <span><strong>Mace Command</strong> — <span id="about-runtime">v1.8.8</span></span>
+          <span><strong>Mace Command</strong> — <span id="about-runtime">v1.8.11</span></span>
           <div class="btn-row" style="margin-top:0;">
             <button id="btn-export-cfg" class="btn btn-secondary" style="height:26px;padding:0 9px;font-size:11px;">Copy Config JSON</button>
             <button id="btn-toggle-import" class="btn btn-secondary" style="height:26px;padding:0 9px;font-size:11px;">Import JSON</button>
@@ -873,7 +873,7 @@
         <div>
           <div class="modal-header-title">
             <h3 id="readme-modal-title">Mace Command Release Notes</h3>
-            <span id="readme-version-badge" class="version-badge">v1.8.8</span>
+            <span id="readme-version-badge" class="version-badge">v1.8.11</span>
           </div>
           <span id="readme-subtitle" class="modal-hint">README.md — Styled with your active theme</span>
         </div>
@@ -1160,7 +1160,7 @@
 
     let currentConfig = { tabs: [], activeTab: 'network', theaterMode: false, theme: { ...DEFAULT_THEME }, profiles: {} };
     let cachedReadme = '';
-    let cachedVersion = '1.8.8';
+    let cachedVersion = '1.8.11';
     let draftTabs = [];
     let draftTheme = { ...DEFAULT_THEME };
     let activeThemeModeFilter = 'all';
@@ -1469,6 +1469,7 @@
 
     function closeReadmeModal() {
       readmeModal.classList.remove('open');
+      window.unifiAPI.markSetupComplete();
       syncActiveState();
     }
 
@@ -1603,9 +1604,7 @@
         window.unifiAPI.setModalOpen(true);
       } else {
         errorCard.classList.remove('visible');
-        if (!anyOverlayOpen()) {
-          window.unifiAPI.setModalOpen(false);
-        }
+        window.unifiAPI.setModalOpen(anyOverlayOpen());
       }
     }
 
@@ -2251,7 +2250,11 @@
             content: info.readme || '',
             postInstall: true
           });
+        } else {
+          window.unifiAPI.setModalOpen(false);
         }
+      } else {
+        window.unifiAPI.setModalOpen(false);
       }
       applyTheaterClass(cfg.theaterMode);
       renderTopTabs();

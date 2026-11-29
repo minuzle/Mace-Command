@@ -89,7 +89,7 @@ Write-Host "Updated README.md for v$targetVersion" -ForegroundColor Green
 
 $distDir = Join-Path $projectDir "dist"
 if (Test-Path $distDir) {
-    $oldInstallers = Get-ChildItem -Path $distDir -Filter "Mace Command Setup*.exe" -File -ErrorAction SilentlyContinue
+    $oldInstallers = Get-ChildItem -Path $distDir -Filter "Mace Command Setup*" -File -ErrorAction SilentlyContinue
     if ($oldInstallers) {
         Write-Host "Cleaning old installer files from dist..." -ForegroundColor Cyan
         foreach ($exe in $oldInstallers) {
