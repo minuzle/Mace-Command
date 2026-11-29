@@ -2388,20 +2388,34 @@
     });
     document.getElementById('btn-apply-import').addEventListener('click', async () => {
       const raw = document.getElementById('import-area').value;
-      const res = await window.unifiAPI.importConfig(raw);
-      if (res && res.ok) {
-        currentConfig = res.config;
-        draftTabs = JSON.parse(JSON.stringify(currentConfig.tabs || []));
-        draftTheme = { ...DEFAULT_THEME, ...(currentConfig.theme || {}) };
-        applyThemeVariables(draftTheme);
-        renderDraftEditor();
-        renderThemeEditor();
-        renderProfileList();
-        renderTopTabs();
-        document.getElementById('import-box').classList.remove('open');
-      } else {
-        showToast('Invalid JSON format');
+      if (!raw || !raw.trim()) {
+        if (typeof showToast === 'function') showToast('No JSON content to import');
+        return;
       }
+      let res;
+      try {
+        res = await window.unifiAPI.importConfig(raw);
+      } catch (err) {
+        if (typeof showToast === 'function') showToast('Import error: ' + (err && err.message ? err.message : String(err)));
+        return;
+      }
+      if (!res || !res.ok) {
+        if (typeof showToast === 'function') showToast('Import failed: ' + ((res && res.error) || 'Invalid config JSON'));
+        return;
+      }
+      if (res.config) {
+        currentConfig = res.config;
+        if (typeof draftTabs !== 'undefined') draftTabs = JSON.parse(JSON.stringify(currentConfig.tabs || []));
+        if (typeof draftTheme !== 'undefined' && typeof DEFAULT_THEME !== 'undefined') draftTheme = { ...DEFAULT_THEME, ...(currentConfig.theme || {}) };
+        if (typeof applyThemeVariables === 'function' && typeof draftTheme !== 'undefined') applyThemeVariables(draftTheme);
+        if (typeof renderDraftEditor === 'function') renderDraftEditor();
+        if (typeof renderThemeEditor === 'function') renderThemeEditor();
+        if (typeof renderProfileList === 'function') renderProfileList();
+        if (typeof renderTopTabs === 'function') renderTopTabs();
+        if (typeof saveConfig === 'function') await saveConfig(currentConfig);
+      }
+      document.getElementById('import-box').classList.remove('open');
+      if (typeof showToast === 'function') showToast('Config imported');
     });
     document.getElementById('readme-close-top').addEventListener('click', closeReadmeModal);
     document.getElementById('readme-done').addEventListener('click', closeReadmeModal);
