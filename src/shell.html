@@ -438,6 +438,26 @@
     .api-field label {
       display: block; font-size: 11px; color: var(--text-secondary); margin-bottom: 3px;
     }
+    .telem-prefs-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .telem-card {
+      padding: 8px 10px; border-radius: 7px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .telem-card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; font-weight: 600; color: var(--text-primary);
+    }
+    .telem-checks {
+      display: flex; flex-wrap: wrap; gap: 8px 12px;
+    }
+    .telem-check {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; color: var(--text-secondary); cursor: pointer;
+    }
+    .telem-check input { cursor: pointer; }
 
     .update-row, .profile-row {
       display: grid; grid-template-columns: 1fr auto;
@@ -832,6 +852,10 @@
               <input id="key-unraid" class="field-input" type="password" placeholder="unRAID → Settings → Management Access → API" />
             </div>
             <div class="api-field">
+              <label for="key-plex">Plex Token (Optional)</label>
+              <input id="key-plex" class="field-input" type="password" placeholder="X-Plex-Token (or uses logged-in tab session)" />
+            </div>
+            <div class="api-field">
               <label for="key-sabnzbd">SABnzbd API Key</label>
               <input id="key-sabnzbd" class="field-input" type="text" placeholder="Config → General → API Key" />
             </div>
@@ -856,6 +880,16 @@
               <input id="key-seerr" class="field-input" type="text" placeholder="Settings → General → API Key" />
             </div>
           </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <span class="section-title">Telemetry Metrics & Per-Service Toggles</span>
+              <span class="section-sub">Choose exactly which services and individual metrics appear on each tab</span>
+            </div>
+          </div>
+          <div id="telemetry-prefs-grid" class="telem-prefs-grid"></div>
         </div>
 
         <div class="toggle-row">
@@ -1007,6 +1041,118 @@
       { key: 'online', label: 'Online Dot' },
       { key: 'offline', label: 'Offline Dot' }
     ];
+
+    const TELEMETRY_SCHEMA = [
+      { id: 'network', label: 'UniFi Network', metrics: [
+        { key: 'total', label: 'Total Clients' },
+        { key: 'wifiWired', label: 'Wi-Fi / Wired' },
+        { key: 'throughput', label: 'WAN Throughput' }
+      ]},
+      { id: 'protect', label: 'UniFi Protect', metrics: [
+        { key: 'onlineCount', label: 'Online/Total Cams' },
+        { key: 'offlineAlert', label: 'Offline Alert' }
+      ]},
+      { id: 'unraid', label: 'unRAID', metrics: [
+        { key: 'arrayPct', label: 'Array %' },
+        { key: 'dockers', label: 'Running Dockers' },
+        { key: 'memory', label: 'RAM %' }
+      ]},
+      { id: 'plex', label: 'Plex', metrics: [
+        { key: 'streams', label: 'Active Streams' }
+      ]},
+      { id: 'sonarr', label: 'Sonarr', metrics: [
+        { key: 'queue', label: 'Queue' },
+        { key: 'missing', label: 'Missing' }
+      ]},
+      { id: 'radarr', label: 'Radarr', metrics: [
+        { key: 'queue', label: 'Queue' },
+        { key: 'missing', label: 'Missing' }
+      ]},
+      { id: 'sabnzbd', label: 'SABnzbd', metrics: [
+        { key: 'speed', label: 'Speed' },
+        { key: 'sizeLeft', label: 'Size Left' },
+        { key: 'showIdle', label: 'Show When Idle' }
+      ]},
+      { id: 'seerr', label: 'Seerr', metrics: [
+        { key: 'pending', label: 'Pending' },
+        { key: 'processing', label: 'Processing' }
+      ]},
+      { id: 'tautulli', label: 'Tautulli', metrics: [
+        { key: 'streams', label: 'Streams' },
+        { key: 'bandwidth', label: 'Mbps' },
+        { key: 'transcodes', label: 'Transcodes' }
+      ]},
+      { id: 'pihole', label: 'Pi-hole', metrics: [
+        { key: 'pct', label: 'Blocked %' },
+        { key: 'blocked', label: 'Queries Blocked' },
+        { key: 'domains', label: 'Domains List' }
+      ]}
+    ];
+
+    function renderTelemetryPrefsEditor(prefs) {
+      const grid = document.getElementById('telemetry-prefs-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const src = prefs && typeof prefs === 'object' ? prefs : {};
+
+      TELEMETRY_SCHEMA.forEach((svc) => {
+        const svcCfg = src[svc.id] || {};
+        const card = document.createElement('div');
+        card.className = 'telem-card';
+
+        const head = document.createElement('label');
+        head.className = 'telem-card-head';
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = svc.label;
+        const masterChk = document.createElement('input');
+        masterChk.type = 'checkbox';
+        masterChk.dataset.svc = svc.id;
+        masterChk.dataset.metric = 'enabled';
+        masterChk.checked = svcCfg.enabled !== false;
+        head.appendChild(titleSpan);
+        head.appendChild(masterChk);
+
+        const checksWrap = document.createElement('div');
+        checksWrap.className = 'telem-checks';
+        checksWrap.style.opacity = masterChk.checked ? '1' : '0.45';
+
+        masterChk.addEventListener('change', () => {
+          checksWrap.style.opacity = masterChk.checked ? '1' : '0.45';
+        });
+
+        svc.metrics.forEach((m) => {
+          const lbl = document.createElement('label');
+          lbl.className = 'telem-check';
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.dataset.svc = svc.id;
+          chk.dataset.metric = m.key;
+          const defaultVal = m.key === 'showIdle' ? false : true;
+          chk.checked = typeof svcCfg[m.key] === 'boolean' ? svcCfg[m.key] : defaultVal;
+          const txt = document.createElement('span');
+          txt.textContent = m.label;
+          lbl.appendChild(chk);
+          lbl.appendChild(txt);
+          checksWrap.appendChild(lbl);
+        });
+
+        card.appendChild(head);
+        card.appendChild(checksWrap);
+        grid.appendChild(card);
+      });
+    }
+
+    function readTelemetryPrefsFromDom() {
+      const out = {};
+      document.querySelectorAll('#telemetry-prefs-grid input[type="checkbox"]').forEach((chk) => {
+        const svc = chk.dataset.svc;
+        const metric = chk.dataset.metric;
+        if (!svc || !metric) return;
+        if (!out[svc]) out[svc] = {};
+        out[svc][metric] = Boolean(chk.checked);
+      });
+      return out;
+    }
 
     const RELOAD_OPTIONS = [
       { label: 'Off', sec: 0 },
@@ -1989,6 +2135,7 @@
         document.getElementById('key-network').value = keys.network || '';
         document.getElementById('key-protect').value = keys.protect || '';
         document.getElementById('key-unraid').value = keys.unraid || '';
+        document.getElementById('key-plex').value = keys.plex || '';
         document.getElementById('key-sabnzbd').value = keys.sabnzbd || '';
         document.getElementById('key-tautulli').value = keys.tautulli || '';
         document.getElementById('key-pihole').value = keys.pihole || '';
@@ -2158,6 +2305,7 @@
           network: document.getElementById('key-network').value,
           protect: document.getElementById('key-protect').value,
           unraid: document.getElementById('key-unraid').value,
+          plex: document.getElementById('key-plex').value,
           sabnzbd: document.getElementById('key-sabnzbd').value,
           tautulli: document.getElementById('key-tautulli').value,
           pihole: document.getElementById('key-pihole').value,
@@ -2166,6 +2314,7 @@
           seerr: document.getElementById('key-seerr').value
         },
         telemetryEnabled: document.getElementById('toggle-telemetry').checked,
+        telemetryPrefs: readTelemetryPrefsFromDom(),
         notificationsEnabled: document.getElementById('toggle-notifications').checked,
         statusDotsEnabled: document.getElementById('toggle-status-dots').checked,
         globalShortcutEnabled: document.getElementById('toggle-hotkey').checked,

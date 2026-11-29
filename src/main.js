@@ -64,6 +64,28 @@ const DEFAULT_TABS = [
   { id: 'pihole', label: 'Pi-hole', url: 'http://192.168.0.82/admin', group: 'docker', enabled: true, reloadSec: 0, customCss: '' }
 ];
 
+const DEFAULT_TELEMETRY_PREFS = {
+  network: { enabled: true, total: true, wifiWired: true, throughput: true },
+  protect: { enabled: true, onlineCount: true, offlineAlert: true },
+  unraid: { enabled: true, arrayPct: true, dockers: true, memory: true },
+  plex: { enabled: true, streams: true },
+  sonarr: { enabled: true, queue: true, missing: true },
+  radarr: { enabled: true, queue: true, missing: true },
+  sabnzbd: { enabled: true, speed: true, sizeLeft: true, showIdle: false },
+  seerr: { enabled: true, pending: true, processing: true },
+  tautulli: { enabled: true, streams: true, bandwidth: true, transcodes: true },
+  pihole: { enabled: true, pct: true, blocked: true, domains: true }
+};
+
+function mergeTelemetryPrefs(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const out = {};
+  for (const key of Object.keys(DEFAULT_TELEMETRY_PREFS)) {
+    out[key] = { ...DEFAULT_TELEMETRY_PREFS[key], ...(src[key] && typeof src[key] === 'object' ? src[key] : {}) };
+  }
+  return out;
+}
+
 const DEFAULT_CONFIG = {
   windowBounds: { width: 1440, height: 920 },
   isMaximized: false,
@@ -81,6 +103,7 @@ const DEFAULT_CONFIG = {
   statusDotsEnabled: true,
   telemetryEnabled: true,
   notificationsEnabled: true,
+  telemetryPrefs: mergeTelemetryPrefs({}),
   activeTab: 'network',
   theme: { ...DEFAULT_THEME },
   profiles: {},
@@ -89,6 +112,7 @@ const DEFAULT_CONFIG = {
     network: '',
     protect: '',
     unraid: '',
+    plex: '',
     sabnzbd: '',
     tautulli: '',
     pihole: '',
@@ -356,6 +380,7 @@ function loadConfig() {
         profiles: parsed.profiles && typeof parsed.profiles === 'object' ? parsed.profiles : {},
         tabZooms: parsed.tabZooms && typeof parsed.tabZooms === 'object' ? parsed.tabZooms : {},
         apiKeys: { ...DEFAULT_CONFIG.apiKeys, ...(parsed.apiKeys || {}) },
+        telemetryPrefs: mergeTelemetryPrefs(parsed.telemetryPrefs),
         tabs: mergedTabs
       };
       if (!String(merged.updateUrl || '').trim()) {
@@ -1222,17 +1247,22 @@ async function pollStatusesAndTelemetry() {
   if (config.telemetryEnabled !== false) {
     const telemetryMap = {};
     const keys = config.apiKeys || {};
+    const prefs = mergeTelemetryPrefs(config.telemetryPrefs);
     const tasks = [];
 
-    // UniFi Network: Connected clients + WAN throughput
+    // 1. UniFi Network: Total clients, Wi-Fi / Wired split, WAN throughput
     const netTab = enabled.find((t) => t.id === 'network');
-    if (netTab) {
+    if (netTab && prefs.network.enabled) {
       tasks.push((async () => {
         try {
+          const p = prefs.network;
           const origin = new URL(netTab.url).origin;
-          let clientCount = null;
+          let totalCount = null;
+          let wifiCount = null;
+          let wiredCount = null;
           let throughputBps = null;
 
+          // Session cookie /stat/health (gives Wi-Fi, Wired, and live WAN throughput)
           try {
             const netSes = session.fromPartition(`persist:${netTab.id}`);
             const resp = await netSes.fetch(`${origin}/proxy/network/api/s/default/stat/health`, {
@@ -1249,47 +1279,75 @@ async function pollStatusesAndTelemetry() {
               }
               const wlan = subs.find((s) => s.subsystem === 'wlan');
               const lan = subs.find((s) => s.subsystem === 'lan');
-              const sum = (Number(wlan && wlan.num_user) || 0) + (Number(lan && lan.num_user) || 0);
-              if (sum > 0 || wlan || lan) clientCount = sum;
+              if (wlan || lan) {
+                wifiCount = Number(wlan && wlan.num_user) || 0;
+                wiredCount = Number(lan && lan.num_user) || 0;
+                totalCount = wifiCount + wiredCount;
+              }
             }
           } catch (_) {}
 
-          if (clientCount === null && keys.network) {
+          // Integration API fallback (fetches client list so Wi-Fi vs Wired counts work even without browser login)
+          if ((totalCount === null || wifiCount === null) && keys.network) {
             try {
               const headers = { 'X-API-KEY': keys.network, Accept: 'application/json' };
               const sitesRes = await httpGetJson(`${origin}/proxy/network/integration/v1/sites`, 3500, headers);
               const sites = Array.isArray(sitesRes && sitesRes.data) ? sitesRes.data : [];
               const siteId = sites[0] && sites[0].id;
               if (siteId) {
-                const clientsRes = await httpGetJson(`${origin}/proxy/network/integration/v1/sites/${siteId}/clients?limit=1`, 3500, headers);
+                const clientsRes = await httpGetJson(`${origin}/proxy/network/integration/v1/sites/${siteId}/clients?limit=500`, 4000, headers);
+                const list = Array.isArray(clientsRes && clientsRes.data) ? clientsRes.data : [];
+                let w = 0;
+                let l = 0;
+                for (const c of list) {
+                  const typ = String(c.type || '').toUpperCase();
+                  if (typ === 'WIRELESS' || c.isWired === false) w++;
+                  else if (typ === 'WIRED' || c.isWired === true) l++;
+                }
+                if (list.length > 0 && (w > 0 || l > 0)) {
+                  wifiCount = w;
+                  wiredCount = l;
+                }
                 if (typeof clientsRes.totalCount === 'number') {
-                  clientCount = clientsRes.totalCount;
-                } else if (Array.isArray(clientsRes.data)) {
-                  clientCount = clientsRes.data.length;
+                  totalCount = clientsRes.totalCount;
+                } else if (list.length > 0) {
+                  totalCount = list.length;
                 }
               }
             } catch (_) {}
           }
 
           const parts = [];
-          if (clientCount !== null) parts.push(`${clientCount}`);
-          if (throughputBps !== null) parts.push(formatThroughputBps(throughputBps));
+          if (p.wifiWired && wifiCount !== null && wiredCount !== null) {
+            parts.push(p.total && totalCount !== null ? `${totalCount} (${wifiCount}W/${wiredCount}L)` : `${wifiCount}W/${wiredCount}L`);
+          } else if (p.total && totalCount !== null) {
+            parts.push(`${totalCount}`);
+          }
+          if (p.throughput && throughputBps !== null) {
+            parts.push(formatThroughputBps(throughputBps));
+          }
+
           if (parts.length) {
+            const tipParts = [];
+            if (totalCount !== null) tipParts.push(`${totalCount} clients`);
+            if (wifiCount !== null && wiredCount !== null) tipParts.push(`${wifiCount} Wi-Fi, ${wiredCount} Wired`);
+            if (throughputBps !== null) tipParts.push(`WAN ${formatThroughputBps(throughputBps)}`);
             telemetryMap.network = {
-              text: parts.join(' • '),
+              text: parts.join(' â€¢ '),
               tone: 'normal',
-              tooltip: `UniFi Network: ${clientCount !== null ? `${clientCount} clients` : ''}${clientCount !== null && throughputBps !== null ? ' | ' : ''}${throughputBps !== null ? `Throughput ${formatThroughputBps(throughputBps)}` : ''}`
+              tooltip: `UniFi Network: ${tipParts.join(' | ')}`
             };
           }
         } catch (_) {}
       })());
     }
 
-    // UniFi Protect: Offline camera alert
+    // 2. UniFi Protect: Online/Total cameras + Offline camera alerts
     const protectTab = enabled.find((t) => t.id === 'protect');
-    if (protectTab && keys.protect) {
+    if (protectTab && prefs.protect.enabled && keys.protect) {
       tasks.push((async () => {
         try {
+          const p = prefs.protect;
           const origin = new URL(protectTab.url).origin;
           const headers = { 'X-API-Key': keys.protect, Accept: 'application/json' };
           const cams = await httpGetJson(`${origin}/proxy/protect/integration/v1/cameras`, 3500, headers);
@@ -1299,7 +1357,9 @@ async function pollStatusesAndTelemetry() {
             if (st) return st !== 'CONNECTED';
             return c.isConnected === false;
           });
+          const onlineCount = Math.max(0, list.length - offline.length);
           const offlineNames = new Set(offline.map((c) => c.name || c.id || 'Camera'));
+
           if (alertState.initialized) {
             const newlyOffline = [...offlineNames].filter((n) => !alertState.offlineCams.has(n));
             if (newlyOffline.length > 0) {
@@ -1312,53 +1372,141 @@ async function pollStatusesAndTelemetry() {
           }
           alertState.offlineCams = offlineNames;
 
-          if (offline.length > 0) {
+          if (offline.length > 0 && p.offlineAlert) {
             const names = [...offlineNames].join(', ');
             telemetryMap.protect = {
               text: `${offline.length} cam offline`,
               tone: 'danger',
-              tooltip: `Offline cameras (${offline.length}): ${names}`
+              tooltip: `Offline cameras (${offline.length}/${list.length}): ${names}`
+            };
+          } else if (list.length > 0 && p.onlineCount) {
+            telemetryMap.protect = {
+              text: `${onlineCount}/${list.length} cams`,
+              tone: 'normal',
+              tooltip: `UniFi Protect: ${onlineCount} of ${list.length} cameras online`
             };
           }
         } catch (_) {}
       })());
     }
 
-    // unRAID: Array capacity %
+    // 3. unRAID: Array capacity %, running Docker containers, RAM usage %
     const unraidTab = enabled.find((t) => t.id === 'unraid');
-    if (unraidTab && keys.unraid) {
+    if (unraidTab && prefs.unraid.enabled && keys.unraid) {
       tasks.push((async () => {
         try {
+          const p = prefs.unraid;
           const origin = new URL(unraidTab.url).origin;
-          const gql = { query: '{ array { state capacity { disks { used total } } } }' };
-          const res = await httpPostJson(`${origin}/graphql`, gql, 3500, { 'x-api-key': keys.unraid });
-          const arr = res && res.data && res.data.array;
-          const cap = arr && arr.capacity && arr.capacity.disks;
-          const used = Number(cap && cap.used) || 0;
-          const total = Number(cap && cap.total) || 0;
-          if (total > 0) {
-            const pct = Math.round((used / total) * 100);
-            const isHigh = pct >= 90;
-            if (alertState.initialized && isHigh && !alertState.unraidHigh) {
-              sendDesktopNotification('unRAID Storage Warning', `Array usage reached ${pct}%.`, 'unraid');
-            }
-            alertState.unraidHigh = isHigh;
+          const headers = { 'x-api-key': keys.unraid };
+          const parts = [];
+          const tips = [];
+          let isHigh = false;
 
+          // Array capacity (independent query so schema differences never break it)
+          if (p.arrayPct) {
+            try {
+              const res = await httpPostJson(`${origin}/graphql`, { query: '{ array { state capacity { disks { used total } } } }' }, 3500, headers);
+              const arr = res && res.data && res.data.array;
+              const cap = arr && arr.capacity && arr.capacity.disks;
+              const used = Number(cap && cap.used) || 0;
+              const total = Number(cap && cap.total) || 0;
+              if (total > 0) {
+                const pct = Math.round((used / total) * 100);
+                isHigh = pct >= 90;
+                if (alertState.initialized && isHigh && !alertState.unraidHigh) {
+                  sendDesktopNotification('unRAID Storage Warning', `Array usage reached ${pct}%.`, 'unraid');
+                }
+                alertState.unraidHigh = isHigh;
+                parts.push(`Array ${pct}%`);
+                tips.push(`Array (${arr.state || 'started'}): ${pct}%`);
+              }
+            } catch (_) {}
+          }
+
+          // Running Docker containers
+          if (p.dockers) {
+            try {
+              const res = await httpPostJson(`${origin}/graphql`, { query: '{ docker { containers { state } } }' }, 3500, headers);
+              const containers = res && res.data && res.data.docker && res.data.docker.containers;
+              if (Array.isArray(containers) && containers.length > 0) {
+                const running = containers.filter((c) => String(c.state || '').toUpperCase() === 'RUNNING').length;
+                parts.push(`${running}/${containers.length} dockers`);
+                tips.push(`Dockers: ${running} running / ${containers.length} total`);
+              }
+            } catch (_) {}
+          }
+
+          // Memory usage %
+          if (p.memory) {
+            try {
+              const res = await httpPostJson(`${origin}/graphql`, { query: '{ metrics { memory { percentTotal } } }' }, 3500, headers);
+              const memPct = res && res.data && res.data.metrics && res.data.metrics.memory && res.data.metrics.memory.percentTotal;
+              if (typeof memPct === 'number' && !Number.isNaN(memPct)) {
+                const rounded = Math.round(memPct);
+                parts.push(`RAM ${rounded}%`);
+                tips.push(`RAM: ${rounded}%`);
+              }
+            } catch (_) {}
+          }
+
+          if (parts.length) {
             telemetryMap.unraid = {
-              text: `Array ${pct}%`,
+              text: parts.join(' â€¢ '),
               tone: isHigh ? 'danger' : 'normal',
-              tooltip: `unRAID Array (${arr.state || 'started'}): ${pct}% used`
+              tooltip: `unRAID: ${tips.join(' | ')}`
             };
           }
         } catch (_) {}
       })());
     }
 
-    // SABnzbd
-    const sabTab = enabled.find((t) => t.id === 'sabnzbd');
-    if (sabTab && keys.sabnzbd) {
+    // 4. Plex: Active streams
+    const plexTab = enabled.find((t) => t.id === 'plex');
+    if (plexTab && prefs.plex.enabled && prefs.plex.streams) {
       tasks.push((async () => {
         try {
+          const origin = new URL(plexTab.url).origin;
+          let count = null;
+
+          if (keys.plex) {
+            try {
+              const res = await httpGetJson(`${origin}/status/sessions?X-Plex-Token=${encodeURIComponent(keys.plex)}`, 3500, { Accept: 'application/json' });
+              if (res && res.MediaContainer && typeof res.MediaContainer.size === 'number') {
+                count = res.MediaContainer.size;
+              }
+            } catch (_) {}
+          }
+
+          if (count === null) {
+            try {
+              const plexSes = session.fromPartition(`persist:${plexTab.id}`);
+              const resp = await plexSes.fetch(`${origin}/status/sessions`, { headers: { Accept: 'application/json' } });
+              if (resp && resp.ok) {
+                const res = await resp.json();
+                if (res && res.MediaContainer && typeof res.MediaContainer.size === 'number') {
+                  count = res.MediaContainer.size;
+                }
+              }
+            } catch (_) {}
+          }
+
+          if (count !== null && count > 0) {
+            telemetryMap.plex = {
+              text: `${count} playing`,
+              tone: 'normal',
+              tooltip: `Plex active streams: ${count}`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // 5. SABnzbd: Speed, Size Left, Paused, optional Idle
+    const sabTab = enabled.find((t) => t.id === 'sabnzbd');
+    if (sabTab && prefs.sabnzbd.enabled && keys.sabnzbd) {
+      tasks.push((async () => {
+        try {
+          const p = prefs.sabnzbd;
           const base = sabTab.url.replace(/\/+$/, '');
           const q = await httpGetJson(`${base}/api?mode=queue&output=json&apikey=${encodeURIComponent(keys.sabnzbd)}`, 3500);
           const queueObj = q && q.queue ? q.queue : q;
@@ -1372,13 +1520,29 @@ async function pollStatusesAndTelemetry() {
             }
             alertState.sabDownloading = isDownloading;
 
-            if (paused || hasSpeed) {
-              const speedLabel = rawSpeed || '0 B/s';
-              const sizeLeft = queueObj.sizeleft || '';
+            const sizeLeft = String(queueObj.sizeleft || '').trim();
+            if (paused) {
               telemetryMap.sabnzbd = {
-                text: paused ? 'SAB PAUSED' : `SAB ${speedLabel}`,
-                tone: paused ? 'muted' : 'normal',
-                tooltip: paused ? 'SABnzbd is paused' : `SABnzbd: ${speedLabel} (${sizeLeft} left)`
+                text: 'PAUSED',
+                tone: 'muted',
+                tooltip: `SABnzbd is paused${sizeLeft ? ` (${sizeLeft} left)` : ''}`
+              };
+            } else if (hasSpeed) {
+              const parts = [];
+              if (p.speed) parts.push(rawSpeed);
+              if (p.sizeLeft && sizeLeft && !/^0(\.0+)?\s*b$/i.test(sizeLeft)) parts.push(`${sizeLeft} left`);
+              if (parts.length) {
+                telemetryMap.sabnzbd = {
+                  text: parts.join(' â€¢ '),
+                  tone: 'normal',
+                  tooltip: `SABnzbd: ${rawSpeed} (${sizeLeft} remaining)`
+                };
+              }
+            } else if (p.showIdle) {
+              telemetryMap.sabnzbd = {
+                text: 'Idle',
+                tone: 'muted',
+                tooltip: 'SABnzbd queue is idle'
               };
             }
           }
@@ -1386,71 +1550,132 @@ async function pollStatusesAndTelemetry() {
       })());
     }
 
-    // Tautulli
+    // 6. Tautulli: Active streams, Bandwidth Mbps, Transcodes
     const tautTab = enabled.find((t) => t.id === 'tautulli');
-    if (tautTab && keys.tautulli) {
+    if (tautTab && prefs.tautulli.enabled && keys.tautulli) {
       tasks.push((async () => {
         try {
+          const p = prefs.tautulli;
           const base = tautTab.url.replace(/\/+$/, '');
           const res = await httpGetJson(`${base}/api/v2?apikey=${encodeURIComponent(keys.tautulli)}&cmd=get_activity`, 3500);
-          const count = Number(res && res.response && res.response.data ? res.response.data.stream_count : 0) || 0;
+          const data = res && res.response && res.response.data;
+          const count = Number(data && data.stream_count) || 0;
           if (count > 0) {
-            telemetryMap.tautulli = {
-              text: `${count} stream${count === 1 ? '' : 's'}`,
-              tone: 'normal',
-              tooltip: `Tautulli active streams: ${count}`
-            };
+            const bwKbps = Number(data && data.total_bandwidth) || 0;
+            const transcodes = Number(data && data.stream_count_transcode) || 0;
+            const parts = [];
+            if (p.streams) parts.push(`${count} stream${count === 1 ? '' : 's'}`);
+            if (p.bandwidth && bwKbps > 0) parts.push(`${(bwKbps / 1000).toFixed(1)} Mbps`);
+            if (p.transcodes && transcodes > 0) parts.push(`${transcodes} trans`);
+            if (parts.length) {
+              telemetryMap.tautulli = {
+                text: parts.join(' â€¢ '),
+                tone: 'normal',
+                tooltip: `Tautulli: ${count} stream${count === 1 ? '' : 's'} | ${(bwKbps / 1000).toFixed(1)} Mbps | ${transcodes} transcoding`
+              };
+            }
           }
         } catch (_) {}
       })());
     }
 
-    // Sonarr
+    // 7. Sonarr: Queue + Missing
     const sonarrTab = enabled.find((t) => t.id === 'sonarr');
-    if (sonarrTab && keys.sonarr) {
+    if (sonarrTab && prefs.sonarr.enabled && keys.sonarr) {
       tasks.push((async () => {
         try {
+          const p = prefs.sonarr;
           const base = sonarrTab.url.replace(/\/+$/, '');
-          const res = await httpGetJson(`${base}/api/v3/queue?pageSize=1`, 3500, { 'X-Api-Key': keys.sonarr });
-          const count = Number(res && res.totalRecords) || 0;
-          if (count > 0) {
+          const headers = { 'X-Api-Key': keys.sonarr };
+          const parts = [];
+          const tips = [];
+
+          if (p.queue) {
+            try {
+              const res = await httpGetJson(`${base}/api/v3/queue?pageSize=1`, 3500, headers);
+              const qCount = Number(res && res.totalRecords) || 0;
+              if (qCount > 0) {
+                parts.push(`${qCount} queued`);
+                tips.push(`Queue: ${qCount}`);
+              }
+            } catch (_) {}
+          }
+          if (p.missing) {
+            try {
+              const res = await httpGetJson(`${base}/api/v3/wanted/missing?pageSize=1`, 3500, headers);
+              const mCount = Number(res && res.totalRecords) || 0;
+              if (mCount > 0) {
+                parts.push(`${formatCompact(mCount)} miss`);
+                tips.push(`Missing episodes: ${mCount.toLocaleString()}`);
+              }
+            } catch (_) {}
+          }
+
+          if (parts.length) {
             telemetryMap.sonarr = {
-              text: `${count} queued`,
+              text: parts.join(' â€¢ '),
               tone: 'normal',
-              tooltip: `Sonarr queue: ${count} item${count === 1 ? '' : 's'}`
+              tooltip: `Sonarr: ${tips.join(' | ')}`
             };
           }
         } catch (_) {}
       })());
     }
 
-    // Radarr
+    // 8. Radarr: Queue + Missing
     const radarrTab = enabled.find((t) => t.id === 'radarr');
-    if (radarrTab && keys.radarr) {
+    if (radarrTab && prefs.radarr.enabled && keys.radarr) {
       tasks.push((async () => {
         try {
+          const p = prefs.radarr;
           const base = radarrTab.url.replace(/\/+$/, '');
-          const res = await httpGetJson(`${base}/api/v3/queue?pageSize=1`, 3500, { 'X-Api-Key': keys.radarr });
-          const count = Number(res && res.totalRecords) || 0;
-          if (count > 0) {
+          const headers = { 'X-Api-Key': keys.radarr };
+          const parts = [];
+          const tips = [];
+
+          if (p.queue) {
+            try {
+              const res = await httpGetJson(`${base}/api/v3/queue?pageSize=1`, 3500, headers);
+              const qCount = Number(res && res.totalRecords) || 0;
+              if (qCount > 0) {
+                parts.push(`${qCount} queued`);
+                tips.push(`Queue: ${qCount}`);
+              }
+            } catch (_) {}
+          }
+          if (p.missing) {
+            try {
+              const res = await httpGetJson(`${base}/api/v3/wanted/missing?pageSize=1`, 3500, headers);
+              const mCount = Number(res && res.totalRecords) || 0;
+              if (mCount > 0) {
+                parts.push(`${formatCompact(mCount)} miss`);
+                tips.push(`Missing movies: ${mCount.toLocaleString()}`);
+              }
+            } catch (_) {}
+          }
+
+          if (parts.length) {
             telemetryMap.radarr = {
-              text: `${count} queued`,
+              text: parts.join(' â€¢ '),
               tone: 'normal',
-              tooltip: `Radarr queue: ${count} item${count === 1 ? '' : 's'}`
+              tooltip: `Radarr: ${tips.join(' | ')}`
             };
           }
         } catch (_) {}
       })());
     }
 
-    // Seerr
+    // 9. Seerr: Pending + Processing requests
     const seerrTab = enabled.find((t) => t.id === 'seerr');
-    if (seerrTab && keys.seerr) {
+    if (seerrTab && prefs.seerr.enabled && keys.seerr) {
       tasks.push((async () => {
         try {
+          const p = prefs.seerr;
           const base = seerrTab.url.replace(/\/+$/, '');
           const res = await httpGetJson(`${base}/api/v1/request/count`, 3500, { 'X-Api-Key': keys.seerr });
           const pending = Number(res && res.pending) || 0;
+          const processing = Number(res && res.processing) || 0;
+
           if (alertState.initialized && pending > alertState.seerrPending) {
             const diff = pending - alertState.seerrPending;
             sendDesktopNotification(
@@ -1461,22 +1686,26 @@ async function pollStatusesAndTelemetry() {
           }
           alertState.seerrPending = pending;
 
-          if (pending > 0) {
+          const parts = [];
+          if (p.pending && pending > 0) parts.push(`${pending} pending`);
+          if (p.processing && processing > 0) parts.push(`${processing} proc`);
+          if (parts.length) {
             telemetryMap.seerr = {
-              text: `${pending} pending`,
+              text: parts.join(' â€¢ '),
               tone: 'normal',
-              tooltip: `Seerr pending requests: ${pending}`
+              tooltip: `Seerr: ${pending} pending | ${processing} processing`
             };
           }
         } catch (_) {}
       })());
     }
 
-    // Pi-hole: % blocked, queries blocked, domains on blocklist
+    // 10. Pi-hole: % blocked, queries blocked, domains on blocklist
     const piholeTab = enabled.find((t) => t.id === 'pihole');
-    if (piholeTab) {
+    if (piholeTab && prefs.pihole.enabled) {
       tasks.push((async () => {
         try {
+          const p = prefs.pihole;
           const origin = new URL(piholeTab.url).origin;
           let pct = null;
           let blocked = null;
@@ -1534,11 +1763,19 @@ async function pollStatusesAndTelemetry() {
 
           if (pct !== null) {
             const rounded = Math.round(pct * 10) / 10;
-            telemetryMap.pihole = {
-              text: `${rounded}% • ${formatCompact(blocked)} / ${formatCompact(domains)}`,
-              tone: 'normal',
-              tooltip: `Pi-hole: ${rounded}% blocked | ${Number(blocked).toLocaleString()} queries blocked | ${Number(domains).toLocaleString()} domains on blocklist`
-            };
+            const parts = [];
+            if (p.pct) parts.push(`${rounded}%`);
+            if (p.blocked && p.domains) parts.push(`${formatCompact(blocked)}/${formatCompact(domains)}`);
+            else if (p.blocked) parts.push(`${formatCompact(blocked)} blk`);
+            else if (p.domains) parts.push(`${formatCompact(domains)} dom`);
+
+            if (parts.length) {
+              telemetryMap.pihole = {
+                text: parts.join(' â€¢ '),
+                tone: 'normal',
+                tooltip: `Pi-hole: ${rounded}% blocked | ${Number(blocked).toLocaleString()} queries blocked | ${Number(domains).toLocaleString()} domains on blocklist`
+              };
+            }
           }
         } catch (_) {}
       })());
@@ -1551,7 +1788,6 @@ async function pollStatusesAndTelemetry() {
     mainWindow.webContents.send('tab-telemetry', {});
   }
 }
-
 function createTray() {
   if (tray) return;
   tray = new Tray(getAppIcon());
@@ -1688,7 +1924,8 @@ ipcMain.handle('save-config', (_, partial) => {
     ...config,
     ...partial,
     theme: { ...DEFAULT_THEME, ...(partial && partial.theme ? partial.theme : config.theme) },
-    apiKeys: { ...DEFAULT_CONFIG.apiKeys, ...(partial && partial.apiKeys ? partial.apiKeys : config.apiKeys) }
+    apiKeys: { ...DEFAULT_CONFIG.apiKeys, ...(partial && partial.apiKeys ? partial.apiKeys : config.apiKeys) },
+    telemetryPrefs: mergeTelemetryPrefs(partial && partial.telemetryPrefs ? partial.telemetryPrefs : config.telemetryPrefs)
   };
   saveConfig();
   applyLoginItemSetting();
