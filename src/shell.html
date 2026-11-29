@@ -665,7 +665,7 @@
         <div>
           <div class="modal-header-title">
             <h3>Consoles, Theme & Docker Settings</h3>
-            <span id="version-badge" class="version-badge">v1.8.3</span>
+            <span id="version-badge" class="version-badge">v1.8.6</span>
           </div>
           <span class="modal-hint">Ctrl+K palette • Per-tab CSS & auto-reload • Saved profiles • GitHub auto-updates</span>
         </div>
@@ -699,13 +699,13 @@
         <div class="section-card">
           <div class="section-head">
             <div>
-              <span class="section-title">Color Themes (25 Presets + Custom)</span>
+              <span id="theme-section-title" class="section-title">Color Themes (45 Presets + Custom)</span>
               <span class="section-sub">Filter by Dark / Light, pick a preset, or fine-tune any color</span>
             </div>
           </div>
           <div class="theme-selector-row">
             <div class="mode-filter-group" role="group" aria-label="Theme Mode Filter">
-              <button type="button" class="mode-btn active" data-mode="all">All (25)</button>
+              <button type="button" class="mode-btn active" data-mode="all">All (45)</button>
               <button type="button" class="mode-btn" data-mode="dark">Dark</button>
               <button type="button" class="mode-btn" data-mode="light">Light</button>
             </div>
@@ -795,7 +795,7 @@
         </div>
 
         <div class="about-strip">
-          <span><strong>Mace Command</strong> — <span id="about-runtime">v1.8.3</span></span>
+          <span><strong>Mace Command</strong> — <span id="about-runtime">v1.8.6</span></span>
           <div class="btn-row" style="margin-top:0;">
             <button id="btn-export-cfg" class="btn btn-secondary" style="height:26px;padding:0 9px;font-size:11px;">Copy Config JSON</button>
             <button id="btn-toggle-import" class="btn btn-secondary" style="height:26px;padding:0 9px;font-size:11px;">Import JSON</button>
@@ -826,7 +826,7 @@
         <div>
           <div class="modal-header-title">
             <h3 id="readme-modal-title">Mace Command Release Notes</h3>
-            <span id="readme-version-badge" class="version-badge">v1.8.3</span>
+            <span id="readme-version-badge" class="version-badge">v1.8.6</span>
           </div>
           <span id="readme-subtitle" class="modal-hint">README.md — Styled with your active theme</span>
         </div>
@@ -883,7 +883,27 @@
       { id: 'lavender-mist', name: 'Lavender Mist (Light / Purple)', mode: 'light', theme: { bgBar: '#f3f0ff', bgSurface: '#ffffff', bgElevated: '#e9e3ff', border: '#cfc4f7', textPrimary: '#1e1633', textSecondary: '#5b4f7a', accent: '#7c3aed', accentHover: '#6d28d9', online: '#16a34a', offline: '#dc2626' } },
       { id: 'warm-parchment', name: 'Warm Parchment (Light)', mode: 'light', theme: { bgBar: '#f5f2eb', bgSurface: '#fffdf9', bgElevated: '#ebe5d8', border: '#d6cec0', textPrimary: '#1c1917', textSecondary: '#57534e', accent: '#b45309', accentHover: '#92400e', online: '#15803d', offline: '#b91c1c' } },
       { id: 'frost-cyan', name: 'Frost Cyan (Light)', mode: 'light', theme: { bgBar: '#ecfeff', bgSurface: '#ffffff', bgElevated: '#cffafe', border: '#a5f3fc', textPrimary: '#083344', textSecondary: '#3f6270', accent: '#0284c7', accentHover: '#0369a1', online: '#15803d', offline: '#dc2626' } },
-      { id: 'mint-crisp', name: 'Mint Crisp (Light)', mode: 'light', theme: { bgBar: '#ecfdf5', bgSurface: '#ffffff', bgElevated: '#d1fae5', border: '#a7f3d0', textPrimary: '#062e20', textSecondary: '#3b6354', accent: '#059669', accentHover: '#047857', online: '#16a34a', offline: '#dc2626' } }
+      { id: 'mint-crisp', name: 'Mint Crisp (Light)', mode: 'light', theme: { bgBar: '#ecfdf5', bgSurface: '#ffffff', bgElevated: '#d1fae5', border: '#a7f3d0', textPrimary: '#062e20', textSecondary: '#3b6354', accent: '#059669', accentHover: '#047857', online: '#16a34a', offline: '#dc2626' } },
+      { id: 'dracula-night', name: 'Dracula Night', mode: 'dark', theme: { bgBar: '#191a24', bgSurface: '#222431', bgElevated: '#2c2f3f', border: '#3d4157', textPrimary: '#f8f8f2', textSecondary: '#a6adc8', accent: '#bd93f9', accentHover: '#caa9fa', online: '#50fa7b', offline: '#ff5555' } },
+      { id: 'tokyo-cyber', name: 'Tokyo Cyber', mode: 'dark', theme: { bgBar: '#10121d', bgSurface: '#171a29', bgElevated: '#202438', border: '#2f3552', textPrimary: '#eef1ff', textSecondary: '#98a1c9', accent: '#7aa2f7', accentHover: '#9ab8fa', online: '#73daca', offline: '#f7768e' } },
+      { id: 'synthwave-sunset', name: 'Synthwave Sunset', mode: 'dark', theme: { bgBar: '#170f24', bgSurface: '#221636', bgElevated: '#2e1e47', border: '#452d69', textPrimary: '#fff3fc', textSecondary: '#c2a4d6', accent: '#ff7edb', accentHover: '#ff9ce3', online: '#36f9f6', offline: '#fe4450' } },
+      { id: 'carbon-cobalt', name: 'Carbon Cobalt', mode: 'dark', theme: { bgBar: '#0e131a', bgSurface: '#151d28', bgElevated: '#1d2736', border: '#2b394f', textPrimary: '#f1f5f9', textSecondary: '#94a3b8', accent: '#2563eb', accentHover: '#3b82f6', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'espresso-roast', name: 'Espresso Roast', mode: 'dark', theme: { bgBar: '#15100d', bgSurface: '#201814', bgElevated: '#2c211c', border: '#403028', textPrimary: '#faf5f0', textSecondary: '#b3a196', accent: '#c27803', accentHover: '#d98a14', online: '#34d399', offline: '#f87171' } },
+      { id: 'deep-sapphire', name: 'Deep Sapphire', mode: 'dark', theme: { bgBar: '#0b1221', bgSurface: '#111b30', bgElevated: '#182542', border: '#24375e', textPrimary: '#f0f6ff', textSecondary: '#8fa6cc', accent: '#3b82f6', accentHover: '#60a5fa', online: '#22c55e', offline: '#f43f5e' } },
+      { id: 'jade-lantern', name: 'Jade Lantern', mode: 'dark', theme: { bgBar: '#0c1614', bgSurface: '#12221f', bgElevated: '#192e2a', border: '#25423d', textPrimary: '#effcf9', textSecondary: '#8cb3ac', accent: '#14b8a6', accentHover: '#2dd4bf', online: '#4ade80', offline: '#fb7185' } },
+      { id: 'magenta-pulse', name: 'Magenta Pulse', mode: 'dark', theme: { bgBar: '#170d16', bgSurface: '#231321', bgElevated: '#301a2e', border: '#472744', textPrimary: '#fdf2fb', textSecondary: '#bd97b9', accent: '#d946ef', accentHover: '#e879f9', online: '#22c55e', offline: '#f43f5e' } },
+      { id: 'tangerine-breeze', name: 'Tangerine Breeze', mode: 'dark', theme: { bgBar: '#17110b', bgSurface: '#231910', bgElevated: '#302216', border: '#473220', textPrimary: '#fff7ed', textSecondary: '#ba9d84', accent: '#f97316', accentHover: '#fb923c', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'arctic-steel', name: 'Arctic Steel', mode: 'dark', theme: { bgBar: '#11151a', bgSurface: '#181e25', bgElevated: '#212933', border: '#303b4a', textPrimary: '#f1f5f9', textSecondary: '#98a6b8', accent: '#38bdf8', accentHover: '#7dd3fc', online: '#34d399', offline: '#f87171' } },
+      { id: 'ultraviolet-core', name: 'Ultraviolet Core', mode: 'dark', theme: { bgBar: '#120d1f', bgSurface: '#1b142e', bgElevated: '#251c3e', border: '#382a5c', textPrimary: '#f5f2ff', textSecondary: '#a99dc9', accent: '#8b5cf6', accentHover: '#a78bfa', online: '#22c55e', offline: '#f43f5e' } },
+      { id: 'moss-olive', name: 'Moss Olive', mode: 'dark', theme: { bgBar: '#12150e', bgSurface: '#1a1f14', bgElevated: '#232a1b', border: '#333d27', textPrimary: '#f5f7f0', textSecondary: '#9ea890', accent: '#84cc16', accentHover: '#a3e635', online: '#4ade80', offline: '#f87171' } },
+      { id: 'ruby-shadow', name: 'Ruby Shadow', mode: 'dark', theme: { bgBar: '#180d10', bgSurface: '#241318', bgElevated: '#321a21', border: '#4a2631', textPrimary: '#fff1f3', textSecondary: '#ba95a0', accent: '#f43f5e', accentHover: '#fb7185', online: '#34d399', offline: '#fbbf24' } },
+      { id: 'slate-ice', name: 'Slate Ice', mode: 'dark', theme: { bgBar: '#10151c', bgSurface: '#171e28', bgElevated: '#202937', border: '#2f3c4f', textPrimary: '#f0f6fc', textSecondary: '#95a5bd', accent: '#06b6d4', accentHover: '#22d3ee', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'velvet-wine', name: 'Velvet Wine', mode: 'dark', theme: { bgBar: '#160d12', bgSurface: '#21131b', bgElevated: '#2d1a25', border: '#422636', textPrimary: '#fdf2f6', textSecondary: '#b896a8', accent: '#be185d', accentHover: '#db2777', online: '#34d399', offline: '#fb7185' } },
+      { id: 'peach-blossom', name: 'Peach Blossom (Light)', mode: 'light', theme: { bgBar: '#fff4ed', bgSurface: '#ffffff', bgElevated: '#ffe6d6', border: '#f5c7ab', textPrimary: '#2b160c', textSecondary: '#6e4733', accent: '#ea580c', accentHover: '#c2410c', online: '#15803d', offline: '#dc2626' } },
+      { id: 'sky-cloud', name: 'Sky Cloud (Light)', mode: 'light', theme: { bgBar: '#eff6ff', bgSurface: '#ffffff', bgElevated: '#dbeafe', border: '#bfdbfe', textPrimary: '#0f172a', textSecondary: '#475569', accent: '#2563eb', accentHover: '#1d4ed8', online: '#15803d', offline: '#dc2626' } },
+      { id: 'rose-quartz', name: 'Rose Quartz (Light)', mode: 'light', theme: { bgBar: '#fdf2f8', bgSurface: '#ffffff', bgElevated: '#fce7f3', border: '#f9a8d4', textPrimary: '#2a0f1e', textSecondary: '#6e3b57', accent: '#db2777', accentHover: '#be185d', online: '#15803d', offline: '#dc2626' } },
+      { id: 'sage-meadow', name: 'Sage Meadow (Light)', mode: 'light', theme: { bgBar: '#f2f7f2', bgSurface: '#ffffff', bgElevated: '#e2ede2', border: '#c2d6c2', textPrimary: '#132416', textSecondary: '#456149', accent: '#16a34a', accentHover: '#15803d', online: '#15803d', offline: '#dc2626' } },
+      { id: 'lemon-studio', name: 'Lemon Studio (Light)', mode: 'light', theme: { bgBar: '#fefce8', bgSurface: '#ffffff', bgElevated: '#fef9c3', border: '#fde047', textPrimary: '#241f06', textSecondary: '#63591b', accent: '#ca8a04', accentHover: '#a16207', online: '#15803d', offline: '#dc2626' } }
     ];
 
     const THEME_FIELDS = [
@@ -1038,12 +1058,12 @@
         } else if (trimmed.startsWith('# ')) {
           closeList();
           html += `<h1>${formatInlineMd(trimmed.slice(2))}</h1>`;
-        } else if (trimmed.startsWith('* ') || trimmed.startsWith('- ')) {
+        } else if (/^[-*]\s+/.test(trimmed)) {
           if (!inList) {
             html += '<ul>';
             inList = true;
           }
-          html += `<li>${formatInlineMd(trimmed.slice(2))}</li>`;
+          html += `<li>${formatInlineMd(trimmed.replace(/^[-*]\s+/, ''))}</li>`;
         } else {
           closeList();
           html += `<p>${formatInlineMd(trimmed)}</p>`;
@@ -1082,7 +1102,7 @@
 
     let currentConfig = { tabs: [], activeTab: 'network', theaterMode: false, theme: { ...DEFAULT_THEME }, profiles: {} };
     let cachedReadme = '';
-    let cachedVersion = '1.8.3';
+    let cachedVersion = '1.8.6';
     let draftTabs = [];
     let draftTheme = { ...DEFAULT_THEME };
     let activeThemeModeFilter = 'all';
