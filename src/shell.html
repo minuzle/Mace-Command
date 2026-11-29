@@ -655,6 +655,14 @@
     .docker-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
     .docker-btn { padding: 3px 7px; font-size: 11px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--text-primary); cursor: pointer; }
     .docker-btn:hover { border-color: var(--accent); }
+      .autofill-prompt-bar {
+      position: fixed; top: 52px; right: 16px; z-index: 9800;
+      display: none; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--accent);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+      font-size: 12.5px; color: var(--text-primary);
+    }
   </style>
 </head>
 <body>
@@ -2868,7 +2876,7 @@
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; margin-top:8px;">
             <select id="vault-tab-select" class="split-select" style="height:30px; max-width:100%;"></select>
-            <input id="vault-user-input" type="text" placeholder="Username / Email" style="height:30px; padding:0 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface-2); color:var(--text-primary);" />
+            <input id="vault-user-input" type="text" placeholder="Username (optional for Pi-hole)" style="height:30px; padding:0 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface-2); color:var(--text-primary);" />
             <input id="vault-pass-input" type="password" placeholder="Randomized Password" style="height:30px; padding:0 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface-2); color:var(--text-primary);" />
             <button id="btn-vault-save" type="button" class="btn-primary" style="height:30px; padding:0 12px;">Save</button>
           </div>
@@ -2892,7 +2900,7 @@
           Object.entries(summary || {}).forEach(([tabId, info]) => {
             const pill = document.createElement('div');
             pill.style.cssText = 'display:inline-flex; align-items:center; gap:6px; padding:3px 8px; border-radius:6px; background:var(--surface-2); border:1px solid var(--border); font-size:11.5px;';
-            pill.innerHTML = `<span><strong>${tabId}</strong>: ${info.username}</span>`;
+            pill.innerHTML = `<span><strong>${tabId}</strong>: ${info.username || "(password only)"}</span>`;
             const del = document.createElement('button');
             del.type = 'button';
             del.textContent = '✕';
@@ -3113,6 +3121,54 @@
         }
       });
     })();
+  
+    (function initV192AutofillUi() {
+      // Add 1-click Auto-Fill key button next to Settings in the top toolbar
+      const settingsBtn = document.getElementById('btn-settings');
+      if (settingsBtn && !document.getElementById('btn-autofill-toolbar')) {
+        const keyBtn = document.createElement('button');
+        keyBtn.id = 'btn-autofill-toolbar';
+        keyBtn.type = 'button';
+        keyBtn.className = settingsBtn.className || 'icon-btn';
+        keyBtn.title = 'Auto-Fill Saved Login (Ctrl + Shift + L)';
+        keyBtn.textContent = '🔑';
+        keyBtn.style.fontSize = '13px';
+        keyBtn.addEventListener('click', () => window.unifiAPI.autofillActiveTab());
+        settingsBtn.insertAdjacentElement('beforebegin', keyBtn);
+      }
+
+      // Wire the automatic "Auto-fill credentials?" prompt banner
+      const bar = document.getElementById('autofill-prompt-bar');
+      const txt = document.getElementById('autofill-prompt-text');
+      const btnYes = document.getElementById('btn-autofill-yes');
+      const btnNo = document.getElementById('btn-autofill-no');
+      let hideTimer = null;
+
+      function hidePrompt() {
+        if (bar) bar.style.display = 'none';
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      }
+
+      btnYes?.addEventListener('click', async () => {
+        hidePrompt();
+        await window.unifiAPI.autofillActiveTab();
+      });
+      btnNo?.addEventListener('click', hidePrompt);
+
+      if (window.unifiAPI && typeof window.unifiAPI.onAutofillPrompt === 'function') {
+        window.unifiAPI.onAutofillPrompt((info) => {
+          if (!bar || !txt) return;
+          txt.textContent = `Auto-fill credentials for ${(info && info.label) || 'this tab'}?`;
+          bar.style.display = 'flex';
+          if (hideTimer) clearTimeout(hideTimer);
+          hideTimer = setTimeout(hidePrompt, 12000);
+        });
+      }
+
+      if (window.unifiAPI && typeof window.unifiAPI.onActiveTabChanged === 'function') {
+        window.unifiAPI.onActiveTabChanged(() => hidePrompt());
+      }
+    })();
   </script>
   <div id="split-picker-backdrop" class="modal-backdrop" style="display:none; z-index:9500;">
     <div class="modal-card" style="width:400px; max-width:92vw;">
@@ -3160,6 +3216,11 @@
       </div>
     </div>
     <div id="unraid-docker-list" style="flex:1; overflow-y:auto; padding:10px 14px; display:flex; flex-direction:column; gap:7px;"></div>
+  </div>
+  <div id="autofill-prompt-bar" class="autofill-prompt-bar">
+    <span id="autofill-prompt-text">Auto-fill saved credentials?</span>
+    <button id="btn-autofill-yes" type="button" class="btn-primary" style="padding:4px 10px; font-size:12px;">Auto-Fill</button>
+    <button id="btn-autofill-no" type="button" class="icon-btn" title="Dismiss" style="padding:2px 6px;">✕</button>
   </div>
 </body>
 </html>

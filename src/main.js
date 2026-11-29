@@ -2389,8 +2389,8 @@ ipcMain.handle('get-vault-summary', () => {
   const store = loadVaultStore();
   const out = {};
   for (const [tabId, entry] of Object.entries(store)) {
-    if (entry && entry.username) {
-      out[tabId] = { username: entry.username, hasPassword: Boolean(entry.password) };
+    if (entry && (entry.username || entry.password)) {
+      out[tabId] = { username: entry.username || '', hasPassword: Boolean(entry.password) };
     }
   }
   return out;
@@ -2400,7 +2400,7 @@ ipcMain.handle('save-vault-cred', (_, payload) => {
   const tabId = String((payload && payload.tabId) || '').trim();
   const username = String((payload && payload.username) || '').trim();
   const password = String((payload && payload.password) || '');
-  if (!tabId || !username) return { ok: false, error: 'Tab and username are required.' };
+  if (!tabId || (!username && !password)) return { ok: false, error: 'Enter a username or password.' };
   const store = loadVaultStore();
   const existing = store[tabId] || {};
   store[tabId] = {
@@ -2419,29 +2419,54 @@ ipcMain.handle('delete-vault-cred', (_, tabId) => {
 });
 
 ipcMain.handle('autofill-active-tab', async () => {
+  const notify = (msg) => {
+    try {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('toast', msg);
+      }
+    } catch (_) {}
+  };
+
   try {
     const tabId = config && config.activeTab;
-    if (!tabId) return { ok: false, error: 'No active tab.' };
+    if (!tabId) {
+      notify('Auto-fill: No active tab.');
+      return { ok: false, error: 'No active tab.' };
+    }
     const store = loadVaultStore();
     const entry = store[tabId];
-    if (!entry || !entry.username) {
-      return { ok: false, error: `No saved vault login for "${tabId}". Add one in Settings > Connections & APIs.` };
+    if (!entry || (!entry.username && !entry.password)) {
+      const msg = `No saved vault login for "${tabId}". Add one in Settings > Connections & APIs.`;
+      notify(msg);
+      return { ok: false, error: msg };
     }
     const plainPass = entry.password ? decryptSecret(entry.password) : '';
     const tabCfg = (config.tabs || []).find((t) => t.id === tabId);
-    const viewMap = typeof tabViews !== 'undefined' ? tabViews : (typeof views !== 'undefined' ? views : null);
-    const activeView = viewMap && viewMap.get(tabId);
+
+    // Find the active WebContentsView reliably
+    let activeView = null;
+    if (typeof tabViews !== 'undefined' && tabViews && tabViews.get) activeView = tabViews.get(tabId);
+    else if (typeof views !== 'undefined' && views && views.get) activeView = views.get(tabId);
+    else if (typeof viewsById !== 'undefined' && viewsById && viewsById.get) activeView = viewsById.get(tabId);
+    if (!activeView && mainWindow && mainWindow.contentView && Array.isArray(mainWindow.contentView.children)) {
+      activeView = mainWindow.contentView.children.find((v) => v && v.webContents && !v.webContents.isDestroyed() && v.getBounds && v.getBounds().width > 0);
+    }
+
     if (!activeView || !activeView.webContents || activeView.webContents.isDestroyed()) {
+      notify('Auto-fill: Active tab view is not ready.');
       return { ok: false, error: 'Active tab view is not ready.' };
     }
 
-    // Safety check: only fill on the configured host
+    // Safety check: allow configured host, .local alias, or myunraid.net for unRAID
     if (tabCfg && tabCfg.url) {
       try {
-        const expectedHost = new URL(tabCfg.url).hostname;
-        const currentHost = new URL(activeView.webContents.getURL()).hostname;
-        if (expectedHost && currentHost && expectedHost !== currentHost) {
-          return { ok: false, error: `Host mismatch (${currentHost} vs ${expectedHost}). Auto-fill blocked for safety.` };
+        const expectedHost = new URL(tabCfg.url).hostname.toLowerCase();
+        const currentHost = new URL(activeView.webContents.getURL()).hostname.toLowerCase();
+        const isUnraidRedirect = tabId === 'unraid' && (currentHost.endsWith('.myunraid.net') || currentHost.endsWith('.local'));
+        if (expectedHost && currentHost && expectedHost !== currentHost && !isUnraidRedirect) {
+          const msg = `Auto-fill blocked: host mismatch (${currentHost} vs ${expectedHost}).`;
+          notify(msg);
+          return { ok: false, error: msg };
         }
       } catch (_) {}
     }
@@ -2451,27 +2476,32 @@ ipcMain.handle('autofill-active-tab', async () => {
     const script = `(() => {
       const setVal = (el, val) => {
         if (!el) return;
+        el.focus();
         const proto = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value');
         if (proto && proto.set) proto.set.call(el, val);
         else el.value = val;
         el.dispatchEvent(new Event('input', { bubbles: true }));
         el.dispatchEvent(new Event('change', { bubbles: true }));
       };
-      const passEl = document.querySelector('input[type="password"]:not([disabled])');
-      const userEl = document.querySelector('input[type="text"]:not([disabled]), input[type="email"]:not([disabled]), input[name*="user" i]:not([disabled]), input[id*="user" i]:not([disabled])');
+      const passEl = document.querySelector('input[type="password"]:not([disabled]), input[name="password"]:not([disabled])');
+      const userEl = document.querySelector('input[name="username"]:not([disabled]), input[name*="user" i]:not([disabled]), input[id*="user" i]:not([disabled]), input[type="email"]:not([disabled]), input[type="text"]:not([disabled])');
       if (!passEl && !userEl) return { filled: false };
-      if (userEl) setVal(userEl, ${uJson});
+      if (userEl && ${uJson}) setVal(userEl, ${uJson});
       if (passEl) setVal(passEl, ${pJson});
       return { filled: true, hasUser: !!userEl, hasPass: !!passEl };
     })()`;
 
     const res = await activeView.webContents.executeJavaScript(script, true);
     if (!res || !res.filled) {
+      notify('Auto-fill: No login inputs found on this page.');
       return { ok: false, error: 'No login inputs found on this page.' };
     }
+    notify(`Auto-filled login for ${tabId}`);
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: err && err.message ? err.message : 'Auto-fill failed.' };
+    const msg = err && err.message ? err.message : 'Auto-fill failed.';
+    notify(`Auto-fill error: ${msg}`);
+    return { ok: false, error: msg };
   }
 });
 
@@ -2585,4 +2615,41 @@ ipcMain.handle('unraid-container-action', async (_, payload) => {
   } catch (err) {
     return { ok: false, error: err && err.message ? err.message : 'Container action failed.' };
   }
+});
+
+// v1.9.2: Auto-detect login forms and prompt user to auto-fill saved credentials
+app.on('web-contents-created', (_, wc) => {
+  wc.on('did-finish-load', () => {
+    setTimeout(async () => {
+      try {
+        if (!mainWindow || mainWindow.isDestroyed() || wc.isDestroyed()) return;
+        if (wc === mainWindow.webContents) return;
+        const tabId = config && config.activeTab;
+        if (!tabId) return;
+        const store = loadVaultStore();
+        const entry = store[tabId];
+        if (!entry || (!entry.username && !entry.password)) return;
+
+        // Confirm this webContents belongs to the currently active tab
+        const tabCfg = (config.tabs || []).find((t) => t.id === tabId);
+        if (tabCfg && tabCfg.url) {
+          const expectedHost = new URL(tabCfg.url).hostname.toLowerCase();
+          const currentHost = new URL(wc.getURL()).hostname.toLowerCase();
+          const isUnraidRedirect = tabId === 'unraid' && (currentHost.endsWith('.myunraid.net') || currentHost.endsWith('.local'));
+          if (expectedHost && currentHost && expectedHost !== currentHost && !isUnraidRedirect) return;
+        }
+
+        const hasLoginForm = await wc.executeJavaScript(
+          `Boolean(document.querySelector('input[type="password"]:not([disabled]), input[name="password"]:not([disabled])'))`,
+          true
+        );
+        if (hasLoginForm) {
+          mainWindow.webContents.send('autofill-prompt', {
+            tabId,
+            label: (tabCfg && tabCfg.label) || tabId
+          });
+        }
+      } catch (_) {}
+    }, 650);
+  });
 });

@@ -45,6 +45,7 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   autofillActiveTab: () => ipcRenderer.invoke('autofill-active-tab'),
   getUnraidContainers: () => ipcRenderer.invoke('get-unraid-containers'),
   unraidContainerAction: (payload) => ipcRenderer.invoke('unraid-container-action', payload),
+  onAutofillPrompt: (cb) => onChannel('autofill-prompt', cb),
   onActiveTabChanged: (cb) => onChannel('active-tab-changed', cb),
   onTheaterModeChanged: (cb) => onChannel('theater-mode-changed', cb),
   onSplitStateChanged: (cb) => onChannel('split-state-changed', cb),
