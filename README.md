@@ -2,7 +2,10 @@
 
 Native Windows desktop dashboard built with Electron for managing UniFi Network, UniFi Protect, unRAID, and Docker web UIs in a single window.
 
-## Current Version: v1.8.9
+## Current Version: v1.8.10
+
+### What's New in v1.8.10
+* **Release v1.8.10:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
 
 ### What's New in v1.8.6
 * **20 Additional Color Themes (45 Total):** Expanded the preset theme library with 15 new dark themes (Dracula Night, Tokyo Cyber, Synthwave Sunset, Carbon Cobalt, Espresso Roast, Deep Sapphire, Jade Lantern, Magenta Pulse, Tangerine Breeze, Arctic Steel, Ultraviolet Core, Moss Olive, Ruby Shadow, Slate Ice, Velvet Wine) and 5 new light themes (Peach Blossom, Sky Cloud, Rose Quartz, Sage Meadow, Lemon Studio).
