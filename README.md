@@ -1,3 +1,8 @@
+## Current Version: v1.10.3
+
+### What's New in v1.10.3
+* **Release v1.10.3:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
+
 # Mace Command (v1.10.3)
 
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
