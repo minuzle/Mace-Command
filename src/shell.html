@@ -152,9 +152,7 @@
       color: var(--pill-text);
     }
     .telemetry-pill.visible { display: inline-flex; }
-    .telemetry-pill.tone-muted {
-      opacity: 0.68;
-    }
+    .telemetry-pill.tone-muted { opacity: 0.68; }
 
     .audio-btn {
       display: none; align-items: center; justify-content: center;
@@ -209,7 +207,7 @@
     .win-btn svg { width: 11px; height: 11px; }
 
     .toast {
-      position: fixed; top: 52px; right: 16px; z-index: 100;
+      position: fixed; top: 52px; right: 16px; z-index: 120;
       background: var(--bg-surface); color: var(--text-primary);
       border: 1px solid var(--accent-border); border-radius: 8px;
       padding: 7px 12px; font-size: 12px; font-weight: 500;
@@ -252,6 +250,21 @@
     }
     body.theater .modal-backdrop { inset: 22px 0 0 0; }
     .modal-backdrop.open { display: flex; }
+
+    .update-prompt-backdrop {
+      position: fixed; inset: 0; background: rgba(9, 10, 12, 0.78);
+      display: none; align-items: center; justify-content: center; z-index: 110;
+    }
+    .update-prompt-backdrop.open { display: flex; }
+    .update-prompt-box {
+      width: 440px; max-width: 92vw; background: var(--bg-surface);
+      border: 1px solid var(--accent-border); border-radius: 12px;
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    }
+    .update-prompt-box h3 { font-size: 14.5px; font-weight: 600; color: var(--text-primary); }
+    .update-prompt-box p { font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+
     .modal {
       width: 900px; max-width: 95vw; max-height: 88vh; background: var(--bg-surface);
       border: 1px solid var(--border-strong); border-radius: 12px;
@@ -551,6 +564,17 @@
 
   <div id="toast" class="toast"></div>
 
+  <div id="update-prompt-modal" class="update-prompt-backdrop">
+    <div class="update-prompt-box">
+      <h3 id="update-prompt-title">Update Ready to Apply</h3>
+      <p id="update-prompt-desc">A new version has been downloaded and verified. Would you like to apply it now or upon next startup?</p>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button id="btn-prompt-next-startup" type="button" class="btn btn-secondary">Upon Next Startup</button>
+        <button id="btn-prompt-apply-now" type="button" class="btn btn-primary">Apply Update Now</button>
+      </div>
+    </div>
+  </div>
+
   <div id="brand-menu" class="brand-menu" role="menu">
     <button id="menu-palette" class="brand-menu-item">
       <span>Command Palette</span>
@@ -717,7 +741,7 @@
         <div class="section-card">
           <div class="section-head">
             <span class="section-title">GitHub / Cloud Auto-Updates</span>
-            <span class="section-sub">Automatically downloads, verifies SHA-256, and launches the installer</span>
+            <span class="section-sub">Auto-downloads & verifies SHA-256, then prompts Apply Now or Upon Next Startup</span>
           </div>
           <div class="update-row">
             <input id="update-url-input" class="field-input" type="text" placeholder="https://github.com/minuzle/Mace-Command/releases/latest/download/latest.json" />
@@ -735,7 +759,7 @@
             <input id="toggle-auto-update" type="checkbox" />
           </div>
           <div class="toggle-row">
-            <span class="toggle-title">Automatically Download & Run Installer When Update Found</span>
+            <span class="toggle-title">Automatically Download Update & Prompt to Apply</span>
             <input id="toggle-auto-install" type="checkbox" />
           </div>
         </div>
@@ -1086,6 +1110,9 @@
     const updateActionRow = document.getElementById('update-action-row');
     const progressTrack = document.getElementById('progress-track');
     const progressFill = document.getElementById('progress-fill');
+    const updatePromptModal = document.getElementById('update-prompt-modal');
+    const updatePromptTitle = document.getElementById('update-prompt-title');
+    const updatePromptDesc = document.getElementById('update-prompt-desc');
     const modal = document.getElementById('settings-modal');
     const paletteModal = document.getElementById('palette-modal');
     const paletteInput = document.getElementById('palette-input');
@@ -1110,6 +1137,7 @@
     let toastTimer = null;
     let paletteItems = [];
     let paletteIndex = 0;
+    let pendingUpdateInfo = null;
     const viewStates = {};
     const audioStates = {};
     let tabStatuses = {};
@@ -1119,7 +1147,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
     }
 
     function anyOverlayOpen() {
@@ -1127,9 +1155,42 @@
         modal.classList.contains('open') ||
         paletteModal.classList.contains('open') ||
         readmeModal.classList.contains('open') ||
-        brandMenu.classList.contains('open')
+        brandMenu.classList.contains('open') ||
+        updatePromptModal.classList.contains('open')
       );
     }
+
+    function openApplyUpdatePrompt(info) {
+      pendingUpdateInfo = info || pendingUpdateInfo;
+      const ver = (pendingUpdateInfo && pendingUpdateInfo.latestVersion) || 'new version';
+      updatePromptTitle.textContent = `Update v${ver} Ready`;
+      updatePromptDesc.textContent = `Mace Command v${ver} has finished downloading and passed SHA-256 verification. Would you like to apply the update now or upon next startup?`;
+      updatePromptModal.classList.add('open');
+      window.unifiAPI.setModalOpen(true);
+    }
+
+    function closeApplyUpdatePrompt() {
+      updatePromptModal.classList.remove('open');
+      syncActiveState();
+    }
+
+    document.getElementById('btn-prompt-apply-now').addEventListener('click', async () => {
+      const res = await window.unifiAPI.applyPendingUpdate();
+      if (!res || !res.ok) {
+        closeApplyUpdatePrompt();
+        showToast((res && res.error) || 'Could not launch installer');
+      }
+    });
+
+    document.getElementById('btn-prompt-next-startup').addEventListener('click', async () => {
+      await window.unifiAPI.deferPendingUpdate();
+      const ver = (pendingUpdateInfo && pendingUpdateInfo.latestVersion) || 'new version';
+      closeApplyUpdatePrompt();
+      updateStatusBox.style.display = 'flex';
+      updateStatusText.textContent = `Update v${ver} queued — it will apply automatically upon next startup.`;
+      updateActionRow.innerHTML = '';
+      showToast(`Will apply v${ver} upon next startup`);
+    });
 
     function setBrandMenuOpen(open) {
       const next = Boolean(open);
@@ -1245,18 +1306,43 @@
         return;
       }
 
-      const autoInstallOn = document.getElementById('toggle-auto-install').checked;
-      updateStatusText.textContent = autoInstallOn
-        ? `Update v${info.latestVersion} found — downloading and launching installer automatically...`
-        : `Update available: v${info.latestVersion} (current v${info.currentVersion})${info.notes ? ' — ' + info.notes : ''}`;
+      if (info.downloaded) {
+        updateStatusText.textContent = `Update v${info.latestVersion} is downloaded and ready.`;
+        const applyBtn = document.createElement('button');
+        applyBtn.type = 'button';
+        applyBtn.className = 'btn btn-primary';
+        applyBtn.style.height = '27px';
+        applyBtn.style.fontSize = '11.5px';
+        applyBtn.textContent = 'Apply Update Now';
+        applyBtn.addEventListener('click', () => window.unifiAPI.applyPendingUpdate());
 
-      if (info.downloadUrl && !autoInstallOn) {
+        const deferBtn = document.createElement('button');
+        deferBtn.type = 'button';
+        deferBtn.className = 'btn btn-secondary';
+        deferBtn.style.height = '27px';
+        deferBtn.style.fontSize = '11.5px';
+        deferBtn.textContent = 'Upon Next Startup';
+        deferBtn.addEventListener('click', async () => {
+          await window.unifiAPI.deferPendingUpdate();
+          updateStatusText.textContent = `Update v${info.latestVersion} queued — it will apply automatically upon next startup.`;
+          updateActionRow.innerHTML = '';
+          showToast(`Will apply v${info.latestVersion} upon next startup`);
+        });
+
+        updateActionRow.appendChild(applyBtn);
+        updateActionRow.appendChild(deferBtn);
+        return;
+      }
+
+      updateStatusText.textContent = `Update available: v${info.latestVersion} (current v${info.currentVersion})${info.notes ? ' — ' + info.notes : ''}`;
+
+      if (info.downloadUrl) {
         const dlBtn = document.createElement('button');
         dlBtn.type = 'button';
         dlBtn.className = 'btn btn-primary';
         dlBtn.style.height = '27px';
         dlBtn.style.fontSize = '11.5px';
-        dlBtn.textContent = `Download & Install v${info.latestVersion}`;
+        dlBtn.textContent = `Download v${info.latestVersion}`;
         dlBtn.addEventListener('click', async () => {
           dlBtn.disabled = true;
           dlBtn.textContent = 'Downloading...';
@@ -1264,13 +1350,15 @@
           const res = await window.unifiAPI.downloadUpdate({
             url: info.downloadUrl,
             version: info.latestVersion,
-            sha256: info.sha256 || '',
-            autoRun: true
+            sha256: info.sha256 || ''
           });
           dlBtn.disabled = false;
-          dlBtn.textContent = `Download & Install v${info.latestVersion}`;
+          dlBtn.textContent = `Download v${info.latestVersion}`;
           if (!res || !res.ok) {
             showToast((res && res.error) || 'Download failed');
+          } else if (res.downloaded) {
+            renderUpdateResult(res);
+            openApplyUpdatePrompt(res);
           }
         });
         updateActionRow.appendChild(dlBtn);
@@ -1975,6 +2063,14 @@
       }
     });
 
+    window.unifiAPI.onUpdateDownloaded((info) => {
+      pendingUpdateInfo = info;
+      if (modal.classList.contains('open')) {
+        renderUpdateResult(info);
+      }
+      openApplyUpdatePrompt(info);
+    });
+
     window.unifiAPI.onDownloadProgress((prog) => {
       if (!prog) return;
       progressTrack.style.display = 'block';
@@ -2002,6 +2098,7 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (updatePromptModal.classList.contains('open')) closeApplyUpdatePrompt();
         if (paletteModal.classList.contains('open')) closePalette();
         if (readmeModal.classList.contains('open')) closeReadmeModal();
         if (brandMenu.classList.contains('open')) setBrandMenuOpen(false);
