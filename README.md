@@ -1,4 +1,7 @@
-## Current Version: v1.10.1
+## Current Version: v1.10.2
+
+### What's New in v1.10.2
+* **Release v1.10.2:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
 
 ### What's New in v1.10.1
 * **Release v1.10.1:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
