@@ -635,6 +635,26 @@
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
     }
       .readme-body h4, #readme-content h4 { margin: 12px 0 6px; font-size: 13px; font-weight: 600; color: var(--accent-hover); }
+      .settings-tab-nav { display: flex; gap: 6px; padding: 10px 18px 0; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .settings-tab-btn { background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--text-secondary); padding: 8px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; border-radius: 6px 6px 0 0; }
+    .settings-tab-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+    .settings-tab-btn.active { color: var(--accent-hover); border-bottom-color: var(--accent); background: rgba(139,92,246,0.1); }
+    .test-conn-btn { margin-left: 6px; padding: 3px 8px; font-size: 11px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-primary); cursor: pointer; }
+    .test-conn-btn:hover { border-color: var(--accent); }
+    .test-conn-res { font-size: 11px; margin-left: 6px; }
+    .v190-ctx-menu { position: fixed; z-index: 9999; min-width: 190px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px; box-shadow: 0 10px 28px rgba(0,0,0,0.45); display: none; flex-direction: column; gap: 2px; }
+    .v190-ctx-item { background: transparent; border: none; color: var(--text-primary); text-align: left; padding: 7px 10px; font-size: 12px; border-radius: 5px; cursor: pointer; }
+    .v190-ctx-item:hover { background: var(--accent); color: #fff; }
+    .cmd-palette-card { width: 520px; max-width: 92vw; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.55); }
+    .cmd-palette-input { width: 100%; box-sizing: border-box; padding: 13px 16px; background: transparent; border: none; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 14px; outline: none; }
+    .cmd-palette-list { max-height: 320px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+    .cmd-palette-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 7px; cursor: pointer; font-size: 12.5px; color: var(--text-primary); border: none; background: transparent; text-align: left; width: 100%; }
+    .cmd-palette-item:hover, .cmd-palette-item.active { background: var(--accent); color: #fff; }
+    .docker-drawer { position: fixed; top: 44px; right: 0; bottom: 0; width: 380px; max-width: 92vw; background: var(--surface); border-left: 1px solid var(--border); z-index: 9600; display: none; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,0.45); }
+    .docker-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-2); gap: 8px; }
+    .docker-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+    .docker-btn { padding: 3px 7px; font-size: 11px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--text-primary); cursor: pointer; }
+    .docker-btn:hover { border-color: var(--accent); }
   </style>
 </head>
 <body>
@@ -2782,6 +2802,317 @@
         obs.observe(settingsModal, { attributes: true, attributeFilter: ['style', 'class'] });
       }
     })();
+  
+    (function initV190Features() {
+      // --- A. 4-Tab Settings Modal Organizer ---
+      const settingsModal = document.getElementById('settings-modal');
+      const modalBox = settingsModal && settingsModal.querySelector('.modal');
+      const modalBody = modalBox && (modalBox.querySelector('.modal-body') || modalBox.querySelector('.settings-body'));
+      const modalHeader = modalBox && modalBox.querySelector('.modal-header');
+      let activeSettingsTab = 'connections';
+
+      function classifySettingsItem(el) {
+        const txt = (el.textContent || '').toLowerCase();
+        if (txt.includes('workspaces & profiles') || txt.includes('color themes')) return 'appearance';
+        if (txt.includes('per-app telemetry') || txt.includes('telemetry pill styling') || txt.includes('live telemetry badges') || txt.includes('native windows alert') || txt.includes('status dots')) return 'telemetry';
+        if (txt.includes('auto-updates') || txt.includes('global summon hotkey') || txt.includes('minimize to system tray') || txt.includes('launch at windows startup') || txt.includes('copy config json')) return 'general';
+        return 'connections';
+      }
+
+      function applySettingsTabFilter() {
+        if (!modalBody) return;
+        Array.from(modalBody.children).forEach((child) => {
+          const group = child.dataset.settingsTab || classifySettingsItem(child);
+          child.dataset.settingsTab = group;
+          child.style.display = (group === activeSettingsTab) ? '' : 'none';
+        });
+        document.querySelectorAll('.settings-tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === activeSettingsTab);
+        });
+      }
+
+      if (modalHeader && modalBody && !document.getElementById('settings-tab-nav')) {
+        const nav = document.createElement('div');
+        nav.id = 'settings-tab-nav';
+        nav.className = 'settings-tab-nav';
+        const tabs = [
+          { id: 'connections', label: 'Connections & APIs' },
+          { id: 'telemetry', label: 'Telemetry & Alerts' },
+          { id: 'appearance', label: 'Appearance & Profiles' },
+          { id: 'general', label: 'General & Updates' }
+        ];
+        tabs.forEach((t) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'settings-tab-btn' + (t.id === activeSettingsTab ? ' active' : '');
+          btn.dataset.tab = t.id;
+          btn.textContent = t.label;
+          btn.addEventListener('click', () => {
+            activeSettingsTab = t.id;
+            applySettingsTabFilter();
+          });
+          nav.appendChild(btn);
+        });
+        modalHeader.insertAdjacentElement('afterend', nav);
+
+        // --- B. Inject DPAPI Credential Vault Card into Connections & APIs ---
+        const vaultCard = document.createElement('div');
+        vaultCard.className = 'section-card';
+        vaultCard.dataset.settingsTab = 'connections';
+        vaultCard.innerHTML = `
+          <div class="section-head">
+            <div>
+              <span class="section-title">Encrypted Credential Vault (Ctrl + Shift + L)</span>
+              <span class="section-sub">DPAPI-encrypted per-tab logins for one-click auto-fill inside Mace Command</span>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; margin-top:8px;">
+            <select id="vault-tab-select" class="split-select" style="height:30px; max-width:100%;"></select>
+            <input id="vault-user-input" type="text" placeholder="Username / Email" style="height:30px; padding:0 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface-2); color:var(--text-primary);" />
+            <input id="vault-pass-input" type="password" placeholder="Randomized Password" style="height:30px; padding:0 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface-2); color:var(--text-primary);" />
+            <button id="btn-vault-save" type="button" class="btn-primary" style="height:30px; padding:0 12px;">Save</button>
+          </div>
+          <div id="vault-saved-list" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"></div>
+        `;
+        modalBody.appendChild(vaultCard);
+
+        async function refreshVaultUi() {
+          const sel = document.getElementById('vault-tab-select');
+          const listEl = document.getElementById('vault-saved-list');
+          if (!sel || !listEl || !window.unifiAPI.getVaultSummary) return;
+          sel.innerHTML = '';
+          ((typeof currentConfig !== 'undefined' && currentConfig.tabs) || []).forEach((t) => {
+            const o = document.createElement('option');
+            o.value = t.id;
+            o.textContent = t.label;
+            sel.appendChild(o);
+          });
+          const summary = await window.unifiAPI.getVaultSummary();
+          listEl.innerHTML = '';
+          Object.entries(summary || {}).forEach(([tabId, info]) => {
+            const pill = document.createElement('div');
+            pill.style.cssText = 'display:inline-flex; align-items:center; gap:6px; padding:3px 8px; border-radius:6px; background:var(--surface-2); border:1px solid var(--border); font-size:11.5px;';
+            pill.innerHTML = `<span><strong>${tabId}</strong>: ${info.username}</span>`;
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.textContent = '✕';
+            del.style.cssText = 'background:none; border:none; color:#f87171; cursor:pointer; font-size:11px;';
+            del.addEventListener('click', async () => {
+              await window.unifiAPI.deleteVaultCred(tabId);
+              refreshVaultUi();
+            });
+            pill.appendChild(del);
+            listEl.appendChild(pill);
+          });
+        }
+
+        document.getElementById('btn-vault-save').addEventListener('click', async () => {
+          const tabId = document.getElementById('vault-tab-select').value;
+          const username = document.getElementById('vault-user-input').value;
+          const password = document.getElementById('vault-pass-input').value;
+          const res = await window.unifiAPI.saveVaultCred({ tabId, username, password });
+          if (res && res.ok) {
+            document.getElementById('vault-pass-input').value = '';
+            refreshVaultUi();
+          }
+        });
+
+        // --- C. Add Per-Service "Test" Buttons next to API Keys ---
+        const keyIds = ['network', 'protect', 'unraid', 'sabnzbd', 'tautulli', 'pihole', 'sonarr', 'radarr', 'seerr'];
+        keyIds.forEach((svc) => {
+          const inp = document.getElementById('key-' + svc);
+          if (!inp || inp.dataset.hasTestBtn) return;
+          inp.dataset.hasTestBtn = '1';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'test-conn-btn';
+          btn.textContent = 'Test';
+          const resSpan = document.createElement('span');
+          resSpan.className = 'test-conn-res';
+          btn.addEventListener('click', async () => {
+            resSpan.textContent = 'Testing...';
+            resSpan.style.color = 'var(--text-secondary)';
+            const r = await window.unifiAPI.testConnection({ serviceId: svc, apiKey: inp.value });
+            resSpan.textContent = r && r.message ? r.message : (r && r.ok ? 'OK' : 'Failed');
+            resSpan.style.color = (r && r.ok) ? '#4ade80' : '#f87171';
+          });
+          inp.insertAdjacentElement('afterend', resSpan);
+          inp.insertAdjacentElement('afterend', btn);
+        });
+
+        applySettingsTabFilter();
+        if (typeof MutationObserver !== 'undefined') {
+          new MutationObserver(() => {
+            if (settingsModal.style.display !== 'none' && !settingsModal.classList.contains('hidden')) {
+              applySettingsTabFilter();
+              refreshVaultUi();
+            }
+          }).observe(settingsModal, { attributes: true, attributeFilter: ['style', 'class'] });
+        }
+      }
+
+      // --- D. unRAID Docker Quick Actions Drawer (Ctrl + Shift + D) ---
+      const drawer = document.getElementById('unraid-docker-drawer');
+      const dockerList = document.getElementById('unraid-docker-list');
+
+      async function loadDockerDrawer() {
+        if (!dockerList) return;
+        dockerList.innerHTML = '<div style="font-size:12px; color:var(--text-secondary);">Loading containers from unRAID...</div>';
+        const res = await window.unifiAPI.getUnraidContainers();
+        if (!res || !res.ok) {
+          dockerList.innerHTML = `<div style="font-size:12px; color:#f87171;">${(res && res.error) || 'Failed to load containers.'}</div>`;
+          return;
+        }
+        dockerList.innerHTML = '';
+        res.containers.forEach((c) => {
+          const isRunning = c.state === 'RUNNING';
+          const row = document.createElement('div');
+          row.className = 'docker-row';
+          row.innerHTML = `
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                <span class="docker-dot" style="background:${isRunning ? '#4ade80' : '#f87171'};"></span>${c.name}
+              </div>
+              <div style="font-size:11px; color:var(--text-secondary);">${c.status || c.state}</div>
+            </div>
+            <div style="display:flex; gap:4px;">
+              ${isRunning
+                ? `<button class="docker-btn" data-act="restart">Restart</button><button class="docker-btn" data-act="stop">Stop</button>`
+                : `<button class="docker-btn" data-act="start">Start</button>`}
+            </div>
+          `;
+          row.querySelectorAll('.docker-btn').forEach((b) => {
+            b.addEventListener('click', async () => {
+              b.disabled = true;
+              b.textContent = '...';
+              await window.unifiAPI.unraidContainerAction({ id: c.id, action: b.dataset.act });
+              loadDockerDrawer();
+            });
+          });
+          dockerList.appendChild(row);
+        });
+      }
+
+      function toggleDockerDrawer(force) {
+        if (!drawer) return;
+        const show = typeof force === 'boolean' ? force : (drawer.style.display !== 'flex');
+        drawer.style.display = show ? 'flex' : 'none';
+        window.unifiAPI.setModalOpen(show);
+        if (show) loadDockerDrawer();
+      }
+
+      document.getElementById('btn-docker-close')?.addEventListener('click', () => toggleDockerDrawer(false));
+      document.getElementById('btn-docker-refresh')?.addEventListener('click', loadDockerDrawer);
+
+      // --- E. Right-Click Quick Actions on Pi-hole, SABnzbd, and unRAID Tabs ---
+      const ctxMenu = document.getElementById('v190-ctx-menu');
+      function hideCtxMenu() { if (ctxMenu) ctxMenu.style.display = 'none'; }
+      document.addEventListener('click', hideCtxMenu);
+
+      document.addEventListener('contextmenu', (e) => {
+        const tabBtn = e.target.closest('[data-tab-id], .tab-btn, .top-tab');
+        if (!tabBtn || !ctxMenu) return;
+        const label = (tabBtn.textContent || '').toLowerCase();
+        const items = [];
+        if (label.includes('pi-hole') || label.includes('pihole')) {
+          items.push({ label: 'Pause Pi-hole (5 min)', run: () => window.unifiAPI.piholePause(300) });
+          items.push({ label: 'Pause Pi-hole (15 min)', run: () => window.unifiAPI.piholePause(900) });
+          items.push({ label: 'Resume Pi-hole Blocking', run: () => window.unifiAPI.piholePause(0) });
+        } else if (label.includes('sabnzbd')) {
+          items.push({ label: 'Pause / Resume SABnzbd Queue', run: () => window.unifiAPI.sabTogglePause() });
+        } else if (label.includes('unraid')) {
+          items.push({ label: 'Open Docker Quick Actions Drawer', run: () => toggleDockerDrawer(true) });
+        }
+        if (!items.length) return;
+        e.preventDefault();
+        ctxMenu.innerHTML = '';
+        items.forEach((it) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'v190-ctx-item';
+          b.textContent = it.label;
+          b.addEventListener('click', () => { hideCtxMenu(); it.run(); });
+          ctxMenu.appendChild(b);
+        });
+        ctxMenu.style.left = Math.min(e.clientX, window.innerWidth - 210) + 'px';
+        ctxMenu.style.top = Math.min(e.clientY, window.innerHeight - 120) + 'px';
+        ctxMenu.style.display = 'flex';
+      });
+
+      // --- F. Command Palette (Ctrl + K) & Vault Auto-Fill (Ctrl + Shift + L) ---
+      const cpBackdrop = document.getElementById('cmd-palette-backdrop');
+      const cpInput = document.getElementById('cmd-palette-input');
+      const cpList = document.getElementById('cmd-palette-list');
+
+      function getPaletteCommands() {
+        const cmds = [];
+        ((typeof currentConfig !== 'undefined' && currentConfig.tabs) || []).filter((t) => t.enabled).forEach((t) => {
+          cmds.push({ label: `Switch to ${t.label}`, hint: 'Tab', run: () => window.unifiAPI.switchTab(t.id) });
+        });
+        cmds.push({ label: 'Auto-Fill Saved Login on Active Tab', hint: 'Ctrl+Shift+L', run: () => window.unifiAPI.autofillActiveTab() });
+        cmds.push({ label: 'Open unRAID Docker Quick Actions Drawer', hint: 'Ctrl+Shift+D', run: () => toggleDockerDrawer(true) });
+        cmds.push({ label: 'Pause Pi-hole Blocking (5 min)', hint: 'Pi-hole', run: () => window.unifiAPI.piholePause(300) });
+        cmds.push({ label: 'Pause / Resume SABnzbd Queue', hint: 'SABnzbd', run: () => window.unifiAPI.sabTogglePause() });
+        cmds.push({ label: 'Toggle Split View Picker', hint: 'Ctrl+Shift+S', run: () => typeof handleSplitTrigger === 'function' ? handleSplitTrigger() : window.unifiAPI.toggleSplit() });
+        cmds.push({ label: 'Refresh Status & Telemetry', hint: 'Action', run: () => window.unifiAPI.refreshStatuses() });
+        cmds.push({ label: 'Open Settings', hint: 'Ctrl+,', run: () => typeof openSettings === 'function' && openSettings(true) });
+        return cmds;
+      }
+
+      function renderPalette(filterText) {
+        if (!cpList) return;
+        const q = String(filterText || '').trim().toLowerCase();
+        const matches = getPaletteCommands().filter((c) => !q || c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
+        cpList.innerHTML = '';
+        matches.forEach((c, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cmd-palette-item' + (idx === 0 ? ' active' : '');
+          btn.innerHTML = `<span>${c.label}</span><span style="opacity:0.7; font-size:11px;">${c.hint}</span>`;
+          btn.addEventListener('click', () => { closePalette(); c.run(); });
+          cpList.appendChild(btn);
+        });
+      }
+
+      function openPalette() {
+        if (!cpBackdrop || !cpInput) return;
+        cpBackdrop.style.display = 'flex';
+        cpInput.value = '';
+        renderPalette('');
+        window.unifiAPI.setModalOpen(true);
+        setTimeout(() => cpInput.focus(), 20);
+      }
+
+      function closePalette() {
+        if (!cpBackdrop) return;
+        cpBackdrop.style.display = 'none';
+        window.unifiAPI.setModalOpen(false);
+      }
+
+      cpBackdrop?.addEventListener('click', (e) => { if (e.target === cpBackdrop) closePalette(); });
+      cpInput?.addEventListener('input', () => renderPalette(cpInput.value));
+      cpInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closePalette();
+        if (e.key === 'Enter') {
+          const first = cpList && cpList.querySelector('.cmd-palette-item');
+          if (first) first.click();
+        }
+      });
+
+      window.addEventListener('keydown', async (e) => {
+        if (e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (cpBackdrop && cpBackdrop.style.display === 'flex') closePalette();
+          else openPalette();
+        } else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'l') {
+          e.preventDefault();
+          await window.unifiAPI.autofillActiveTab();
+        } else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'd') {
+          e.preventDefault();
+          toggleDockerDrawer();
+        }
+      });
+    })();
   </script>
   <div id="split-picker-backdrop" class="modal-backdrop" style="display:none; z-index:9500;">
     <div class="modal-card" style="width:400px; max-width:92vw;">
@@ -2807,6 +3138,28 @@
         <button id="btn-split-apply" class="btn-primary">Start Split View</button>
       </div>
     </div>
+  </div>
+  <div id="cmd-palette-backdrop" class="modal-backdrop" style="display:none; z-index:9700; align-items:flex-start; padding-top:12vh;">
+    <div class="cmd-palette-card">
+      <input id="cmd-palette-input" class="cmd-palette-input" placeholder="Type a command or tab name... (Esc to close)" autocomplete="off" />
+      <div id="cmd-palette-list" class="cmd-palette-list"></div>
+    </div>
+  </div>
+
+  <div id="v190-ctx-menu" class="v190-ctx-menu"></div>
+
+  <div id="unraid-docker-drawer" class="docker-drawer">
+    <div class="modal-header" style="padding:12px 14px;">
+      <div>
+        <div class="modal-title" style="font-size:14px;">unRAID Docker Containers</div>
+        <div class="modal-sub">Quick Start / Stop / Restart via unRAID API</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button id="btn-docker-refresh" class="icon-btn" title="Refresh">↻</button>
+        <button id="btn-docker-close" class="icon-btn" title="Close">✕</button>
+      </div>
+    </div>
+    <div id="unraid-docker-list" style="flex:1; overflow-y:auto; padding:10px 14px; display:flex; flex-direction:column; gap:7px;"></div>
   </div>
 </body>
 </html>

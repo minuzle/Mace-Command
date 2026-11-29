@@ -2,24 +2,56 @@
 
 Native Windows desktop control center built with Electron for managing UniFi Network, UniFi Protect, unRAID, and local Docker web UIs in a single unified window.
 
-## Current Version: v1.8.23
+## Current Version: v1.9.0
 
+### What's New in v1.9.0
+
+- **4-Tab Settings Modal**: Reorganized Settings into **Connections & APIs**, **Telemetry & Alerts**, **Appearance & Profiles**, and **General & Updates** for fast navigation.
+- **Per-Service Test Connection**: Added one-click **Test** buttons next to each API key in Settings to immediately verify reachability and API authentication.
+- **DPAPI-Encrypted Credential Vault (`Ctrl + Shift + L`)**: Save randomized per-tab usernames and passwords encrypted with Windows DPAPI (`safeStorage`) and auto-fill them directly into the active tab.
+- **Command Palette (`Ctrl + K`)**: Spotlight-style launcher to jump to any tab, trigger Split View, run quick actions, or open Settings without touching the mouse.
+- **Pi-hole & SABnzbd Right-Click Quick Actions**: Right-click the Pi-hole or SABnzbd top-bar tab to pause/resume ad-blocking (5m / 15m / Resume) or toggle the SABnzbd download queue.
+- **unRAID Docker Quick Actions Drawer (`Ctrl + Shift + D`)**: Slide-over container drawer showing live unRAID Docker status with one-click **Start**, **Stop**, and **Restart** controls.
 ### What's New in v1.8.23
 
 * **Windows Taskbar Pin Retention Across Updates:** Synchronized `app.setAppUserModelId()` in `src/main.js` with `build.appId` in `package.json` and locked the NSIS `shortcutName` to `Mace Command`, allowing Windows to recognize upgraded builds as the same application and keep your pinned taskbar icon intact across future updates.
 
+### What's New in v1.9.0
+
+- **4-Tab Settings Modal**: Reorganized Settings into **Connections & APIs**, **Telemetry & Alerts**, **Appearance & Profiles**, and **General & Updates** for fast navigation.
+- **Per-Service Test Connection**: Added one-click **Test** buttons next to each API key in Settings to immediately verify reachability and API authentication.
+- **DPAPI-Encrypted Credential Vault (`Ctrl + Shift + L`)**: Save randomized per-tab usernames and passwords encrypted with Windows DPAPI (`safeStorage`) and auto-fill them directly into the active tab.
+- **Command Palette (`Ctrl + K`)**: Spotlight-style launcher to jump to any tab, trigger Split View, run quick actions, or open Settings without touching the mouse.
+- **Pi-hole & SABnzbd Right-Click Quick Actions**: Right-click the Pi-hole or SABnzbd top-bar tab to pause/resume ad-blocking (5m / 15m / Resume) or toggle the SABnzbd download queue.
+- **unRAID Docker Quick Actions Drawer (`Ctrl + Shift + D`)**: Slide-over container drawer showing live unRAID Docker status with one-click **Start**, **Stop**, and **Restart** controls.
 ### What's New in v1.8.22
 
 * **Per-App Telemetry Persistence Fixed:** Aligned all Per-App Telemetry checkboxes with `DEFAULT_TELEMETRY_PREFS` and wired **Save & Apply** to save `telemetryPrefs` directly, ensuring toggled metrics (such as unRAID Array %, Sonarr/Radarr Missing counts, and SABnzbd Show When Idle) persist across restarts and update the top bar immediately.
 
 * **Network Client Pill Label:** Updated the UniFi Network telemetry badge to include the `Clients` label (e.g., `80 Clients (66W/14L)`) for clearer context at a glance.
 
+### What's New in v1.9.0
+
+- **4-Tab Settings Modal**: Reorganized Settings into **Connections & APIs**, **Telemetry & Alerts**, **Appearance & Profiles**, and **General & Updates** for fast navigation.
+- **Per-Service Test Connection**: Added one-click **Test** buttons next to each API key in Settings to immediately verify reachability and API authentication.
+- **DPAPI-Encrypted Credential Vault (`Ctrl + Shift + L`)**: Save randomized per-tab usernames and passwords encrypted with Windows DPAPI (`safeStorage`) and auto-fill them directly into the active tab.
+- **Command Palette (`Ctrl + K`)**: Spotlight-style launcher to jump to any tab, trigger Split View, run quick actions, or open Settings without touching the mouse.
+- **Pi-hole & SABnzbd Right-Click Quick Actions**: Right-click the Pi-hole or SABnzbd top-bar tab to pause/resume ad-blocking (5m / 15m / Resume) or toggle the SABnzbd download queue.
+- **unRAID Docker Quick Actions Drawer (`Ctrl + Shift + D`)**: Slide-over container drawer showing live unRAID Docker status with one-click **Start**, **Stop**, and **Restart** controls.
 ### What's New in v1.8.21
 
 * **Streamlined Telemetry Tabs:** Removed unused Plex telemetry polling and its Settings tab (Tautulli handles stream and bandwidth telemetry).
 
 * **README Subheader Rendering:** Added `<h4>` support to the built-in release notes viewer so subheaders render cleanly without raw `#` characters.
 
+### What's New in v1.9.0
+
+- **4-Tab Settings Modal**: Reorganized Settings into **Connections & APIs**, **Telemetry & Alerts**, **Appearance & Profiles**, and **General & Updates** for fast navigation.
+- **Per-Service Test Connection**: Added one-click **Test** buttons next to each API key in Settings to immediately verify reachability and API authentication.
+- **DPAPI-Encrypted Credential Vault (`Ctrl + Shift + L`)**: Save randomized per-tab usernames and passwords encrypted with Windows DPAPI (`safeStorage`) and auto-fill them directly into the active tab.
+- **Command Palette (`Ctrl + K`)**: Spotlight-style launcher to jump to any tab, trigger Split View, run quick actions, or open Settings without touching the mouse.
+- **Pi-hole & SABnzbd Right-Click Quick Actions**: Right-click the Pi-hole or SABnzbd top-bar tab to pause/resume ad-blocking (5m / 15m / Resume) or toggle the SABnzbd download queue.
+- **unRAID Docker Quick Actions Drawer (`Ctrl + Shift + D`)**: Slide-over container drawer showing live unRAID Docker status with one-click **Start**, **Stop**, and **Restart** controls.
 ### What's New in v1.8.20
 
 * **Download Title & Poster Artwork Toasts:** When a SABnzbd download completes, Mace Command fetches the finished item's title and file size from SABnzbd history, looks up matching poster artwork through Seerr, and displays both in the native Windows toast notification.
@@ -30,6 +62,14 @@ Native Windows desktop control center built with Electron for managing UniFi Net
 
 * **Fixed Individual Per-Tab Telemetry Toggles:** Removed the duplicate empty telemetry card in Settings and fixed tab hydration so services render as individual clickable tabs.
 
+### What's New in v1.9.0
+
+- **4-Tab Settings Modal**: Reorganized Settings into **Connections & APIs**, **Telemetry & Alerts**, **Appearance & Profiles**, and **General & Updates** for fast navigation.
+- **Per-Service Test Connection**: Added one-click **Test** buttons next to each API key in Settings to immediately verify reachability and API authentication.
+- **DPAPI-Encrypted Credential Vault (`Ctrl + Shift + L`)**: Save randomized per-tab usernames and passwords encrypted with Windows DPAPI (`safeStorage`) and auto-fill them directly into the active tab.
+- **Command Palette (`Ctrl + K`)**: Spotlight-style launcher to jump to any tab, trigger Split View, run quick actions, or open Settings without touching the mouse.
+- **Pi-hole & SABnzbd Right-Click Quick Actions**: Right-click the Pi-hole or SABnzbd top-bar tab to pause/resume ad-blocking (5m / 15m / Resume) or toggle the SABnzbd download queue.
+- **unRAID Docker Quick Actions Drawer (`Ctrl + Shift + D`)**: Slide-over container drawer showing live unRAID Docker status with one-click **Start**, **Stop**, and **Restart** controls.
 ### What's New in v1.8.19
 
 * **Cached Pi-hole v6 `X-FTL-SID` Session Reuse:** Reuses authenticated Pi-hole v6 session tokens across poll cycles and only re-authenticates via `POST /api/auth` when missing or expired, preventing Pi-hole v6 session table exhaustion.

@@ -2363,3 +2363,226 @@ app.on('window-all-closed', () => {
     app.quit();
   }
 });
+
+// ============================================================================
+// v1.9.0: Test Connection, DPAPI Credential Vault, and unRAID Docker Actions
+// ============================================================================
+function getVaultFilePath() {
+  return path.join(app.getPath('userData'), 'vault.json');
+}
+
+function loadVaultStore() {
+  try {
+    const p = getVaultFilePath();
+    if (!fs.existsSync(p)) return {};
+    return JSON.parse(fs.readFileSync(p, 'utf8')) || {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function saveVaultStore(store) {
+  fs.writeFileSync(getVaultFilePath(), JSON.stringify(store, null, 2), 'utf8');
+}
+
+ipcMain.handle('get-vault-summary', () => {
+  const store = loadVaultStore();
+  const out = {};
+  for (const [tabId, entry] of Object.entries(store)) {
+    if (entry && entry.username) {
+      out[tabId] = { username: entry.username, hasPassword: Boolean(entry.password) };
+    }
+  }
+  return out;
+});
+
+ipcMain.handle('save-vault-cred', (_, payload) => {
+  const tabId = String((payload && payload.tabId) || '').trim();
+  const username = String((payload && payload.username) || '').trim();
+  const password = String((payload && payload.password) || '');
+  if (!tabId || !username) return { ok: false, error: 'Tab and username are required.' };
+  const store = loadVaultStore();
+  const existing = store[tabId] || {};
+  store[tabId] = {
+    username,
+    password: password ? encryptSecret(password) : (existing.password || '')
+  };
+  saveVaultStore(store);
+  return { ok: true };
+});
+
+ipcMain.handle('delete-vault-cred', (_, tabId) => {
+  const store = loadVaultStore();
+  delete store[String(tabId || '')];
+  saveVaultStore(store);
+  return { ok: true };
+});
+
+ipcMain.handle('autofill-active-tab', async () => {
+  try {
+    const tabId = config && config.activeTab;
+    if (!tabId) return { ok: false, error: 'No active tab.' };
+    const store = loadVaultStore();
+    const entry = store[tabId];
+    if (!entry || !entry.username) {
+      return { ok: false, error: `No saved vault login for "${tabId}". Add one in Settings > Connections & APIs.` };
+    }
+    const plainPass = entry.password ? decryptSecret(entry.password) : '';
+    const tabCfg = (config.tabs || []).find((t) => t.id === tabId);
+    const viewMap = typeof tabViews !== 'undefined' ? tabViews : (typeof views !== 'undefined' ? views : null);
+    const activeView = viewMap && viewMap.get(tabId);
+    if (!activeView || !activeView.webContents || activeView.webContents.isDestroyed()) {
+      return { ok: false, error: 'Active tab view is not ready.' };
+    }
+
+    // Safety check: only fill on the configured host
+    if (tabCfg && tabCfg.url) {
+      try {
+        const expectedHost = new URL(tabCfg.url).hostname;
+        const currentHost = new URL(activeView.webContents.getURL()).hostname;
+        if (expectedHost && currentHost && expectedHost !== currentHost) {
+          return { ok: false, error: `Host mismatch (${currentHost} vs ${expectedHost}). Auto-fill blocked for safety.` };
+        }
+      } catch (_) {}
+    }
+
+    const uJson = JSON.stringify(entry.username);
+    const pJson = JSON.stringify(plainPass);
+    const script = `(() => {
+      const setVal = (el, val) => {
+        if (!el) return;
+        const proto = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value');
+        if (proto && proto.set) proto.set.call(el, val);
+        else el.value = val;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+      const passEl = document.querySelector('input[type="password"]:not([disabled])');
+      const userEl = document.querySelector('input[type="text"]:not([disabled]), input[type="email"]:not([disabled]), input[name*="user" i]:not([disabled]), input[id*="user" i]:not([disabled])');
+      if (!passEl && !userEl) return { filled: false };
+      if (userEl) setVal(userEl, ${uJson});
+      if (passEl) setVal(passEl, ${pJson});
+      return { filled: true, hasUser: !!userEl, hasPass: !!passEl };
+    })()`;
+
+    const res = await activeView.webContents.executeJavaScript(script, true);
+    if (!res || !res.filled) {
+      return { ok: false, error: 'No login inputs found on this page.' };
+    }
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Auto-fill failed.' };
+  }
+});
+
+ipcMain.handle('test-connection', async (_, payload) => {
+  const serviceId = String((payload && payload.serviceId) || '').trim();
+  const apiKey = String((payload && payload.apiKey) || '').trim();
+  const tab = (config.tabs || []).find((t) => t.id === serviceId);
+  const rawUrl = String((payload && payload.url) || (tab && tab.url) || '').trim();
+  if (!rawUrl) return { ok: false, message: 'No URL configured for this tab.' };
+
+  const start = Date.now();
+  try {
+    const base = rawUrl.replace(/\/+$/, '');
+    const origin = new URL(rawUrl).origin;
+    if (serviceId === 'sabnzbd' && apiKey) {
+      await httpGetJson(`${base}/api?mode=version&output=json&apikey=${encodeURIComponent(apiKey)}`, 4000);
+      return { ok: true, message: `SABnzbd API OK (${Date.now() - start}ms)` };
+    }
+    if ((serviceId === 'sonarr' || serviceId === 'radarr') && apiKey) {
+      await httpGetJson(`${base}/api/v3/system/status`, 4000, { 'X-Api-Key': apiKey });
+      return { ok: true, message: `${serviceId} API OK (${Date.now() - start}ms)` };
+    }
+    if (serviceId === 'seerr' && apiKey) {
+      await httpGetJson(`${base}/api/v1/status`, 4000, { 'X-Api-Key': apiKey });
+      return { ok: true, message: `Seerr API OK (${Date.now() - start}ms)` };
+    }
+    if (serviceId === 'tautulli' && apiKey) {
+      await httpGetJson(`${base}/api/v2?apikey=${encodeURIComponent(apiKey)}&cmd=arnold`, 4000);
+      return { ok: true, message: `Tautulli API OK (${Date.now() - start}ms)` };
+    }
+    if (serviceId === 'unraid' && apiKey) {
+      const res = await httpPostJson(`${origin}/graphql`, { query: '{ info { os { platform } } }' }, 4000, { 'x-api-key': apiKey });
+      if (res && res.data) return { ok: true, message: `unRAID GraphQL OK (${Date.now() - start}ms)` };
+      return { ok: false, message: 'unRAID GraphQL rejected API key.' };
+    }
+    if (serviceId === 'pihole' && apiKey) {
+      const auth = await httpPostJson(`${origin}/api/auth`, { password: apiKey }, 4000);
+      if (auth && auth.session && auth.session.sid) {
+        return { ok: true, message: `Pi-hole v6 Auth OK (${Date.now() - start}ms)` };
+      }
+    }
+    // Fallback HTTP reachability check
+    const parsed = new URL(rawUrl);
+    const client = parsed.protocol === 'https:' ? https : http;
+    const statusCode = await new Promise((resolve, reject) => {
+      const req = client.get({
+        hostname: parsed.hostname,
+        port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+        path: parsed.pathname || '/',
+        rejectUnauthorized: false,
+        timeout: 4000
+      }, (res) => { res.resume(); resolve(res.statusCode); });
+      req.on('timeout', () => { req.destroy(); reject(new Error('Timed out (4s)')); });
+      req.on('error', reject);
+    });
+    return { ok: statusCode >= 200 && statusCode < 500, message: `HTTP ${statusCode} (${Date.now() - start}ms)` };
+  } catch (err) {
+    return { ok: false, message: err && err.message ? err.message : 'Connection failed' };
+  }
+});
+
+ipcMain.handle('get-unraid-containers', async () => {
+  try {
+    const unraidTab = (config.tabs || []).find((t) => t.id === 'unraid');
+    const rawKey = config.apiKeys && config.apiKeys.unraid;
+    const apiKey = rawKey ? (rawKey.startsWith(ENC_PREFIX) ? decryptSecret(rawKey) : rawKey) : '';
+    if (!unraidTab || !unraidTab.url || !apiKey) {
+      return { ok: false, error: 'Configure unRAID URL and API key in Settings first.' };
+    }
+    const origin = new URL(unraidTab.url).origin;
+    const res = await httpPostJson(
+      `${origin}/graphql`,
+      { query: '{ docker { containers { id names state status } } }' },
+      4500,
+      { 'x-api-key': apiKey }
+    );
+    const list = res && res.data && res.data.docker && res.data.docker.containers;
+    if (!Array.isArray(list)) return { ok: false, error: 'Could not read Docker list from unRAID GraphQL.' };
+    const normalized = list.map((c) => ({
+      id: c.id,
+      name: Array.isArray(c.names) && c.names[0] ? String(c.names[0]).replace(/^\//, '') : String(c.id).slice(0, 12),
+      state: String(c.state || 'UNKNOWN').toUpperCase(),
+      status: String(c.status || '')
+    })).sort((a, b) => a.name.localeCompare(b.name));
+    return { ok: true, containers: normalized };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Failed to query unRAID.' };
+  }
+});
+
+ipcMain.handle('unraid-container-action', async (_, payload) => {
+  try {
+    const id = String((payload && payload.id) || '').trim();
+    const action = String((payload && payload.action) || '').toLowerCase();
+    if (!id || !['start', 'stop', 'restart'].includes(action)) {
+      return { ok: false, error: 'Invalid container action.' };
+    }
+    const unraidTab = (config.tabs || []).find((t) => t.id === 'unraid');
+    const rawKey = config.apiKeys && config.apiKeys.unraid;
+    const apiKey = rawKey ? (rawKey.startsWith(ENC_PREFIX) ? decryptSecret(rawKey) : rawKey) : '';
+    const origin = new URL(unraidTab.url).origin;
+    const headers = { 'x-api-key': apiKey };
+
+    if (action === 'restart') {
+      await httpPostJson(`${origin}/graphql`, { query: `mutation { docker { stop(id: "${id}") { id } } }` }, 6000, headers);
+      await httpPostJson(`${origin}/graphql`, { query: `mutation { docker { start(id: "${id}") { id } } }` }, 6000, headers);
+    } else {
+      await httpPostJson(`${origin}/graphql`, { query: `mutation { docker { ${action}(id: "${id}") { id } } }` }, 6000, headers);
+    }
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Container action failed.' };
+  }
+});
