@@ -35,7 +35,7 @@ const PENDING_UPDATE_FILE = path.join(app.getPath('userData'), 'pending-update.j
 const DEFAULT_UPDATE_URL = 'https://github.com/minuzle/Mace-Command/releases/latest/download/latest.json';
 const TOPBAR_HEIGHT = 44;
 const THEATER_STRIP_HEIGHT = 22;
-const UPDATE_CHECK_INTERVAL_MS = 2 * 60 * 60 * 1000;
+const UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000;
 const ENC_PREFIX = 'enc:';
 
 const DEFAULT_TELEMETRY_STYLE = {
@@ -2488,6 +2488,23 @@ ipcMain.handle('autofill-active-tab', async () => {
       if (!passEl && !userEl) return { filled: false };
       if (userEl && ${uJson}) setVal(userEl, ${uJson});
       if (passEl) setVal(passEl, ${pJson});
+      setTimeout(() => {
+        const form = (passEl && passEl.form) || (userEl && userEl.form) || document.querySelector('form');
+        const scope = form || document;
+        const candidates = Array.from(scope.querySelectorAll('button, input[type="submit"]')).filter((el) => {
+          if (el.disabled) return false;
+          const t = ((el.innerText || el.value || '') + ' ' + (el.id || '') + ' ' + (el.className || '')).toLowerCase();
+          if (t.includes('unraid.net') || t.includes('sso') || t.includes('oidc') || t.includes('recovery') || t.includes('forgot')) return false;
+          return el.type === 'submit' || /\b(log\s*in|sign\s*in|submit)\b/.test(t);
+        });
+        if (candidates[0]) {
+          candidates[0].click();
+        } else if (form && typeof form.requestSubmit === 'function') {
+          form.requestSubmit();
+        } else if (passEl) {
+          passEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+        }
+      }, 120);
       return { filled: true, hasUser: !!userEl, hasPass: !!passEl };
     })()`;
 

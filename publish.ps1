@@ -204,4 +204,21 @@ if ($statusLines) {
 }
 
 git push -u origin main
+
+# Keep only the 5 most recent GitHub Releases (prunes older installers + tags)
+if (Get-Command gh -ErrorAction SilentlyContinue) {
+    try {
+        $keepCount = 5
+        $releases = gh release list --limit 100 --json tagName,createdAt | ConvertFrom-Json
+        if ($releases -and $releases.Count -gt $keepCount) {
+            $toDelete = $releases | Sort-Object createdAt -Descending | Select-Object -Skip $keepCount
+            foreach ($rel in $toDelete) {
+                Write-Host "Pruning old GitHub release: $($rel.tagName)" -ForegroundColor DarkYellow
+                gh release delete $rel.tagName --yes --cleanup-tag
+            }
+        }
+    } catch {
+        Write-Host "Warning: GitHub release cleanup skipped ($($_.Exception.Message))" -ForegroundColor Yellow
+    }
+}
 Write-Host "Done! Release v$targetVersion published and pushed to main." -ForegroundColor Green
