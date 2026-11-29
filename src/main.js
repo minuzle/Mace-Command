@@ -173,7 +173,7 @@ async function launchDownloadedInstaller(filePath) {
   }
   return false;
 }
-function checkAndApplyQueuedUpdateOnStartup() {
+async function checkAndApplyQueuedUpdateOnStartup() {
   try {
     if (!fs.existsSync(PENDING_UPDATE_FILE)) return false;
     const saved = JSON.parse(fs.readFileSync(PENDING_UPDATE_FILE, 'utf8'));
@@ -184,7 +184,7 @@ function checkAndApplyQueuedUpdateOnStartup() {
     const currentVer = app.getVersion();
     const targetVer = String(saved.version || '');
     if (targetVer && compareVersions(targetVer, currentVer) > 0) {
-      return launchDownloadedInstaller(saved.filePath);
+      return await launchDownloadedInstaller(saved.filePath);
     }
     savePendingUpdateState(null);
     return false;
@@ -1111,7 +1111,7 @@ async function pollStatusesAndTelemetry() {
 
     // Pi-hole: % blocked, queries blocked, domains on blocklist
     const piholeTab = enabled.find((t) => t.id === 'pihole');
-    if (piholeTab && keys.pihole) {
+    if (piholeTab) {
       tasks.push((async () => {
         try {
           const origin = new URL(piholeTab.url).origin;
@@ -1119,28 +1119,57 @@ async function pollStatusesAndTelemetry() {
           let blocked = null;
           let domains = null;
 
-          try {
-            const auth = await httpPostJson(`${origin}/api/auth`, { password: keys.pihole }, 3000);
-            const sid = auth && auth.session && auth.session.sid;
-            if (sid) {
-              const stats = await httpGetJson(`${origin}/api/stats/summary`, 3000, { sid });
-              const rawPct = stats && stats.queries && stats.queries.percent_blocked;
-              if (typeof rawPct === 'number' && !Number.isNaN(rawPct)) {
-                pct = rawPct;
-                blocked = Number(stats.queries.blocked) || 0;
-                domains = Number(stats.gravity && stats.gravity.domains_being_blocked) || 0;
+          // 1. Pi-hole v6 via password / app password (using X-FTL-SID + ?sid=)
+          if (keys.pihole) {
+            try {
+              const auth = await httpPostJson(`${origin}/api/auth`, { password: keys.pihole }, 3000);
+              const sid = auth && auth.session && auth.session.sid;
+              if (sid) {
+                const stats = await httpGetJson(
+                  `${origin}/api/stats/summary?sid=${encodeURIComponent(sid)}`,
+                  3000,
+                  { 'X-FTL-SID': sid }
+                );
+                const rawPct = stats && stats.queries && stats.queries.percent_blocked;
+                if (typeof rawPct === 'number' && !Number.isNaN(rawPct)) {
+                  pct = rawPct;
+                  blocked = Number(stats.queries.blocked) || 0;
+                  domains = Number(stats.gravity && stats.gravity.domains_being_blocked) || 0;
+                }
               }
-            }
-          } catch (_) {}
+            } catch (_) {}
+          }
 
+          // 2. Pi-hole v6 fallback using the logged-in Pi-hole tab session
           if (pct === null) {
-            const v5 = await httpGetJson(`${origin}/admin/api.php?summaryRaw&auth=${encodeURIComponent(keys.pihole)}`, 3000);
-            const rawPct = Number(v5 && v5.ads_percentage_today);
-            if (!Number.isNaN(rawPct) && v5 && v5.ads_percentage_today !== undefined) {
-              pct = rawPct;
-              blocked = Number(v5.ads_blocked_today) || 0;
-              domains = Number(v5.domains_being_blocked) || 0;
-            }
+            try {
+              const piSes = session.fromPartition(`persist:${piholeTab.id}`);
+              const resp = await piSes.fetch(`${origin}/api/stats/summary`, {
+                headers: { Accept: 'application/json' }
+              });
+              if (resp && resp.ok) {
+                const stats = await resp.json();
+                const rawPct = stats && stats.queries && stats.queries.percent_blocked;
+                if (typeof rawPct === 'number' && !Number.isNaN(rawPct)) {
+                  pct = rawPct;
+                  blocked = Number(stats.queries.blocked) || 0;
+                  domains = Number(stats.gravity && stats.gravity.domains_being_blocked) || 0;
+                }
+              }
+            } catch (_) {}
+          }
+
+          // 3. Pi-hole v5 fallback
+          if (pct === null && keys.pihole) {
+            try {
+              const v5 = await httpGetJson(`${origin}/admin/api.php?summaryRaw&auth=${encodeURIComponent(keys.pihole)}`, 3000);
+              const rawPct = Number(v5 && v5.ads_percentage_today);
+              if (!Number.isNaN(rawPct) && v5 && v5.ads_percentage_today !== undefined) {
+                pct = rawPct;
+                blocked = Number(v5.ads_blocked_today) || 0;
+                domains = Number(v5.domains_being_blocked) || 0;
+              }
+            } catch (_) {}
           }
 
           if (pct !== null) {
@@ -1154,7 +1183,6 @@ async function pollStatusesAndTelemetry() {
         } catch (_) {}
       })());
     }
-
     await Promise.all(tasks);
     mainWindow.webContents.send('tab-telemetry', telemetryMap);
   } else {
@@ -1524,8 +1552,8 @@ ipcMain.on('window-control', (_, cmd) => {
   } else if (cmd === 'close') mainWindow.close();
 });
 
-app.whenReady().then(() => {
-  if (checkAndApplyQueuedUpdateOnStartup()) {
+app.whenReady().then(async () => {
+  if (await checkAndApplyQueuedUpdateOnStartup()) {
     return;
   }
 

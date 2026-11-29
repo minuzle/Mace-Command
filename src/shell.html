@@ -153,6 +153,7 @@
     }
     .telemetry-pill.visible { display: inline-flex; }
     .telemetry-pill.tone-muted { opacity: 0.68; }
+    .telemetry-pill.tone-danger { background: var(--offline); border-color: var(--offline); color: #ffffff; }
 
     .audio-btn {
       display: none; align-items: center; justify-content: center;
@@ -793,6 +794,18 @@
             <span class="section-sub">Enables background polling before tabs are opened</span>
           </div>
           <div class="api-grid">
+                        <div class="api-field">
+              <label for="key-network">UniFi Network API Key</label>
+              <input id="key-network" class="field-input" type="password" placeholder="Network → Settings → Control Plane → Integrations" />
+            </div>
+            <div class="api-field">
+              <label for="key-protect">UniFi Protect API Key</label>
+              <input id="key-protect" class="field-input" type="password" placeholder="Protect → Settings → Control Plane → Integrations" />
+            </div>
+            <div class="api-field">
+              <label for="key-unraid">unRAID API Key</label>
+              <input id="key-unraid" class="field-input" type="password" placeholder="unRAID → Settings → Management Access → API" />
+            </div>
             <div class="api-field">
               <label for="key-sabnzbd">SABnzbd API Key</label>
               <input id="key-sabnzbd" class="field-input" type="text" placeholder="Config → General → API Key" />
@@ -1515,6 +1528,7 @@
           pill.textContent = item.text;
           pill.classList.add('visible');
           if (item.tone === 'muted') pill.classList.add('tone-muted');
+          if (item.tone === 'danger') pill.classList.add('tone-danger');
           if (item.tooltip) {
             btn.title = item.tooltip + ms;
           }
@@ -1919,6 +1933,9 @@
         draftTabs = JSON.parse(JSON.stringify(currentConfig.tabs || []));
         draftTheme = { ...DEFAULT_THEME, ...(currentConfig.theme || {}) };
         const keys = currentConfig.apiKeys || {};
+        document.getElementById('key-network').value = keys.network || '';
+        document.getElementById('key-protect').value = keys.protect || '';
+        document.getElementById('key-unraid').value = keys.unraid || '';
         document.getElementById('key-sabnzbd').value = keys.sabnzbd || '';
         document.getElementById('key-tautulli').value = keys.tautulli || '';
         document.getElementById('key-pihole').value = keys.pihole || '';
@@ -2066,6 +2083,9 @@
         autoCheckUpdates: document.getElementById('toggle-auto-update').checked,
         autoInstallUpdates: document.getElementById('toggle-auto-install').checked,
         apiKeys: {
+          network: document.getElementById('key-network').value,
+          protect: document.getElementById('key-protect').value,
+          unraid: document.getElementById('key-unraid').value,
           sabnzbd: document.getElementById('key-sabnzbd').value,
           tautulli: document.getElementById('key-tautulli').value,
           pihole: document.getElementById('key-pihole').value,

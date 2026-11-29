@@ -8,6 +8,85 @@ $pkgPath = Join-Path $projectDir "package.json"
 $readmePath = Join-Path $projectDir "README.md"
 $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 
+function Invoke-PreFlightChecks {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$RootDir,
+        [Parameter(Mandatory = $true)]
+        [System.Text.Encoding]$Encoding
+    )
+
+    Write-Host "Running pre-flight checks..." -ForegroundColor Cyan
+
+    $pkgFile = Join-Path $RootDir "package.json"
+    if (-not (Test-Path $pkgFile)) {
+        throw "Pre-flight failed: package.json is missing."
+    }
+
+    # 1. Validate package.json
+    $pkgContent = [System.IO.File]::ReadAllText($pkgFile, $Encoding)
+    try {
+        $null = $pkgContent | ConvertFrom-Json
+        Write-Host "  [OK] package.json - valid JSON" -ForegroundColor Green
+    } catch {
+        throw "Pre-flight failed: package.json contains invalid JSON ($($_.Exception.Message))."
+    }
+
+    # 2. Scan core files for stray \vert{} corruption
+    $scanTargets = @("package.json", "src\main.js", "src\preload.js", "src\shell.html", "scripts\post-build.js")
+    foreach ($rel in $scanTargets) {
+        $full = Join-Path $RootDir $rel
+        if (-not (Test-Path $full)) {
+            if ($rel -eq "scripts\post-build.js") { continue }
+            throw "Pre-flight failed: required file missing ($rel)."
+        }
+        $text = [System.IO.File]::ReadAllText($full, $Encoding)
+        if ($text -match '\\vert\{') {
+            throw "Pre-flight failed: $rel contains stray '\vert{}' corruption."
+        }
+    }
+    Write-Host "  [OK] Corruption scan passed" -ForegroundColor Green
+
+    # 3. Run node --check on JavaScript files
+    $jsTargets = @("src\main.js", "src\preload.js", "scripts\post-build.js")
+    foreach ($rel in $jsTargets) {
+        $full = Join-Path $RootDir $rel
+        if (-not (Test-Path $full)) {
+            if ($rel -eq "scripts\post-build.js") { continue }
+            throw "Pre-flight failed: required JS file missing ($rel)."
+        }
+        & node --check $full
+        if ($LASTEXITCODE -ne 0) {
+            throw "Pre-flight failed: JavaScript syntax error in $rel."
+        }
+        Write-Host "  [OK] $rel - JS syntax valid" -ForegroundColor Green
+    }
+
+    # 4. Run node --check on inline <script> blocks in src\shell.html
+    $shellFile = Join-Path $RootDir "src\shell.html"
+    $shellHtml = [System.IO.File]::ReadAllText($shellFile, $Encoding)
+    $scriptMatches = [regex]::Matches($shellHtml, '(?is)<script\b[^>]*>(.*?)</script>')
+    $scriptIdx = 0
+    foreach ($m in $scriptMatches) {
+        $scriptBody = $m.Groups[1].Value
+        if ([string]::IsNullOrWhiteSpace($scriptBody)) { continue }
+        $scriptIdx++
+        $tempJs = Join-Path ([System.IO.Path]::GetTempPath()) ("mace-preflight-shell-" + [guid]::NewGuid().ToString("N") + ".js")
+        try {
+            [System.IO.File]::WriteAllText($tempJs, $scriptBody, $Encoding)
+            & node --check $tempJs
+            if ($LASTEXITCODE -ne 0) {
+                throw "Pre-flight failed: JavaScript syntax error in src\shell.html (<script> block #$scriptIdx)."
+            }
+        } finally {
+            if (Test-Path $tempJs) {
+                Remove-Item -Path $tempJs -Force -ErrorAction SilentlyContinue
+            }
+        }
+    }
+    Write-Host "  [OK] src\shell.html - inline script syntax valid" -ForegroundColor Green
+}
+
 function Update-ReadmeVersion {
     param(
         [Parameter(Mandatory = $true)]
@@ -54,6 +133,9 @@ function Update-ReadmeVersion {
     [System.IO.File]::WriteAllText($FilePath, $updated, $Encoding)
 }
 
+# Abort early before modifying any files if anything has a syntax or JSON error
+Invoke-PreFlightChecks -RootDir $projectDir -Encoding $utf8NoBom
+
 $pkgRaw = [System.IO.File]::ReadAllText($pkgPath, $utf8NoBom)
 $pkg = $pkgRaw | ConvertFrom-Json
 $currentVersion = [string]$pkg.version
@@ -76,6 +158,11 @@ if ($targetVersion -ne $currentVersion) {
     $updatedRaw = [regex]::Replace($pkgRaw, '("version"\s*:\s*")' + $escapedCurrent + '(")', ('${1}' + $targetVersion + '${2}'), 1)
     if ($updatedRaw -eq $pkgRaw) {
         throw "Could not update version field in package.json."
+    }
+    try {
+        $null = $updatedRaw | ConvertFrom-Json
+    } catch {
+        throw "Aborting: updated package.json is not valid JSON ($($_.Exception.Message))."
     }
     [System.IO.File]::WriteAllText($pkgPath, $updatedRaw, $utf8NoBom)
     Write-Host "Updated package.json version: v$currentVersion -> v$targetVersion" -ForegroundColor Green

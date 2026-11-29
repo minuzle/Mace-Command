@@ -1,0 +1,4107 @@
+==================== FILE: package.json ====================
+{
+  "name": "mace-command",
+  "version": "1.8.15",
+  "description": "Mace Command - Native Windows desktop control center for UniFi Network, Protect, unRAID, and Docker web UIs",
+  "author": "Justin Mace",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never && node scripts/post-build.js",
+    "publish-release": "electron-builder --win nsis --publish never && node scripts/post-build.js --publish"
+  },
+  "build": {
+    "appId": "com.mace.command",
+    "productName": "Mace Command",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "README.md",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mace Command",
+      "runAfterFinish": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}
+
+
+==================== FILE: publish.ps1 ====================
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+
+$projectDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+Set-Location $projectDir
+
+$pkgPath = Join-Path $projectDir "package.json"
+$readmePath = Join-Path $projectDir "README.md"
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+
+function Update-ReadmeVersion {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$FilePath,
+        [Parameter(Mandatory = $true)]
+        [string]$Version,
+        [Parameter(Mandatory = $true)]
+        [System.Text.Encoding]$Encoding
+    )
+
+    $bulletLine = "* **Release v" + $Version + ":** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements."
+    $newSection = "### What's New in v" + $Version + "`n" + $bulletLine
+
+    if (-not (Test-Path $FilePath)) {
+        $initialReadme = "# Mace Command`n`nNative Windows desktop dashboard built with Electron for managing UniFi Network, UniFi Protect, unRAID, and Docker web UIs in a single window.`n`n## Current Version: v" + $Version + "`n`n" + $newSection + "`n"
+        [System.IO.File]::WriteAllText($FilePath, $initialReadme, $Encoding)
+        return
+    }
+
+    $raw = [System.IO.File]::ReadAllText($FilePath, $Encoding)
+    $updated = $raw
+
+    if ($updated -match '(?m)^## Current Version:\s*v?.+$') {
+        $updated = [regex]::Replace($updated, '(?m)^## Current Version:\s*v?.+$', ("## Current Version: v" + $Version), 1)
+    } else {
+        $updated = ("## Current Version: v" + $Version + "`n`n") + $updated
+    }
+
+    $headingPattern = "(?m)^### What's New in v" + [regex]::Escape($Version) + "\b"
+    if ($updated -notmatch $headingPattern) {
+        if ($updated -match '(?m)^## Current Version:\s*v?.+$') {
+            $updated = [regex]::Replace(
+                $updated,
+                '(?m)^(## Current Version:\s*v?.+$)',
+                ("`$1`n`n" + $newSection),
+                1
+            )
+        } else {
+            $updated = $updated.TrimEnd() + "`n`n" + $newSection + "`n"
+        }
+    }
+
+    $updated = $updated.TrimEnd() + "`n"
+    [System.IO.File]::WriteAllText($FilePath, $updated, $Encoding)
+}
+
+$pkgRaw = [System.IO.File]::ReadAllText($pkgPath, $utf8NoBom)
+$pkg = $pkgRaw | ConvertFrom-Json
+$currentVersion = [string]$pkg.version
+
+$parts = $currentVersion.Split(".")
+if ($parts.Length -ge 3 -and ($parts[2] -match '^\d+$')) {
+    $nextPatch = [int]$parts[2] + 1
+    $suggestedVersion = "$($parts[0]).$($parts[1]).$nextPatch"
+} else {
+    $suggestedVersion = $currentVersion
+}
+
+Write-Host "Current Mace Command version: v$currentVersion" -ForegroundColor Yellow
+$inputVersion = Read-Host "Enter new version or press Enter for v$suggestedVersion"
+$targetVersion = if ([string]::IsNullOrWhiteSpace($inputVersion)) { $suggestedVersion } else { $inputVersion.Trim() }
+
+$versionChanged = $false
+if ($targetVersion -ne $currentVersion) {
+    $escapedCurrent = [regex]::Escape($currentVersion)
+    $updatedRaw = [regex]::Replace($pkgRaw, '("version"\s*:\s*")' + $escapedCurrent + '(")', ('${1}' + $targetVersion + '${2}'), 1)
+    if ($updatedRaw -eq $pkgRaw) {
+        throw "Could not update version field in package.json."
+    }
+    [System.IO.File]::WriteAllText($pkgPath, $updatedRaw, $utf8NoBom)
+    Write-Host "Updated package.json version: v$currentVersion -> v$targetVersion" -ForegroundColor Green
+    $versionChanged = $true
+} else {
+    Write-Host "Keeping version: v$targetVersion" -ForegroundColor Cyan
+}
+
+Update-ReadmeVersion -FilePath $readmePath -Version $targetVersion -Encoding $utf8NoBom
+Write-Host "Updated README.md for v$targetVersion" -ForegroundColor Green
+
+$distDir = Join-Path $projectDir "dist"
+if (Test-Path $distDir) {
+    $oldInstallers = Get-ChildItem -Path $distDir -Filter "Mace Command Setup*" -File -ErrorAction SilentlyContinue
+    if ($oldInstallers) {
+        Write-Host "Cleaning old installer files from dist..." -ForegroundColor Cyan
+        foreach ($exe in $oldInstallers) {
+            Remove-Item -Path $exe.FullName -Force
+            Write-Host "  Removed: $($exe.Name)" -ForegroundColor DarkGray
+        }
+    }
+}
+
+Write-Host "Building & publishing Mace Command v$targetVersion..." -ForegroundColor Cyan
+npm.cmd run publish-release
+if ($LASTEXITCODE -ne 0) {
+    throw "Build or release publish failed (exit code $LASTEXITCODE)."
+}
+
+Write-Host "Committing and pushing changes to origin/main..." -ForegroundColor Cyan
+git add -A
+
+$statusLines = git status --porcelain
+if ($statusLines) {
+    $commitMsg = if ($versionChanged) { "Release v$targetVersion" } else { "Update build v$targetVersion" }
+    git commit -m $commitMsg
+} else {
+    Write-Host "No uncommitted repository changes to commit." -ForegroundColor DarkGray
+}
+
+git push -u origin main
+Write-Host "Done! Release v$targetVersion published and pushed to main." -ForegroundColor Green
+
+==================== FILE: src\main.js ====================
+const {
+  app,
+  BrowserWindow,
+  BrowserView,
+  ipcMain,
+  Tray,
+  Menu,
+  nativeImage,
+  globalShortcut,
+  shell,
+  clipboard,
+  session
+} = require('electron');
+const path = require('path');
+const fs = require('fs');
+const http = require('http');
+const https = require('https');
+const crypto = require('crypto');
+
+const CHROME_USER_AGENT = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${process.versions.chrome} Safari/537.36`;
+app.userAgentFallback = CHROME_USER_AGENT;
+
+const CONFIG_PATH = path.join(app.getPath('userData'), 'unifi-config.json');
+const PENDING_UPDATE_FILE = path.join(app.getPath('userData'), 'pending-update.json');
+const DEFAULT_UPDATE_URL = 'https://github.com/minuzle/Mace-Command/releases/latest/download/latest.json';
+const TOPBAR_HEIGHT = 44;
+const THEATER_STRIP_HEIGHT = 22;
+const UPDATE_CHECK_INTERVAL_MS = 2 * 60 * 60 * 1000;
+
+const DEFAULT_THEME = {
+  bgBar: '#141322',
+  bgSurface: '#1d1b30',
+  bgElevated: '#282542',
+  border: '#3a365e',
+  textPrimary: '#f4f3ff',
+  textSecondary: '#9f9bc2',
+  accent: '#7c3aed',
+  accentHover: '#8b5cf6',
+  online: '#22c55e',
+  offline: '#f43f5e'
+};
+
+const DEFAULT_TABS = [
+  { id: 'network', label: 'UniFi Network', url: 'https://mace/network', group: 'core', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'protect', label: 'UniFi Protect', url: 'https://mace/protect', group: 'core', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'unraid', label: 'unRAID', url: 'http://mediasrv', group: 'core', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'plex', label: 'Plex', url: 'http://192.168.0.82:32400/web', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'sonarr', label: 'Sonarr', url: 'http://192.168.0.82:8989', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'radarr', label: 'Radarr', url: 'http://192.168.0.82:7878', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'sabnzbd', label: 'SABnzbd', url: 'http://192.168.0.82:8080', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'seerr', label: 'Seerr', url: 'http://192.168.0.82:5055', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'tautulli', label: 'Tautulli', url: 'http://192.168.0.82:8181', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'pihole', label: 'Pi-hole', url: 'http://192.168.0.82/admin', group: 'docker', enabled: true, reloadSec: 0, customCss: '' }
+];
+
+const DEFAULT_CONFIG = {
+  windowBounds: { width: 1440, height: 920 },
+  isMaximized: false,
+  theaterMode: false,
+  firstSetupCompleted: false,
+  lastSeenReadmeVersion: '',
+  updateUrl: DEFAULT_UPDATE_URL,
+  autoCheckUpdates: true,
+  autoInstallUpdates: true,
+  minimizeToTray: true,
+  launchAtLogin: false,
+  globalShortcutEnabled: true,
+  statusDotsEnabled: true,
+  telemetryEnabled: true,
+  activeTab: 'network',
+  theme: { ...DEFAULT_THEME },
+  profiles: {},
+  tabZooms: {},
+  apiKeys: {
+    network: '',
+    protect: '',
+    unraid: '',
+    sabnzbd: '',
+    tautulli: '',
+    pihole: '',
+    sonarr: '',
+    radarr: '',
+    seerr: ''
+  },
+  tabs: DEFAULT_TABS
+};
+
+let mainWindow = null;
+let pipWindow = null;
+let tray = null;
+let config = loadConfig();
+const views = new Map();
+const viewErrors = new Map();
+const reloadTimers = new Map();
+const injectedCssKeys = new Map();
+let modalOpen = false;
+let isQuitting = false;
+let statusTimer = null;
+let updateTimer = null;
+let pendingUpdate = null;
+
+app.on('certificate-error', (event, webContents, url, error, certificate, callback) => {
+  event.preventDefault();
+  callback(true);
+});
+
+function formatCompact(num) {
+  const n = Number(num) || 0;
+  if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+  return String(Math.round(n));
+}
+
+function formatThroughputBps(bytesPerSec) {
+  const bitsPerSec = (Number(bytesPerSec) || 0) * 8;
+  if (bitsPerSec >= 1000000000) return `${(bitsPerSec / 1000000000).toFixed(1)} Gbps`;
+  if (bitsPerSec >= 1000000) return `${(bitsPerSec / 1000000).toFixed(1)} Mbps`;
+  if (bitsPerSec >= 1000) return `${Math.round(bitsPerSec / 1000)} Kbps`;
+  return `${Math.round(bitsPerSec)} bps`;
+}
+
+function compareVersions(a, b) {
+  const pa = String(a || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+  const pb = String(b || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const da = pa[i] || 0;
+    const db = pb[i] || 0;
+    if (da > db) return 1;
+    if (da < db) return -1;
+  }
+  return 0;
+}
+
+function savePendingUpdateState(info) {
+  pendingUpdate = info || null;
+  try {
+    if (pendingUpdate) {
+      fs.writeFileSync(PENDING_UPDATE_FILE, JSON.stringify(pendingUpdate, null, 2), 'utf8');
+    } else if (fs.existsSync(PENDING_UPDATE_FILE)) {
+      fs.unlinkSync(PENDING_UPDATE_FILE);
+    }
+  } catch (_) {}
+}
+
+async function waitForFileUnlock(filePath, maxWaitMs = 10000) {
+  const deadline = Date.now() + maxWaitMs;
+  while (Date.now() < deadline) {
+    try {
+      const fd = fs.openSync(filePath, 'r+');
+      fs.closeSync(fd);
+      return true;
+    } catch (_) {
+      await new Promise((r) => setTimeout(r, 350));
+    }
+  }
+  return false;
+}
+
+async function launchDownloadedInstaller(filePath) {
+  if (!filePath || !fs.existsSync(filePath)) return false;
+  await waitForFileUnlock(filePath, 10000);
+  const errMsg = await shell.openPath(filePath);
+  if (!errMsg) {
+    setTimeout(() => {
+      isQuitting = true;
+      app.quit();
+    }, 300);
+    return true;
+  }
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('toast', `Installer error: ${errMsg}`);
+  }
+  return false;
+}
+function checkAndApplyQueuedUpdateOnStartup() {
+  try {
+    if (!fs.existsSync(PENDING_UPDATE_FILE)) return false;
+    const saved = JSON.parse(fs.readFileSync(PENDING_UPDATE_FILE, 'utf8'));
+    if (!saved || !saved.filePath || !fs.existsSync(saved.filePath)) {
+      savePendingUpdateState(null);
+      return false;
+    }
+    const currentVer = app.getVersion();
+    const targetVer = String(saved.version || '');
+    if (targetVer && compareVersions(targetVer, currentVer) > 0) {
+      return launchDownloadedInstaller(saved.filePath);
+    }
+    savePendingUpdateState(null);
+    return false;
+  } catch (_) {
+    return false;
+  }
+}
+
+function loadConfig() {
+  try {
+    if (fs.existsSync(CONFIG_PATH)) {
+      const raw = fs.readFileSync(CONFIG_PATH, 'utf8').replace(/^\uFEFF/, '');
+      const parsed = JSON.parse(raw);
+      const mergedTabs = Array.isArray(parsed.tabs) && parsed.tabs.length > 0
+        ? parsed.tabs.map((t) => ({
+            ...t,
+            enabled: t.enabled !== false,
+            reloadSec: Number(t.reloadSec) || 0,
+            customCss: typeof t.customCss === 'string' ? t.customCss : ''
+          }))
+        : DEFAULT_TABS.map((t) => ({ ...t }));
+
+      const merged = {
+        ...DEFAULT_CONFIG,
+        ...parsed,
+        windowBounds: { ...DEFAULT_CONFIG.windowBounds, ...(parsed.windowBounds || {}) },
+        theme: { ...DEFAULT_THEME, ...(parsed.theme || {}) },
+        profiles: parsed.profiles && typeof parsed.profiles === 'object' ? parsed.profiles : {},
+        tabZooms: parsed.tabZooms && typeof parsed.tabZooms === 'object' ? parsed.tabZooms : {},
+        apiKeys: { ...DEFAULT_CONFIG.apiKeys, ...(parsed.apiKeys || {}) },
+        tabs: mergedTabs
+      };
+      if (!String(merged.updateUrl || '').trim()) {
+        merged.updateUrl = DEFAULT_UPDATE_URL;
+      }
+      return merged;
+    }
+  } catch (_) {}
+  return {
+    ...DEFAULT_CONFIG,
+    windowBounds: { ...DEFAULT_CONFIG.windowBounds },
+    theme: { ...DEFAULT_THEME },
+    profiles: {},
+    tabZooms: {},
+    apiKeys: { ...DEFAULT_CONFIG.apiKeys },
+    tabs: DEFAULT_TABS.map((t) => ({ ...t }))
+  };
+}
+
+function saveConfig() {
+  try {
+    fs.writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 2), 'utf8');
+  } catch (_) {}
+}
+
+function readReadmeText() {
+  const candidates = [
+    path.join(__dirname, '..', 'README.md'),
+    path.join(process.resourcesPath || __dirname, 'README.md'),
+    path.join(app.getAppPath(), 'README.md')
+  ];
+  for (const p of candidates) {
+    try {
+      if (fs.existsSync(p)) {
+        return fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '');
+      }
+    } catch (_) {}
+  }
+  return `# Mace Command\n\n## Current Version: v${app.getVersion()}`;
+}
+
+function getAppIcon() {
+  const candidates = [
+    path.join(__dirname, '..', 'assets', 'icon.ico'),
+    path.join(process.resourcesPath || __dirname, 'assets', 'icon.ico'),
+    path.join(app.getAppPath(), 'assets', 'icon.ico'),
+    path.join(__dirname, '..', 'assets', 'icon.png')
+  ];
+  for (const p of candidates) {
+    try {
+      if (fs.existsSync(p)) {
+        const img = nativeImage.createFromPath(p);
+        if (!img.isEmpty()) return img;
+      }
+    } catch (_) {}
+  }
+  return nativeImage.createEmpty();
+}
+
+function applyLoginItemSetting() {
+  try {
+    app.setLoginItemSettings({
+      openAtLogin: Boolean(config.launchAtLogin),
+      path: process.execPath
+    });
+  } catch (_) {}
+}
+
+function getEnabledTabs() {
+  return (config.tabs || []).filter((t) => t.enabled);
+}
+
+function getActiveTabObj() {
+  const enabled = getEnabledTabs();
+  if (!enabled.length) return null;
+  return enabled.find((t) => t.id === config.activeTab) || enabled[0];
+}
+
+function getViewBounds() {
+  if (!mainWindow || mainWindow.isDestroyed()) {
+    return { x: 0, y: TOPBAR_HEIGHT, width: 1200, height: 700 };
+  }
+  const { width, height } = mainWindow.getContentBounds();
+  const topOffset = config.theaterMode ? THEATER_STRIP_HEIGHT : TOPBAR_HEIGHT;
+  return {
+    x: 0,
+    y: topOffset,
+    width: Math.max(0, width),
+    height: Math.max(0, height - topOffset)
+  };
+}
+
+function layoutViews() {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  const bounds = getViewBounds();
+  const active = getActiveTabObj();
+  const activeId = active ? active.id : null;
+
+  for (const [id, view] of views.entries()) {
+    if (modalOpen || id !== activeId || viewErrors.get(id)) {
+      view.setBounds({ x: 0, y: 0, width: 0, height: 0 });
+    } else {
+      view.setBounds(bounds);
+    }
+  }
+}
+
+function sendViewState(id, extra = {}) {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  const view = views.get(id);
+  const wc = view ? view.webContents : null;
+  mainWindow.webContents.send('view-state', {
+    key: id,
+    canGoBack: wc ? wc.canGoBack() : false,
+    canGoForward: wc ? wc.canGoForward() : false,
+    error: viewErrors.get(id) || null,
+    ...extra
+  });
+}
+
+function applyTabCss(id, cssText) {
+  const view = views.get(id);
+  if (!view || view.webContents.isDestroyed()) return;
+  const prevKey = injectedCssKeys.get(id);
+  if (prevKey) {
+    view.webContents.removeInsertedCSS(prevKey).catch(() => {});
+    injectedCssKeys.delete(id);
+  }
+  const clean = String(cssText || '').trim();
+  if (clean) {
+    view.webContents.insertCSS(clean).then((key) => {
+      injectedCssKeys.set(id, key);
+    }).catch(() => {});
+  }
+}
+
+function setupReloadTimer(tab) {
+  const existing = reloadTimers.get(tab.id);
+  if (existing) {
+    clearInterval(existing);
+    reloadTimers.delete(tab.id);
+  }
+  const sec = Number(tab.reloadSec) || 0;
+  if (sec > 0 && tab.enabled) {
+    const handle = setInterval(() => {
+      const view = views.get(tab.id);
+      if (view && !view.webContents.isDestroyed() && !view.webContents.isLoading()) {
+        view.webContents.reload();
+      }
+    }, sec * 1000);
+    reloadTimers.set(tab.id, handle);
+  }
+}
+
+function createViewForTab(tab) {
+  const view = new BrowserView({
+    webPreferences: {
+      partition: `persist:${tab.id}`,
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true
+    }
+  });
+
+  view.webContents.setUserAgent(CHROME_USER_AGENT);
+  const savedZoom = Number(config.tabZooms[tab.id]) || 1;
+  view.webContents.setZoomFactor(savedZoom);
+
+  view.webContents.on('did-start-loading', () => {
+    sendViewState(tab.id, { loading: true });
+  });
+
+  view.webContents.on('did-stop-loading', () => {
+    sendViewState(tab.id, { loading: false });
+    applyTabCss(tab.id, tab.customCss);
+  });
+
+  view.webContents.on('did-finish-load', () => {
+    viewErrors.delete(tab.id);
+    sendViewState(tab.id, { loading: false, error: null });
+    applyTabCss(tab.id, tab.customCss);
+  });
+
+  view.webContents.on('did-fail-load', (_, errorCode, errorDescription, validatedURL, isMainFrame) => {
+    if (!isMainFrame || errorCode === -3) return;
+    viewErrors.set(tab.id, {
+      code: errorCode,
+      description: errorDescription || 'Connection failed',
+      url: validatedURL || tab.url
+    });
+    sendViewState(tab.id, { loading: false });
+    layoutViews();
+  });
+
+  view.webContents.on('media-started-playing', () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('audio-state', {
+        key: tab.id,
+        playing: true,
+        muted: view.webContents.isAudioMuted()
+      });
+    }
+  });
+
+  view.webContents.on('media-paused', () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('audio-state', {
+        key: tab.id,
+        playing: false,
+        muted: view.webContents.isAudioMuted()
+      });
+    }
+  });
+
+  view.webContents.setWindowOpenHandler(({ url }) => {
+    const isAuthOrLocalPopup =
+      !url ||
+      url === 'about:blank' ||
+      /plex\.tv/i.test(url) ||
+      /oauth|auth|login|signin|sso|account/i.test(url) ||
+      /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.|mace|mediasrv)/i.test(url);
+
+    if (isAuthOrLocalPopup) {
+      return {
+        action: 'allow',
+        overrideBrowserWindowOptions: {
+          width: 540,
+          height: 720,
+          autoHideMenuBar: true,
+          icon: getAppIcon(),
+          webPreferences: {
+            partition: `persist:${tab.id}`,
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true
+          }
+        }
+      };
+    }
+
+    if (url && /^https?:\/\//i.test(url)) {
+      shell.openExternal(url);
+    }
+    return { action: 'deny' };
+  });
+
+  view.webContents.on('did-create-window', (childWin) => {
+    childWin.webContents.setUserAgent(CHROME_USER_AGENT);
+  });
+
+  views.set(tab.id, view);
+  mainWindow.addBrowserView(view);
+  setupReloadTimer(tab);
+
+  if (tab.url) {
+    view.webContents.loadURL(tab.url, { userAgent: CHROME_USER_AGENT }).catch(() => {});
+  }
+  return view;
+}
+
+function ensureAllConfiguredViews() {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  const desiredIds = new Set((config.tabs || []).map((t) => t.id));
+
+  for (const [id, view] of views.entries()) {
+    if (!desiredIds.has(id)) {
+      try { mainWindow.removeBrowserView(view); } catch (_) {}
+      try { view.webContents.destroy(); } catch (_) {}
+      views.delete(id);
+      viewErrors.delete(id);
+      const t = reloadTimers.get(id);
+      if (t) { clearInterval(t); reloadTimers.delete(id); }
+    }
+  }
+
+  for (const tab of config.tabs || []) {
+    if (!tab.enabled) {
+      const existing = views.get(tab.id);
+      if (existing) {
+        existing.setBounds({ x: 0, y: 0, width: 0, height: 0 });
+      }
+      const t = reloadTimers.get(tab.id);
+      if (t) { clearInterval(t); reloadTimers.delete(tab.id); }
+      continue;
+    }
+
+    let view = views.get(tab.id);
+    if (!view) {
+      view = createViewForTab(tab);
+    } else {
+      view.webContents.setUserAgent(CHROME_USER_AGENT);
+      setupReloadTimer(tab);
+      const currentUrl = view.webContents.getURL();
+      if (tab.url && currentUrl && currentUrl !== tab.url && !currentUrl.startsWith(tab.url)) {
+        view.webContents.loadURL(tab.url, { userAgent: CHROME_USER_AGENT }).catch(() => {});
+      }
+      applyTabCss(tab.id, tab.customCss);
+    }
+  }
+
+  const active = getActiveTabObj();
+  if (active && (!config.activeTab || config.activeTab !== active.id)) {
+    config.activeTab = active.id;
+    saveConfig();
+  }
+  layoutViews();
+}
+
+function switchToTab(id) {
+  const tab = getEnabledTabs().find((t) => t.id === id);
+  if (!tab) return;
+  config.activeTab = tab.id;
+  saveConfig();
+  if (!views.has(tab.id)) {
+    createViewForTab(tab);
+  }
+  layoutViews();
+  sendViewState(tab.id);
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('active-tab-changed', tab.id);
+    mainWindow.webContents.send('zoom-changed', {
+      key: tab.id,
+      zoom: Number(config.tabZooms[tab.id]) || 1
+    });
+  }
+}
+
+function cycleTab(dir = 1) {
+  const enabled = getEnabledTabs();
+  if (!enabled.length) return;
+  const idx = enabled.findIndex((t) => t.id === config.activeTab);
+  const nextIdx = idx === -1 ? 0 : (idx + dir + enabled.length) % enabled.length;
+  switchToTab(enabled[nextIdx].id);
+}
+
+function openProtectPip() {
+  const protectTab = (config.tabs || []).find((t) => t.id === 'protect') || getActiveTabObj();
+  if (!protectTab || !protectTab.url) return;
+
+  if (pipWindow && !pipWindow.isDestroyed()) {
+    pipWindow.focus();
+    return;
+  }
+
+  pipWindow = new BrowserWindow({
+    width: 560,
+    height: 360,
+    alwaysOnTop: true,
+    autoHideMenuBar: true,
+    frame: true,
+    icon: getAppIcon(),
+    title: `${protectTab.label} — PiP`
+  });
+  pipWindow.webContents.setUserAgent(CHROME_USER_AGENT);
+  pipWindow.loadURL(protectTab.url, { userAgent: CHROME_USER_AGENT }).catch(() => {});
+  pipWindow.on('closed', () => {
+    pipWindow = null;
+  });
+}
+
+function httpGetJson(rawUrl, timeoutMs = 8000, extraHeaders = {}) {
+  return new Promise((resolve, reject) => {
+    let parsed;
+    try {
+      parsed = new URL(rawUrl);
+    } catch (err) {
+      return reject(err);
+    }
+    const client = parsed.protocol === 'https:' ? https : http;
+    const req = client.get(
+      {
+        hostname: parsed.hostname,
+        port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+        path: `${parsed.pathname}${parsed.search}`,
+        headers: { 'User-Agent': 'Mace-Command-Updater', ...extraHeaders },
+        rejectUnauthorized: false,
+        timeout: timeoutMs
+      },
+      (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          const nextUrl = new URL(res.headers.location, rawUrl).toString();
+          res.resume();
+          return resolve(httpGetJson(nextUrl, timeoutMs, extraHeaders));
+        }
+        let body = '';
+        res.on('data', (chunk) => { body += chunk.toString('utf8'); });
+        res.on('end', () => {
+          if (res.statusCode && res.statusCode >= 400) {
+            return reject(new Error(`HTTP ${res.statusCode}`));
+          }
+          try {
+            resolve(JSON.parse(body));
+          } catch (e) {
+            reject(e);
+          }
+        });
+      }
+    );
+    req.on('timeout', () => { req.destroy(); reject(new Error('Request timed out')); });
+    req.on('error', reject);
+  });
+}
+
+function httpPostJson(rawUrl, payload, timeoutMs = 3500, extraHeaders = {}) {
+  return new Promise((resolve, reject) => {
+    let parsed;
+    try {
+      parsed = new URL(rawUrl);
+    } catch (err) {
+      return reject(err);
+    }
+    const bodyStr = JSON.stringify(payload || {});
+    const client = parsed.protocol === 'https:' ? https : http;
+    const req = client.request(
+      {
+        hostname: parsed.hostname,
+        port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+        path: `${parsed.pathname}${parsed.search}`,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(bodyStr),
+          'User-Agent': 'Mace-Command',
+          ...extraHeaders
+        },
+        rejectUnauthorized: false,
+        timeout: timeoutMs
+      },
+      (res) => {
+        let body = '';
+        res.on('data', (chunk) => { body += chunk.toString('utf8'); });
+        res.on('end', () => {
+          if (res.statusCode && res.statusCode >= 400) {
+            return reject(new Error(`HTTP ${res.statusCode}`));
+          }
+          try {
+            resolve(JSON.parse(body));
+          } catch (e) {
+            reject(e);
+          }
+        });
+      }
+    );
+    req.on('timeout', () => { req.destroy(); reject(new Error('Request timed out')); });
+    req.on('error', reject);
+    req.write(bodyStr);
+    req.end();
+  });
+}
+
+function downloadFileWithHash(rawUrl, destPath, onProgress) {
+  return new Promise((resolve, reject) => {
+    function startRequest(targetUrl, redirects = 0) {
+      if (redirects > 6) return reject(new Error('Too many redirects'));
+      let parsed;
+      try {
+        parsed = new URL(targetUrl);
+      } catch (err) {
+        return reject(err);
+      }
+      const client = parsed.protocol === 'https:' ? https : http;
+      const req = client.get(
+        {
+          hostname: parsed.hostname,
+          port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+          path: `${parsed.pathname}${parsed.search}`,
+          headers: { 'User-Agent': 'Mace-Command-Updater' },
+          rejectUnauthorized: false,
+          timeout: 30000
+        },
+        (res) => {
+          if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+            const nextUrl = new URL(res.headers.location, targetUrl).toString();
+            res.resume();
+            return startRequest(nextUrl, redirects + 1);
+          }
+          if (res.statusCode && res.statusCode >= 400) {
+            res.resume();
+            return reject(new Error(`Download failed with HTTP ${res.statusCode}`));
+          }
+          const totalBytes = Number(res.headers['content-length'] || 0);
+          let receivedBytes = 0;
+          const hash = crypto.createHash('sha256');
+          fs.mkdirSync(path.dirname(destPath), { recursive: true });
+          const out = fs.createWriteStream(destPath);
+
+          res.on('data', (chunk) => {
+            receivedBytes += chunk.length;
+            hash.update(chunk);
+            out.write(chunk);
+            const percent = totalBytes > 0
+              ? Math.min(100, Math.round((receivedBytes / totalBytes) * 100))
+              : 0;
+            if (onProgress) {
+              onProgress({
+                percent,
+                receivedBytes,
+                totalBytes
+              });
+            }
+          });
+
+          out.on('close', () => {
+            resolve({ filePath: destPath, sha256: hash.digest('hex') });
+          });
+
+          res.on('end', () => {
+            out.end();
+          });
+
+          res.on('error', (err) => {
+            out.destroy();
+            reject(err);
+          });
+        }
+      );
+      req.on('timeout', () => { req.destroy(); reject(new Error('Download timed out')); });
+      req.on('error', reject);
+    }
+    startRequest(rawUrl);
+  });
+}
+
+async function performDownloadUpdate({ url, version, sha256, autoRun = false }) {
+  if (!url || !/^https?:\/\//i.test(url)) {
+    return { ok: false, error: 'Invalid installer download URL.' };
+  }
+  const safeVer = String(version || 'latest').replace(/[^a-zA-Z0-9._-]/g, '_');
+  const updatesDir = path.join(app.getPath('temp'), 'MaceCommandUpdates');
+  const fileName = `Mace-Command-Setup-${safeVer}.exe`;
+  const destPath = path.join(updatesDir, fileName);
+
+  try {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('download-progress', { percent: 0, receivedBytes: 0, totalBytes: 0 });
+    }
+
+    const result = await downloadFileWithHash(url, destPath, (prog) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('download-progress', prog);
+      }
+    });
+
+    if (sha256 && String(sha256).trim()) {
+      const expected = String(sha256).trim().toLowerCase();
+      if (result.sha256.toLowerCase() !== expected) {
+        try { fs.unlinkSync(destPath); } catch (_) {}
+        return { ok: false, error: 'SHA-256 checksum mismatch. Update aborted.' };
+      }
+    }
+
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('download-progress', { percent: 100, receivedBytes: 1, totalBytes: 1 });
+    }
+
+    const verLabel = version || app.getVersion();
+    savePendingUpdateState({
+      filePath: destPath,
+      version: verLabel,
+      sha256: result.sha256
+    });
+
+    if (autoRun) {
+      const launched = await launchDownloadedInstaller(destPath);
+      if (!launched) return { ok: false, error: 'Downloaded, but Windows blocked launching the installer. Click Apply again.' };
+      return { ok: true, filePath: destPath, version: verLabel, downloaded: true, launched: true };
+    }
+
+    const promptPayload = {
+      ok: true,
+      updateAvailable: true,
+      downloaded: true,
+      currentVersion: app.getVersion(),
+      latestVersion: verLabel,
+      filePath: destPath
+    };
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('update-downloaded', promptPayload);
+    }
+
+    return promptPayload;
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Update download failed.' };
+  }
+}
+
+async function performUpdateCheck(overrideUrl, { interactive = false } = {}) {
+  const targetUrl = String(overrideUrl || config.updateUrl || '').trim();
+  const currentVersion = app.getVersion();
+  if (!targetUrl) {
+    return { ok: false, error: 'No update manifest URL configured.', currentVersion };
+  }
+  try {
+    const manifest = await httpGetJson(targetUrl);
+    const latestVersion = String(manifest.version || manifest.tag_name || '').replace(/^v/i, '').trim();
+    const downloadUrl = String(manifest.url || manifest.downloadUrl || manifest.browser_download_url || '').trim();
+    const sha256 = String(manifest.sha256 || '').trim();
+    const notes = String(manifest.notes || manifest.body || '').trim();
+
+    if (!latestVersion) {
+      return { ok: false, error: 'Manifest missing version field.', currentVersion };
+    }
+
+    const updateAvailable = compareVersions(latestVersion, currentVersion) > 0;
+    const info = {
+      ok: true,
+      updateAvailable,
+      currentVersion,
+      latestVersion,
+      downloadUrl,
+      sha256,
+      notes
+    };
+
+    if (updateAvailable && mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('update-available', info);
+    }
+
+    if (!updateAvailable && interactive && mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('toast', `Up to date (v${currentVersion})`);
+    }
+    return info;
+  } catch (err) {
+    return {
+      ok: false,
+      error: err && err.message ? err.message : 'Failed to fetch update manifest.',
+      currentVersion
+    };
+  }
+}
+
+function probeTabUrl(rawUrl, timeoutMs = 2500) {
+  return new Promise((resolve) => {
+    const start = Date.now();
+    let parsed;
+    try {
+      parsed = new URL(rawUrl);
+    } catch (_) {
+      return resolve({ status: 'offline', latencyMs: null });
+    }
+    const client = parsed.protocol === 'https:' ? https : http;
+    const req = client.get(
+      {
+        hostname: parsed.hostname,
+        port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+        path: `${parsed.pathname}${parsed.search}`,
+        rejectUnauthorized: false,
+        timeout: timeoutMs
+      },
+      (res) => {
+        res.resume();
+        resolve({ status: 'online', latencyMs: Date.now() - start });
+      }
+    );
+    req.on('timeout', () => { req.destroy(); resolve({ status: 'offline', latencyMs: null }); });
+    req.on('error', () => resolve({ status: 'offline', latencyMs: null }));
+  });
+}
+
+async function pollStatusesAndTelemetry() {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  const enabled = getEnabledTabs();
+
+  if (config.statusDotsEnabled !== false) {
+    const statusMap = {};
+    await Promise.all(
+      enabled.map(async (t) => {
+        statusMap[t.id] = await probeTabUrl(t.url);
+      })
+    );
+    mainWindow.webContents.send('tab-statuses', statusMap);
+  } else {
+    mainWindow.webContents.send('tab-statuses', {});
+  }
+
+  if (config.telemetryEnabled !== false) {
+    const telemetryMap = {};
+    const keys = config.apiKeys || {};
+    const tasks = [];
+
+    // UniFi Network: Connected clients + WAN throughput (Session cookie + Integration API fallback)
+    const netTab = enabled.find((t) => t.id === 'network');
+    if (netTab) {
+      tasks.push((async () => {
+        try {
+          const origin = new URL(netTab.url).origin;
+          let clientCount = null;
+          let throughputBps = null;
+
+          // 1. Poll /stat/health using the logged-in Network tab session (gives clients + live WAN throughput)
+          try {
+            const netSes = session.fromPartition(`persist:${netTab.id}`);
+            const resp = await netSes.fetch(`${origin}/proxy/network/api/s/default/stat/health`, {
+              headers: { Accept: 'application/json' }
+            });
+            if (resp && resp.ok) {
+              const healthRes = await resp.json();
+              const subs = Array.isArray(healthRes && healthRes.data) ? healthRes.data : [];
+              const wan = subs.find((s) => s.subsystem === 'wan');
+              if (wan) {
+                const rx = Number(wan['rx_bytes-r']) || 0;
+                const tx = Number(wan['tx_bytes-r']) || 0;
+                throughputBps = rx + tx;
+              }
+              const wlan = subs.find((s) => s.subsystem === 'wlan');
+              const lan = subs.find((s) => s.subsystem === 'lan');
+              const sum = (Number(wlan && wlan.num_user) || 0) + (Number(lan && lan.num_user) || 0);
+              if (sum > 0 || wlan || lan) clientCount = sum;
+            }
+          } catch (_) {}
+
+          // 2. Fallback to Integration API key for client count if session isn't logged in yet
+          if (clientCount === null && keys.network) {
+            try {
+              const headers = { 'X-API-KEY': keys.network, Accept: 'application/json' };
+              const sitesRes = await httpGetJson(`${origin}/proxy/network/integration/v1/sites`, 3500, headers);
+              const sites = Array.isArray(sitesRes && sitesRes.data) ? sitesRes.data : [];
+              const siteId = sites[0] && sites[0].id;
+              if (siteId) {
+                const clientsRes = await httpGetJson(`${origin}/proxy/network/integration/v1/sites/${siteId}/clients?limit=1`, 3500, headers);
+                if (typeof clientsRes.totalCount === 'number') {
+                  clientCount = clientsRes.totalCount;
+                } else if (Array.isArray(clientsRes.data)) {
+                  clientCount = clientsRes.data.length;
+                }
+              }
+            } catch (_) {}
+          }
+
+          const parts = [];
+          if (clientCount !== null) parts.push(`${clientCount}`);
+          if (throughputBps !== null) parts.push(formatThroughputBps(throughputBps));
+          if (parts.length) {
+            telemetryMap.network = {
+              text: parts.join(' • '),
+              tone: 'normal',
+              tooltip: `UniFi Network: ${clientCount !== null ? `${clientCount} clients` : ''}${clientCount !== null && throughputBps !== null ? ' | ' : ''}${throughputBps !== null ? `Throughput ${formatThroughputBps(throughputBps)}` : ''}`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+    // UniFi Protect: Offline camera alert
+    const protectTab = enabled.find((t) => t.id === 'protect');
+    if (protectTab && keys.protect) {
+      tasks.push((async () => {
+        try {
+          const origin = new URL(protectTab.url).origin;
+          const headers = { 'X-API-Key': keys.protect, Accept: 'application/json' };
+          const cams = await httpGetJson(`${origin}/proxy/protect/integration/v1/cameras`, 3500, headers);
+          const list = Array.isArray(cams) ? cams : (Array.isArray(cams && cams.data) ? cams.data : []);
+          const offline = list.filter((c) => {
+            const st = String(c.state || '').toUpperCase();
+            if (st) return st !== 'CONNECTED';
+            return c.isConnected === false;
+          });
+          if (offline.length > 0) {
+            const names = offline.map((c) => c.name || 'Camera').join(', ');
+            telemetryMap.protect = {
+              text: `${offline.length} cam offline`,
+              tone: 'danger',
+              tooltip: `Offline cameras (${offline.length}): ${names}`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // unRAID: Array capacity %
+    const unraidTab = enabled.find((t) => t.id === 'unraid');
+    if (unraidTab && keys.unraid) {
+      tasks.push((async () => {
+        try {
+          const origin = new URL(unraidTab.url).origin;
+          const gql = { query: '{ array { state capacity { disks { used total } } } }' };
+          const res = await httpPostJson(`${origin}/graphql`, gql, 3500, { 'x-api-key': keys.unraid });
+          const arr = res && res.data && res.data.array;
+          const cap = arr && arr.capacity && arr.capacity.disks;
+          const used = Number(cap && cap.used) || 0;
+          const total = Number(cap && cap.total) || 0;
+          if (total > 0) {
+            const pct = Math.round((used / total) * 100);
+            telemetryMap.unraid = {
+              text: `Array ${pct}%`,
+              tone: pct >= 90 ? 'danger' : 'normal',
+              tooltip: `unRAID Array (${arr.state || 'started'}): ${pct}% used`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // SABnzbd
+    const sabTab = enabled.find((t) => t.id === 'sabnzbd');
+    if (sabTab && keys.sabnzbd) {
+      tasks.push((async () => {
+        try {
+          const base = sabTab.url.replace(/\/+$/, '');
+          const q = await httpGetJson(`${base}/api?mode=queue&output=json&apikey=${encodeURIComponent(keys.sabnzbd)}`, 3500);
+          const queueObj = q && q.queue ? q.queue : q;
+          if (queueObj) {
+            const paused = Boolean(queueObj.paused);
+            const rawSpeed = String(queueObj.speed || '').trim();
+            const hasSpeed = rawSpeed && !/^0(\s*\.0+)?\s*(b|kb|mb|gb)?(\/s)?$/i.test(rawSpeed);
+            if (paused || hasSpeed) {
+              const speedLabel = rawSpeed || '0 B/s';
+              const sizeLeft = queueObj.sizeleft || '';
+              telemetryMap.sabnzbd = {
+                text: paused ? 'SAB PAUSED' : `SAB ${speedLabel}`,
+                tone: paused ? 'muted' : 'normal',
+                tooltip: paused ? 'SABnzbd is paused' : `SABnzbd: ${speedLabel} (${sizeLeft} left)`
+              };
+            }
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // Tautulli
+    const tautTab = enabled.find((t) => t.id === 'tautulli');
+    if (tautTab && keys.tautulli) {
+      tasks.push((async () => {
+        try {
+          const base = tautTab.url.replace(/\/+$/, '');
+          const res = await httpGetJson(`${base}/api/v2?apikey=${encodeURIComponent(keys.tautulli)}&cmd=get_activity`, 3500);
+          const count = Number(res && res.response && res.response.data ? res.response.data.stream_count : 0) || 0;
+          if (count > 0) {
+            telemetryMap.tautulli = {
+              text: `${count} stream${count === 1 ? '' : 's'}`,
+              tone: 'normal',
+              tooltip: `Tautulli active streams: ${count}`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // Sonarr
+    const sonarrTab = enabled.find((t) => t.id === 'sonarr');
+    if (sonarrTab && keys.sonarr) {
+      tasks.push((async () => {
+        try {
+          const base = sonarrTab.url.replace(/\/+$/, '');
+          const res = await httpGetJson(`${base}/api/v3/queue?pageSize=1`, 3500, { 'X-Api-Key': keys.sonarr });
+          const count = Number(res && res.totalRecords) || 0;
+          if (count > 0) {
+            telemetryMap.sonarr = {
+              text: `${count} queued`,
+              tone: 'normal',
+              tooltip: `Sonarr queue: ${count} item${count === 1 ? '' : 's'}`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // Radarr
+    const radarrTab = enabled.find((t) => t.id === 'radarr');
+    if (radarrTab && keys.radarr) {
+      tasks.push((async () => {
+        try {
+          const base = radarrTab.url.replace(/\/+$/, '');
+          const res = await httpGetJson(`${base}/api/v3/queue?pageSize=1`, 3500, { 'X-Api-Key': keys.radarr });
+          const count = Number(res && res.totalRecords) || 0;
+          if (count > 0) {
+            telemetryMap.radarr = {
+              text: `${count} queued`,
+              tone: 'normal',
+              tooltip: `Radarr queue: ${count} item${count === 1 ? '' : 's'}`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // Seerr
+    const seerrTab = enabled.find((t) => t.id === 'seerr');
+    if (seerrTab && keys.seerr) {
+      tasks.push((async () => {
+        try {
+          const base = seerrTab.url.replace(/\/+$/, '');
+          const res = await httpGetJson(`${base}/api/v1/request/count`, 3500, { 'X-Api-Key': keys.seerr });
+          const pending = Number(res && res.pending) || 0;
+          if (pending > 0) {
+            telemetryMap.seerr = {
+              text: `${pending} pending`,
+              tone: 'normal',
+              tooltip: `Seerr pending requests: ${pending}`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // Pi-hole: % blocked, queries blocked, domains on blocklist
+    const piholeTab = enabled.find((t) => t.id === 'pihole');
+    if (piholeTab) {
+      tasks.push((async () => {
+        try {
+          const origin = new URL(piholeTab.url).origin;
+          let pct = null;
+          let blocked = null;
+          let domains = null;
+
+          // 1. Pi-hole v6 via password / app password (using X-FTL-SID + ?sid=)
+          if (keys.pihole) {
+            try {
+              const auth = await httpPostJson(`${origin}/api/auth`, { password: keys.pihole }, 3000);
+              const sid = auth && auth.session && auth.session.sid;
+              if (sid) {
+                const stats = await httpGetJson(
+                  `${origin}/api/stats/summary?sid=${encodeURIComponent(sid)}`,
+                  3000,
+                  { 'X-FTL-SID': sid }
+                );
+                const rawPct = stats && stats.queries && stats.queries.percent_blocked;
+                if (typeof rawPct === 'number' && !Number.isNaN(rawPct)) {
+                  pct = rawPct;
+                  blocked = Number(stats.queries.blocked) || 0;
+                  domains = Number(stats.gravity && stats.gravity.domains_being_blocked) || 0;
+                }
+              }
+            } catch (_) {}
+          }
+
+          // 2. Pi-hole v6 fallback using the logged-in Pi-hole tab session
+          if (pct === null) {
+            try {
+              const piSes = session.fromPartition(`persist:${piholeTab.id}`);
+              const resp = await piSes.fetch(`${origin}/api/stats/summary`, {
+                headers: { Accept: 'application/json' }
+              });
+              if (resp && resp.ok) {
+                const stats = await resp.json();
+                const rawPct = stats && stats.queries && stats.queries.percent_blocked;
+                if (typeof rawPct === 'number' && !Number.isNaN(rawPct)) {
+                  pct = rawPct;
+                  blocked = Number(stats.queries.blocked) || 0;
+                  domains = Number(stats.gravity && stats.gravity.domains_being_blocked) || 0;
+                }
+              }
+            } catch (_) {}
+          }
+
+          // 3. Pi-hole v5 fallback
+          if (pct === null && keys.pihole) {
+            try {
+              const v5 = await httpGetJson(`${origin}/admin/api.php?summaryRaw&auth=${encodeURIComponent(keys.pihole)}`, 3000);
+              const rawPct = Number(v5 && v5.ads_percentage_today);
+              if (!Number.isNaN(rawPct) && v5 && v5.ads_percentage_today !== undefined) {
+                pct = rawPct;
+                blocked = Number(v5.ads_blocked_today) || 0;
+                domains = Number(v5.domains_being_blocked) || 0;
+              }
+            } catch (_) {}
+          }
+
+          if (pct !== null) {
+            const rounded = Math.round(pct * 10) / 10;
+            telemetryMap.pihole = {
+              text: `${rounded}% • ${formatCompact(blocked)} / ${formatCompact(domains)}`,
+              tone: 'normal',
+              tooltip: `Pi-hole: ${rounded}% blocked | ${Number(blocked).toLocaleString()} queries blocked | ${Number(domains).toLocaleString()} domains on blocklist`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+    await Promise.all(tasks);
+    mainWindow.webContents.send('tab-telemetry', telemetryMap);
+  } else {
+    mainWindow.webContents.send('tab-telemetry', {});
+  }
+}
+
+function createTray() {
+  if (tray) return;
+  tray = new Tray(getAppIcon());
+  tray.setToolTip('Mace Command');
+
+  const menu = Menu.buildFromTemplate([
+    {
+      label: 'Show / Hide Mace Command',
+      click: () => {
+        if (!mainWindow || mainWindow.isDestroyed()) return;
+        if (mainWindow.isVisible()) {
+          mainWindow.hide();
+        } else {
+          mainWindow.show();
+          mainWindow.focus();
+        }
+      }
+    },
+    {
+      label: 'Check for Updates',
+      click: () => performUpdateCheck(null, { interactive: true })
+    },
+    { type: 'separator' },
+    {
+      label: 'Exit Mace Command',
+      click: () => {
+        isQuitting = true;
+        app.quit();
+      }
+    }
+  ]);
+
+  tray.setContextMenu(menu);
+  tray.on('double-click', () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.show();
+      mainWindow.focus();
+    }
+  });
+}
+
+function registerGlobalHotkey() {
+  globalShortcut.unregisterAll();
+  if (config.globalShortcutEnabled !== false) {
+    globalShortcut.register('Control+Alt+M', () => {
+      if (!mainWindow || mainWindow.isDestroyed()) return;
+      if (mainWindow.isVisible() && mainWindow.isFocused()) {
+        mainWindow.hide();
+      } else {
+        mainWindow.show();
+        mainWindow.focus();
+      }
+    });
+  }
+}
+
+function createMainWindow() {
+  const b = config.windowBounds || { width: 1440, height: 920 };
+  mainWindow = new BrowserWindow({
+    width: b.width,
+    height: b.height,
+    minWidth: 720,
+    minHeight: 480,
+    frame: false,
+    backgroundColor: config.theme.bgBar || '#141322',
+    icon: getAppIcon(),
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false
+    }
+  });
+
+  if (config.isMaximized) {
+    mainWindow.maximize();
+  }
+
+  mainWindow.loadFile(path.join(__dirname, 'shell.html'));
+
+  mainWindow.webContents.on('did-finish-load', () => {
+    modalOpen = false;
+    ensureAllConfiguredViews();
+    pollStatusesAndTelemetry();
+    if (config.autoCheckUpdates !== false) {
+      setTimeout(() => performUpdateCheck(null, { interactive: false }), 1500);
+    }
+  });
+
+  mainWindow.on('resize', () => layoutViews());
+  mainWindow.on('maximize', () => {
+    config.isMaximized = true;
+    saveConfig();
+    layoutViews();
+    mainWindow.webContents.send('window-maximized', true);
+  });
+  mainWindow.on('unmaximize', () => {
+    config.isMaximized = false;
+    saveConfig();
+    layoutViews();
+    mainWindow.webContents.send('window-maximized', false);
+  });
+
+  mainWindow.on('close', (e) => {
+    if (!mainWindow.isMaximized()) {
+      config.windowBounds = mainWindow.getBounds();
+    }
+    saveConfig();
+
+    if (!isQuitting && config.minimizeToTray) {
+      e.preventDefault();
+      mainWindow.hide();
+    }
+  });
+
+  mainWindow.on('closed', () => {
+    mainWindow = null;
+  });
+}
+
+ipcMain.handle('get-config', () => config);
+ipcMain.handle('get-app-info', () => ({
+  version: app.getVersion(),
+  electron: process.versions.electron,
+  chrome: process.versions.chrome,
+  readme: readReadmeText()
+}));
+
+ipcMain.handle('save-config', (_, partial) => {
+  config = {
+    ...config,
+    ...partial,
+    theme: { ...DEFAULT_THEME, ...(partial && partial.theme ? partial.theme : config.theme) },
+    apiKeys: { ...DEFAULT_CONFIG.apiKeys, ...(partial && partial.apiKeys ? partial.apiKeys : config.apiKeys) }
+  };
+  saveConfig();
+  applyLoginItemSetting();
+  registerGlobalHotkey();
+  ensureAllConfiguredViews();
+  pollStatusesAndTelemetry();
+  return config;
+});
+
+ipcMain.handle('save-profile', (_, rawName) => {
+  const name = String(rawName || '').trim();
+  if (!name) return { ok: false, error: 'Enter a profile name' };
+  config.profiles = {
+    ...(config.profiles || {}),
+    [name]: {
+      tabs: JSON.parse(JSON.stringify(config.tabs || [])),
+      theme: { ...DEFAULT_THEME, ...(config.theme || {}) },
+      activeTab: config.activeTab
+    }
+  };
+  saveConfig();
+  return { ok: true, config };
+});
+
+ipcMain.handle('apply-profile', (_, name) => {
+  const prof = (config.profiles || {})[name];
+  if (!prof) return { ok: false, error: 'Profile not found' };
+  config.tabs = JSON.parse(JSON.stringify(prof.tabs || []));
+  config.theme = { ...DEFAULT_THEME, ...(prof.theme || {}) };
+  if (prof.activeTab) config.activeTab = prof.activeTab;
+  saveConfig();
+  ensureAllConfiguredViews();
+  return { ok: true, config };
+});
+
+ipcMain.handle('delete-profile', (_, name) => {
+  const next = { ...(config.profiles || {}) };
+  delete next[name];
+  config.profiles = next;
+  saveConfig();
+  return { ok: true, config };
+});
+
+ipcMain.handle('export-config', () => {
+  clipboard.writeText(JSON.stringify(config, null, 2));
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('toast', 'Config JSON copied to clipboard');
+  }
+  return { ok: true };
+});
+
+ipcMain.handle('import-config', (_, rawText) => {
+  try {
+    const parsed = JSON.parse(String(rawText || ''));
+    if (!parsed || typeof parsed !== 'object') return { ok: false };
+    config = {
+      ...config,
+      ...parsed,
+      theme: { ...DEFAULT_THEME, ...(parsed.theme || config.theme) },
+      apiKeys: { ...DEFAULT_CONFIG.apiKeys, ...(parsed.apiKeys || config.apiKeys) }
+    };
+    saveConfig();
+    applyLoginItemSetting();
+    registerGlobalHotkey();
+    ensureAllConfiguredViews();
+    return { ok: true, config };
+  } catch (_) {
+    return { ok: false };
+  }
+});
+
+ipcMain.handle('clear-session', async () => {
+  const active = getActiveTabObj();
+  if (active) {
+    const ses = session.fromPartition(`persist:${active.id}`);
+    await ses.clearStorageData().catch(() => {});
+    const view = views.get(active.id);
+    if (view && !view.webContents.isDestroyed()) view.webContents.reload();
+  }
+  return { ok: true };
+});
+
+ipcMain.handle('check-for-updates', async (_, overrideUrl) => {
+  return performUpdateCheck(overrideUrl, { interactive: true });
+});
+
+ipcMain.handle('download-update', async (_, payload) => {
+  const opts = payload || {};
+  return performDownloadUpdate({
+    url: opts.url,
+    version: opts.version,
+    sha256: opts.sha256,
+    autoRun: Boolean(opts.autoRun)
+  });
+});
+
+ipcMain.handle('apply-pending-update', async () => {
+  if (!pendingUpdate || !pendingUpdate.filePath || !fs.existsSync(pendingUpdate.filePath)) {
+    return { ok: false, error: 'No downloaded update is waiting.' };
+  }
+  const launched = await launchDownloadedInstaller(pendingUpdate.filePath);
+  return launched ? { ok: true } : { ok: false, error: 'Could not launch installer.' };
+});
+
+ipcMain.handle('defer-pending-update', async () => {
+  return { ok: true, pending: pendingUpdate };
+});
+
+ipcMain.on('switch-tab', (_, id) => switchToTab(id));
+ipcMain.on('cycle-tab', (_, dir) => cycleTab(dir));
+ipcMain.on('set-modal-open', (_, open) => {
+  modalOpen = Boolean(open);
+  layoutViews();
+});
+
+ipcMain.on('mark-setup-complete', () => {
+  config.firstSetupCompleted = true;
+  config.lastSeenReadmeVersion = app.getVersion();
+  saveConfig();
+});
+
+ipcMain.on('toggle-theater', (_, force) => {
+  config.theaterMode = typeof force === 'boolean' ? force : !config.theaterMode;
+  saveConfig();
+  layoutViews();
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('theater-mode-changed', config.theaterMode);
+  }
+});
+
+ipcMain.on('open-pip', () => openProtectPip());
+ipcMain.on('refresh-statuses', () => pollStatusesAndTelemetry());
+
+ipcMain.on('sab-toggle-pause', async () => {
+  const sabTab = (config.tabs || []).find((t) => t.id === 'sabnzbd');
+  const key = (config.apiKeys && config.apiKeys.sabnzbd) || '';
+  if (!sabTab || !key) return;
+  try {
+    const base = sabTab.url.replace(/\/+$/, '');
+    const q = await httpGetJson(`${base}/api?mode=queue&output=json&apikey=${encodeURIComponent(key)}`, 3000);
+    const paused = Boolean(q && q.queue ? q.queue.paused : q && q.paused);
+    const mode = paused ? 'resume' : 'pause';
+    await httpGetJson(`${base}/api?mode=${mode}&output=json&apikey=${encodeURIComponent(key)}`, 3000);
+    pollStatusesAndTelemetry();
+  } catch (_) {}
+});
+
+ipcMain.on('toggle-mute', (_, id) => {
+  const view = views.get(id);
+  if (!view || view.webContents.isDestroyed()) return;
+  const nextMuted = !view.webContents.isAudioMuted();
+  view.webContents.setAudioMuted(nextMuted);
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('audio-state', {
+      key: id,
+      playing: view.webContents.isCurrentlyAudible() || !nextMuted,
+      muted: nextMuted
+    });
+  }
+});
+
+ipcMain.on('zoom-action', (_, action) => {
+  const active = getActiveTabObj();
+  if (!active) return;
+  const view = views.get(active.id);
+  if (!view || view.webContents.isDestroyed()) return;
+  let next = Number(config.tabZooms[active.id]) || 1;
+  if (action === 'in') next = Math.min(2.0, Math.round((next + 0.1) * 10) / 10);
+  else if (action === 'out') next = Math.max(0.5, Math.round((next - 0.1) * 10) / 10);
+  else next = 1;
+  config.tabZooms[active.id] = next;
+  saveConfig();
+  view.webContents.setZoomFactor(next);
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('zoom-changed', { key: active.id, zoom: next });
+  }
+});
+
+ipcMain.on('nav-action', (_, action) => {
+  const active = getActiveTabObj();
+  if (!active) return;
+  const view = views.get(active.id);
+  if (!view || view.webContents.isDestroyed()) return;
+  if (action === 'back' && view.webContents.canGoBack()) view.webContents.goBack();
+  else if (action === 'forward' && view.webContents.canGoForward()) view.webContents.goForward();
+  else if (action === 'reload') view.webContents.reload();
+  else if (action === 'home' && active.url) {
+    viewErrors.delete(active.id);
+    view.webContents.loadURL(active.url, { userAgent: CHROME_USER_AGENT }).catch(() => {});
+  }
+});
+
+ipcMain.on('copy-active-url', () => {
+  const active = getActiveTabObj();
+  if (!active) return;
+  const view = views.get(active.id);
+  const url = (view && !view.webContents.isDestroyed() && view.webContents.getURL()) || active.url || '';
+  if (url) {
+    clipboard.writeText(url);
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('toast', 'Copied current URL');
+    }
+  }
+});
+
+ipcMain.on('open-active-external', () => {
+  const active = getActiveTabObj();
+  if (!active) return;
+  const view = views.get(active.id);
+  const url = (view && !view.webContents.isDestroyed() && view.webContents.getURL()) || active.url || '';
+  if (url && /^https?:\/\//i.test(url)) {
+    shell.openExternal(url);
+  }
+});
+
+ipcMain.on('window-control', (_, cmd) => {
+  if (cmd === 'quit') {
+    isQuitting = true;
+    app.quit();
+    return;
+  }
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  if (cmd === 'minimize') mainWindow.minimize();
+  else if (cmd === 'maximize') {
+    if (mainWindow.isMaximized()) mainWindow.unmaximize();
+    else mainWindow.maximize();
+  } else if (cmd === 'close') mainWindow.close();
+});
+
+app.whenReady().then(() => {
+  if (checkAndApplyQueuedUpdateOnStartup()) {
+    return;
+  }
+
+  applyLoginItemSetting();
+  createTray();
+  createMainWindow();
+  registerGlobalHotkey();
+
+  statusTimer = setInterval(pollStatusesAndTelemetry, 15000);
+  updateTimer = setInterval(() => {
+    if (config.autoCheckUpdates !== false) {
+      performUpdateCheck(null, { interactive: false });
+    }
+  }, UPDATE_CHECK_INTERVAL_MS);
+
+  app.on('activate', () => {
+    if (!mainWindow || mainWindow.isDestroyed()) createMainWindow();
+    else mainWindow.show();
+  });
+});
+
+app.on('before-quit', () => {
+  isQuitting = true;
+  if (statusTimer) clearInterval(statusTimer);
+  if (updateTimer) clearInterval(updateTimer);
+  for (const t of reloadTimers.values()) clearInterval(t);
+  reloadTimers.clear();
+});
+
+app.on('will-quit', () => {
+  globalShortcut.unregisterAll();
+});
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin' && (!config.minimizeToTray || isQuitting)) {
+    app.quit();
+  }
+});
+
+==================== FILE: src\preload.js ====================
+const { contextBridge, ipcRenderer } = require('electron');
+
+function onChannel(channel, callback) {
+  if (typeof callback !== 'function') return () => {};
+  const listener = (_, ...args) => callback(...args);
+  ipcRenderer.on(channel, listener);
+  return () => ipcRenderer.removeListener(channel, listener);
+}
+
+contextBridge.exposeInMainWorld('unifiAPI', {
+  getConfig: () => ipcRenderer.invoke('get-config'),
+  getAppInfo: () => ipcRenderer.invoke('get-app-info'),
+  saveConfig: (partial) => ipcRenderer.invoke('save-config', partial),
+  saveProfile: (name) => ipcRenderer.invoke('save-profile', name),
+  applyProfile: (name) => ipcRenderer.invoke('apply-profile', name),
+  deleteProfile: (name) => ipcRenderer.invoke('delete-profile', name),
+  exportConfig: () => ipcRenderer.invoke('export-config'),
+  importConfig: (rawText) => ipcRenderer.invoke('import-config', rawText),
+  clearSession: () => ipcRenderer.invoke('clear-session'),
+  checkForUpdates: (overrideUrl) => ipcRenderer.invoke('check-for-updates', overrideUrl),
+  downloadUpdate: (payload) => ipcRenderer.invoke('download-update', payload),
+  applyPendingUpdate: () => ipcRenderer.invoke('apply-pending-update'),
+  deferPendingUpdate: () => ipcRenderer.invoke('defer-pending-update'),
+  switchTab: (id) => ipcRenderer.send('switch-tab', id),
+  cycleTab: (dir) => ipcRenderer.send('cycle-tab', dir),
+  setModalOpen: (open) => ipcRenderer.send('set-modal-open', open),
+  markSetupComplete: () => ipcRenderer.send('mark-setup-complete'),
+  toggleTheater: (force) => ipcRenderer.send('toggle-theater', force),
+  openPip: () => ipcRenderer.send('open-pip'),
+  refreshStatuses: () => ipcRenderer.send('refresh-statuses'),
+  sabTogglePause: () => ipcRenderer.send('sab-toggle-pause'),
+  toggleMute: (id) => ipcRenderer.send('toggle-mute', id),
+  zoomAction: (action) => ipcRenderer.send('zoom-action', action),
+  navAction: (action) => ipcRenderer.send('nav-action', action),
+  copyActiveUrl: () => ipcRenderer.send('copy-active-url'),
+  openActiveExternal: () => ipcRenderer.send('open-active-external'),
+  windowControl: (cmd) => ipcRenderer.send('window-control', cmd),
+  onActiveTabChanged: (cb) => onChannel('active-tab-changed', cb),
+  onTheaterModeChanged: (cb) => onChannel('theater-mode-changed', cb),
+  onToast: (cb) => onChannel('toast', cb),
+  onZoomChanged: (cb) => onChannel('zoom-changed', cb),
+  onAudioState: (cb) => onChannel('audio-state', cb),
+  onTabStatuses: (cb) => onChannel('tab-statuses', cb),
+  onTabTelemetry: (cb) => onChannel('tab-telemetry', cb),
+  onShowReadme: (cb) => onChannel('show-readme', cb),
+  onFirstInstallSetup: (cb) => onChannel('first-install-setup', cb),
+  onUpdateAvailable: (cb) => onChannel('update-available', cb),
+  onUpdateDownloaded: (cb) => onChannel('update-downloaded', cb),
+  onDownloadProgress: (cb) => onChannel('download-progress', cb),
+  onViewState: (cb) => onChannel('view-state', cb),
+  onToggleSettings: (cb) => onChannel('toggle-settings', cb),
+  onWindowMaximized: (cb) => onChannel('window-maximized', cb)
+});
+
+==================== FILE: src\shell.html ====================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mace Command</title>
+  <style>
+    :root {
+      --bg-bar: #141322;
+      --bg-surface: #1d1b30;
+      --bg-elevated: #282542;
+      --border: #3a365e;
+      --border-strong: #494475;
+      --text-primary: #f4f3ff;
+      --text-secondary: #9f9bc2;
+      --text-muted: #767299;
+      --accent: #7c3aed;
+      --accent-hover: #8b5cf6;
+      --accent-soft: rgba(124, 58, 237, 0.18);
+      --accent-border: rgba(139, 92, 246, 0.45);
+      --pill-bg: #f8fafc;
+      --pill-border: rgba(15, 23, 42, 0.25);
+      --pill-text: #0f172a;
+      --online: #22c55e;
+      --offline: #f43f5e;
+      --danger: #e5484d;
+      --font: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg-bar); color: var(--text-primary);
+      font-family: var(--font); -webkit-font-smoothing: antialiased;
+    }
+
+    .titlebar {
+      height: 44px; width: 100%;
+      background: var(--bg-bar); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-left: 8px; gap: 8px; -webkit-app-region: drag;
+    }
+
+    body.theater .titlebar { display: none; }
+
+    .theater-strip {
+      display: none;
+      height: 8px; width: 100%;
+      background: var(--bg-bar); border-bottom: 1px solid var(--border);
+      align-items: center; justify-content: flex-end; padding: 0 8px;
+      cursor: pointer; -webkit-app-region: no-drag;
+    }
+    body.theater .theater-strip { display: flex; height: 22px; }
+
+    .theater-exit-btn {
+      background: var(--bg-elevated); color: var(--text-primary);
+      border: 1px solid var(--border-strong); border-radius: 4px;
+      font-family: var(--font); font-size: 10.5px; padding: 1px 8px; cursor: pointer;
+    }
+    .theater-exit-btn:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .left-group {
+      display: flex; align-items: center; gap: 8px;
+      height: 100%; min-width: 0; flex: 1;
+    }
+
+    .brand-btn {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+      height: 30px; padding: 0 8px; border-radius: 7px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-primary); cursor: pointer;
+      -webkit-app-region: no-drag;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .brand-btn:hover, .brand-btn.open {
+      background: var(--accent-soft);
+      border-color: var(--border);
+    }
+    .brand-mark {
+      width: 24px; height: 24px; border-radius: 6px;
+      background:
+        linear-gradient(var(--bg-bar), var(--bg-bar)) padding-box,
+        linear-gradient(135deg, var(--accent-hover) 0%, var(--accent) 55%, var(--online) 100%) border-box;
+      border: 1.5px solid transparent;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 10px var(--accent-soft);
+    }
+    .brand-name { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .brand-caret { width: 11px; height: 11px; color: var(--text-secondary); }
+
+    .brand-menu {
+      position: fixed; top: 44px; left: 8px; z-index: 90;
+      width: 250px; background: var(--bg-surface);
+      border: 1px solid var(--border-strong); border-radius: 9px;
+      padding: 5px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      display: none; flex-direction: column; gap: 2px;
+    }
+    .brand-menu.open { display: flex; }
+    .brand-menu-item {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; height: 30px; padding: 0 10px;
+      border: none; border-radius: 6px; background: transparent;
+      color: var(--text-primary); font-family: var(--font); font-size: 12px;
+      text-align: left; cursor: pointer;
+    }
+    .brand-menu-item:hover { background: var(--accent-soft); }
+    .brand-menu-item.danger { color: var(--offline); }
+    .brand-menu-item.danger:hover { background: rgba(244, 63, 94, 0.14); }
+    .brand-menu-kbd { font-size: 10.5px; color: var(--text-muted); }
+    .brand-menu-sep { height: 1px; background: var(--border); margin: 3px 4px; }
+
+    .divider-v { width: 1px; height: 18px; background: var(--border); flex-shrink: 0; }
+
+    .app-switcher {
+      display: flex; align-items: center; gap: 3px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      padding: 3px; border-radius: 8px;
+      overflow-x: auto; scrollbar-width: none; -webkit-app-region: no-drag;
+    }
+    .app-switcher::-webkit-scrollbar { display: none; }
+
+    .app-tab {
+      position: relative; display: flex; align-items: center; gap: 6px;
+      height: 28px; padding: 0 10px; border: none; border-radius: 6px;
+      background: transparent; color: var(--text-secondary);
+      font-family: var(--font); font-size: 12px; font-weight: 500;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .app-tab svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .app-tab:hover { color: var(--text-primary); background: var(--accent-soft); }
+    .app-tab.active {
+      background: var(--accent-soft); color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+    .app-tab.active svg { color: var(--accent-hover); }
+
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      display: none; flex-shrink: 0;
+    }
+    .status-dot.online { display: inline-block; background: var(--online); box-shadow: 0 0 6px var(--online); }
+    .status-dot.offline { display: inline-block; background: var(--offline); box-shadow: 0 0 6px var(--offline); }
+
+    .telemetry-pill {
+      display: none; align-items: center;
+      height: 17px; padding: 0 6px; border-radius: 5px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.01em;
+      margin-left: 2px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+    }
+    .telemetry-pill.visible { display: inline-flex; }
+    .telemetry-pill.tone-muted { opacity: 0.68; }
+    .telemetry-pill.tone-danger { background: var(--offline); border-color: var(--offline); color: #ffffff; }
+
+    .audio-btn {
+      display: none; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 4px;
+      color: var(--text-primary); background: var(--bg-elevated);
+      margin-left: 2px;
+    }
+    .audio-btn.visible { display: inline-flex; }
+    .audio-btn.muted { color: var(--offline); }
+    .audio-btn:hover { background: var(--accent-soft); }
+    .audio-btn svg { width: 11px; height: 11px; }
+
+    .tab-spinner {
+      width: 10px; height: 10px;
+      border: 1.5px solid var(--border);
+      border-top-color: var(--accent-hover); border-radius: 50%;
+      animation: spin 0.7s linear infinite; display: none;
+    }
+    .app-tab.loading .tab-spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .right-group { display: flex; align-items: center; height: 100%; flex-shrink: 0; -webkit-app-region: no-drag; }
+    .toolbar-actions { display: flex; align-items: center; gap: 2px; padding-right: 8px; }
+
+    .apply-update-pill {
+      display: none; align-items: center; height: 22px; padding: 0 8px;
+      border-radius: 5px; border: 1px solid var(--online);
+      background: var(--online); color: #09130c;
+      font-family: var(--font); font-size: 11px; font-weight: 700;
+      cursor: pointer; margin-right: 4px;
+    }
+    .apply-update-pill.visible { display: inline-flex; }
+    .apply-update-pill:hover { filter: brightness(1.08); }
+
+    .zoom-pill {
+      display: none; align-items: center; height: 22px; padding: 0 7px;
+      border-radius: 5px; border: 1px solid var(--border-strong);
+      background: var(--bg-elevated); color: var(--text-primary);
+      font-family: var(--font); font-size: 11px; font-weight: 500;
+      cursor: pointer; margin-right: 4px;
+    }
+    .zoom-pill.visible { display: inline-flex; }
+    .zoom-pill:hover { border-color: var(--accent); }
+
+    .icon-btn {
+      width: 28px; height: 28px; border: none; border-radius: 6px;
+      background: transparent; color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .icon-btn:hover:not(:disabled) { background: var(--accent-soft); color: var(--text-primary); }
+    .icon-btn.quit-btn:hover { background: rgba(244, 63, 94, 0.16); color: var(--offline); }
+    .icon-btn:disabled { opacity: 0.32; cursor: default; }
+    .icon-btn svg { width: 15px; height: 15px; }
+
+    .win-controls { display: flex; align-items: center; height: 100%; }
+    .win-btn {
+      width: 44px; height: 43px; border: none; background: transparent;
+      color: var(--text-secondary); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .win-btn:hover { background: var(--accent-soft); color: var(--text-primary); }
+    .win-btn.close:hover { background: #c42b1c; color: #ffffff; }
+    .win-btn svg { width: 11px; height: 11px; }
+
+    .toast {
+      position: fixed; top: 52px; right: 16px; z-index: 120;
+      background: var(--bg-surface); color: var(--text-primary);
+      border: 1px solid var(--accent-border); border-radius: 8px;
+      padding: 7px 12px; font-size: 12px; font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      opacity: 0; transform: translateY(-6px); pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .stage {
+      position: relative; width: 100%; height: calc(100vh - 44px);
+      background: var(--bg-bar); display: flex; align-items: center; justify-content: center;
+    }
+    body.theater .stage { height: calc(100vh - 22px); }
+
+    .status-card {
+      width: 420px; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px; text-align: center;
+      display: none; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .status-card.visible { display: flex; }
+    .status-card h2 { font-size: 15px; font-weight: 600; }
+    .status-card p { font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); word-break: break-all; }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .btn {
+      height: 31px; padding: 0 13px; border-radius: 7px;
+      font-family: var(--font); font-size: 12px; font-weight: 500;
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-danger-ghost { background: transparent; border-color: rgba(244, 63, 94, 0.4); color: var(--offline); }
+
+    .modal-backdrop {
+      position: fixed; inset: 44px 0 0 0; background: rgba(9, 10, 12, 0.82);
+      display: none; align-items: center; justify-content: center; z-index: 50;
+    }
+    body.theater .modal-backdrop { inset: 22px 0 0 0; }
+    .modal-backdrop.open { display: flex; }
+
+    .update-prompt-backdrop {
+      position: fixed; inset: 0; background: rgba(9, 10, 12, 0.82);
+      display: none; align-items: center; justify-content: center; z-index: 110;
+    }
+    .update-prompt-backdrop.open { display: flex; }
+    .update-prompt-box {
+      width: 450px; max-width: 92vw; background: var(--bg-surface);
+      border: 1px solid var(--accent-border); border-radius: 12px;
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    }
+    .update-prompt-box h3 { font-size: 14.5px; font-weight: 600; color: var(--text-primary); }
+    .update-prompt-box p { font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+    .popup-progress-wrap {
+      display: none; flex-direction: column; gap: 6px;
+    }
+    .popup-progress-wrap.visible { display: flex; }
+    .popup-progress-label { font-size: 11.5px; color: var(--text-secondary); }
+
+    .modal {
+      width: 900px; max-width: 95vw; max-height: 88vh; background: var(--bg-surface);
+      border: 1px solid var(--border-strong); border-radius: 12px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-header {
+      padding: 15px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-header-title { display: flex; align-items: center; gap: 8px; }
+    .modal-header h3 { font-size: 14px; font-weight: 600; }
+    .version-badge {
+      display: inline-flex; align-items: center;
+      height: 20px; padding: 0 8px; border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary); font-size: 11px; font-weight: 600;
+    }
+    .modal-hint { font-size: 11.5px; color: var(--text-secondary); display: block; margin-top: 2px; }
+    .modal-body {
+      padding: 16px 20px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 13px;
+    }
+
+    .tab-editor-list { display: flex; flex-direction: column; gap: 7px; }
+    .tab-row {
+      display: grid; grid-template-columns: 18px 52px 22px 112px 1fr 98px 28px 24px 24px 26px;
+      gap: 6px; align-items: center;
+      background: var(--bg-bar); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 8px;
+      transition: opacity 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .tab-row.hidden-tab { opacity: 0.62; }
+    .tab-row.dragging { opacity: 0.45; border-color: var(--accent); }
+    .tab-row.drag-over-top { box-shadow: 0 -2px 0 0 var(--accent); }
+    .tab-row.drag-over-bottom { box-shadow: 0 2px 0 0 var(--accent); }
+
+    .show-toggle {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; color: var(--text-secondary); cursor: pointer;
+    }
+    .show-toggle input { cursor: pointer; }
+
+    .drag-handle {
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); cursor: grab; font-size: 13px; letter-spacing: -1px;
+    }
+    .drag-handle:hover { color: var(--text-primary); }
+    .drag-handle:active { cursor: grabbing; }
+
+    .tab-row-icon { display: flex; align-items: center; justify-content: center; color: var(--text-secondary); }
+    .tab-row-icon svg { width: 14px; height: 14px; }
+    .tab-row input[type="text"], .reload-select {
+      height: 28px; padding: 0 7px; border-radius: 6px;
+      border: 1px solid var(--border-strong); background: var(--bg-elevated);
+      color: var(--text-primary); font-family: var(--font); font-size: 11.5px;
+      user-select: text; outline: none; width: 100%;
+    }
+    .tab-row input[type="text"]:focus, .reload-select:focus { border-color: var(--accent); }
+
+    .css-drawer {
+      display: none; grid-column: 1 / -1;
+      padding-top: 6px; margin-top: 2px; border-top: 1px dashed var(--border);
+    }
+    .css-drawer.open { display: block; }
+    .css-area {
+      width: 100%; height: 64px; padding: 7px 8px; border-radius: 6px;
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      color: var(--text-primary); font-family: Consolas, monospace; font-size: 11px;
+      user-select: text; outline: none; resize: vertical;
+    }
+
+    .move-btn {
+      width: 24px; height: 24px; border: 1px solid var(--border); border-radius: 5px;
+      background: var(--bg-elevated); color: var(--text-secondary); font-size: 11px; cursor: pointer;
+    }
+    .move-btn.css-btn { width: 28px; font-family: Consolas, monospace; font-size: 10.5px; }
+    .move-btn:hover:not(:disabled) { color: var(--text-primary); border-color: var(--border-strong); }
+    .move-btn:disabled { opacity: 0.25; cursor: default; }
+
+    .add-tab-bar {
+      display: grid; grid-template-columns: 140px 1fr auto;
+      gap: 8px; align-items: center;
+    }
+    .add-tab-bar input, .field-input, .theme-select {
+      height: 30px; padding: 0 9px; border-radius: 7px;
+      border: 1px solid var(--border-strong); background: var(--bg-elevated);
+      color: var(--text-primary); font-family: var(--font); font-size: 12px;
+      user-select: text; outline: none;
+    }
+    .add-tab-bar input, .field-input { width: 100%; }
+    .add-tab-bar input:focus, .field-input:focus, .theme-select:focus { border-color: var(--accent); }
+
+    .section-card {
+      padding: 12px 13px; border-radius: 8px;
+      background: var(--bg-bar); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .section-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
+    .section-sub { font-size: 11px; color: var(--text-secondary); }
+
+    .theme-selector-row {
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 8px; align-items: center;
+    }
+    .mode-filter-group {
+      display: inline-flex; background: var(--bg-elevated);
+      border: 1px solid var(--border-strong); border-radius: 7px; padding: 2px; gap: 2px;
+    }
+    .mode-btn {
+      height: 24px; padding: 0 9px; border: none; border-radius: 5px;
+      background: transparent; color: var(--text-secondary);
+      font-family: var(--font); font-size: 11px; font-weight: 500; cursor: pointer;
+    }
+    .mode-btn.active { background: var(--accent); color: #ffffff; }
+
+    .theme-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .color-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 9px; border-radius: 7px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+    }
+    .color-item label { font-size: 11.5px; color: var(--text-primary); }
+    .color-controls { display: flex; align-items: center; gap: 6px; }
+    .color-picker {
+      width: 26px; height: 24px; border: 1px solid var(--border-strong);
+      border-radius: 5px; background: transparent; cursor: pointer; padding: 0;
+    }
+    .hex-input {
+      width: 72px; height: 24px; padding: 0 6px; border-radius: 5px;
+      border: 1px solid var(--border-strong); background: var(--bg-bar);
+      color: var(--text-primary); font-family: Consolas, monospace; font-size: 11.5px;
+      user-select: text; outline: none;
+    }
+    .hex-input:focus { border-color: var(--accent); }
+
+    .api-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .api-field label {
+      display: block; font-size: 11px; color: var(--text-secondary); margin-bottom: 3px;
+    }
+
+    .update-row, .profile-row {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 8px; align-items: center;
+    }
+    .profile-list {
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .profile-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 25px; padding: 0 8px; border-radius: 6px;
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      color: var(--text-primary); font-size: 11px;
+    }
+    .profile-chip button {
+      border: none; background: transparent; color: var(--text-primary);
+      font-family: var(--font); font-size: 11px; cursor: pointer;
+    }
+    .profile-chip .del-prof { color: var(--offline); font-weight: 700; }
+
+    .update-status-box {
+      padding: 9px 11px; border-radius: 7px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      font-size: 12px; color: var(--text-secondary);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .progress-track {
+      width: 100%; height: 7px; border-radius: 999px;
+      background: var(--bg-elevated); overflow: hidden; display: none;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--accent);
+      transition: width 0.12s ease;
+    }
+
+    .palette-box {
+      width: 540px; background: var(--bg-surface);
+      border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .palette-input {
+      width: 100%; height: 34px; padding: 0 10px; border-radius: 8px;
+      border: 1px solid var(--accent-border); background: var(--bg-bar);
+      color: var(--text-primary); font-family: var(--font); font-size: 12.5px;
+      user-select: text; outline: none;
+    }
+    .palette-list {
+      display: flex; flex-direction: column; gap: 3px;
+      max-height: 300px; overflow-y: auto;
+    }
+    .palette-item {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 8px 10px; border: none; border-radius: 7px;
+      background: transparent; color: var(--text-primary);
+      font-family: var(--font); font-size: 12px; text-align: left; cursor: pointer;
+    }
+    .palette-item:hover, .palette-item.selected { background: var(--accent-soft); }
+    .palette-meta { font-size: 10.5px; color: var(--text-secondary); }
+
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 1px 0; }
+    .toggle-title { font-size: 12.5px; font-weight: 500; }
+
+    .about-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 9px 12px; border-radius: 8px;
+      background: var(--bg-bar); border: 1px solid var(--border);
+      font-size: 11.5px; color: var(--text-secondary);
+    }
+    .about-strip strong { color: var(--text-primary); font-weight: 600; }
+
+    .import-box { display: none; flex-direction: column; gap: 6px; }
+    .import-box.open { display: flex; }
+    .import-area {
+      width: 100%; height: 78px; padding: 8px; border-radius: 7px;
+      background: var(--bg-bar); border: 1px solid var(--border-strong);
+      color: var(--text-primary); font-family: Consolas, monospace; font-size: 11.5px;
+      user-select: text; outline: none; resize: vertical;
+    }
+
+    .readme-rich {
+      background: var(--bg-bar);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 16px 18px;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      line-height: 1.6;
+      user-select: text;
+      overflow-y: auto;
+      max-height: 58vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .readme-rich h1 {
+      font-size: 17px; font-weight: 700; color: var(--text-primary);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .readme-rich h2 {
+      font-size: 13.5px; font-weight: 700; color: var(--accent-hover);
+      padding: 5px 10px; border-radius: 6px;
+      background: var(--accent-soft); border-left: 3px solid var(--accent);
+      margin-top: 4px;
+    }
+    .readme-rich h3 {
+      font-size: 12.5px; font-weight: 600; color: var(--text-primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px; margin-top: 4px;
+    }
+    .readme-rich p { color: var(--text-secondary); }
+    .readme-rich ul {
+      list-style: none; display: flex; flex-direction: column; gap: 6px; padding-left: 2px;
+    }
+    .readme-rich li {
+      position: relative; padding-left: 14px; color: var(--text-secondary);
+    }
+    .readme-rich li::before {
+      content: ''; position: absolute; left: 0; top: 8px;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent-hover); box-shadow: 0 0 6px var(--accent);
+    }
+    .readme-rich li strong { color: var(--text-primary); font-weight: 600; }
+    .readme-rich code {
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      color: var(--online); padding: 1px 6px; border-radius: 4px;
+      font-family: Consolas, 'Cascadia Code', monospace; font-size: 11.5px;
+    }
+    .readme-rich pre {
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--online);
+      border-radius: 7px; padding: 10px 12px;
+      color: var(--text-primary); font-family: Consolas, 'Cascadia Code', monospace;
+      font-size: 11.5px; overflow-x: auto;
+    }
+
+    .modal-footer {
+      padding: 12px 20px; border-top: 1px solid var(--border); background: var(--bg-bar);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div id="theater-strip" class="theater-strip">
+    <button id="btn-exit-theater" class="theater-exit-btn" title="Exit Theater Mode (Ctrl+T)">Exit Theater Mode (Ctrl+T)</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="update-prompt-modal" class="update-prompt-backdrop">
+    <div class="update-prompt-box">
+      <h3 id="update-prompt-title">Update Available</h3>
+      <p id="update-prompt-desc">A newer version of Mace Command is available. Choose whether to download it or download and apply it now.</p>
+      <div id="popup-progress-wrap" class="popup-progress-wrap">
+        <span id="popup-progress-label" class="popup-progress-label">Downloading update... 0%</span>
+        <div class="progress-track" id="popup-progress-track" style="display:block;">
+          <div class="progress-fill" id="popup-progress-fill"></div>
+        </div>
+      </div>
+      <div id="popup-action-row" class="btn-row" style="justify-content:flex-end;">
+        <button id="btn-popup-later" type="button" class="btn btn-secondary">Later</button>
+        <button id="btn-popup-download" type="button" class="btn btn-secondary">Download Update</button>
+        <button id="btn-popup-download-apply" type="button" class="btn btn-primary">Download & Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="brand-menu" class="brand-menu" role="menu">
+    <button id="menu-palette" class="brand-menu-item">
+      <span>Command Palette</span>
+      <span class="brand-menu-kbd">Ctrl+K</span>
+    </button>
+    <button id="menu-refresh" class="brand-menu-item">
+      <span>Refresh Status & Telemetry</span>
+    </button>
+    <button id="menu-sab-pause" class="brand-menu-item">
+      <span>Pause / Resume SABnzbd</span>
+    </button>
+    <button id="menu-check-update" class="brand-menu-item">
+      <span>Check for Updates</span>
+    </button>
+    <button id="menu-pip" class="brand-menu-item">
+      <span>Pop-Out Protect</span>
+    </button>
+    <button id="menu-theater" class="brand-menu-item">
+      <span>Toggle Theater Mode</span>
+      <span class="brand-menu-kbd">Ctrl+T</span>
+    </button>
+    <button id="menu-settings" class="brand-menu-item">
+      <span>Tabs, Theme & Settings</span>
+      <span class="brand-menu-kbd">Ctrl+,</span>
+    </button>
+    <button id="menu-readme" class="brand-menu-item">
+      <span>Release Notes (README.md)</span>
+    </button>
+    <div class="brand-menu-sep"></div>
+    <button id="menu-exit" class="brand-menu-item danger">
+      <span>Exit Mace Command</span>
+      <span class="brand-menu-kbd">Ctrl+Q</span>
+    </button>
+  </div>
+
+  <header class="titlebar">
+    <div class="left-group">
+      <button id="btn-brand-menu" class="brand-btn" title="Mace Command Menu">
+        <div class="brand-mark">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+            <path d="M4.5 18.5V6.5l7.5 6.8 7.5-6.8v12" stroke="#F4F5F7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">Mace Command</span>
+        <svg class="brand-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="divider-v"></div>
+      <nav id="app-switcher" class="app-switcher" aria-label="Console & Docker Tabs"></nav>
+    </div>
+
+    <div class="right-group">
+      <div class="toolbar-actions">
+        <button id="btn-apply-update-pill" class="apply-update-pill" title="Apply downloaded update now">Apply Update</button>
+        <button id="btn-zoom-pill" class="zoom-pill" title="Click to reset zoom to 100% (Ctrl+0)">100%</button>
+        <button id="btn-back" class="icon-btn" title="Back" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="btn-forward" class="icon-btn" title="Forward" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button id="btn-reload" class="icon-btn" title="Reload (Ctrl+R)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button id="btn-copy-url" class="icon-btn" title="Copy Current URL">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <button id="btn-open-ext" class="icon-btn" title="Open Current Page in Default Browser">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </button>
+        <button id="btn-theater" class="icon-btn" title="Theater Mode (Ctrl+T)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20"/></svg>
+        </button>
+        <button id="btn-pip" class="icon-btn" title="Pop-Out Protect (Always on Top)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor" fill-opacity="0.25"/></svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" title="Tabs, Theme & Settings (Ctrl+,)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button id="btn-quit" class="icon-btn quit-btn" title="Exit Mace Command (Ctrl+Q)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+        </button>
+      </div>
+      <div class="divider-v"></div>
+      <div class="win-controls">
+        <button id="win-min" class="win-btn" title="Minimize"><svg viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" stroke-width="1.1"/></svg></button>
+        <button id="win-max" class="win-btn" title="Maximize"><svg id="win-max-icon" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></button>
+        <button id="win-close" class="win-btn close" title="Close (Minimize to Tray)"><svg viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.15"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="error-card" class="status-card">
+      <h2>Unable to Reach Target</h2>
+      <p id="error-msg">Check that the URL or port is reachable on your local network.</p>
+      <div class="btn-row">
+        <button id="err-retry" class="btn btn-primary">Retry</button>
+        <button id="err-settings" class="btn btn-secondary">Edit Tabs</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="palette-modal" class="modal-backdrop">
+    <div class="palette-box">
+      <input id="palette-input" class="palette-input" type="text" placeholder="Jump to tab or run action (Ctrl+K)..." />
+      <div id="palette-list" class="palette-list"></div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-header-title">
+            <h3>Consoles, Theme & Docker Settings</h3>
+            <span id="version-badge" class="version-badge">v1.8.11</span>
+          </div>
+          <span class="modal-hint">Ctrl+K palette • Per-tab CSS & auto-reload • Saved profiles • GitHub auto-updates</span>
+        </div>
+        <button id="modal-close" class="icon-btn" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="tab-editor-list" class="tab-editor-list"></div>
+
+        <div class="add-tab-bar">
+          <input id="new-tab-name" type="text" placeholder="Docker name (e.g. NZBGet)" />
+          <input id="new-tab-url" type="text" placeholder="http://192.168.0.82:6789" />
+          <button id="btn-add-tab" class="btn btn-secondary">+ Add Tab</button>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <span class="section-title">Workspaces & Profiles</span>
+              <span class="section-sub">Save or switch named tab + theme configurations</span>
+            </div>
+          </div>
+          <div class="profile-row">
+            <input id="profile-name-input" class="field-input" type="text" placeholder="Profile name (e.g. Full Homelab or Brother Setup)" />
+            <button id="btn-save-profile" type="button" class="btn btn-secondary">Save Profile</button>
+          </div>
+          <div id="profile-list" class="profile-list"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <span id="theme-section-title" class="section-title">Color Themes (45 Presets + Custom)</span>
+              <span class="section-sub">Filter by Dark / Light, pick a preset, or fine-tune any color</span>
+            </div>
+          </div>
+          <div class="theme-selector-row">
+            <div class="mode-filter-group" role="group" aria-label="Theme Mode Filter">
+              <button type="button" class="mode-btn active" data-mode="all">All (45)</button>
+              <button type="button" class="mode-btn" data-mode="dark">Dark</button>
+              <button type="button" class="mode-btn" data-mode="light">Light</button>
+            </div>
+            <select id="theme-dropdown" class="theme-select" aria-label="Select Color Theme"></select>
+          </div>
+          <div id="theme-grid" class="theme-grid"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <span class="section-title">GitHub / Cloud Auto-Updates</span>
+            <span class="section-sub">Prompts to Download Update or Download & Apply with live progress</span>
+          </div>
+          <div class="update-row">
+            <input id="update-url-input" class="field-input" type="text" placeholder="https://github.com/minuzle/Mace-Command/releases/latest/download/latest.json" />
+            <button id="btn-check-update" type="button" class="btn btn-secondary">Check Now</button>
+          </div>
+          <div id="update-status-box" class="update-status-box" style="display:none;">
+            <div id="update-status-text"></div>
+            <div id="progress-track" class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div id="update-action-row" class="btn-row" style="margin-top:0;"></div>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-title">Check for Updates Automatically on Launch</span>
+            <input id="toggle-auto-update" type="checkbox" />
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-title">Prompt Automatically When Update Is Found</span>
+            <input id="toggle-auto-install" type="checkbox" />
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <span class="section-title">Live Tab Telemetry Keys / Passwords (Optional)</span>
+            <span class="section-sub">Enables background polling before tabs are opened</span>
+          </div>
+          <div class="api-grid">
+                        <div class="api-field">
+              <label for="key-network">UniFi Network API Key</label>
+              <input id="key-network" class="field-input" type="password" placeholder="Network → Settings → Control Plane → Integrations" />
+            </div>
+            <div class="api-field">
+              <label for="key-protect">UniFi Protect API Key</label>
+              <input id="key-protect" class="field-input" type="password" placeholder="Protect → Settings → Control Plane → Integrations" />
+            </div>
+            <div class="api-field">
+              <label for="key-unraid">unRAID API Key</label>
+              <input id="key-unraid" class="field-input" type="password" placeholder="unRAID → Settings → Management Access → API" />
+            </div>
+            <div class="api-field">
+              <label for="key-sabnzbd">SABnzbd API Key</label>
+              <input id="key-sabnzbd" class="field-input" type="text" placeholder="Config → General → API Key" />
+            </div>
+            <div class="api-field">
+              <label for="key-tautulli">Tautulli API Key (Streams)</label>
+              <input id="key-tautulli" class="field-input" type="text" placeholder="Settings → Web Interface → API Key" />
+            </div>
+            <div class="api-field">
+              <label for="key-pihole">Pi-hole Password / App Password</label>
+              <input id="key-pihole" class="field-input" type="password" placeholder="Pi-hole v6 password or v5 API token" />
+            </div>
+            <div class="api-field">
+              <label for="key-sonarr">Sonarr API Key</label>
+              <input id="key-sonarr" class="field-input" type="text" placeholder="Settings → General → API Key" />
+            </div>
+            <div class="api-field">
+              <label for="key-radarr">Radarr API Key</label>
+              <input id="key-radarr" class="field-input" type="text" placeholder="Settings → General → API Key" />
+            </div>
+            <div class="api-field">
+              <label for="key-seerr">Seerr API Key</label>
+              <input id="key-seerr" class="field-input" type="text" placeholder="Settings → General → API Key" />
+            </div>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <span class="toggle-title">Live Telemetry Badges on Tabs (SAB, Streams, Queue, Block %)</span>
+          <input id="toggle-telemetry" type="checkbox" />
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-title">Live Online/Offline Status Dots & Latency on Tabs</span>
+          <input id="toggle-status-dots" type="checkbox" />
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-title">Global Summon Hotkey (Ctrl + Alt + M)</span>
+          <input id="toggle-hotkey" type="checkbox" />
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-title">Minimize to System Tray on Close</span>
+          <input id="toggle-tray" type="checkbox" />
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-title">Launch at Windows Startup</span>
+          <input id="toggle-login" type="checkbox" />
+        </div>
+
+        <div class="about-strip">
+          <span><strong>Mace Command</strong> — <span id="about-runtime">v1.8.11</span></span>
+          <div class="btn-row" style="margin-top:0;">
+            <button id="btn-export-cfg" class="btn btn-secondary" style="height:26px;padding:0 9px;font-size:11px;">Copy Config JSON</button>
+            <button id="btn-toggle-import" class="btn btn-secondary" style="height:26px;padding:0 9px;font-size:11px;">Import JSON</button>
+            <button id="btn-open-readme" class="btn btn-secondary" style="height:26px;padding:0 9px;font-size:11px;">View README.md</button>
+          </div>
+        </div>
+
+        <div id="import-box" class="import-box">
+          <textarea id="import-area" class="import-area" placeholder="Paste Mace Command config JSON here..."></textarea>
+          <div class="btn-row" style="margin-top:0;">
+            <button id="btn-apply-import" class="btn btn-primary" style="height:26px;padding:0 10px;font-size:11px;">Apply Imported Config</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-clear-session" class="btn btn-danger-ghost">Clear Active Tab Cache</button>
+        <div class="btn-row" style="margin-top:0;">
+          <button id="btn-cancel" class="btn btn-secondary">Cancel</button>
+          <button id="btn-save" class="btn btn-primary">Save & Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="readme-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-header-title">
+            <h3 id="readme-modal-title">Mace Command Release Notes</h3>
+            <span id="readme-version-badge" class="version-badge">v1.8.11</span>
+          </div>
+          <span id="readme-subtitle" class="modal-hint">README.md — Styled with your active theme</span>
+        </div>
+        <button id="readme-close-top" class="icon-btn" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="readme-content" class="readme-rich"></div>
+      </div>
+      <div class="modal-footer">
+        <span class="modal-hint">Updated automatically with every release</span>
+        <button id="readme-done" class="btn btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_THEME = {
+      bgBar: '#141322',
+      bgSurface: '#1d1b30',
+      bgElevated: '#282542',
+      border: '#3a365e',
+      textPrimary: '#f4f3ff',
+      textSecondary: '#9f9bc2',
+      accent: '#7c3aed',
+      accentHover: '#8b5cf6',
+      online: '#22c55e',
+      offline: '#f43f5e'
+    };
+
+    const COLOR_THEMES = [
+      { id: 'lavender-dusk', name: 'Lavender Dusk (Purple)', mode: 'dark', theme: { ...DEFAULT_THEME } },
+      { id: 'unifi-slate', name: 'UniFi Slate', mode: 'dark', theme: { bgBar: '#131416', bgSurface: '#1b1d21', bgElevated: '#23262c', border: '#2a2d34', textPrimary: '#f4f5f7', textSecondary: '#8c929d', accent: '#006fff', accentHover: '#1a7fff', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'amethyst-void', name: 'Amethyst Void (Purple)', mode: 'dark', theme: { bgBar: '#120f1c', bgSurface: '#1b1629', bgElevated: '#251e38', border: '#382e52', textPrimary: '#f6f3ff', textSecondary: '#a89ec4', accent: '#9333ea', accentHover: '#a855f7', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'royal-plum', name: 'Royal Plum (Purple)', mode: 'dark', theme: { bgBar: '#160d1b', bgSurface: '#211428', bgElevated: '#2d1c36', border: '#442b52', textPrimary: '#fdf2ff', textSecondary: '#b99fc7', accent: '#c026d3', accentHover: '#d946ef', online: '#34d399', offline: '#fb7185' } },
+      { id: 'orchid-neon', name: 'Orchid Neon (Purple)', mode: 'dark', theme: { bgBar: '#0f0e17', bgSurface: '#181626', bgElevated: '#232036', border: '#34304f', textPrimary: '#f8f7ff', textSecondary: '#a5a0c4', accent: '#a855f7', accentHover: '#c084fc', online: '#4ade80', offline: '#f87171' } },
+      { id: 'mace-tricolor', name: 'Mace Tricolor', mode: 'dark', theme: { bgBar: '#0d1117', bgSurface: '#161b22', bgElevated: '#1f2630', border: '#2b3442', textPrimary: '#f8fafc', textSecondary: '#94a3b8', accent: '#0ea5e9', accentHover: '#38bdf8', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'crimson-ops', name: 'Crimson Ops', mode: 'dark', theme: { bgBar: '#141012', bgSurface: '#1e171a', bgElevated: '#291f23', border: '#3a2b31', textPrimary: '#f7f3f4', textSecondary: '#a6949b', accent: '#e11d48', accentHover: '#f43f5e', online: '#10b981', offline: '#f59e0b' } },
+      { id: 'emerald-matrix', name: 'Emerald Matrix', mode: 'dark', theme: { bgBar: '#0d1512', bgSurface: '#14201b', bgElevated: '#1c2c25', border: '#273d34', textPrimary: '#f1f8f5', textSecondary: '#8ca69b', accent: '#10b981', accentHover: '#34d399', online: '#4ade80', offline: '#f87171' } },
+      { id: 'amber-forge', name: 'Amber Forge', mode: 'dark', theme: { bgBar: '#16130e', bgSurface: '#211c15', bgElevated: '#2c251c', border: '#3d3327', textPrimary: '#faf6f0', textSecondary: '#a89c8c', accent: '#f59e0b', accentHover: '#fbbf24', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'ocean-abyss', name: 'Ocean Abyss', mode: 'dark', theme: { bgBar: '#0b131e', bgSurface: '#111d2d', bgElevated: '#18283e', border: '#243a59', textPrimary: '#f0f7ff', textSecondary: '#8ea8c7', accent: '#0284c7', accentHover: '#38bdf8', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'cyber-teal', name: 'Cyber Teal', mode: 'dark', theme: { bgBar: '#0b1617', bgSurface: '#112123', bgElevated: '#182e31', border: '#234246', textPrimary: '#effcfc', textSecondary: '#8ab0b3', accent: '#0d9488', accentHover: '#2dd4bf', online: '#34d399', offline: '#f87171' } },
+      { id: 'copper-rust', name: 'Copper Rust', mode: 'dark', theme: { bgBar: '#17110e', bgSurface: '#231915', bgElevated: '#30231d', border: '#453229', textPrimary: '#fbf5f2', textSecondary: '#b39b91', accent: '#ea580c', accentHover: '#fb923c', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'rose-velvet', name: 'Rose Velvet', mode: 'dark', theme: { bgBar: '#170f14', bgSurface: '#23161e', bgElevated: '#301e29', border: '#472c3d', textPrimary: '#fdf2f8', textSecondary: '#b898ab', accent: '#db2777', accentHover: '#f472b6', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'graphite-mono', name: 'Graphite Mono', mode: 'dark', theme: { bgBar: '#111111', bgSurface: '#191919', bgElevated: '#242424', border: '#333333', textPrimary: '#f5f5f5', textSecondary: '#9e9e9e', accent: '#a3a3a3', accentHover: '#d4d4d4', online: '#4ade80', offline: '#f87171' } },
+      { id: 'forest-pine', name: 'Forest Pine', mode: 'dark', theme: { bgBar: '#0e1410', bgSurface: '#151f18', bgElevated: '#1d2b21', border: '#2a3d30', textPrimary: '#f2f7f4', textSecondary: '#92a899', accent: '#16a34a', accentHover: '#4ade80', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'midnight-indigo', name: 'Midnight Indigo', mode: 'dark', theme: { bgBar: '#0e101d', bgSurface: '#15182b', bgElevated: '#1d223b', border: '#2b3257', textPrimary: '#f3f4ff', textSecondary: '#979ec4', accent: '#4f46e5', accentHover: '#818cf8', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'solar-gold', name: 'Solar Gold', mode: 'dark', theme: { bgBar: '#15140c', bgSurface: '#201e12', bgElevated: '#2c2918', border: '#403b22', textPrimary: '#fefce8', textSecondary: '#b0aa89', accent: '#eab308', accentHover: '#facc15', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'volcano-ember', name: 'Volcano Ember', mode: 'dark', theme: { bgBar: '#170d0c', bgSurface: '#231312', bgElevated: '#311a18', border: '#4a2623', textPrimary: '#fff5f4', textSecondary: '#b89794', accent: '#dc2626', accentHover: '#f87171', online: '#22c55e', offline: '#fbbf24' } },
+      { id: 'nordic-storm', name: 'Nordic Storm', mode: 'dark', theme: { bgBar: '#141820', bgSurface: '#1c222d', bgElevated: '#262e3d', border: '#354054', textPrimary: '#eceff4', textSecondary: '#9aa5b8', accent: '#5e81ac', accentHover: '#88c0d0', online: '#a3be8c', offline: '#bf616a' } },
+      { id: 'obsidian-lime', name: 'Obsidian Lime', mode: 'dark', theme: { bgBar: '#11140e', bgSurface: '#181e14', bgElevated: '#212a1c', border: '#303d28', textPrimary: '#f5faef', textSecondary: '#9aa892', accent: '#65a30d', accentHover: '#a3e635', online: '#4ade80', offline: '#f87171' } },
+      { id: 'snow-slate', name: 'Snow Slate (Light)', mode: 'light', theme: { bgBar: '#f1f5f9', bgSurface: '#ffffff', bgElevated: '#e2e8f0', border: '#cbd5e1', textPrimary: '#0f172a', textSecondary: '#475569', accent: '#006fff', accentHover: '#0056cc', online: '#16a34a', offline: '#dc2626' } },
+      { id: 'lavender-mist', name: 'Lavender Mist (Light / Purple)', mode: 'light', theme: { bgBar: '#f3f0ff', bgSurface: '#ffffff', bgElevated: '#e9e3ff', border: '#cfc4f7', textPrimary: '#1e1633', textSecondary: '#5b4f7a', accent: '#7c3aed', accentHover: '#6d28d9', online: '#16a34a', offline: '#dc2626' } },
+      { id: 'warm-parchment', name: 'Warm Parchment (Light)', mode: 'light', theme: { bgBar: '#f5f2eb', bgSurface: '#fffdf9', bgElevated: '#ebe5d8', border: '#d6cec0', textPrimary: '#1c1917', textSecondary: '#57534e', accent: '#b45309', accentHover: '#92400e', online: '#15803d', offline: '#b91c1c' } },
+      { id: 'frost-cyan', name: 'Frost Cyan (Light)', mode: 'light', theme: { bgBar: '#ecfeff', bgSurface: '#ffffff', bgElevated: '#cffafe', border: '#a5f3fc', textPrimary: '#083344', textSecondary: '#3f6270', accent: '#0284c7', accentHover: '#0369a1', online: '#15803d', offline: '#dc2626' } },
+      { id: 'mint-crisp', name: 'Mint Crisp (Light)', mode: 'light', theme: { bgBar: '#ecfdf5', bgSurface: '#ffffff', bgElevated: '#d1fae5', border: '#a7f3d0', textPrimary: '#062e20', textSecondary: '#3b6354', accent: '#059669', accentHover: '#047857', online: '#16a34a', offline: '#dc2626' } },
+      { id: 'dracula-night', name: 'Dracula Night', mode: 'dark', theme: { bgBar: '#191a24', bgSurface: '#222431', bgElevated: '#2c2f3f', border: '#3d4157', textPrimary: '#f8f8f2', textSecondary: '#a6adc8', accent: '#bd93f9', accentHover: '#caa9fa', online: '#50fa7b', offline: '#ff5555' } },
+      { id: 'tokyo-cyber', name: 'Tokyo Cyber', mode: 'dark', theme: { bgBar: '#10121d', bgSurface: '#171a29', bgElevated: '#202438', border: '#2f3552', textPrimary: '#eef1ff', textSecondary: '#98a1c9', accent: '#7aa2f7', accentHover: '#9ab8fa', online: '#73daca', offline: '#f7768e' } },
+      { id: 'synthwave-sunset', name: 'Synthwave Sunset', mode: 'dark', theme: { bgBar: '#170f24', bgSurface: '#221636', bgElevated: '#2e1e47', border: '#452d69', textPrimary: '#fff3fc', textSecondary: '#c2a4d6', accent: '#ff7edb', accentHover: '#ff9ce3', online: '#36f9f6', offline: '#fe4450' } },
+      { id: 'carbon-cobalt', name: 'Carbon Cobalt', mode: 'dark', theme: { bgBar: '#0e131a', bgSurface: '#151d28', bgElevated: '#1d2736', border: '#2b394f', textPrimary: '#f1f5f9', textSecondary: '#94a3b8', accent: '#2563eb', accentHover: '#3b82f6', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'espresso-roast', name: 'Espresso Roast', mode: 'dark', theme: { bgBar: '#15100d', bgSurface: '#201814', bgElevated: '#2c211c', border: '#403028', textPrimary: '#faf5f0', textSecondary: '#b3a196', accent: '#c27803', accentHover: '#d98a14', online: '#34d399', offline: '#f87171' } },
+      { id: 'deep-sapphire', name: 'Deep Sapphire', mode: 'dark', theme: { bgBar: '#0b1221', bgSurface: '#111b30', bgElevated: '#182542', border: '#24375e', textPrimary: '#f0f6ff', textSecondary: '#8fa6cc', accent: '#3b82f6', accentHover: '#60a5fa', online: '#22c55e', offline: '#f43f5e' } },
+      { id: 'jade-lantern', name: 'Jade Lantern', mode: 'dark', theme: { bgBar: '#0c1614', bgSurface: '#12221f', bgElevated: '#192e2a', border: '#25423d', textPrimary: '#effcf9', textSecondary: '#8cb3ac', accent: '#14b8a6', accentHover: '#2dd4bf', online: '#4ade80', offline: '#fb7185' } },
+      { id: 'magenta-pulse', name: 'Magenta Pulse', mode: 'dark', theme: { bgBar: '#170d16', bgSurface: '#231321', bgElevated: '#301a2e', border: '#472744', textPrimary: '#fdf2fb', textSecondary: '#bd97b9', accent: '#d946ef', accentHover: '#e879f9', online: '#22c55e', offline: '#f43f5e' } },
+      { id: 'tangerine-breeze', name: 'Tangerine Breeze', mode: 'dark', theme: { bgBar: '#17110b', bgSurface: '#231910', bgElevated: '#302216', border: '#473220', textPrimary: '#fff7ed', textSecondary: '#ba9d84', accent: '#f97316', accentHover: '#fb923c', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'arctic-steel', name: 'Arctic Steel', mode: 'dark', theme: { bgBar: '#11151a', bgSurface: '#181e25', bgElevated: '#212933', border: '#303b4a', textPrimary: '#f1f5f9', textSecondary: '#98a6b8', accent: '#38bdf8', accentHover: '#7dd3fc', online: '#34d399', offline: '#f87171' } },
+      { id: 'ultraviolet-core', name: 'Ultraviolet Core', mode: 'dark', theme: { bgBar: '#120d1f', bgSurface: '#1b142e', bgElevated: '#251c3e', border: '#382a5c', textPrimary: '#f5f2ff', textSecondary: '#a99dc9', accent: '#8b5cf6', accentHover: '#a78bfa', online: '#22c55e', offline: '#f43f5e' } },
+      { id: 'moss-olive', name: 'Moss Olive', mode: 'dark', theme: { bgBar: '#12150e', bgSurface: '#1a1f14', bgElevated: '#232a1b', border: '#333d27', textPrimary: '#f5f7f0', textSecondary: '#9ea890', accent: '#84cc16', accentHover: '#a3e635', online: '#4ade80', offline: '#f87171' } },
+      { id: 'ruby-shadow', name: 'Ruby Shadow', mode: 'dark', theme: { bgBar: '#180d10', bgSurface: '#241318', bgElevated: '#321a21', border: '#4a2631', textPrimary: '#fff1f3', textSecondary: '#ba95a0', accent: '#f43f5e', accentHover: '#fb7185', online: '#34d399', offline: '#fbbf24' } },
+      { id: 'slate-ice', name: 'Slate Ice', mode: 'dark', theme: { bgBar: '#10151c', bgSurface: '#171e28', bgElevated: '#202937', border: '#2f3c4f', textPrimary: '#f0f6fc', textSecondary: '#95a5bd', accent: '#06b6d4', accentHover: '#22d3ee', online: '#22c55e', offline: '#ef4444' } },
+      { id: 'velvet-wine', name: 'Velvet Wine', mode: 'dark', theme: { bgBar: '#160d12', bgSurface: '#21131b', bgElevated: '#2d1a25', border: '#422636', textPrimary: '#fdf2f6', textSecondary: '#b896a8', accent: '#be185d', accentHover: '#db2777', online: '#34d399', offline: '#fb7185' } },
+      { id: 'peach-blossom', name: 'Peach Blossom (Light)', mode: 'light', theme: { bgBar: '#fff4ed', bgSurface: '#ffffff', bgElevated: '#ffe6d6', border: '#f5c7ab', textPrimary: '#2b160c', textSecondary: '#6e4733', accent: '#ea580c', accentHover: '#c2410c', online: '#15803d', offline: '#dc2626' } },
+      { id: 'sky-cloud', name: 'Sky Cloud (Light)', mode: 'light', theme: { bgBar: '#eff6ff', bgSurface: '#ffffff', bgElevated: '#dbeafe', border: '#bfdbfe', textPrimary: '#0f172a', textSecondary: '#475569', accent: '#2563eb', accentHover: '#1d4ed8', online: '#15803d', offline: '#dc2626' } },
+      { id: 'rose-quartz', name: 'Rose Quartz (Light)', mode: 'light', theme: { bgBar: '#fdf2f8', bgSurface: '#ffffff', bgElevated: '#fce7f3', border: '#f9a8d4', textPrimary: '#2a0f1e', textSecondary: '#6e3b57', accent: '#db2777', accentHover: '#be185d', online: '#15803d', offline: '#dc2626' } },
+      { id: 'sage-meadow', name: 'Sage Meadow (Light)', mode: 'light', theme: { bgBar: '#f2f7f2', bgSurface: '#ffffff', bgElevated: '#e2ede2', border: '#c2d6c2', textPrimary: '#132416', textSecondary: '#456149', accent: '#16a34a', accentHover: '#15803d', online: '#15803d', offline: '#dc2626' } },
+      { id: 'lemon-studio', name: 'Lemon Studio (Light)', mode: 'light', theme: { bgBar: '#fefce8', bgSurface: '#ffffff', bgElevated: '#fef9c3', border: '#fde047', textPrimary: '#241f06', textSecondary: '#63591b', accent: '#ca8a04', accentHover: '#a16207', online: '#15803d', offline: '#dc2626' } }
+    ];
+
+    const THEME_FIELDS = [
+      { key: 'bgBar', label: 'Top Bar & Base' },
+      { key: 'bgSurface', label: 'Modal & Menus' },
+      { key: 'bgElevated', label: 'Inputs & Cards' },
+      { key: 'border', label: 'Borders & Lines' },
+      { key: 'textPrimary', label: 'Primary Text' },
+      { key: 'textSecondary', label: 'Secondary Text' },
+      { key: 'accent', label: 'Primary Accent' },
+      { key: 'accentHover', label: 'Accent Hover' },
+      { key: 'online', label: 'Online Dot' },
+      { key: 'offline', label: 'Offline Dot' }
+    ];
+
+    const RELOAD_OPTIONS = [
+      { label: 'Off', sec: 0 },
+      { label: '5m', sec: 300 },
+      { label: '15m', sec: 900 },
+      { label: '30m', sec: 1800 },
+      { label: '60m', sec: 3600 }
+    ];
+
+    const TAB_ICONS = {
+      network: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18"/><path d="M3 12h18"/></svg>',
+      protect: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2.5"/></svg>',
+      unraid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>',
+      plex: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+      sonarr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg>',
+      radarr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5l2 5M14 5l2 5"/></svg>',
+      sabnzbd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+      seerr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>',
+      tautulli: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>',
+      pihole: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>',
+      default: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>'
+    };
+
+    const SPEAKER_ON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+    const SPEAKER_MUTE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+    function getIconSvg(tabId) {
+      return TAB_ICONS[tabId] || TAB_ICONS.default;
+    }
+
+    function parseHexRgb(hex) {
+      const clean = String(hex || '').replace('#', '');
+      if (clean.length !== 6) return { r: 20, g: 19, b: 34 };
+      return {
+        r: parseInt(clean.slice(0, 2), 16),
+        g: parseInt(clean.slice(2, 4), 16),
+        b: parseInt(clean.slice(4, 6), 16)
+      };
+    }
+
+    function hexToRgba(hex, alpha) {
+      const { r, g, b } = parseHexRgb(hex);
+      return `rgba(${r},${g}, ${b},${alpha})`;
+    }
+
+    function relativeLuminance(hex) {
+      const { r, g, b } = parseHexRgb(hex);
+      const [lr, lg, lb] = [r, g, b].map((ch) => {
+        const s = ch / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+    }
+
+    function applyThemeVariables(rawTheme) {
+      const t = { ...DEFAULT_THEME, ...(rawTheme || {}) };
+      const root = document.documentElement.style;
+      const barLum = relativeLuminance(t.bgBar);
+      const surfLum = relativeLuminance(t.bgSurface);
+      const isLightTheme = Math.max(barLum, surfLum) > 0.35;
+
+      const pillBg = isLightTheme ? '#0f172a' : '#f8fafc';
+      const pillText = isLightTheme ? '#f8fafc' : '#0f172a';
+      const pillBorder = isLightTheme ? 'rgba(248, 250, 252, 0.28)' : 'rgba(15, 23, 42, 0.28)';
+
+      root.setProperty('--bg-bar', t.bgBar);
+      root.setProperty('--bg-surface', t.bgSurface);
+      root.setProperty('--bg-elevated', t.bgElevated);
+      root.setProperty('--border', t.border);
+      root.setProperty('--border-strong', t.border);
+      root.setProperty('--text-primary', t.textPrimary);
+      root.setProperty('--text-secondary', t.textSecondary);
+      root.setProperty('--accent', t.accent);
+      root.setProperty('--accent-hover', t.accentHover);
+      root.setProperty('--accent-soft', hexToRgba(t.accent, isLightTheme ? 0.14 : 0.18));
+      root.setProperty('--accent-border', hexToRgba(t.accentHover, isLightTheme ? 0.42 : 0.45));
+      root.setProperty('--pill-bg', pillBg);
+      root.setProperty('--pill-text', pillText);
+      root.setProperty('--pill-border', pillBorder);
+      root.setProperty('--online', t.online);
+      root.setProperty('--offline', t.offline);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function formatInlineMd(text) {
+      return escapeHtml(text)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function renderThemedReadme(mdText) {
+      const lines = String(mdText || '').split(/\r?\n/);
+      let html = '';
+      let inList = false;
+      let inCode = false;
+      let codeLines = [];
+
+      const closeList = () => {
+        if (inList) {
+          html += '</ul>';
+          inList = false;
+        }
+      };
+
+      for (const line of lines) {
+        if (line.trim().startsWith('```')) {
+          closeList();
+          if (!inCode) {
+            inCode = true;
+            codeLines = [];
+          } else {
+            html += `<pre>${escapeHtml(codeLines.join('\n'))}</pre>`;
+            inCode = false;
+          }
+          continue;
+        }
+        if (inCode) {
+          codeLines.push(line);
+          continue;
+        }
+        const trimmed = line.trim();
+        if (!trimmed) {
+          closeList();
+          continue;
+        }
+        if (trimmed.startsWith('### ')) {
+          closeList();
+          html += `<h3>${formatInlineMd(trimmed.slice(4))}</h3>`;
+        } else if (trimmed.startsWith('## ')) {
+          closeList();
+          html += `<h2>${formatInlineMd(trimmed.slice(3))}</h2>`;
+        } else if (trimmed.startsWith('# ')) {
+          closeList();
+          html += `<h1>${formatInlineMd(trimmed.slice(2))}</h1>`;
+        } else if (/^[-*]\s+/.test(trimmed)) {
+          if (!inList) {
+            html += '<ul>';
+            inList = true;
+          }
+          html += `<li>${formatInlineMd(trimmed.replace(/^[-*]\s+/, ''))}</li>`;
+        } else {
+          closeList();
+          html += `<p>${formatInlineMd(trimmed)}</p>`;
+        }
+      }
+      closeList();
+      if (inCode) {
+        html += `<pre>${escapeHtml(codeLines.join('\n'))}</pre>`;
+      }
+      return html;
+    }
+
+    const switcher = document.getElementById('app-switcher');
+    const editorList = document.getElementById('tab-editor-list');
+    const themeGrid = document.getElementById('theme-grid');
+    const themeDropdown = document.getElementById('theme-dropdown');
+    const profileList = document.getElementById('profile-list');
+    const updateStatusBox = document.getElementById('update-status-box');
+    const updateStatusText = document.getElementById('update-status-text');
+    const updateActionRow = document.getElementById('update-action-row');
+    const progressTrack = document.getElementById('progress-track');
+    const progressFill = document.getElementById('progress-fill');
+    const updatePromptModal = document.getElementById('update-prompt-modal');
+    const updatePromptTitle = document.getElementById('update-prompt-title');
+    const updatePromptDesc = document.getElementById('update-prompt-desc');
+    const popupProgressWrap = document.getElementById('popup-progress-wrap');
+    const popupProgressLabel = document.getElementById('popup-progress-label');
+    const popupProgressFill = document.getElementById('popup-progress-fill');
+    const popupActionRow = document.getElementById('popup-action-row');
+    const btnPopupLater = document.getElementById('btn-popup-later');
+    const btnPopupDownload = document.getElementById('btn-popup-download');
+    const btnPopupDownloadApply = document.getElementById('btn-popup-download-apply');
+    const btnApplyUpdatePill = document.getElementById('btn-apply-update-pill');
+    const modal = document.getElementById('settings-modal');
+    const paletteModal = document.getElementById('palette-modal');
+    const paletteInput = document.getElementById('palette-input');
+    const paletteList = document.getElementById('palette-list');
+    const readmeModal = document.getElementById('readme-modal');
+    const errorCard = document.getElementById('error-card');
+    const errorMsg = document.getElementById('error-msg');
+    const btnBack = document.getElementById('btn-back');
+    const btnForward = document.getElementById('btn-forward');
+    const zoomPill = document.getElementById('btn-zoom-pill');
+    const toastEl = document.getElementById('toast');
+    const brandBtn = document.getElementById('btn-brand-menu');
+    const brandMenu = document.getElementById('brand-menu');
+
+    let currentConfig = { tabs: [], activeTab: 'network', theaterMode: false, theme: { ...DEFAULT_THEME }, profiles: {} };
+    let cachedReadme = '';
+    let cachedVersion = '1.8.11';
+    let draftTabs = [];
+    let draftTheme = { ...DEFAULT_THEME };
+    let activeThemeModeFilter = 'all';
+    let dragSourceIndex = null;
+    let toastTimer = null;
+    let paletteItems = [];
+    let paletteIndex = 0;
+    let activeUpdateInfo = null;
+    let isDownloadingUpdate = false;
+    const viewStates = {};
+    const audioStates = {};
+    let tabStatuses = {};
+    let tabTelemetry = {};
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function showToolbarApplyPill(version) {
+      btnApplyUpdatePill.textContent = version ? `Apply v${version}` : 'Apply Update';
+      btnApplyUpdatePill.classList.add('visible');
+    }
+
+    btnApplyUpdatePill.addEventListener('click', async () => {
+      const res = await window.unifiAPI.applyPendingUpdate();
+      if (!res || !res.ok) {
+        showToast((res && res.error) || 'Could not launch installer');
+      }
+    });
+
+    function anyOverlayOpen() {
+      return (
+        modal.classList.contains('open') ||
+        paletteModal.classList.contains('open') ||
+        readmeModal.classList.contains('open') ||
+        brandMenu.classList.contains('open') ||
+        updatePromptModal.classList.contains('open')
+      );
+    }
+
+    function openUpdateChoicePopup(info) {
+      if (!info || !info.updateAvailable) return;
+      activeUpdateInfo = info;
+      isDownloadingUpdate = false;
+      updatePromptTitle.textContent = `Update v${info.latestVersion} Available`;
+      updatePromptDesc.textContent = `Current version: v${info.currentVersion}. Would you like to download the update or download and apply it now?${info.notes ? ' ' + info.notes : ''}`;
+      popupProgressWrap.classList.remove('visible');
+      popupProgressLabel.textContent = 'Downloading update... 0%';
+      popupProgressFill.style.width = '0%';
+      popupActionRow.style.display = 'flex';
+      btnPopupLater.disabled = false;
+      btnPopupDownload.disabled = false;
+      btnPopupDownloadApply.disabled = false;
+      updatePromptModal.classList.add('open');
+      window.unifiAPI.setModalOpen(true);
+    }
+
+    function closeUpdateChoicePopup() {
+      if (isDownloadingUpdate) return;
+      updatePromptModal.classList.remove('open');
+      syncActiveState();
+    }
+
+    async function runPopupDownload({ autoRun }) {
+      if (!activeUpdateInfo || !activeUpdateInfo.downloadUrl || isDownloadingUpdate) return;
+      isDownloadingUpdate = true;
+      popupProgressWrap.classList.add('visible');
+      popupProgressLabel.textContent = 'Downloading update... 0%';
+      popupProgressFill.style.width = '0%';
+      btnPopupLater.disabled = true;
+      btnPopupDownload.disabled = true;
+      btnPopupDownloadApply.disabled = true;
+
+      const res = await window.unifiAPI.downloadUpdate({
+        url: activeUpdateInfo.downloadUrl,
+        version: activeUpdateInfo.latestVersion,
+        sha256: activeUpdateInfo.sha256 || '',
+        autoRun: Boolean(autoRun)
+      });
+
+      isDownloadingUpdate = false;
+      btnPopupLater.disabled = false;
+      btnPopupDownload.disabled = false;
+      btnPopupDownloadApply.disabled = false;
+
+      if (!res || !res.ok) {
+        popupProgressLabel.textContent = (res && res.error) || 'Download failed.';
+        showToast((res && res.error) || 'Update download failed');
+        return;
+      }
+
+      if (autoRun) {
+        return;
+      }
+
+      showToolbarApplyPill(activeUpdateInfo.latestVersion);
+      popupProgressLabel.textContent = `Downloaded v${activeUpdateInfo.latestVersion} — click "Apply v${activeUpdateInfo.latestVersion}" in the top bar anytime.`;
+      updateStatusBox.style.display = 'flex';
+      updateStatusText.textContent = `Update v${activeUpdateInfo.latestVersion} downloaded and verified.`;
+      updateActionRow.innerHTML = '';
+
+      const applyNowBtn = document.createElement('button');
+      applyNowBtn.type = 'button';
+      applyNowBtn.className = 'btn btn-primary';
+      applyNowBtn.style.height = '27px';
+      applyNowBtn.style.fontSize = '11.5px';
+      applyNowBtn.textContent = 'Apply Update Now';
+      applyNowBtn.addEventListener('click', () => window.unifiAPI.applyPendingUpdate());
+      updateActionRow.appendChild(applyNowBtn);
+
+      showToast(`Downloaded v${activeUpdateInfo.latestVersion}`);
+      setTimeout(() => {
+        updatePromptModal.classList.remove('open');
+        syncActiveState();
+      }, 900);
+    }
+
+    btnPopupLater.addEventListener('click', () => closeUpdateChoicePopup());
+    btnPopupDownload.addEventListener('click', () => runPopupDownload({ autoRun: false }));
+    btnPopupDownloadApply.addEventListener('click', () => runPopupDownload({ autoRun: true }));
+
+    function setBrandMenuOpen(open) {
+      const next = Boolean(open);
+      brandBtn.classList.toggle('open', next);
+      brandMenu.classList.toggle('open', next);
+      if (next) {
+        window.unifiAPI.setModalOpen(true);
+      } else {
+        syncActiveState();
+      }
+    }
+
+    function openPalette() {
+      setBrandMenuOpen(false);
+      paletteInput.value = '';
+      paletteIndex = 0;
+      paletteModal.classList.add('open');
+      window.unifiAPI.setModalOpen(true);
+      renderPalette('');
+      setTimeout(() => paletteInput.focus(), 10);
+    }
+
+    function closePalette() {
+      paletteModal.classList.remove('open');
+      syncActiveState();
+    }
+
+    function renderPalette(query) {
+      const q = String(query || '').trim().toLowerCase();
+      const enabledTabs = (currentConfig.tabs || []).filter((t) => t.enabled);
+      const actions = [
+        ...enabledTabs.map((t) => ({
+          label: `Switch to ${t.label}`,
+          meta: t.url,
+          run: () => window.unifiAPI.switchTab(t.id)
+        })),
+        { label: 'Toggle Theater Mode', meta: 'Ctrl+T', run: () => window.unifiAPI.toggleTheater() },
+        { label: 'Pop-Out Protect', meta: 'Always on Top', run: () => window.unifiAPI.openPip() },
+        { label: 'Pause / Resume SABnzbd', meta: 'Queue', run: () => window.unifiAPI.sabTogglePause() },
+        { label: 'Refresh Status & Telemetry', meta: 'Poll now', run: () => window.unifiAPI.refreshStatuses() },
+        { label: 'Check for Updates', meta: 'GitHub Releases', run: () => window.unifiAPI.checkForUpdates() },
+        { label: 'Tabs, Theme & Settings', meta: 'Ctrl+,', run: () => openSettings(true) },
+        { label: 'Release Notes (README.md)', meta: `v${cachedVersion}`, run: () => openReadmeModal({ postInstall: false }) },
+        { label: 'Exit Mace Command', meta: 'Ctrl+Q', run: () => window.unifiAPI.windowControl('quit') }
+      ];
+
+      paletteItems = q
+        ? actions.filter((a) => a.label.toLowerCase().includes(q) || a.meta.toLowerCase().includes(q))
+        : actions;
+
+      if (paletteIndex >= paletteItems.length) paletteIndex = 0;
+      paletteList.innerHTML = '';
+      paletteItems.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'palette-item' + (idx === paletteIndex ? ' selected' : '');
+        const spanL = document.createElement('span');
+        spanL.textContent = item.label;
+        const spanR = document.createElement('span');
+        spanR.className = 'palette-meta';
+        spanR.textContent = item.meta;
+        btn.appendChild(spanL);
+        btn.appendChild(spanR);
+        btn.addEventListener('click', () => {
+          closePalette();
+          item.run();
+        });
+        paletteList.appendChild(btn);
+      });
+    }
+
+    paletteInput.addEventListener('input', () => {
+      paletteIndex = 0;
+      renderPalette(paletteInput.value);
+    });
+
+    paletteInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (paletteItems.length) {
+          paletteIndex = (paletteIndex + 1) % paletteItems.length;
+          renderPalette(paletteInput.value);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (paletteItems.length) {
+          paletteIndex = (paletteIndex - 1 + paletteItems.length) % paletteItems.length;
+          renderPalette(paletteInput.value);
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (paletteItems[paletteIndex]) {
+          const chosen = paletteItems[paletteIndex];
+          closePalette();
+          chosen.run();
+        }
+      }
+    });
+
+    function renderUpdateResult(info) {
+      updateStatusBox.style.display = 'flex';
+      updateActionRow.innerHTML = '';
+      progressTrack.style.display = 'none';
+      progressFill.style.width = '0%';
+
+      if (!info || !info.ok) {
+        updateStatusText.textContent = info && info.error ? info.error : 'Update check failed.';
+        return;
+      }
+
+      if (!info.updateAvailable) {
+        updateStatusText.textContent = `You are on the latest version (v${info.currentVersion}).`;
+        return;
+      }
+
+      activeUpdateInfo = info;
+      updateStatusText.textContent = `Update available: v${info.latestVersion} (current v${info.currentVersion})${info.notes ? ' — ' + info.notes : ''}`;
+
+      if (info.downloadUrl) {
+        const dlOnlyBtn = document.createElement('button');
+        dlOnlyBtn.type = 'button';
+        dlOnlyBtn.className = 'btn btn-secondary';
+        dlOnlyBtn.style.height = '27px';
+        dlOnlyBtn.style.fontSize = '11.5px';
+        dlOnlyBtn.textContent = 'Download Update';
+        dlOnlyBtn.addEventListener('click', async () => {
+          progressTrack.style.display = 'block';
+          const res = await window.unifiAPI.downloadUpdate({
+            url: info.downloadUrl,
+            version: info.latestVersion,
+            sha256: info.sha256 || '',
+            autoRun: false
+          });
+          if (!res || !res.ok) {
+            showToast((res && res.error) || 'Download failed');
+          } else {
+            showToolbarApplyPill(info.latestVersion);
+            updateStatusText.textContent = `Update v${info.latestVersion} downloaded and verified.`;
+            showToast(`Downloaded v${info.latestVersion}`);
+          }
+        });
+
+        const dlApplyBtn = document.createElement('button');
+        dlApplyBtn.type = 'button';
+        dlApplyBtn.className = 'btn btn-primary';
+        dlApplyBtn.style.height = '27px';
+        dlApplyBtn.style.fontSize = '11.5px';
+        dlApplyBtn.textContent = 'Download & Apply';
+        dlApplyBtn.addEventListener('click', async () => {
+          progressTrack.style.display = 'block';
+          const res = await window.unifiAPI.downloadUpdate({
+            url: info.downloadUrl,
+            version: info.latestVersion,
+            sha256: info.sha256 || '',
+            autoRun: true
+          });
+          if (!res || !res.ok) {
+            showToast((res && res.error) || 'Download failed');
+          }
+        });
+
+        updateActionRow.appendChild(dlOnlyBtn);
+        updateActionRow.appendChild(dlApplyBtn);
+      }
+    }
+
+    function openReadmeModal(payload = {}) {
+      setBrandMenuOpen(false);
+      const ver = payload.version || cachedVersion;
+      const text = payload.content || cachedReadme || '';
+      const isPostInstall = Boolean(payload.postInstall);
+      document.getElementById('readme-modal-title').textContent = isPostInstall
+        ? `Installed Mace Command v${ver}`
+        : 'Mace Command Release Notes';
+      document.getElementById('readme-version-badge').textContent = `v${ver}`;
+      document.getElementById('readme-subtitle').textContent = isPostInstall
+        ? 'New version installed — styled with your active theme'
+        : 'README.md — Styled with your active theme';
+      document.getElementById('readme-content').innerHTML = renderThemedReadme(text);
+      readmeModal.classList.add('open');
+      window.unifiAPI.setModalOpen(true);
+    }
+
+    function closeReadmeModal() {
+      readmeModal.classList.remove('open');
+      window.unifiAPI.markSetupComplete();
+      syncActiveState();
+    }
+
+    function applyTheaterClass(on) {
+      currentConfig.theaterMode = Boolean(on);
+      document.body.classList.toggle('theater', currentConfig.theaterMode);
+      if (currentConfig.theaterMode) setBrandMenuOpen(false);
+    }
+
+    function updateZoomPill(zoomFactor) {
+      const pct = Math.round((zoomFactor || 1) * 100);
+      zoomPill.textContent = `${pct}%`;
+      zoomPill.classList.toggle('visible', pct !== 100);
+    }
+
+    function applyStatusDots() {
+      document.querySelectorAll('.app-tab').forEach((btn) => {
+        const dot = btn.querySelector('.status-dot');
+        if (!dot) return;
+        const entry = tabStatuses[btn.dataset.id];
+        const st = typeof entry === 'string' ? entry : entry && entry.status;
+        const ms = entry && typeof entry === 'object' && entry.latencyMs ? ` • ${entry.latencyMs}ms` : '';
+        dot.classList.remove('online', 'offline');
+        if (st === 'online' || st === 'offline') {
+          dot.classList.add(st);
+        }
+        btn.dataset.latencySuffix = ms;
+        if (!tabTelemetry[btn.dataset.id] && btn.dataset.baseTitle) {
+          btn.title = btn.dataset.baseTitle + ms;
+        }
+      });
+    }
+
+    function applyTelemetryBadges() {
+      document.querySelectorAll('.app-tab').forEach((btn) => {
+        const id = btn.dataset.id;
+        const pill = btn.querySelector('.telemetry-pill');
+        if (!pill) return;
+        const item = tabTelemetry[id];
+        const ms = btn.dataset.latencySuffix || '';
+        pill.className = 'telemetry-pill';
+        if (item && item.text) {
+          pill.textContent = item.text;
+          pill.classList.add('visible');
+          if (item.tone === 'muted') pill.classList.add('tone-muted');
+          if (item.tone === 'danger') pill.classList.add('tone-danger');
+          if (item.tooltip) {
+            btn.title = item.tooltip + ms;
+          }
+        } else {
+          pill.textContent = '';
+          if (btn.dataset.baseTitle) {
+            btn.title = btn.dataset.baseTitle + ms;
+          }
+        }
+      });
+    }
+
+    function applyAudioBadge(tabId) {
+      const btn = document.querySelector(`.app-tab[data-id="${tabId}"]`);
+      if (!btn) return;
+      const audioBtn = btn.querySelector('.audio-btn');
+      if (!audioBtn) return;
+      const st = audioStates[tabId] || { playing: false, muted: false };
+      const show = st.playing || st.muted;
+      audioBtn.classList.toggle('visible', show);
+      audioBtn.classList.toggle('muted', st.muted);
+      audioBtn.innerHTML = st.muted ? SPEAKER_MUTE_SVG : SPEAKER_ON_SVG;
+      audioBtn.title = st.muted ? 'Unmute tab' : 'Mute tab';
+    }
+
+    function renderTopTabs() {
+      switcher.innerHTML = '';
+      const enabled = (currentConfig.tabs || []).filter((t) => t.enabled);
+      enabled.forEach((tab, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'app-tab' + (tab.id === currentConfig.activeTab ? ' active' : '');
+        btn.dataset.id = tab.id;
+        const baseTitle = `${tab.label} (${tab.url})${idx < 9 ? ` — Ctrl+${idx + 1}` : ''}`;
+        btn.dataset.baseTitle = baseTitle;
+        btn.title = baseTitle;
+
+        const dot = document.createElement('span');
+        dot.className = 'status-dot';
+
+        const iconWrap = document.createElement('span');
+        iconWrap.style.display = 'flex';
+        iconWrap.innerHTML = getIconSvg(tab.id);
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = tab.label;
+
+        const telem = document.createElement('span');
+        telem.className = 'telemetry-pill';
+
+        const audioBtn = document.createElement('span');
+        audioBtn.className = 'audio-btn';
+        audioBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.unifiAPI.toggleMute(tab.id);
+        });
+
+        const spinner = document.createElement('span');
+        spinner.className = 'tab-spinner';
+
+        btn.appendChild(dot);
+        btn.appendChild(iconWrap);
+        btn.appendChild(labelSpan);
+        btn.appendChild(telem);
+        btn.appendChild(audioBtn);
+        btn.appendChild(spinner);
+        btn.addEventListener('click', () => window.unifiAPI.switchTab(tab.id));
+        switcher.appendChild(btn);
+
+        applyAudioBadge(tab.id);
+      });
+      applyStatusDots();
+      applyTelemetryBadges();
+      syncActiveState();
+    }
+
+    function syncActiveState() {
+      const id = currentConfig.activeTab;
+      document.querySelectorAll('.app-tab').forEach((el) => {
+        el.classList.toggle('active', el.dataset.id === id);
+      });
+      const st = viewStates[id] || { canGoBack: false, canGoForward: false, error: null };
+      btnBack.disabled = !st.canGoBack;
+      btnForward.disabled = !st.canGoForward;
+      if (st.error) {
+        errorMsg.textContent = `${st.error.description} (${st.error.url})`;
+        errorCard.classList.add('visible');
+        window.unifiAPI.setModalOpen(true);
+      } else {
+        errorCard.classList.remove('visible');
+        window.unifiAPI.setModalOpen(anyOverlayOpen());
+      }
+    }
+
+    function populateThemeDropdown() {
+      const filtered = COLOR_THEMES.filter((t) => activeThemeModeFilter === 'all' || t.mode === activeThemeModeFilter);
+      themeDropdown.innerHTML = '';
+      filtered.forEach((item) => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = `${item.name} • ${item.theme.accent}`;
+        if (
+          draftTheme.accent === item.theme.accent &&
+          draftTheme.bgBar === item.theme.bgBar &&
+          draftTheme.bgSurface === item.theme.bgSurface
+        ) {
+          opt.selected = true;
+        }
+        themeDropdown.appendChild(opt);
+      });
+    }
+
+    function renderThemeEditor() {
+      populateThemeDropdown();
+      themeGrid.innerHTML = '';
+      THEME_FIELDS.forEach((field) => {
+        const item = document.createElement('div');
+        item.className = 'color-item';
+
+        const lbl = document.createElement('label');
+        lbl.textContent = field.label;
+
+        const controls = document.createElement('div');
+        controls.className = 'color-controls';
+
+        const picker = document.createElement('input');
+        picker.type = 'color';
+        picker.className = 'color-picker';
+        picker.value = draftTheme[field.key] || DEFAULT_THEME[field.key];
+
+        const hex = document.createElement('input');
+        hex.type = 'text';
+        hex.className = 'hex-input';
+        hex.maxLength = 7;
+        hex.value = draftTheme[field.key] || DEFAULT_THEME[field.key];
+
+        picker.addEventListener('input', () => {
+          draftTheme[field.key] = picker.value;
+          hex.value = picker.value;
+          applyThemeVariables(draftTheme);
+        });
+
+        hex.addEventListener('input', () => {
+          const val = hex.value.trim();
+          if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+            draftTheme[field.key] = val.toLowerCase();
+            picker.value = val.toLowerCase();
+            applyThemeVariables(draftTheme);
+          }
+        });
+
+        controls.appendChild(picker);
+        controls.appendChild(hex);
+        item.appendChild(lbl);
+        item.appendChild(controls);
+        themeGrid.appendChild(item);
+      });
+    }
+
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeThemeModeFilter = btn.dataset.mode || 'all';
+        document.querySelectorAll('.mode-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.mode === activeThemeModeFilter);
+        });
+        populateThemeDropdown();
+      });
+    });
+
+    themeDropdown.addEventListener('change', () => {
+      const selected = COLOR_THEMES.find((t) => t.id === themeDropdown.value);
+      if (!selected) return;
+      draftTheme = { ...selected.theme };
+      applyThemeVariables(draftTheme);
+      renderThemeEditor();
+    });
+
+    function renderProfileList() {
+      profileList.innerHTML = '';
+      const names = Object.keys(currentConfig.profiles || {});
+      if (!names.length) {
+        const empty = document.createElement('span');
+        empty.className = 'section-sub';
+        empty.textContent = 'No saved profiles yet.';
+        profileList.appendChild(empty);
+        return;
+      }
+      names.forEach((name) => {
+        const chip = document.createElement('div');
+        chip.className = 'profile-chip';
+        const applyBtn = document.createElement('button');
+        applyBtn.type = 'button';
+        applyBtn.textContent = name;
+        applyBtn.title = `Load profile "${name}"`;
+        applyBtn.addEventListener('click', async () => {
+          const res = await window.unifiAPI.applyProfile(name);
+          if (res && res.ok) {
+            currentConfig = res.config;
+            draftTabs = JSON.parse(JSON.stringify(currentConfig.tabs || []));
+            draftTheme = { ...DEFAULT_THEME, ...(currentConfig.theme || {}) };
+            applyThemeVariables(draftTheme);
+            renderDraftEditor();
+            renderThemeEditor();
+            renderTopTabs();
+          }
+        });
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'del-prof';
+        delBtn.textContent = '×';
+        delBtn.title = `Delete profile "${name}"`;
+        delBtn.addEventListener('click', async () => {
+          const res = await window.unifiAPI.deleteProfile(name);
+          if (res && res.ok) {
+            currentConfig = res.config;
+            renderProfileList();
+          }
+        });
+        chip.appendChild(applyBtn);
+        chip.appendChild(delBtn);
+        profileList.appendChild(chip);
+      });
+    }
+
+    function clearDropIndicators() {
+      editorList.querySelectorAll('.tab-row').forEach((el) => {
+        el.classList.remove('drag-over-top', 'drag-over-bottom');
+      });
+    }
+
+    function renderDraftEditor() {
+      editorList.innerHTML = '';
+      draftTabs.forEach((tab, i) => {
+        const row = document.createElement('div');
+        row.className = 'tab-row' + (tab.enabled ? '' : ' hidden-tab');
+        row.dataset.index = String(i);
+
+        const handle = document.createElement('span');
+        handle.className = 'drag-handle';
+        handle.textContent = '⋮⋮';
+        handle.title = 'Drag to reorder';
+
+        handle.addEventListener('mousedown', () => { row.draggable = true; });
+        handle.addEventListener('mouseup', () => { row.draggable = false; });
+
+        row.addEventListener('dragstart', (e) => {
+          dragSourceIndex = i;
+          row.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', String(i));
+        });
+
+        row.addEventListener('dragend', () => {
+          dragSourceIndex = null;
+          row.draggable = false;
+          row.classList.remove('dragging');
+          clearDropIndicators();
+        });
+
+        row.addEventListener('dragover', (e) => {
+          if (dragSourceIndex === null || dragSourceIndex === i) return;
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          clearDropIndicators();
+          const rect = row.getBoundingClientRect();
+          const isTopHalf = e.clientY < rect.top + rect.height / 2;
+          row.classList.add(isTopHalf ? 'drag-over-top' : 'drag-over-bottom');
+        });
+
+        row.addEventListener('dragleave', () => {
+          row.classList.remove('drag-over-top', 'drag-over-bottom');
+        });
+
+        row.addEventListener('drop', (e) => {
+          e.preventDefault();
+          if (dragSourceIndex === null || dragSourceIndex === i) return;
+          const rect = row.getBoundingClientRect();
+          const insertBefore = e.clientY < rect.top + rect.height / 2;
+          const [moved] = draftTabs.splice(dragSourceIndex, 1);
+          let targetIndex = i;
+          if (dragSourceIndex < i) targetIndex -= 1;
+          if (!insertBefore) targetIndex += 1;
+          draftTabs.splice(targetIndex, 0, moved);
+          dragSourceIndex = null;
+          renderDraftEditor();
+        });
+
+        const showWrap = document.createElement('label');
+        showWrap.className = 'show-toggle';
+        showWrap.title = `Show or hide ${tab.label} tab`;
+
+        const chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.checked = Boolean(tab.enabled);
+        chk.addEventListener('change', () => {
+          draftTabs[i].enabled = chk.checked;
+          row.classList.toggle('hidden-tab', !chk.checked);
+        });
+
+        const showTxt = document.createElement('span');
+        showTxt.textContent = 'Show';
+
+        showWrap.appendChild(chk);
+        showWrap.appendChild(showTxt);
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'tab-row-icon';
+        iconSpan.innerHTML = getIconSvg(tab.id);
+
+        const nameInp = document.createElement('input');
+        nameInp.type = 'text';
+        nameInp.value = tab.label;
+        nameInp.addEventListener('input', () => { draftTabs[i].label = nameInp.value; });
+
+        const urlInp = document.createElement('input');
+        urlInp.type = 'text';
+        urlInp.value = tab.url;
+        urlInp.addEventListener('input', () => { draftTabs[i].url = urlInp.value; });
+
+        const reloadSel = document.createElement('select');
+        reloadSel.className = 'reload-select';
+        reloadSel.title = 'Auto-reload interval';
+        RELOAD_OPTIONS.forEach((opt) => {
+          const o = document.createElement('option');
+          o.value = String(opt.sec);
+          o.textContent = opt.sec === 0 ? 'Reload: Off' : `Reload: ${opt.label}`;
+          if ((Number(tab.reloadSec) || 0) === opt.sec) o.selected = true;
+          reloadSel.appendChild(o);
+        });
+        reloadSel.addEventListener('change', () => {
+          draftTabs[i].reloadSec = Number(reloadSel.value) || 0;
+        });
+
+        const cssDrawer = document.createElement('div');
+        cssDrawer.className = 'css-drawer';
+        const cssArea = document.createElement('textarea');
+        cssArea.className = 'css-area';
+        cssArea.placeholder = `/* Custom CSS injected into ${tab.label} */`;
+        cssArea.value = tab.customCss || '';
+        cssArea.addEventListener('input', () => { draftTabs[i].customCss = cssArea.value; });
+        cssDrawer.appendChild(cssArea);
+
+        const cssBtn = document.createElement('button');
+        cssBtn.type = 'button';
+        cssBtn.className = 'move-btn css-btn';
+        cssBtn.textContent = '{}';
+        cssBtn.title = 'Toggle per-tab Custom CSS';
+        cssBtn.addEventListener('click', () => cssDrawer.classList.toggle('open'));
+
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'move-btn';
+        upBtn.textContent = '↑';
+        upBtn.title = 'Move up';
+        upBtn.disabled = i === 0;
+        upBtn.addEventListener('click', () => {
+          if (i === 0) return;
+          [draftTabs[i - 1], draftTabs[i]] = [draftTabs[i], draftTabs[i - 1]];
+          renderDraftEditor();
+        });
+
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button';
+        downBtn.className = 'move-btn';
+        downBtn.textContent = '↓';
+        downBtn.title = 'Move down';
+        downBtn.disabled = i === draftTabs.length - 1;
+        downBtn.addEventListener('click', () => {
+          if (i === draftTabs.length - 1) return;
+          [draftTabs[i], draftTabs[i + 1]] = [draftTabs[i + 1], draftTabs[i]];
+          renderDraftEditor();
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'icon-btn';
+        delBtn.textContent = '×';
+        delBtn.title = 'Remove tab';
+        delBtn.addEventListener('click', () => {
+          draftTabs.splice(i, 1);
+          renderDraftEditor();
+        });
+
+        row.appendChild(handle);
+        row.appendChild(showWrap);
+        row.appendChild(iconSpan);
+        row.appendChild(nameInp);
+        row.appendChild(urlInp);
+        row.appendChild(reloadSel);
+        row.appendChild(cssBtn);
+        row.appendChild(upBtn);
+        row.appendChild(downBtn);
+        row.appendChild(delBtn);
+        row.appendChild(cssDrawer);
+        editorList.appendChild(row);
+      });
+    }
+
+    async function openSettings(open) {
+      if (open) {
+        setBrandMenuOpen(false);
+        currentConfig = await window.unifiAPI.getConfig();
+        draftTabs = JSON.parse(JSON.stringify(currentConfig.tabs || []));
+        draftTheme = { ...DEFAULT_THEME, ...(currentConfig.theme || {}) };
+        const keys = currentConfig.apiKeys || {};
+        document.getElementById('key-network').value = keys.network || '';
+        document.getElementById('key-protect').value = keys.protect || '';
+        document.getElementById('key-unraid').value = keys.unraid || '';
+        document.getElementById('key-sabnzbd').value = keys.sabnzbd || '';
+        document.getElementById('key-tautulli').value = keys.tautulli || '';
+        document.getElementById('key-pihole').value = keys.pihole || '';
+        document.getElementById('key-sonarr').value = keys.sonarr || '';
+        document.getElementById('key-radarr').value = keys.radarr || '';
+        document.getElementById('key-seerr').value = keys.seerr || '';
+        document.getElementById('update-url-input').value = currentConfig.updateUrl || '';
+        document.getElementById('toggle-auto-update').checked = currentConfig.autoCheckUpdates !== false;
+        document.getElementById('toggle-auto-install').checked = currentConfig.autoInstallUpdates !== false;
+        document.getElementById('toggle-telemetry').checked = currentConfig.telemetryEnabled !== false;
+        document.getElementById('toggle-status-dots').checked = currentConfig.statusDotsEnabled !== false;
+        document.getElementById('toggle-hotkey').checked = currentConfig.globalShortcutEnabled !== false;
+        document.getElementById('toggle-tray').checked = Boolean(currentConfig.minimizeToTray);
+        document.getElementById('toggle-login').checked = Boolean(currentConfig.launchAtLogin);
+        document.getElementById('import-box').classList.remove('open');
+        renderDraftEditor();
+        renderThemeEditor();
+        renderProfileList();
+        modal.classList.add('open');
+        window.unifiAPI.setModalOpen(true);
+      } else {
+        applyThemeVariables(currentConfig.theme);
+        modal.classList.remove('open');
+        currentConfig.firstSetupCompleted = true;
+        window.unifiAPI.markSetupComplete();
+        syncActiveState();
+      }
+    }
+
+    brandBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setBrandMenuOpen(!brandMenu.classList.contains('open'));
+    });
+
+    document.getElementById('menu-palette').addEventListener('click', openPalette);
+    document.getElementById('menu-refresh').addEventListener('click', () => {
+      setBrandMenuOpen(false);
+      window.unifiAPI.refreshStatuses();
+      showToast('Refreshing status & telemetry...');
+    });
+    document.getElementById('menu-sab-pause').addEventListener('click', () => {
+      setBrandMenuOpen(false);
+      window.unifiAPI.sabTogglePause();
+    });
+    document.getElementById('menu-check-update').addEventListener('click', async () => {
+      setBrandMenuOpen(false);
+      showToast('Checking for updates...');
+      const res = await window.unifiAPI.checkForUpdates();
+      if (res && res.ok && res.updateAvailable) {
+        openUpdateChoicePopup(res);
+      } else if (res && res.ok) {
+        showToast(`Up to date (v${res.currentVersion})`);
+      } else {
+        showToast((res && res.error) || 'Update check failed');
+      }
+    });
+    document.getElementById('btn-check-update').addEventListener('click', async () => {
+      const val = document.getElementById('update-url-input').value.trim();
+      updateStatusBox.style.display = 'flex';
+      updateStatusText.textContent = 'Checking for updates...';
+      updateActionRow.innerHTML = '';
+      const res = await window.unifiAPI.checkForUpdates(val);
+      renderUpdateResult(res);
+      if (res && res.ok && res.updateAvailable) {
+        openUpdateChoicePopup(res);
+      }
+    });
+    document.getElementById('btn-save-profile').addEventListener('click', async () => {
+      const inp = document.getElementById('profile-name-input');
+      const res = await window.unifiAPI.saveProfile(inp.value);
+      if (res && res.ok) {
+        currentConfig = res.config;
+        inp.value = '';
+        renderProfileList();
+      } else {
+        showToast((res && res.error) || 'Enter a profile name');
+      }
+    });
+    document.getElementById('menu-pip').addEventListener('click', () => {
+      setBrandMenuOpen(false);
+      window.unifiAPI.openPip();
+    });
+    document.getElementById('menu-theater').addEventListener('click', () => {
+      setBrandMenuOpen(false);
+      window.unifiAPI.toggleTheater();
+    });
+    document.getElementById('menu-settings').addEventListener('click', () => openSettings(true));
+    document.getElementById('menu-readme').addEventListener('click', () => openReadmeModal({ postInstall: false }));
+    document.getElementById('menu-exit').addEventListener('click', () => window.unifiAPI.windowControl('quit'));
+    document.getElementById('btn-open-readme').addEventListener('click', () => {
+      modal.classList.remove('open');
+      openReadmeModal({ postInstall: false });
+    });
+    document.getElementById('btn-export-cfg').addEventListener('click', () => window.unifiAPI.exportConfig());
+    document.getElementById('btn-toggle-import').addEventListener('click', () => {
+      document.getElementById('import-box').classList.toggle('open');
+    });
+    document.getElementById('btn-apply-import').addEventListener('click', async () => {
+      const raw = document.getElementById('import-area').value;
+      const res = await window.unifiAPI.importConfig(raw);
+      if (res && res.ok) {
+        currentConfig = res.config;
+        draftTabs = JSON.parse(JSON.stringify(currentConfig.tabs || []));
+        draftTheme = { ...DEFAULT_THEME, ...(currentConfig.theme || {}) };
+        applyThemeVariables(draftTheme);
+        renderDraftEditor();
+        renderThemeEditor();
+        renderProfileList();
+        renderTopTabs();
+        document.getElementById('import-box').classList.remove('open');
+      } else {
+        showToast('Invalid JSON format');
+      }
+    });
+    document.getElementById('readme-close-top').addEventListener('click', closeReadmeModal);
+    document.getElementById('readme-done').addEventListener('click', closeReadmeModal);
+
+    document.addEventListener('click', (e) => {
+      if (brandMenu.classList.contains('open') && !brandMenu.contains(e.target) && !brandBtn.contains(e.target)) {
+        setBrandMenuOpen(false);
+      }
+      if (paletteModal.classList.contains('open') && e.target === paletteModal) {
+        closePalette();
+      }
+    });
+
+    document.getElementById('btn-add-tab').addEventListener('click', () => {
+      const nameEl = document.getElementById('new-tab-name');
+      const urlEl = document.getElementById('new-tab-url');
+      const label = nameEl.value.trim();
+      const url = urlEl.value.trim();
+      if (!label || !url) return;
+      const id = label.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36);
+      draftTabs.push({ id, label, url, group: 'docker', enabled: true, reloadSec: 0, customCss: '' });
+      nameEl.value = '';
+      urlEl.value = '';
+      renderDraftEditor();
+    });
+
+    document.getElementById('btn-save').addEventListener('click', async () => {
+      currentConfig = await window.unifiAPI.saveConfig({
+        tabs: draftTabs,
+        theme: draftTheme,
+        updateUrl: document.getElementById('update-url-input').value,
+        autoCheckUpdates: document.getElementById('toggle-auto-update').checked,
+        autoInstallUpdates: document.getElementById('toggle-auto-install').checked,
+        apiKeys: {
+          network: document.getElementById('key-network').value,
+          protect: document.getElementById('key-protect').value,
+          unraid: document.getElementById('key-unraid').value,
+          sabnzbd: document.getElementById('key-sabnzbd').value,
+          tautulli: document.getElementById('key-tautulli').value,
+          pihole: document.getElementById('key-pihole').value,
+          sonarr: document.getElementById('key-sonarr').value,
+          radarr: document.getElementById('key-radarr').value,
+          seerr: document.getElementById('key-seerr').value
+        },
+        telemetryEnabled: document.getElementById('toggle-telemetry').checked,
+        statusDotsEnabled: document.getElementById('toggle-status-dots').checked,
+        globalShortcutEnabled: document.getElementById('toggle-hotkey').checked,
+        minimizeToTray: document.getElementById('toggle-tray').checked,
+        launchAtLogin: document.getElementById('toggle-login').checked
+      });
+      applyThemeVariables(currentConfig.theme);
+      Object.keys(viewStates).forEach((k) => { viewStates[k].error = null; });
+      renderTopTabs();
+      openSettings(false);
+    });
+
+    zoomPill.addEventListener('click', () => window.unifiAPI.zoomAction('reset'));
+    document.getElementById('btn-copy-url').addEventListener('click', () => window.unifiAPI.copyActiveUrl());
+    document.getElementById('btn-open-ext').addEventListener('click', () => window.unifiAPI.openActiveExternal());
+    document.getElementById('btn-theater').addEventListener('click', () => window.unifiAPI.toggleTheater());
+    document.getElementById('btn-exit-theater').addEventListener('click', () => window.unifiAPI.toggleTheater(false));
+    document.getElementById('btn-back').addEventListener('click', () => window.unifiAPI.navAction('back'));
+    document.getElementById('btn-forward').addEventListener('click', () => window.unifiAPI.navAction('forward'));
+    document.getElementById('btn-reload').addEventListener('click', () => window.unifiAPI.navAction('reload'));
+    document.getElementById('btn-pip').addEventListener('click', () => window.unifiAPI.openPip());
+    document.getElementById('btn-settings').addEventListener('click', () => openSettings(!modal.classList.contains('open')));
+    document.getElementById('btn-quit').addEventListener('click', () => window.unifiAPI.windowControl('quit'));
+    document.getElementById('modal-close').addEventListener('click', () => openSettings(false));
+    document.getElementById('btn-cancel').addEventListener('click', () => openSettings(false));
+    document.getElementById('btn-clear-session').addEventListener('click', async () => {
+      await window.unifiAPI.clearSession();
+      openSettings(false);
+    });
+    document.getElementById('err-retry').addEventListener('click', () => window.unifiAPI.navAction('home'));
+    document.getElementById('err-settings').addEventListener('click', () => openSettings(true));
+    document.getElementById('win-min').addEventListener('click', () => window.unifiAPI.windowControl('minimize'));
+    document.getElementById('win-max').addEventListener('click', () => window.unifiAPI.windowControl('maximize'));
+    document.getElementById('win-close').addEventListener('click', () => window.unifiAPI.windowControl('close'));
+
+    window.unifiAPI.onActiveTabChanged((tabId) => {
+      currentConfig.activeTab = tabId;
+      syncActiveState();
+    });
+
+    window.unifiAPI.onTheaterModeChanged((on) => applyTheaterClass(on));
+    window.unifiAPI.onToast((msg) => showToast(msg));
+
+    window.unifiAPI.onZoomChanged(({ key, zoom }) => {
+      if (key === currentConfig.activeTab) updateZoomPill(zoom);
+    });
+
+    window.unifiAPI.onAudioState((st) => {
+      audioStates[st.key] = st;
+      applyAudioBadge(st.key);
+    });
+
+    window.unifiAPI.onTabStatuses((map) => {
+      tabStatuses = map || {};
+      applyStatusDots();
+    });
+
+    window.unifiAPI.onTabTelemetry((map) => {
+      tabTelemetry = map || {};
+      applyTelemetryBadges();
+    });
+
+    window.unifiAPI.onShowReadme((payload) => {
+      openReadmeModal(payload);
+    });
+
+    window.unifiAPI.onFirstInstallSetup(() => {
+      openSettings(true);
+    });
+
+    window.unifiAPI.onUpdateAvailable((info) => {
+      if (modal.classList.contains('open')) {
+        renderUpdateResult(info);
+      }
+      if (info && info.updateAvailable && currentConfig.autoInstallUpdates !== false) {
+        openUpdateChoicePopup(info);
+      }
+    });
+
+    window.unifiAPI.onUpdateDownloaded((info) => {
+      activeUpdateInfo = info;
+      showToolbarApplyPill(info && info.latestVersion);
+      if (modal.classList.contains('open')) {
+        renderUpdateResult(info);
+      }
+    });
+
+    window.unifiAPI.onDownloadProgress((prog) => {
+      if (!prog) return;
+      const pct = Number(prog.percent) || 0;
+      progressTrack.style.display = 'block';
+      progressFill.style.width = `${pct}%`;
+      if (updatePromptModal.classList.contains('open') || isDownloadingUpdate) {
+        popupProgressWrap.classList.add('visible');
+        popupProgressFill.style.width = `${pct}%`;
+        popupProgressLabel.textContent = prog.totalBytes > 0
+          ? `Downloading update... ${pct}%`
+          : 'Downloading update...';
+      }
+    });
+
+    window.unifiAPI.onViewState((state) => {
+      viewStates[state.key] = { ...(viewStates[state.key] || {}), ...state };
+      const tabBtn = document.querySelector(`.app-tab[data-id="${state.key}"]`);
+      if (tabBtn && typeof state.loading === 'boolean') {
+        tabBtn.classList.toggle('loading', state.loading);
+      }
+      if (state.key === currentConfig.activeTab) syncActiveState();
+    });
+
+    window.unifiAPI.onToggleSettings((force) => {
+      openSettings(typeof force === 'boolean' ? force : !modal.classList.contains('open'));
+    });
+
+    window.unifiAPI.onWindowMaximized((isMax) => {
+      document.getElementById('win-max-icon').innerHTML = isMax
+        ? '<path d="M2.5 2.5h6v6h-6z M1 4v5h5" fill="none" stroke="currentColor" stroke-width="1.1"/>'
+        : '<rect x="1" y="1" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.1"/>';
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (updatePromptModal.classList.contains('open')) closeUpdateChoicePopup();
+        if (paletteModal.classList.contains('open')) closePalette();
+        if (readmeModal.classList.contains('open')) closeReadmeModal();
+        if (brandMenu.classList.contains('open')) setBrandMenuOpen(false);
+        if (modal.classList.contains('open')) openSettings(false);
+      }
+      if (e.ctrlKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        paletteModal.classList.contains('open') ? closePalette() : openPalette();
+      }
+      if (e.ctrlKey && e.key.toLowerCase() === 'q') {
+        e.preventDefault();
+        window.unifiAPI.windowControl('quit');
+      }
+      if (e.ctrlKey && e.key === 'Tab') {
+        e.preventDefault();
+        window.unifiAPI.cycleTab(e.shiftKey ? -1 : 1);
+      }
+      if (e.ctrlKey && (e.key === '=' || e.key === '+')) {
+        e.preventDefault();
+        window.unifiAPI.zoomAction('in');
+      }
+      if (e.ctrlKey && e.key === '-') {
+        e.preventDefault();
+        window.unifiAPI.zoomAction('out');
+      }
+      if (e.ctrlKey && e.key === '0') {
+        e.preventDefault();
+        window.unifiAPI.zoomAction('reset');
+      }
+      if (e.ctrlKey && e.key === ',') openSettings(true);
+      if (e.ctrlKey && e.key.toLowerCase() === 't') window.unifiAPI.toggleTheater();
+      if (e.ctrlKey && /^[1-9]$/.test(e.key)) {
+        const enabled = (currentConfig.tabs || []).filter((t) => t.enabled);
+        const target = enabled[parseInt(e.key, 10) - 1];
+        if (target) window.unifiAPI.switchTab(target.id);
+      }
+    });
+
+    Promise.all([window.unifiAPI.getConfig(), window.unifiAPI.getAppInfo()]).then(([cfg, info]) => {
+      currentConfig = cfg;
+      applyThemeVariables(cfg.theme);
+      if (info && info.version) {
+        cachedVersion = info.version;
+        cachedReadme = info.readme || '';
+        document.getElementById('version-badge').textContent = `v${info.version}`;
+        document.getElementById('about-runtime').textContent = `v${info.version} • Electron ${info.electron} • Chromium ${info.chrome}`;
+        if (!cfg.firstSetupCompleted) {
+          openSettings(true);
+        } else if (cfg.lastSeenReadmeVersion !== info.version) {
+          openReadmeModal({
+            version: info.version,
+            content: info.readme || '',
+            postInstall: true
+          });
+        } else {
+          window.unifiAPI.setModalOpen(false);
+        }
+      } else {
+        window.unifiAPI.setModalOpen(false);
+      }
+      applyTheaterClass(cfg.theaterMode);
+      renderTopTabs();
+    });
+  </script>
+</body>
+</html>
+

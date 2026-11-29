@@ -1,51 +1,40 @@
 # Mace Command
 
-Native Windows desktop dashboard built with Electron for managing UniFi Network, UniFi Protect, unRAID, and Docker web UIs in a single window.
+Native Windows desktop control center built with Electron for managing UniFi Network, UniFi Protect, unRAID, and local Docker web UIs in a single unified window.
 
-## Current Version: v1.8.15
+## Current Version: v1.8.16
 
-### What's New in v1.8.15
-* **Release v1.8.15:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
+### What's New in v1.8.16
+* **In-App OAuth & Login Popups:** Restored internal Electron popup handling for Plex, Seerr, and Tautulli so `app.plex.tv` and local login windows stay inside Mace Command with shared session cookies instead of opening externally.
+* **UniFi Protect Browser Fix:** Applied a standard desktop Chrome User-Agent globally and across all `BrowserView`, popup, and PiP windows to eliminate UniFi Protect's "Unsupported Browser" warning.
+* **UniFi Network Telemetry:** Added an API key field and session-backed polling to display live connected client counts and WAN throughput directly on the Network tab.
+* **UniFi Protect Camera Alerts:** Added an API key field to monitor cameras via the Protect Integration API and display a red alert badge whenever a camera goes offline.
+* **unRAID Array Telemetry:** Added an API key field to poll the unRAID GraphQL API for live array capacity usage (with a red alert at 90%+).
+* **Expanded Pi-hole Telemetry:** Updated Pi-hole polling (v6 with `X-FTL-SID` and session fallback, plus v5 fallback) to display blocked percentage, queries blocked, and total domains on the blocklist.
+* **Restored Media & *arr Telemetry:** Re-enabled background queue and activity badges for SABnzbd, Tautulli, Sonarr, Radarr, and Seerr while keeping idle/zero badges hidden.
+* **Reliable First-Click Auto-Updates:** Updated the installer downloader to wait for file stream closure and Windows Defender file-lock release before launching Setup, and fixed an async startup race condition when applying queued updates.
+* **Pre-Flight Build Gate (`publish.ps1`):** Added automatic `package.json` validation, corruption scanning, and `node --check` syntax verification (including inline `shell.html` scripts) so broken builds abort before packaging or publishing.
 
-### What's New in v1.8.14
-* **Release v1.8.14:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
+### Key Features
+* **Unified Homelab Tabs:** Pre-configured persistent sessions (`persist:<tab.id>`) for UniFi Network, UniFi Protect, unRAID, Plex, Sonarr, Radarr, SABnzbd, Seerr, Tautulli, and Pi-hole—plus support for adding, reordering, hiding, auto-reloading, and injecting custom CSS per tab.
+* **Live Status & Telemetry:** Real-time online/offline status dots with latency tooltips and background telemetry pills for all 9 monitored services.
+* **Always-on-Top Protect PiP:** Pop out your UniFi Protect live camera grid into a floating, always-on-top window.
+* **45+ Color Themes & Profiles:** Switch between Dark and Light presets, customize any hex color live, and save/load named workspace profiles.
+* **Built-In GitHub Auto-Updater:** Checks GitHub Releases (`latest.json`), verifies SHA-256 checksums, shows live download progress, and supports both Download Only and Download & Apply workflows.
+* **System Tray & Global Hotkey:** Minimizes cleanly to the Windows system tray and summons from anywhere with `Ctrl + Alt + M`.
 
-### What's New in v1.8.13
-* **Release v1.8.13:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
+### Keyboard Shortcuts
+* `Ctrl + 1` – `Ctrl + 9` — Jump directly to tabs 1–9
+* `Ctrl + Tab` / `Ctrl + Shift + Tab` — Cycle through enabled tabs
+* `Ctrl + K` — Open Command Palette
+* `Ctrl + ,` — Open Tabs, Theme & Settings
+* `Ctrl + T` — Toggle Theater Mode
+* `Ctrl + R` — Reload active tab
+* `Ctrl + +` / `Ctrl + -` / `Ctrl + 0` — Zoom in, zoom out, or reset zoom
+* `Ctrl + Alt + M` — Global show/hide window hotkey
+* `Ctrl + Q` — Exit Mace Command completely
 
-### What's New in v1.8.12
-* **In-App OAuth & Login Popups:** Restored internal Electron popup handling for Plex, Seerr, and Tautulli authentication flows so pp.plex.tv and local login windows stay inside Mace Command with shared session cookies instead of opening externally.
-* **UniFi Protect Browser Fix:** Applied a standard desktop Chrome User-Agent globally and across all BrowserView and PiP windows to eliminate UniFi Protect's "Unsupported Browser" warning.
-* **UniFi Network Telemetry:** Added an API key field in Settings to display live connected client counts and WAN throughput directly on the Network tab.
-* **UniFi Protect Camera Alerts:** Added an API key field in Settings to monitor cameras via the Protect Integration API and display a red alert badge whenever a camera goes offline.
-* **unRAID Array Telemetry:** Added an API key field in Settings to poll the unRAID GraphQL API and display live array capacity usage (with a high-usage alert at 90%+).
-* **Expanded Pi-hole Telemetry:** Updated Pi-hole polling (v6 and v5) to display blocked percentage, total queries blocked, and total domains on the blocklist directly on the tab pill.
-* **Restored *arr & Media Telemetry:** Re-enabled background queue and activity badges for Sonarr, Radarr, Seerr, SABnzbd, and Tautulli while keeping idle/zero badges hidden.
-
-### What's New in v1.8.11
-* **Release v1.8.11:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
-
-### What's New in v1.8.10
-* **Release v1.8.10:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
-
-### What's New in v1.8.6
-* **20 Additional Color Themes (45 Total):** Expanded the preset theme library with 15 new dark themes (Dracula Night, Tokyo Cyber, Synthwave Sunset, Carbon Cobalt, Espresso Roast, Deep Sapphire, Jade Lantern, Magenta Pulse, Tangerine Breeze, Arctic Steel, Ultraviolet Core, Moss Olive, Ruby Shadow, Slate Ice, Velvet Wine) and 5 new light themes (Peach Blossom, Sky Cloud, Rose Quartz, Sage Meadow, Lemon Studio).
-* **Multi-Size Windows Icon Support:** Added multi-resolution icon generation for clean Start menu, taskbar, and installer branding.
-
-### Previous Highlights (v1.0.0 - v1.8.5)
-* **v1.8.5 Release & BOM-Safe Publishing:** Added BOM-free UTF-8 file handling in publish.ps1 so electron-builder reads package.json cleanly before publishing to GitHub Releases.
-* **Periodic Background Update Checks (v1.8.4):** Automatically checks for updates on launch and every 2 hours while running, downloading the installer, verifying its SHA-256 hash, launching the setup wizard, and quitting the old instance cleanly when enabled.
-* **GitHub Release Auto-Publish & Update Verification (v1.8.3):** Added automated latest.json generation, SHA-256 verification, and release publishing.
-* **Tautulli Telemetry Pill Theme Styling (v1.8.2):** Wired active-stream telemetry pills to adapt with active theme and badge styling.
-
-### Core Features
-* **Tabbed Homelab & Console View:** Switch quickly between UniFi Network, UniFi Protect, unRAID (MediaSRV), Plex, Sonarr, Radarr, SABnzbd, Seerr, Tautulli, Pi-hole, and custom tabs (Ctrl + 1-9 or Ctrl + Tab).
-* **Command Palette (Ctrl + K):** Search and jump between tabs, actions, settings, and release notes from anywhere in the app.
-* **Live Status Dots, Latency & Telemetry Badges:** Optional status/latency probes and live badges for SABnzbd (including pause/resume), Tautulli streams, Sonarr/Radarr queues, Seerr requests, Pi-hole block percentage, and active clients.
-* **Theme Presets, Custom Colors, Per-Tab CSS & Profiles:** Choose from 45 dark and light color themes or customize hex values, attach per-tab custom CSS and auto-reload intervals, and save or switch workspace profiles.
-* **Pop-Out Protect PiP, Theater Mode (Ctrl + T) & System Tray:** Dock an always-on-top Protect window, hide chrome in Theater Mode, summon/hide with Ctrl + Alt + M, and keep running in the system tray.
-
-### Building & Publishing Releases
-Run publish.ps1 from the project root to bump package.json, build the NSIS installer, generate dist/latest.json, upload assets to GitHub Releases (minuzle/Mace-Command), and push to main:
-
-.\publish.ps1
+### Development & Publishing
+* **Run locally:** `npm start`
+* **Build local NSIS installer:** `npm run dist`
+* **Pre-flight check, version bump, build & publish to GitHub:** `.\publish.ps1`
