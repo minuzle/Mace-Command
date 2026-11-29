@@ -2,7 +2,10 @@
 
 Native Windows desktop dashboard built with Electron for managing UniFi Network, UniFi Protect, unRAID, and Docker web UIs in a single window.
 
-## Current Version: v1.8.13
+## Current Version: v1.8.14
+
+### What's New in v1.8.14
+* **Release v1.8.14:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
 
 ### What's New in v1.8.13
 * **Release v1.8.13:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
