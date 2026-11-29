@@ -599,6 +599,41 @@
       padding: 12px 20px; border-top: 1px solid var(--border); background: var(--bg-bar);
       display: flex; align-items: center; justify-content: space-between;
     }
+      .telemetry-pill {
+      border-radius: var(--pill-radius, 5px);
+      font-size: var(--pill-font-size, 10px);
+    }
+    .telemetry-pill.tone-danger {
+      background: var(--pill-danger-bg, var(--offline));
+      border-color: var(--pill-danger-bg, var(--offline));
+      color: #ffffff;
+    }
+    .telem-tab-bar {
+      display: flex; flex-wrap: wrap; gap: 4px;
+      padding: 4px; border-radius: 8px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+    }
+    .telem-tab-btn {
+      height: 25px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px;
+      background: transparent; color: var(--text-secondary);
+      font-family: var(--font); font-size: 11px; font-weight: 500; cursor: pointer;
+    }
+    .telem-tab-btn:hover { color: var(--text-primary); background: var(--accent-soft); }
+    .telem-tab-btn.active {
+      background: var(--accent); color: #ffffff; border-color: var(--accent-hover);
+    }
+    .telem-panel {
+      display: flex; flex-wrap: wrap; gap: 8px 14px;
+      padding: 10px 12px; border-radius: 8px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+    }
+    .telem-chk-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; color: var(--text-primary); cursor: pointer;
+    }
+    .pill-style-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -890,6 +925,56 @@
             </div>
           </div>
           <div id="telemetry-prefs-grid" class="telem-prefs-grid"></div>
+        </div>
+
+                <div class="section-card">
+          <div class="section-head">
+            <div>
+              <span class="section-title">Per-App Telemetry Metrics</span>
+              <span class="section-sub">Pick an app tab to toggle individual metrics on or off</span>
+            </div>
+          </div>
+          <div id="telem-tab-bar" class="telem-tab-bar"></div>
+          <div id="telem-panel" class="telem-panel"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <span class="section-title">Telemetry Pill Styling</span>
+              <span class="section-sub">Customize pill colors, font size, and corner radius</span>
+            </div>
+            <label class="telem-chk-label">
+              <input id="pill-custom-toggle" type="checkbox" />
+              <span>Use Custom Style</span>
+            </label>
+          </div>
+          <div class="pill-style-grid">
+            <div class="color-item">
+              <label for="pill-bg">Background</label>
+              <input id="pill-bg" class="color-picker" type="color" value="#f8fafc" />
+            </div>
+            <div class="color-item">
+              <label for="pill-text">Text</label>
+              <input id="pill-text" class="color-picker" type="color" value="#0f172a" />
+            </div>
+            <div class="color-item">
+              <label for="pill-border">Border</label>
+              <input id="pill-border" class="color-picker" type="color" value="#cbd5e1" />
+            </div>
+            <div class="color-item">
+              <label for="pill-danger">Alert / Offline</label>
+              <input id="pill-danger" class="color-picker" type="color" value="#f43f5e" />
+            </div>
+            <div class="color-item">
+              <label for="pill-size">Font (px)</label>
+              <input id="pill-size" class="hex-input" type="number" min="8" max="15" value="10" style="width:54px;" />
+            </div>
+            <div class="color-item">
+              <label for="pill-radius">Radius (px)</label>
+              <input id="pill-radius" class="hex-input" type="number" min="0" max="14" value="5" style="width:54px;" />
+            </div>
+          </div>
         </div>
 
         <div class="toggle-row">

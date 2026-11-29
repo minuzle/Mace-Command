@@ -38,6 +38,16 @@ const THEATER_STRIP_HEIGHT = 22;
 const UPDATE_CHECK_INTERVAL_MS = 2 * 60 * 60 * 1000;
 const ENC_PREFIX = 'enc:';
 
+const DEFAULT_TELEMETRY_STYLE = {
+  custom: false,
+  bg: '#f8fafc',
+  text: '#0f172a',
+  border: '#cbd5e1',
+  dangerBg: '#f43f5e',
+  fontSize: 10,
+  radius: 5
+};
+
 const DEFAULT_THEME = {
   bgBar: '#141322',
   bgSurface: '#1d1b30',
@@ -72,7 +82,7 @@ const DEFAULT_TELEMETRY_PREFS = {
   sonarr: { enabled: true, queue: true, missing: true },
   radarr: { enabled: true, queue: true, missing: true },
   sabnzbd: { enabled: true, speed: true, sizeLeft: true, showIdle: false },
-  seerr: { enabled: true, pending: true, processing: true },
+  seerr: { enabled: true, pending: true, processing: false },
   tautulli: { enabled: true, streams: true, bandwidth: true, transcodes: true },
   pihole: { enabled: true, pct: true, blocked: true, domains: true }
 };
@@ -106,6 +116,7 @@ const DEFAULT_CONFIG = {
   telemetryPrefs: mergeTelemetryPrefs({}),
   activeTab: 'network',
   theme: { ...DEFAULT_THEME },
+  telemetryStyle: { ...DEFAULT_TELEMETRY_STYLE },
   profiles: {},
   tabZooms: {},
   apiKeys: {
@@ -137,6 +148,7 @@ let isQuitting = false;
 let statusTimer = null;
 let updateTimer = null;
 let pendingUpdate = null;
+let cachedPiholeSid = '';
 
 const alertState = {
   initialized: false,
@@ -377,6 +389,7 @@ function loadConfig() {
         ...parsed,
         windowBounds: { ...DEFAULT_CONFIG.windowBounds, ...(parsed.windowBounds || {}) },
         theme: { ...DEFAULT_THEME, ...(parsed.theme || {}) },
+        telemetryStyle: { ...DEFAULT_TELEMETRY_STYLE, ...(parsed.telemetryStyle || {}) },
         profiles: parsed.profiles && typeof parsed.profiles === 'object' ? parsed.profiles : {},
         tabZooms: parsed.tabZooms && typeof parsed.tabZooms === 'object' ? parsed.tabZooms : {},
         apiKeys: { ...DEFAULT_CONFIG.apiKeys, ...(parsed.apiKeys || {}) },
@@ -393,6 +406,7 @@ function loadConfig() {
     ...DEFAULT_CONFIG,
     windowBounds: { ...DEFAULT_CONFIG.windowBounds },
     theme: { ...DEFAULT_THEME },
+  telemetryStyle: { ...DEFAULT_TELEMETRY_STYLE },
     profiles: {},
     tabZooms: {},
     apiKeys: { ...DEFAULT_CONFIG.apiKeys },
@@ -1333,7 +1347,7 @@ async function pollStatusesAndTelemetry() {
             if (wifiCount !== null && wiredCount !== null) tipParts.push(`${wifiCount} Wi-Fi, ${wiredCount} Wired`);
             if (throughputBps !== null) tipParts.push(`WAN ${formatThroughputBps(throughputBps)}`);
             telemetryMap.network = {
-              text: parts.join(' â€¢ '),
+              text: parts.join(' \u2022 '),
               tone: 'normal',
               tooltip: `UniFi Network: ${tipParts.join(' | ')}`
             };
@@ -1451,7 +1465,7 @@ async function pollStatusesAndTelemetry() {
 
           if (parts.length) {
             telemetryMap.unraid = {
-              text: parts.join(' â€¢ '),
+              text: parts.join(' \u2022 '),
               tone: isHigh ? 'danger' : 'normal',
               tooltip: `unRAID: ${tips.join(' | ')}`
             };
@@ -1533,7 +1547,7 @@ async function pollStatusesAndTelemetry() {
               if (p.sizeLeft && sizeLeft && !/^0(\.0+)?\s*b$/i.test(sizeLeft)) parts.push(`${sizeLeft} left`);
               if (parts.length) {
                 telemetryMap.sabnzbd = {
-                  text: parts.join(' â€¢ '),
+                  text: parts.join(' \u2022 '),
                   tone: 'normal',
                   tooltip: `SABnzbd: ${rawSpeed} (${sizeLeft} remaining)`
                 };
@@ -1569,7 +1583,7 @@ async function pollStatusesAndTelemetry() {
             if (p.transcodes && transcodes > 0) parts.push(`${transcodes} trans`);
             if (parts.length) {
               telemetryMap.tautulli = {
-                text: parts.join(' â€¢ '),
+                text: parts.join(' \u2022 '),
                 tone: 'normal',
                 tooltip: `Tautulli: ${count} stream${count === 1 ? '' : 's'} | ${(bwKbps / 1000).toFixed(1)} Mbps | ${transcodes} transcoding`
               };
@@ -1613,7 +1627,7 @@ async function pollStatusesAndTelemetry() {
 
           if (parts.length) {
             telemetryMap.sonarr = {
-              text: parts.join(' â€¢ '),
+              text: parts.join(' \u2022 '),
               tone: 'normal',
               tooltip: `Sonarr: ${tips.join(' | ')}`
             };
@@ -1656,7 +1670,7 @@ async function pollStatusesAndTelemetry() {
 
           if (parts.length) {
             telemetryMap.radarr = {
-              text: parts.join(' â€¢ '),
+              text: parts.join(' \u2022 '),
               tone: 'normal',
               tooltip: `Radarr: ${tips.join(' | ')}`
             };
@@ -1691,7 +1705,7 @@ async function pollStatusesAndTelemetry() {
           if (p.processing && processing > 0) parts.push(`${processing} proc`);
           if (parts.length) {
             telemetryMap.seerr = {
-              text: parts.join(' â€¢ '),
+              text: parts.join(' \u2022 '),
               tone: 'normal',
               tooltip: `Seerr: ${pending} pending | ${processing} processing`
             };
@@ -1700,78 +1714,97 @@ async function pollStatusesAndTelemetry() {
       })());
     }
 
-    // 10. Pi-hole: % blocked, queries blocked, domains on blocklist
+    // Pi-hole: tries both http:// and https:// on Pi-hole host (cached v6 X-FTL-SID + session + v5)
     const piholeTab = enabled.find((t) => t.id === 'pihole');
-    if (piholeTab && prefs.pihole.enabled) {
+    const piPref = (typeof prefs !== 'undefined' && prefs && prefs.pihole) ? prefs.pihole : { enabled: true, percent: true, blocked: true, domains: true };
+    if (piholeTab && piPref.enabled !== false) {
       tasks.push((async () => {
         try {
-          const p = prefs.pihole;
-          const origin = new URL(piholeTab.url).origin;
+          const parsedUrl = new URL(piholeTab.url);
+          const hostPort = parsedUrl.port ? `${parsedUrl.hostname}:${parsedUrl.port}` : parsedUrl.hostname;
+          const baseOrigins = [...new Set([
+            parsedUrl.origin,
+            `http://${hostPort}`,
+            `https://${hostPort}`
+          ])];
+
           let pct = null;
           let blocked = null;
           let domains = null;
 
-          if (keys.pihole) {
-            try {
-              const auth = await httpPostJson(`${origin}/api/auth`, { password: keys.pihole }, 3000);
-              const sid = auth && auth.session && auth.session.sid;
-              if (sid) {
-                const stats = await httpGetJson(
-                  `${origin}/api/stats/summary?sid=${encodeURIComponent(sid)}`,
-                  3000,
-                  { 'X-FTL-SID': sid }
-                );
-                const rawPct = stats && stats.queries && stats.queries.percent_blocked;
-                if (typeof rawPct === 'number' && !Number.isNaN(rawPct)) {
-                  pct = rawPct;
-                  blocked = Number(stats.queries.blocked) || 0;
-                  domains = Number(stats.gravity && stats.gravity.domains_being_blocked) || 0;
+          const parseV6 = (stats) => {
+            const rawPct = stats && stats.queries && stats.queries.percent_blocked;
+            if (typeof rawPct === 'number' && !Number.isNaN(rawPct)) {
+              pct = rawPct;
+              blocked = Number(stats.queries.blocked) || 0;
+              domains = Number(stats.gravity && stats.gravity.domains_being_blocked) || 0;
+              return true;
+            }
+            return false;
+          };
+
+          for (const origin of baseOrigins) {
+            if (pct !== null) break;
+
+            // 1. Cached v6 SID first; only POST /api/auth if missing or expired
+            if (keys.pihole) {
+              if (cachedPiholeSid) {
+                try {
+                  const stats = await httpGetJson(`${origin}/api/stats/summary`, 3000, { 'X-FTL-SID': cachedPiholeSid });
+                  parseV6(stats);
+                } catch (_) {
+                  cachedPiholeSid = '';
                 }
               }
-            } catch (_) {}
-          }
+              if (pct === null) {
+                try {
+                  const auth = await httpPostJson(`${origin}/api/auth`, { password: keys.pihole }, 3000);
+                  const sid = auth && auth.session && auth.session.sid;
+                  if (sid) {
+                    cachedPiholeSid = sid;
+                    const stats = await httpGetJson(`${origin}/api/stats/summary`, 3000, { 'X-FTL-SID': sid });
+                    parseV6(stats);
+                  }
+                } catch (_) {}
+              }
+            }
 
-          if (pct === null) {
-            try {
-              const piSes = session.fromPartition(`persist:${piholeTab.id}`);
-              const resp = await piSes.fetch(`${origin}/api/stats/summary`, {
-                headers: { Accept: 'application/json' }
-              });
-              if (resp && resp.ok) {
-                const stats = await resp.json();
-                const rawPct = stats && stats.queries && stats.queries.percent_blocked;
-                if (typeof rawPct === 'number' && !Number.isNaN(rawPct)) {
+            // 2. Logged-in Pi-hole tab session cookie fallback
+            if (pct === null) {
+              try {
+                const piSes = session.fromPartition(`persist:${piholeTab.id}`);
+                const resp = await piSes.fetch(`${origin}/api/stats/summary`, { headers: { Accept: 'application/json' } });
+                if (resp && resp.ok) parseV6(await resp.json());
+              } catch (_) {}
+            }
+
+            // 3. Pi-hole v5 API fallback
+            if (pct === null && keys.pihole) {
+              try {
+                const v5 = await httpGetJson(`${origin}/admin/api.php?summaryRaw&auth=${encodeURIComponent(keys.pihole)}`, 3000);
+                const rawPct = Number(v5 && v5.ads_percentage_today);
+                if (!Number.isNaN(rawPct) && v5 && v5.ads_percentage_today !== undefined) {
                   pct = rawPct;
-                  blocked = Number(stats.queries.blocked) || 0;
-                  domains = Number(stats.gravity && stats.gravity.domains_being_blocked) || 0;
+                  blocked = Number(v5.ads_blocked_today) || 0;
+                  domains = Number(v5.domains_being_blocked) || 0;
                 }
-              }
-            } catch (_) {}
-          }
-
-          if (pct === null && keys.pihole) {
-            try {
-              const v5 = await httpGetJson(`${origin}/admin/api.php?summaryRaw&auth=${encodeURIComponent(keys.pihole)}`, 3000);
-              const rawPct = Number(v5 && v5.ads_percentage_today);
-              if (!Number.isNaN(rawPct) && v5 && v5.ads_percentage_today !== undefined) {
-                pct = rawPct;
-                blocked = Number(v5.ads_blocked_today) || 0;
-                domains = Number(v5.domains_being_blocked) || 0;
-              }
-            } catch (_) {}
+              } catch (_) {}
+            }
           }
 
           if (pct !== null) {
             const rounded = Math.round(pct * 10) / 10;
             const parts = [];
-            if (p.pct) parts.push(`${rounded}%`);
-            if (p.blocked && p.domains) parts.push(`${formatCompact(blocked)}/${formatCompact(domains)}`);
-            else if (p.blocked) parts.push(`${formatCompact(blocked)} blk`);
-            else if (p.domains) parts.push(`${formatCompact(domains)} dom`);
-
+            if (piPref.percent !== false) parts.push(`${rounded}%`);
+            if (piPref.blocked !== false && piPref.domains !== false) {
+              parts.push(`${formatCompact(blocked)} / ${formatCompact(domains)}`);
+            } else {
+              if (piPref.blocked !== false) parts.push(`${formatCompact(blocked)} blk`);
+              if (piPref.domains !== false) parts.push(`${formatCompact(domains)} dom`);
+            }
             if (parts.length) {
               telemetryMap.pihole = {
-                text: parts.join(' â€¢ '),
+                text: parts.join(' \u2022 '),
                 tone: 'normal',
                 tooltip: `Pi-hole: ${rounded}% blocked | ${Number(blocked).toLocaleString()} queries blocked | ${Number(domains).toLocaleString()} domains on blocklist`
               };
@@ -1924,6 +1957,7 @@ ipcMain.handle('save-config', (_, partial) => {
     ...config,
     ...partial,
     theme: { ...DEFAULT_THEME, ...(partial && partial.theme ? partial.theme : config.theme) },
+    telemetryStyle: { ...DEFAULT_TELEMETRY_STYLE, ...(partial && partial.telemetryStyle ? partial.telemetryStyle : config.telemetryStyle) },
     apiKeys: { ...DEFAULT_CONFIG.apiKeys, ...(partial && partial.apiKeys ? partial.apiKeys : config.apiKeys) },
     telemetryPrefs: mergeTelemetryPrefs(partial && partial.telemetryPrefs ? partial.telemetryPrefs : config.telemetryPrefs)
   };
