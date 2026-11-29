@@ -1,4 +1,7 @@
-## Current Version: v1.9.7
+## Current Version: v1.9.8
+
+### What's New in v1.9.8
+* **Release v1.9.8:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
 
 ### What's New in v1.9.7
 
