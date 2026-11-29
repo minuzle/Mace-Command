@@ -143,17 +143,29 @@ function savePendingUpdateState(info) {
   } catch (_) {}
 }
 
-function launchDownloadedInstaller(filePath) {
+async function launchDownloadedInstaller(filePath) {
   if (!filePath || !fs.existsSync(filePath)) return false;
-  shell.openPath(filePath).then((errMsg) => {
-    if (!errMsg) {
-      isQuitting = true;
-      app.quit();
-    } else if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send('toast', `Installer error: ${errMsg}`);
+  let lastErr = '';
+  for (let attempt = 0; attempt < 4; attempt++) {
+    await new Promise((r) => setTimeout(r, attempt === 0 ? 400 : 700));
+    try {
+      const errMsg = await shell.openPath(filePath);
+      if (!errMsg) {
+        setTimeout(() => {
+          isQuitting = true;
+          app.quit();
+        }, 300);
+        return true;
+      }
+      lastErr = errMsg;
+    } catch (err) {
+      lastErr = err && err.message ? err.message : 'Failed to launch installer';
     }
-  }).catch(() => {});
-  return true;
+  }
+  if (lastErr && mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('toast', `Installer error: ${lastErr}`);
+  }
+  return false;
 }
 
 function checkAndApplyQueuedUpdateOnStartup() {
@@ -700,10 +712,12 @@ function downloadFileWithHash(rawUrl, destPath, onProgress) {
             }
           });
 
+          out.on('close', () => {
+            resolve({ filePath: destPath, sha256: hash.digest('hex') });
+          });
+
           res.on('end', () => {
-            out.end(() => {
-              resolve({ filePath: destPath, sha256: hash.digest('hex') });
-            });
+            out.end();
           });
 
           res.on('error', (err) => {
@@ -759,7 +773,8 @@ async function performDownloadUpdate({ url, version, sha256, autoRun = false }) 
     });
 
     if (autoRun) {
-      launchDownloadedInstaller(destPath);
+      const launched = await launchDownloadedInstaller(destPath);
+      if (!launched) return { ok: false, error: 'Downloaded, but Windows blocked launching the installer. Click Apply again.' };
       return { ok: true, filePath: destPath, version: verLabel, downloaded: true, launched: true };
     }
 
@@ -1368,7 +1383,7 @@ ipcMain.handle('apply-pending-update', async () => {
   if (!pendingUpdate || !pendingUpdate.filePath || !fs.existsSync(pendingUpdate.filePath)) {
     return { ok: false, error: 'No downloaded update is waiting.' };
   }
-  const launched = launchDownloadedInstaller(pendingUpdate.filePath);
+  const launched = await launchDownloadedInstaller(pendingUpdate.filePath);
   return launched ? { ok: true } : { ok: false, error: 'Could not launch installer.' };
 });
 
