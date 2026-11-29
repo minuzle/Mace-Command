@@ -2291,11 +2291,17 @@ ipcMain.handle('export-config', () => {
 
 ipcMain.handle('pick-import-config-file', async () => {
   try {
-    const res = await dialog.showOpenDialog(mainWindow, {
+    if (process.platform === 'darwin' && app && typeof app.focus === 'function') {
+      app.focus({ steal: true });
+    }
+    const opts = {
       title: 'Import Mace Command Config',
       properties: ['openFile'],
       filters: [{ name: 'JSON Files', extensions: ['json'] }]
-    });
+    };
+    const res = process.platform === 'darwin'
+      ? await dialog.showOpenDialog(opts)
+      : await dialog.showOpenDialog(mainWindow, opts);
     if (res.canceled || !res.filePaths || !res.filePaths.length) {
       return { canceled: true };
     }

@@ -1,14 +1,28 @@
-# Mace Command (v1.10.4)
+# Mace Command (v1.10.5)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
 
+
+## What's New in v1.10.5
+
+- **macOS Import JSON Dialog Fix:** Opens a standalone file picker on macOS after focusing the app so the dialog surfaces reliably.
+- **README & Release Script Fixes:** Fixed Update-ReadmeVersion in publish.ps1 so it updates the title in place without prepending headers above it.
+
+---
 ## What's New in v1.10.4
 
 - **Automated macOS Self-Updater:** Clicking **Download & Apply** on macOS now spawns a detached updater script that waits for Mace Command to close, mounts the .dmg, swaps /Applications/Mace Command.app, clears quarantine, and relaunches automatically.
 - **Native Import JSON Picker Fix:** Fixed the line-ending patch in src/shell.html so clicking **Import JSON** opens the native OS file picker on both Windows and macOS.
 - **Live macOS Build Watcher:** Added gh run watch to publish.ps1 so you can track the GitHub Actions macOS .dmg build live in your terminal after publishing.
+
+---
+
+## What's New in v1.10.5
+
+- **macOS Import JSON Dialog Fix:** Opens a standalone file picker on macOS after focusing the app so the dialog surfaces reliably.
+- **README & Release Script Fixes:** Fixed Update-ReadmeVersion in publish.ps1 so it updates the title in place without prepending headers above it.
 
 ---
 ## What's New in v1.10.3
@@ -22,6 +36,13 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ---
 
 
+
+## What's New in v1.10.5
+
+- **macOS Import JSON Dialog Fix:** Opens a standalone file picker on macOS after focusing the app so the dialog surfaces reliably.
+- **README & Release Script Fixes:** Fixed Update-ReadmeVersion in publish.ps1 so it updates the title in place without prepending headers above it.
+
+---
 ## Key Features
 
 - **Isolated Service Sessions (`WebContentsView`):** Runs each web service in its own isolated `persist:<id>` Electron session partition so logins, cookies, and local storage never collide.
