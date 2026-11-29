@@ -2653,3 +2653,119 @@ app.on('web-contents-created', (_, wc) => {
     }, 650);
   });
 });
+
+// ============================================================================
+// v1.9.3: 1-Second Real-Time SABnzbd Poller & Tab-Switch Login Form Detection
+// ============================================================================
+let sabFastTimer = null;
+let sabIsDownloading = false;
+
+async function pollSabRealtimeOnce() {
+  try {
+    if (!config || !config.telemetryEnabled || !mainWindow || mainWindow.isDestroyed()) return;
+    const sabPref = (config.telemetryPrefs && config.telemetryPrefs.sabnzbd) || {};
+    if (sabPref.enabled === false) return;
+    const sabTab = (config.tabs || []).find((t) => t.id === 'sabnzbd' && t.enabled);
+    const rawKey = config.apiKeys && config.apiKeys.sabnzbd;
+    const apiKey = rawKey ? (rawKey.startsWith(ENC_PREFIX) ? decryptSecret(rawKey) : rawKey) : '';
+    if (!sabTab || !sabTab.url || !apiKey) return;
+
+    const base = sabTab.url.replace(/\/+$/, '');
+    const data = await httpGetJson(`${base}/api?mode=queue&output=json&apikey=${encodeURIComponent(apiKey)}`, 2000);
+    const q = data && data.queue;
+    if (!q) return;
+
+    const status = String(q.status || '').toLowerCase();
+    const kbPerSec = parseFloat(q.kbpersec) || 0;
+    const isActive = status === 'downloading' && kbPerSec > 0;
+    sabIsDownloading = isActive;
+
+    if (isActive) {
+      let speedStr = '';
+      if (kbPerSec >= 1024 * 1024) speedStr = `${(kbPerSec / (1024 * 1024)).toFixed(2)} GB/s`;
+      else if (kbPerSec >= 1024) speedStr = `${(kbPerSec / 1024).toFixed(1)} MB/s`;
+      else speedStr = `${Math.round(kbPerSec)} KB/s`;
+
+      const parts = [];
+      if (sabPref.speed !== false) parts.push(speedStr);
+      if (sabPref.sizeLeft !== false && q.sizeleft) parts.push(`${q.sizeleft} left`);
+      const text = parts.join(' • ');
+
+      if (text && typeof lastTelemetry !== 'undefined' && lastTelemetry) {
+        lastTelemetry.sabnzbd = { text, alert: false, title: `SABnzbd: ${text}` };
+        mainWindow.webContents.send('tab-telemetry', lastTelemetry);
+      } else if (text) {
+        mainWindow.webContents.send('tab-telemetry', { sabnzbd: { text, alert: false, title: `SABnzbd: ${text}` } });
+      }
+    }
+  } catch (_) {}
+}
+
+function startSabFastPoller() {
+  if (sabFastTimer) clearInterval(sabFastTimer);
+  // Check every 1s when downloading; every 5s when idle to detect a new download immediately
+  let tick = 0;
+  sabFastTimer = setInterval(() => {
+    tick++;
+    if (sabIsDownloading || tick % 5 === 0) {
+      pollSabRealtimeOnce();
+    }
+  }, 1000);
+}
+
+app.whenReady().then(() => {
+  setTimeout(startSabFastPoller, 4000);
+});
+
+async function checkActiveTabForLoginForm() {
+  try {
+    if (!mainWindow || mainWindow.isDestroyed()) return;
+    const tabId = config && config.activeTab;
+    if (!tabId) return;
+    const store = loadVaultStore();
+    const entry = store[tabId];
+    if (!entry || (!entry.username && !entry.password)) return;
+
+    let activeView = null;
+    if (typeof tabViews !== 'undefined' && tabViews && tabViews.get) activeView = tabViews.get(tabId);
+    else if (typeof views !== 'undefined' && views && views.get) activeView = views.get(tabId);
+    else if (typeof viewsById !== 'undefined' && viewsById && viewsById.get) activeView = viewsById.get(tabId);
+    if (!activeView || !activeView.webContents || activeView.webContents.isDestroyed()) return;
+
+    const tabCfg = (config.tabs || []).find((t) => t.id === tabId);
+    const hasLoginForm = await activeView.webContents.executeJavaScript(
+      `Boolean(document.querySelector('input[type="password"]:not([disabled]), input[name="password"]:not([disabled])'))`,
+      true
+    );
+    if (hasLoginForm) {
+      mainWindow.webContents.send('autofill-prompt', {
+        tabId,
+        label: (tabCfg && tabCfg.label) || tabId
+      });
+    }
+  } catch (_) {}
+}
+
+ipcMain.on('switch-tab', () => {
+  setTimeout(checkActiveTabForLoginForm, 350);
+});
+
+// v194-webview-shortcuts: Intercept Ctrl+Shift+L, Ctrl+K, and Ctrl+Shift+D inside WebContentsView tabs
+app.on('web-contents-created', (_, wc) => {
+  wc.on('before-input-event', (event, input) => {
+    if (input.type !== 'keyDown' || !input.control || input.alt || input.meta) return;
+    if (!mainWindow || mainWindow.isDestroyed() || wc === mainWindow.webContents) return;
+
+    const k = String(input.key || '').toLowerCase();
+    if (input.shift && k === 'l') {
+      event.preventDefault();
+      mainWindow.webContents.executeJavaScript('window.unifiAPI && window.unifiAPI.autofillActiveTab && window.unifiAPI.autofillActiveTab()', true).catch(() => {});
+    } else if (!input.shift && k === 'k') {
+      event.preventDefault();
+      mainWindow.webContents.executeJavaScript("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))", true).catch(() => {});
+    } else if (input.shift && k === 'd') {
+      event.preventDefault();
+      mainWindow.webContents.executeJavaScript("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'd', ctrlKey: true, shiftKey: true, bubbles: true }))", true).catch(() => {});
+    }
+  });
+});
