@@ -46,7 +46,13 @@
                                                           ]
                                              }
                                          ]
-                          }
+                          },
+                  "publish":  {
+                                  "provider":  "github",
+                                  "owner":  "minuzle",
+                                  "repo":  "Mace-Command",
+                                  "draft":  false
+                              }
               },
     "devDependencies":  {
                             "electron":  "^35.0.0",
