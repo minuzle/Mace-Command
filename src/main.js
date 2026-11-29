@@ -1435,9 +1435,9 @@ async function pollStatusesAndTelemetry() {
 
           const parts = [];
           if (p.wifiWired && wifiCount !== null && wiredCount !== null) {
-            parts.push(p.total && totalCount !== null ? `${totalCount} (${wifiCount}W/${wiredCount}L)` : `${wifiCount}W/${wiredCount}L`);
+            parts.push(p.total && totalCount !== null ? `${totalCount} Clients (${wifiCount}W/${wiredCount}L)` : `${wifiCount}W/${wiredCount}L`);
           } else if (p.total && totalCount !== null) {
-            parts.push(`${totalCount}`);
+            parts.push(`${totalCount} Clients`);
           }
           if (p.throughput && throughputBps !== null) {
             parts.push(formatThroughputBps(throughputBps));

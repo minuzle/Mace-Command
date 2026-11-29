@@ -2,51 +2,80 @@
 
 Native Windows desktop control center built with Electron for managing UniFi Network, UniFi Protect, unRAID, and local Docker web UIs in a single unified window.
 
-## Current Version: v1.8.21
+## Current Version: v1.8.23
+
+### What's New in v1.8.23
+
+* **Windows Taskbar Pin Retention Across Updates:** Synchronized `app.setAppUserModelId()` in `src/main.js` with `build.appId` in `package.json` and locked the NSIS `shortcutName` to `Mace Command`, allowing Windows to recognize upgraded builds as the same application and keep your pinned taskbar icon intact across future updates.
+
+### What's New in v1.8.22
+
+* **Per-App Telemetry Persistence Fixed:** Aligned all Per-App Telemetry checkboxes with `DEFAULT_TELEMETRY_PREFS` and wired **Save & Apply** to save `telemetryPrefs` directly, ensuring toggled metrics (such as unRAID Array %, Sonarr/Radarr Missing counts, and SABnzbd Show When Idle) persist across restarts and update the top bar immediately.
+
+* **Network Client Pill Label:** Updated the UniFi Network telemetry badge to include the `Clients` label (e.g., `80 Clients (66W/14L)`) for clearer context at a glance.
 
 ### What's New in v1.8.21
 
-* **Per-App Telemetry Persistence & Instant Refresh:** Fixed saving `telemetryPrefs` so toggling individual metrics (like unRAID Array %, Sonarr/Radarr Missing counts, or any per-app badge) saves reliably and updates the tab bar immediately on **Save & Apply**.
-* **Clearer Network Client Badge:** Added the `Clients` label to the UniFi Network telemetry pill (e.g., `82 Clients (67W/15L)`) so the total count has immediate context.
 * **Streamlined Telemetry Tabs:** Removed unused Plex telemetry polling and its Settings tab (Tautulli handles stream and bandwidth telemetry).
+
 * **README Subheader Rendering:** Added `<h4>` support to the built-in release notes viewer so subheaders render cleanly without raw `#` characters.
 
 ### What's New in v1.8.20
 
 * **Download Title & Poster Artwork Toasts:** When a SABnzbd download completes, Mace Command fetches the finished item's title and file size from SABnzbd history, looks up matching poster artwork through Seerr, and displays both in the native Windows toast notification.
+
 * **Readable SABnzbd Speed Units:** Formats SABnzbd's raw speed telemetry (such as `94.3 M`) cleanly as `94.3 MB/s` (and `KB/s` / `GB/s`).
+
 * **Split View Tab Picker (`Ctrl + Shift + S`):** Activating Split View now opens a **Choose Tabs** modal so you can pick the exact **Left Pane** and **Right Pane** tabs you want side by side.
+
 * **Fixed Individual Per-Tab Telemetry Toggles:** Removed the duplicate empty telemetry card in Settings and fixed tab hydration so services render as individual clickable tabs.
 
 ### What's New in v1.8.19
 
 * **Cached Pi-hole v6 `X-FTL-SID` Session Reuse:** Reuses authenticated Pi-hole v6 session tokens across poll cycles and only re-authenticates via `POST /api/auth` when missing or expired, preventing Pi-hole v6 session table exhaustion.
+
 * **Automatic HTTP / HTTPS Origin Fallback:** Automatically probes both `http://` and `https://` on the Pi-hole host alongside logged-in tab session cookies and Pi-hole v5 (`admin/api.php`) fallback.
+
 * **Per-App Telemetry Tabs & Custom Pill Styling:** Added tabbed telemetry controls per service, disabled Seerr's `processing` count by default, and added live pill styling controls (background, text, border, alert color, font size, and border radius).
 
 ### Key Features
 
 * **Unified Homelab Tabs:** Persistent isolated sessions (`persist:<tab.id>`) for UniFi Network, UniFi Protect, unRAID, Plex, Sonarr, Radarr, SABnzbd, Seerr, Tautulli, and Pi-hole—with drag-to-reorder, custom tabs, per-tab auto-reload, and per-tab custom CSS injection.
+
 * **Live Status & Configurable Telemetry:** Real-time online/offline status dots with latency tooltips plus customizable per-app telemetry badges.
+
 * **Split View & Always-on-Top Protect PiP:** View any two services side-by-side inside Mace Command or pop out UniFi Protect into a floating always-on-top window.
+
 * **45+ Color Themes & Workspace Profiles:** Switch between Dark and Light presets, customize any hex color live, and save/load named profiles.
+
 * **Built-In GitHub Auto-Updater:** Checks GitHub Releases (`latest.json`), verifies SHA-256 checksums, displays live download progress, and supports Download Only or Download & Apply.
 
 ### Keyboard Shortcuts
 
 * `Ctrl + 1` – `Ctrl + 9` — Jump directly to tabs 1–9
+
 * `Ctrl + Tab` / `Ctrl + Shift + Tab` — Cycle through enabled tabs
+
 * `Ctrl + Shift + S` — Toggle Side-by-Side Split View (with tab picker)
+
 * `Ctrl + K` — Open Command Palette
+
 * `Ctrl + ,` — Open Tabs, Theme & Settings
+
 * `Ctrl + T` — Toggle Theater Mode
+
 * `Ctrl + R` — Reload active tab
+
 * `Ctrl + +` / `Ctrl + -` / `Ctrl + 0` — Zoom in, zoom out, or reset zoom
+
 * `Ctrl + Alt + M` — Global show/hide window hotkey
+
 * `Ctrl + Q` — Exit Mace Command completely
 
 ### Development & Publishing
 
 * **Run locally:** `npm start`
+
 * **Build local NSIS installer:** `npm run dist`
+
 * **Pre-flight check, version bump, build & publish to GitHub:** `.\publish.ps1`

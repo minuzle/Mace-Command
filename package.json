@@ -1,45 +1,45 @@
 {
-  "name": "mace-command",
-  "version": "1.8.21",
-  "description": "Mace Command - Native Windows desktop control center for UniFi Network, Protect, unRAID, and Docker web UIs",
-  "author": "Justin Mace",
-  "main": "src/main.js",
-  "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder --win nsis --publish never && node scripts/post-build.js",
-    "publish-release": "electron-builder --win nsis --publish never && node scripts/post-build.js --publish"
-  },
-  "build": {
-    "appId": "com.mace.command",
-    "productName": "Mace Command",
-    "files": [
-      "src/**/*",
-      "assets/**/*",
-      "README.md",
-      "package.json"
-    ],
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "icon": "assets/icon.ico"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "Mace Command",
-      "runAfterFinish": true
-    }
-  },
-  "devDependencies": {
-    "electron": "^35.0.0",
-    "electron-builder": "^25.1.8"
-  }
+    "name":  "mace-command",
+    "version":  "1.8.23",
+    "description":  "Mace Command - Native Windows desktop control center for UniFi Network, Protect, unRAID, and Docker web UIs",
+    "author":  "Justin Mace",
+    "main":  "src/main.js",
+    "scripts":  {
+                    "start":  "electron .",
+                    "dist":  "electron-builder --win nsis --publish never \u0026\u0026 node scripts/post-build.js",
+                    "publish-release":  "electron-builder --win nsis --publish never \u0026\u0026 node scripts/post-build.js --publish"
+                },
+    "build":  {
+                  "appId":  "com.mace.command",
+                  "productName":  "Mace Command",
+                  "files":  [
+                                "src/**/*",
+                                "assets/**/*",
+                                "README.md",
+                                "package.json"
+                            ],
+                  "win":  {
+                              "target":  [
+                                             {
+                                                 "target":  "nsis",
+                                                 "arch":  [
+                                                              "x64"
+                                                          ]
+                                             }
+                                         ],
+                              "icon":  "assets/icon.ico"
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "runAfterFinish":  true,
+                               "shortcutName":  "Mace Command"
+                           }
+              },
+    "devDependencies":  {
+                            "electron":  "^35.0.0",
+                            "electron-builder":  "^25.1.8"
+                        }
 }

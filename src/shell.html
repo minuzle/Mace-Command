@@ -2394,7 +2394,7 @@
           seerr: document.getElementById('key-seerr').value
         },
         telemetryEnabled: document.getElementById('toggle-telemetry').checked,
-        telemetryPrefs: readTelemetryPrefsFromDom(),
+        telemetryPrefs: window.__maceTelemPrefs || readTelemetryPrefsFromDom(),
         notificationsEnabled: document.getElementById('toggle-notifications').checked,
         statusDotsEnabled: document.getElementById('toggle-status-dots').checked,
         globalShortcutEnabled: document.getElementById('toggle-hotkey').checked,
@@ -2674,16 +2674,16 @@
     (function maceInitPerAppTelemetry() {
       const SCHEMA = [
         { id: 'network', label: 'Network', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'clients', l: 'Total Clients' },
-          { k: 'split', l: 'Wi-Fi / Wired Split' }, { k: 'throughput', l: 'WAN Throughput' }
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'total', l: 'Total Clients' },
+          { k: 'wifiWired', l: 'Wi-Fi / Wired Split' }, { k: 'throughput', l: 'WAN Throughput' }
         ]},
         { id: 'protect', label: 'Protect', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'cameras', l: 'Online / Total Cams' },
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'onlineCount', l: 'Online / Total Cams' },
           { k: 'offlineAlert', l: 'Offline Alert' }
         ]},
         { id: 'unraid', label: 'unRAID', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'array', l: 'Array %' },
-          { k: 'dockers', l: 'Running Dockers' }, { k: 'ram', l: 'RAM %' }
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'arrayPct', l: 'Array %' },
+          { k: 'dockers', l: 'Running Dockers' }, { k: 'memory', l: 'RAM %' }
         ]},
         { id: 'sonarr', label: 'Sonarr', fields: [
           { k: 'enabled', l: 'Enable Badge' }, { k: 'queue', l: 'Queue' }, { k: 'missing', l: 'Missing Episodes' }
@@ -2692,16 +2692,18 @@
           { k: 'enabled', l: 'Enable Badge' }, { k: 'queue', l: 'Queue' }, { k: 'missing', l: 'Missing Movies' }
         ]},
         { id: 'sabnzbd', label: 'SABnzbd', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'speed', l: 'Speed / Paused' }, { k: 'left', l: 'Remaining Size' }
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'speed', l: 'Speed / Paused' },
+          { k: 'sizeLeft', l: 'Remaining Size' }, { k: 'showIdle', l: 'Show When Idle' }
         ]},
         { id: 'seerr', label: 'Seerr', fields: [
           { k: 'enabled', l: 'Enable Badge' }, { k: 'pending', l: 'Pending Requests' }, { k: 'processing', l: 'Processing Count' }
         ]},
         { id: 'tautulli', label: 'Tautulli', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'streams', l: 'Streams' }, { k: 'bandwidth', l: 'Bandwidth' }
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'streams', l: 'Streams' },
+          { k: 'bandwidth', l: 'Bandwidth' }, { k: 'transcodes', l: 'Transcodes' }
         ]},
         { id: 'pihole', label: 'Pi-hole', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'percent', l: '% Blocked' },
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'pct', l: '% Blocked' },
           { k: 'blocked', l: 'Queries Blocked' }, { k: 'domains', l: 'Blocklist Domains' }
         ]}
       ];
@@ -2746,7 +2748,7 @@
           lbl.className = 'telem-chk-label';
           const chk = document.createElement('input');
           chk.type = 'checkbox';
-          const fallback = (cur.id === 'seerr' && f.k === 'processing') ? false : true;
+          const fallback = ((cur.id === 'seerr' && f.k === 'processing') || (cur.id === 'sabnzbd' && f.k === 'showIdle')) ? false : true;
           const val = window.__maceTelemPrefs[cur.id][f.k];
           chk.checked = typeof val === 'boolean' ? val : fallback;
           window.__maceTelemPrefs[cur.id][f.k] = chk.checked;
