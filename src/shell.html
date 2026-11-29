@@ -2514,7 +2514,12 @@
       openSettings(true);
     });
 
+$toastHelper
     window.unifiAPI.onUpdateAvailable((info) => {
+      if (info && info.updateAvailable) {
+        const verTag = info.latestVersion ? `v${info.latestVersion}` : 'new version';
+        notifyUpdateToast(`Mace Command update found (${verTag})`);
+      }
       if (modal.classList.contains('open')) {
         renderUpdateResult(info);
       }
@@ -2525,6 +2530,8 @@
 
     window.unifiAPI.onUpdateDownloaded((info) => {
       activeUpdateInfo = info;
+      const verTag = info && info.latestVersion ? `v${info.latestVersion}` : 'update';
+      notifyUpdateToast(`Mace Command ${verTag} downloaded and ready to install`);
       showToolbarApplyPill(info && info.latestVersion);
       if (modal.classList.contains('open')) {
         renderUpdateResult(info);
