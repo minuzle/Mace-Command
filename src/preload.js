@@ -16,6 +16,7 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   deleteProfile: (name) => ipcRenderer.invoke('delete-profile', name),
   exportConfig: () => ipcRenderer.invoke('export-config'),
   importConfig: (rawText) => ipcRenderer.invoke('import-config', rawText),
+  pickImportConfigFile: () => ipcRenderer.invoke('pick-import-config-file'),
   clearSession: () => ipcRenderer.invoke('clear-session'),
   checkForUpdates: (overrideUrl) => ipcRenderer.invoke('check-for-updates', overrideUrl),
   downloadUpdate: (payload) => ipcRenderer.invoke('download-update', payload),

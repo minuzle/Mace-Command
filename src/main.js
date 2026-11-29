@@ -2031,7 +2031,11 @@ async function pollStatusesAndTelemetry() {
 }
 function createTray() {
   if (tray) return;
-  tray = new Tray(getAppIcon());
+  let trayIcon = getAppIcon();
+  if (process.platform === 'darwin' && !trayIcon.isEmpty()) {
+    trayIcon = trayIcon.resize({ width: 18, height: 18, quality: 'best' });
+  }
+  tray = new Tray(trayIcon);
   tray.setToolTip('Mace Command');
 
   const menu = Menu.buildFromTemplate([
@@ -2217,6 +2221,23 @@ ipcMain.handle('export-config', () => {
     mainWindow.webContents.send('toast', 'Config JSON copied to clipboard');
   }
   return { ok: true };
+});
+
+ipcMain.handle('pick-import-config-file', async () => {
+  try {
+    const res = await dialog.showOpenDialog(mainWindow, {
+      title: 'Import Mace Command Config',
+      properties: ['openFile'],
+      filters: [{ name: 'JSON Files', extensions: ['json'] }]
+    });
+    if (res.canceled || !res.filePaths || !res.filePaths.length) {
+      return { canceled: true };
+    }
+    const content = fs.readFileSync(res.filePaths[0], 'utf8');
+    return { canceled: false, content };
+  } catch (err) {
+    return { canceled: false, error: err.message };
+  }
 });
 
 ipcMain.handle('import-config', (_, rawText) => {

@@ -1,9 +1,9 @@
-## Current Version: v1.10.0
+## Current Version: v1.10.1
 
-### What's New in v1.10.0
-* **Release v1.10.0:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
+### What's New in v1.10.1
+* **Release v1.10.1:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
 
-# Mace Command (`v1.10.0`)
+# Mace Command (`v1.10.1`)
 
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabsâ€”built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
@@ -31,19 +31,19 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ## Installation
 
 ### Windows (x64)
-1. Download `Mace Command Setup 1.10.0.exe` from the [GitHub Releases](https://github.com/minuzle/Mace-Command/releases) page.
+1. Download `Mace Command Setup 1.10.1.exe` from the [GitHub Releases](https://github.com/minuzle/Mace-Command/releases) page.
 2. Run the one-click installer; future updates download and install automatically inside the app.
 
 ### macOS (Apple Silicon `arm64`)
-1. Download `Mace.Command-1.10.0-arm64.dmg` from [GitHub Releases](https://github.com/minuzle/Mace-Command/releases).
+1. Download `Mace.Command-1.10.1-arm64.dmg` from [GitHub Releases](https://github.com/minuzle/Mace-Command/releases).
 2. Mount the `.dmg`, drag **Mace Command.app** into `/Applications`, and clear Gatekeeper quarantine on first install:
    ```zsh
    xattr -cr "/Applications/Mace Command.app"
    ```
    *(Or install/upgrade in one step from Terminal:)*
    ```zsh
-   DMG_URL="[https://github.com/minuzle/Mace-Command/releases/download/v1.10.0/Mace.Command-1.10.0-arm64.dmg](https://github.com/minuzle/Mace-Command/releases/download/v1.10.0/Mace.Command-1.10.0-arm64.dmg)"
-   DMG_PATH="$HOME/Downloads/Mace.Command-1.10.0-arm64.dmg"
+   DMG_URL="[https://github.com/minuzle/Mace-Command/releases/download/v1.10.1/Mace.Command-1.10.1-arm64.dmg](https://github.com/minuzle/Mace-Command/releases/download/v1.10.1/Mace.Command-1.10.1-arm64.dmg)"
+   DMG_PATH="$HOME/Downloads/Mace.Command-1.10.1-arm64.dmg"
    curl -fL "$DMG_URL" -o "$DMG_PATH"
    diskutil image attach --mountOptions nobrowse "$DMG_PATH"
    osascript -e 'quit app "Mace Command"' 2>/dev/null || true
