@@ -50,8 +50,7 @@
                   "publish":  {
                                   "provider":  "github",
                                   "owner":  "minuzle",
-                                  "repo":  "Mace-Command",
-                                  "draft":  false
+                                  "repo":  "Mace-Command"
                               }
               },
     "devDependencies":  {
