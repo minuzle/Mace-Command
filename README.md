@@ -1,4 +1,4 @@
-# Mace Command (v1.10.6)
+# Mace Command (v1.10.7)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
@@ -6,9 +6,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
 ## What's New in v1.10.6
 
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
+
+---
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
 
 ---
 ## What's New in v1.10.5
@@ -18,9 +32,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
 ## What's New in v1.10.6
 
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
+
+---
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
 
 ---
 ## What's New in v1.10.4
@@ -32,9 +60,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ---
 
 
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
 ## What's New in v1.10.6
 
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
+
+---
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
 
 ---
 ## What's New in v1.10.5
@@ -44,9 +86,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
 ## What's New in v1.10.6
 
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
+
+---
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
 
 ---
 ## What's New in v1.10.3
@@ -62,9 +118,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
 ## What's New in v1.10.6
 
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
+
+---
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
 
 ---
 ## What's New in v1.10.5
@@ -74,9 +144,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
 ## What's New in v1.10.6
 
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
+
+---
+
+## What's New in v1.10.7
+
+- **Live macOS Download Progress:** Streams byte-level download-progress events (percent, eceivedBytes, and 	otalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
+- **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in tn-apply-import (src/shell.html) with clear toast feedback on success or failure.
 
 ---
 ## Key Features

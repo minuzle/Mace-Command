@@ -2405,6 +2405,7 @@
       }
       if (res.config) {
         currentConfig = res.config;
+        if (typeof activeTabId !== 'undefined' && currentConfig.activeTab) activeTabId = currentConfig.activeTab;
         if (typeof draftTabs !== 'undefined') draftTabs = JSON.parse(JSON.stringify(currentConfig.tabs || []));
         if (typeof draftTheme !== 'undefined' && typeof DEFAULT_THEME !== 'undefined') draftTheme = { ...DEFAULT_THEME, ...(currentConfig.theme || {}) };
         if (typeof applyThemeVariables === 'function' && typeof draftTheme !== 'undefined') applyThemeVariables(draftTheme);
@@ -2412,10 +2413,12 @@
         if (typeof renderThemeEditor === 'function') renderThemeEditor();
         if (typeof renderProfileList === 'function') renderProfileList();
         if (typeof renderTopTabs === 'function') renderTopTabs();
-        if (typeof saveConfig === 'function') await saveConfig(currentConfig);
+        if (typeof switchTab === 'function' && currentConfig.activeTab) switchTab(currentConfig.activeTab);
       }
       document.getElementById('import-box').classList.remove('open');
-      if (typeof showToast === 'function') showToast('Config imported');
+      const settingsModal = document.getElementById('settings-modal') || document.querySelector('.modal-backdrop.open');
+      if (settingsModal) settingsModal.classList.remove('open');
+      if (typeof showToast === 'function') showToast('Config imported & applied');
     });
     document.getElementById('readme-close-top').addEventListener('click', closeReadmeModal);
     document.getElementById('readme-done').addEventListener('click', closeReadmeModal);
