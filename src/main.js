@@ -143,31 +143,36 @@ function savePendingUpdateState(info) {
   } catch (_) {}
 }
 
-async function launchDownloadedInstaller(filePath) {
-  if (!filePath || !fs.existsSync(filePath)) return false;
-  let lastErr = '';
-  for (let attempt = 0; attempt < 4; attempt++) {
-    await new Promise((r) => setTimeout(r, attempt === 0 ? 400 : 700));
+async function waitForFileUnlock(filePath, maxWaitMs = 10000) {
+  const deadline = Date.now() + maxWaitMs;
+  while (Date.now() < deadline) {
     try {
-      const errMsg = await shell.openPath(filePath);
-      if (!errMsg) {
-        setTimeout(() => {
-          isQuitting = true;
-          app.quit();
-        }, 300);
-        return true;
-      }
-      lastErr = errMsg;
-    } catch (err) {
-      lastErr = err && err.message ? err.message : 'Failed to launch installer';
+      const fd = fs.openSync(filePath, 'r+');
+      fs.closeSync(fd);
+      return true;
+    } catch (_) {
+      await new Promise((r) => setTimeout(r, 350));
     }
-  }
-  if (lastErr && mainWindow && !mainWindow.isDestroyed()) {
-    mainWindow.webContents.send('toast', `Installer error: ${lastErr}`);
   }
   return false;
 }
 
+async function launchDownloadedInstaller(filePath) {
+  if (!filePath || !fs.existsSync(filePath)) return false;
+  await waitForFileUnlock(filePath, 10000);
+  const errMsg = await shell.openPath(filePath);
+  if (!errMsg) {
+    setTimeout(() => {
+      isQuitting = true;
+      app.quit();
+    }, 300);
+    return true;
+  }
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('toast', `Installer error: ${errMsg}`);
+  }
+  return false;
+}
 function checkAndApplyQueuedUpdateOnStartup() {
   try {
     if (!fs.existsSync(PENDING_UPDATE_FILE)) return false;
@@ -890,46 +895,54 @@ async function pollStatusesAndTelemetry() {
     const keys = config.apiKeys || {};
     const tasks = [];
 
-    // UniFi Network: Connected clients + WAN throughput
+    // UniFi Network: Connected clients + WAN throughput (Session cookie + Integration API fallback)
     const netTab = enabled.find((t) => t.id === 'network');
-    if (netTab && keys.network) {
+    if (netTab) {
       tasks.push((async () => {
         try {
           const origin = new URL(netTab.url).origin;
-          const headers = { 'X-API-Key': keys.network, Accept: 'application/json' };
           let clientCount = null;
           let throughputBps = null;
 
+          // 1. Poll /stat/health using the logged-in Network tab session (gives clients + live WAN throughput)
           try {
-            const sitesRes = await httpGetJson(`${origin}/proxy/network/integration/v1/sites`, 3500, headers);
-            const sites = Array.isArray(sitesRes && sitesRes.data) ? sitesRes.data : [];
-            const siteId = sites[0] && sites[0].id;
-            if (siteId) {
-              const clientsRes = await httpGetJson(`${origin}/proxy/network/integration/v1/sites/${siteId}/clients?limit=1`, 3500, headers);
-              if (typeof clientsRes.totalCount === 'number') {
-                clientCount = clientsRes.totalCount;
-              } else if (Array.isArray(clientsRes.data)) {
-                clientCount = clientsRes.data.length;
+            const netSes = session.fromPartition(`persist:${netTab.id}`);
+            const resp = await netSes.fetch(`${origin}/proxy/network/api/s/default/stat/health`, {
+              headers: { Accept: 'application/json' }
+            });
+            if (resp && resp.ok) {
+              const healthRes = await resp.json();
+              const subs = Array.isArray(healthRes && healthRes.data) ? healthRes.data : [];
+              const wan = subs.find((s) => s.subsystem === 'wan');
+              if (wan) {
+                const rx = Number(wan['rx_bytes-r']) || 0;
+                const tx = Number(wan['tx_bytes-r']) || 0;
+                throughputBps = rx + tx;
               }
-            }
-          } catch (_) {}
-
-          try {
-            const healthRes = await httpGetJson(`${origin}/proxy/network/api/s/default/stat/health`, 3500, headers);
-            const subs = Array.isArray(healthRes && healthRes.data) ? healthRes.data : [];
-            const wan = subs.find((s) => s.subsystem === 'wan');
-            if (wan) {
-              const rx = Number(wan['rx_bytes-r']) || 0;
-              const tx = Number(wan['tx_bytes-r']) || 0;
-              throughputBps = rx + tx;
-            }
-            if (clientCount === null) {
               const wlan = subs.find((s) => s.subsystem === 'wlan');
               const lan = subs.find((s) => s.subsystem === 'lan');
               const sum = (Number(wlan && wlan.num_user) || 0) + (Number(lan && lan.num_user) || 0);
-              if (sum > 0) clientCount = sum;
+              if (sum > 0 || wlan || lan) clientCount = sum;
             }
           } catch (_) {}
+
+          // 2. Fallback to Integration API key for client count if session isn't logged in yet
+          if (clientCount === null && keys.network) {
+            try {
+              const headers = { 'X-API-KEY': keys.network, Accept: 'application/json' };
+              const sitesRes = await httpGetJson(`${origin}/proxy/network/integration/v1/sites`, 3500, headers);
+              const sites = Array.isArray(sitesRes && sitesRes.data) ? sitesRes.data : [];
+              const siteId = sites[0] && sites[0].id;
+              if (siteId) {
+                const clientsRes = await httpGetJson(`${origin}/proxy/network/integration/v1/sites/${siteId}/clients?limit=1`, 3500, headers);
+                if (typeof clientsRes.totalCount === 'number') {
+                  clientCount = clientsRes.totalCount;
+                } else if (Array.isArray(clientsRes.data)) {
+                  clientCount = clientsRes.data.length;
+                }
+              }
+            } catch (_) {}
+          }
 
           const parts = [];
           if (clientCount !== null) parts.push(`${clientCount}`);
@@ -944,7 +957,6 @@ async function pollStatusesAndTelemetry() {
         } catch (_) {}
       })());
     }
-
     // UniFi Protect: Offline camera alert
     const protectTab = enabled.find((t) => t.id === 'protect');
     if (protectTab && keys.protect) {
