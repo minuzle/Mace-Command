@@ -1,6 +1,6 @@
 {
     "name":  "mace-command",
-    "version":  "1.9.8",
+    "version":  "1.10.0",
     "description":  "Mace Command - Native Windows desktop control center for UniFi Network, Protect, unRAID, and Docker web UIs",
     "author":  "Justin Mace",
     "main":  "src/main.js",
@@ -10,8 +10,6 @@
                     "publish-release":  "electron-builder --win nsis --publish never \u0026\u0026 node scripts/post-build.js --publish"
                 },
     "build":  {
-                  "appId":  "com.mace.command",
-                  "productName":  "Mace Command",
                   "files":  [
                                 "src/**/*",
                                 "assets/**/*",
@@ -19,25 +17,22 @@
                                 "package.json"
                             ],
                   "win":  {
+                              "icon":  "assets/icon.ico",
                               "target":  [
-                                             {
-                                                 "target":  "nsis",
-                                                 "arch":  [
-                                                              "x64"
-                                                          ]
-                                             }
-                                         ],
-                              "icon":  "assets/icon.ico"
+                                             "nsis"
+                                         ]
                           },
                   "nsis":  {
-                               "oneClick":  true,
                                "createDesktopShortcut":  true,
                                "createStartMenuShortcut":  true,
                                "runAfterFinish":  true,
-                               "shortcutName":  "Mace Command"
+                               "shortcutName":  "Mace Command",
+                               "oneClick":  true,
+                               "allowToChangeInstallationDirectory":  false
                            },
                   "mac":  {
                               "category":  "public.app-category.utilities",
+                              "icon":  "assets/icon.icns",
                               "target":  [
                                              {
                                                  "target":  "dmg",
@@ -45,14 +40,15 @@
                                                               "arm64"
                                                           ]
                                              }
-                                         ],
-                              "icon":  "assets/icon.icns"
+                                         ]
                           },
                   "publish":  {
                                   "provider":  "github",
                                   "owner":  "minuzle",
                                   "repo":  "Mace-Command"
-                              }
+                              },
+                  "appId":  "com.mace.command",
+                  "productName":  "Mace Command"
               },
     "devDependencies":  {
                             "electron":  "^35.0.0",

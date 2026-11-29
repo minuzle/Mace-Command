@@ -1,3 +1,99 @@
+// --- macOS .dmg update helper (avoids Squirrel signature verification on unsigned builds) ---
+const https = require("https");
+const fs = require("fs");
+const path = require("path");
+const { shell, app } = require("electron");
+
+function fetchLatestGithubRelease(owner = "minuzle", repo = "Mace-Command") {
+  return new Promise((resolve, reject) => {
+    const req = https.get(
+      {
+        hostname: "api.github.com",
+        path: `/repos/${owner}/${repo}/releases/latest`,
+        headers: {
+          "User-Agent": "Mace-Command-Updater",
+          "Accept": "application/vnd.github+json"
+        }
+      },
+      (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          https.get(res.headers.location, { headers: { "User-Agent": "Mace-Command-Updater" } }, (r2) => {
+            let body = "";
+            r2.on("data", (d) => (body += d));
+            r2.on("end", () => {
+              try { resolve(JSON.parse(body)); } catch (e) { reject(e); }
+            });
+          }).on("error", reject);
+          return;
+        }
+        let body = "";
+        res.on("data", (d) => (body += d));
+        res.on("end", () => {
+          if (res.statusCode !== 200) {
+            return reject(new Error(`GitHub release API returned HTTP ${res.statusCode}`));
+          }
+          try { resolve(JSON.parse(body)); } catch (e) { reject(e); }
+        });
+      }
+    );
+    req.on("error", reject);
+  });
+}
+
+function downloadFileToPath(url, destPath) {
+  return new Promise((resolve, reject) => {
+    const file = fs.createWriteStream(destPath);
+    const getUrl = (targetUrl, hops = 0) => {
+      if (hops > 5) return reject(new Error("Too many redirects while downloading .dmg"));
+      https.get(targetUrl, { headers: { "User-Agent": "Mace-Command-Updater" } }, (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          return getUrl(res.headers.location, hops + 1);
+        }
+        if (res.statusCode !== 200) {
+          file.close();
+          fs.unlink(destPath, () => {});
+          return reject(new Error(`Failed to download .dmg: HTTP ${res.statusCode}`));
+        }
+        res.pipe(file);
+        file.on("finish", () => file.close(() => resolve(destPath)));
+      }).on("error", (err) => {
+        file.close();
+        fs.unlink(destPath, () => {});
+        reject(err);
+      });
+    };
+    getUrl(url);
+  });
+}
+
+async function handleMacDmgUpdate({ downloadToDownloads = true } = {}) {
+  const release = await fetchLatestGithubRelease("minuzle", "Mace-Command");
+  const tagVersion = String(release.tag_name || "").replace(/^v/i, "");
+  const currentVersion = app.getVersion();
+
+  const dmgAsset =
+    (release.assets || []).find((a) => /arm64.*\.dmg$/i.test(a.name)) ||
+    (release.assets || []).find((a) => /\.dmg$/i.test(a.name));
+
+  const fallbackUrl = tagVersion
+    ? `https://github.com/minuzle/Mace-Command/releases/download/${release.tag_name}/Mace.Command-${tagVersion}-arm64.dmg`
+    : release.html_url;
+
+  const dmgUrl = (dmgAsset && dmgAsset.browser_download_url) || fallbackUrl;
+  const fileName = (dmgAsset && dmgAsset.name) || `Mace.Command-${tagVersion || "latest"}-arm64.dmg`;
+
+  if (!downloadToDownloads) {
+    await shell.openExternal(dmgUrl);
+    return { version: tagVersion, url: dmgUrl, openedInBrowser: true };
+  }
+
+  const outPath = path.join(app.getPath("downloads"), fileName);
+  await downloadFileToPath(dmgUrl, outPath);
+  shell.showItemInFolder(outPath);
+  return { version: tagVersion, currentVersion, url: dmgUrl, filePath: outPath };
+}
+// --- end macOS .dmg update helper ---
+
 const {
   app,
   BrowserWindow,

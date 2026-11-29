@@ -1,43 +1,75 @@
-## Current Version: v1.9.8
+# Mace Command (`v1.10.0`)
 
-### What's New in v1.9.8
-* **Release v1.9.8:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
+A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabsâ€”built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
-### What's New in v1.9.7
+---
 
-- **Restored Top-Bar Tabs**: Removed the stray `    // v195-update-toasts
-    function notifyUpdateToast(msg) {
-      if (typeof showToast === 'function') {
-        showToast(msg);
-        return;
-      }
-      const el = document.getElementById('toast') || document.querySelector('.toast');
-      if (el) {
-        el.textContent = msg;
-        el.classList.add('show', 'visible', 'open');
-        clearTimeout(el._toastTimer);
-        el._toastTimer = setTimeout(() => {
-          el.classList.remove('show', 'visible', 'open');
-        }, 4500);
-      }
-    }` token in `src/shell.html` so script initialization completes and renders service tabs in `#app-switcher`.
-- **Synced Lockfile & macOS `arm64` Build**: Aligned `package-lock.json` with `package.json` and enabled `workflow_dispatch` on `.github/workflows/build-mac.yml` for reliable `.dmg` builds.
-  - **Browser download:** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace.Command-1.9.7-arm64.dmg`
-  - **macOS `curl` command:** `curl -fL "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace.Command-1.9.7-arm64.dmg" -o ~/Downloads/Mace.Command-1.9.7-arm64.dmg`
-### What's New in v1.9.6
+## Key Features
 
-- **Update Found & Download Ready Toasts**: Shows a toast when a background or manual check finds a newer release (`Mace Command update found (v...)`) and another toast once the installer finishes downloading (`Mace Command v... downloaded and ready to install`), alongside the choice popup and toolbar apply pill.
-- **Optional Mace Command Login Screen**: Disabled by default. When enabled in **Settings -> General & Updates**, displays the Mace Command logo and prompts for a SHA-256 hashed PIN or password on launch or via the toolbar lock button.
-- **5-Minute Background Checks & Manual "Up to Date" Dialog**: Runs background checks every 5 minutes (`UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000`) while displaying a `You are already on the most current version` window when checking manually on the latest release.
-- **Automatic GitHub Release Cleanup**: `publish.ps1` prunes older releases and tags after publishing so only the 5 most recent builds remain.
-- **Automated macOS Apple Silicon (`arm64`) `.dmg` Builds**: GitHub Actions (`.github/workflows/build-mac.yml`) builds and attaches the `.dmg` installer when a release is published.
-  - **Browser download:** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-1.9.6-arm64.dmg`
-  - **macOS `curl` command:** `curl -fL "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace-Command-1.9.6-arm64.dmg" -o ~/Downloads/Mace-Command-1.9.6-arm64.dmg`
+- **Isolated Service Sessions (`WebContentsView`):** Runs each web service in its own isolated `persist:<id>` Electron session partition so logins, cookies, and local storage never collide.
+- **Encrypted Credential Vault & 1-Click Auto-Fill:**
+  - Stores credentials locally using native OS encryption (**Windows DPAPI** / **macOS Keychain**).
+  - Supports standard username + password logins as well as password-only portals (such as Pi-hole v6).
+  - Trigger autofill from the toolbar key icon or via global shortcut (**`Ctrl + Shift + L`** on Windows / **`Cmd + Shift + L`** on macOS).
+- **Optional App Lock Screen:** Protects local access with a SHA-256 hashed PIN or password and custom lock-screen branding.
+- **Live Telemetry & Polling:** Real-time SABnzbd queue polling (1-second interval) alongside UniFi, unRAID, and Docker stack views.
+- **Cross-Platform Auto-Updates:**
+  - Background update checks every 5 minutes with native toast notifications and manual "Up to Date" confirmation dialogs.
+  - **Windows:** Seamless in-place NSIS installer updates via `electron-updater`.
+  - **macOS (`arm64`):** Downloads the latest `.dmg` release directly from GitHub Releases into `~/Downloads` (bypassing Squirrel signature errors on unsigned `.dmg` builds).
+- **Automated Release Pipeline:**
+  - `publish.ps1` builds and publishes Windows releases and prunes GitHub Releases to retain the latest 5 builds.
+  - GitHub Actions (`.github/workflows/build-mac.yml`) automatically builds and attaches `Mace.Command-<version>-arm64.dmg` on every published release.
 
-# Mace Command
+---
 
-Native Windows desktop control center built with Electron for managing UniFi Network, UniFi Protect, unRAID, and local Docker web UIs in a single unified window.
+## Installation
 
-## macOS Build
+### Windows (x64)
+1. Download `Mace Command Setup 1.10.0.exe` from the [GitHub Releases](https://github.com/minuzle/Mace-Command/releases) page.
+2. Run the one-click installer; future updates download and install automatically inside the app.
 
-- **macOS App Icon:** Configured via `build.mac.icon` pointing to `assets/icon.icns` for `arm64` `.dmg` builds.
+### macOS (Apple Silicon `arm64`)
+1. Download `Mace.Command-1.10.0-arm64.dmg` from [GitHub Releases](https://github.com/minuzle/Mace-Command/releases).
+2. Mount the `.dmg`, drag **Mace Command.app** into `/Applications`, and clear Gatekeeper quarantine on first install:
+   ```zsh
+   xattr -cr "/Applications/Mace Command.app"
+   ```
+   *(Or install/upgrade in one step from Terminal:)*
+   ```zsh
+   DMG_URL="[https://github.com/minuzle/Mace-Command/releases/download/v1.10.0/Mace.Command-1.10.0-arm64.dmg](https://github.com/minuzle/Mace-Command/releases/download/v1.10.0/Mace.Command-1.10.0-arm64.dmg)"
+   DMG_PATH="$HOME/Downloads/Mace.Command-1.10.0-arm64.dmg"
+   curl -fL "$DMG_URL" -o "$DMG_PATH"
+   diskutil image attach --mountOptions nobrowse "$DMG_PATH"
+   osascript -e 'quit app "Mace Command"' 2>/dev/null || true
+   rm -rf "/Applications/Mace Command.app"
+   VOL_DIR=$(ls -d /Volumes/*Mace* 2>/dev/null | head -n 1)
+   ditto "$VOL_DIR/Mace Command.app" "/Applications/Mace Command.app"
+   diskutil eject "$VOL_DIR"
+   xattr -cr "/Applications/Mace Command.app"
+   open -a "Mace Command"
+   ```
+
+---
+
+## Keyboard Shortcuts
+
+| Action | Windows | macOS |
+| :--- | :--- | :--- |
+| Auto-Fill Credentials | `Ctrl + Shift + L` | `Cmd + Shift + L` |
+| Quit Mace Command | `Ctrl + Q` | `Cmd + Q` |
+
+---
+
+## Building & Publishing
+
+1. **Sync `package-lock.json` and install dependencies:**
+   ```powershell
+   npm install
+   ```
+2. **Publish a new release from Windows:**
+   Close Mace Command (`Ctrl + Q`), commit your changes, and run:
+   ```powershell
+   .\publish.ps1
+   ```
+   Publishing the release automatically triggers the GitHub Actions macOS workflow to build and attach `Mace.Command-<version>-arm64.dmg` using `assets/icon.icns`.
