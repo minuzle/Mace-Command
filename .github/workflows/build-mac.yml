@@ -40,11 +40,11 @@ jobs:
       - name: Build macOS arm64 DMG
         run: npx electron-builder --mac dmg --arm64 --publish never
 
-      - name: Upload macOS release assets to v1.9.6
+      - name: Upload macOS release assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ github.event.release.tag_name || 'v1.9.6' }}"
+          TAG="${{ github.event.release.tag_name || github.ref_name }}"
           shopt -s nullglob
           for f in dist/*.dmg dist/*.blockmap dist/latest-mac.yml; do
             gh release upload "$TAG" "$f" --repo "${{ github.repository }}" --clobber
