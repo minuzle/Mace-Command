@@ -2280,9 +2280,9 @@
     });
     document.getElementById('menu-split').addEventListener('click', () => {
       setBrandMenuOpen(false);
-      window.unifiAPI.toggleSplit();
+      handleSplitTrigger();
     });
-    btnSplit.addEventListener('click', () => window.unifiAPI.toggleSplit());
+    btnSplit.addEventListener('click', () => handleSplitTrigger());
     splitTabSelect.addEventListener('change', () => window.unifiAPI.setSplitTab(splitTabSelect.value));
     document.getElementById('menu-check-update').addEventListener('click', async () => {
       setBrandMenuOpen(false);
@@ -2558,7 +2558,7 @@
       if (e.ctrlKey && e.key.toLowerCase() === 't') window.unifiAPI.toggleTheater();
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 's') {
         e.preventDefault();
-        window.unifiAPI.toggleSplit();
+        handleSplitTrigger();
       }
       if (e.ctrlKey && /^[1-9]$/.test(e.key)) {
         const enabled = (currentConfig.tabs || []).filter((t) => t.enabled);
@@ -2593,6 +2593,113 @@
       applySplitState({ splitMode: cfg.splitMode, splitTab: cfg.splitTab });
       renderTopTabs();
     });
+      function openSplitPickerModal() {
+      const enabled = (currentConfig.tabs || []).filter((t) => t.enabled);
+      if (enabled.length < 2) return;
+      const backdrop = document.getElementById('split-picker-backdrop');
+      const leftSel = document.getElementById('split-left-select');
+      const rightSel = document.getElementById('split-right-select');
+      if (!backdrop || !leftSel || !rightSel) return;
+
+      leftSel.innerHTML = '';
+      rightSel.innerHTML = '';
+      enabled.forEach((tab) => {
+        const o1 = document.createElement('option');
+        o1.value = tab.id;
+        o1.textContent = tab.label;
+        if (tab.id === currentConfig.activeTab) o1.selected = true;
+        leftSel.appendChild(o1);
+
+        const o2 = document.createElement('option');
+        o2.value = tab.id;
+        o2.textContent = tab.label;
+        rightSel.appendChild(o2);
+      });
+
+      const defaultRight = enabled.find((t) => t.id === currentConfig.splitTab && t.id !== leftSel.value)
+        || enabled.find((t) => t.id !== leftSel.value);
+      if (defaultRight) rightSel.value = defaultRight.id;
+
+      backdrop.style.display = 'flex';
+      window.unifiAPI.setModalOpen(true);
+    }
+
+    function closeSplitPickerModal() {
+      const backdrop = document.getElementById('split-picker-backdrop');
+      if (backdrop) backdrop.style.display = 'none';
+      window.unifiAPI.setModalOpen(false);
+    }
+
+    function handleSplitTrigger() {
+      if (currentConfig.splitMode) {
+        window.unifiAPI.toggleSplit(false);
+      } else {
+        openSplitPickerModal();
+      }
+    }
+
+    (function wireSplitPickerAndSettingsFix() {
+      const btnClose = document.getElementById('btn-split-close');
+      const btnCancel = document.getElementById('btn-split-cancel');
+      const btnApply = document.getElementById('btn-split-apply');
+      if (btnClose) btnClose.addEventListener('click', closeSplitPickerModal);
+      if (btnCancel) btnCancel.addEventListener('click', closeSplitPickerModal);
+      if (btnApply) {
+        btnApply.addEventListener('click', () => {
+          const leftId = document.getElementById('split-left-select').value;
+          const rightId = document.getElementById('split-right-select').value;
+          if (!leftId || !rightId || leftId === rightId) {
+            return;
+          }
+          closeSplitPickerModal();
+          window.unifiAPI.switchTab(leftId);
+          window.unifiAPI.setSplitTab(rightId);
+        });
+      }
+
+      // Ensure Per-App Telemetry tabs always populate when Settings opens
+      const settingsBtn = document.getElementById('btn-settings');
+      const menuSettings = document.getElementById('menu-settings');
+      const hydrateTelemetryUi = () => {
+        setTimeout(() => {
+          if (typeof renderTelemetryTabsUi === 'function') {
+            draftTelemPrefs = JSON.parse(JSON.stringify((currentConfig && currentConfig.telemetryPrefs) || {}));
+            renderTelemetryTabsUi();
+          }
+          if (typeof bindPillStyleInputs === 'function') bindPillStyleInputs();
+        }, 40);
+      };
+      if (settingsBtn) settingsBtn.addEventListener('click', hydrateTelemetryUi);
+      if (menuSettings) menuSettings.addEventListener('click', hydrateTelemetryUi);
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === ',') hydrateTelemetryUi();
+      });
+    })();
   </script>
+  <div id="split-picker-backdrop" class="modal-backdrop" style="display:none; z-index:9500;">
+    <div class="modal-card" style="width:400px; max-width:92vw;">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Split View — Choose Tabs</div>
+          <div class="modal-sub">Pick which two tabs to display side by side</div>
+        </div>
+        <button id="btn-split-close" class="icon-btn" title="Close">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:12px; padding:14px 18px;">
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <label for="split-left-select" style="font-size:12px; color:var(--text-secondary);">Left Pane</label>
+          <select id="split-left-select" class="split-select" style="max-width:100%; height:32px; font-size:12.5px;"></select>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <label for="split-right-select" style="font-size:12px; color:var(--text-secondary);">Right Pane</label>
+          <select id="split-right-select" class="split-select" style="max-width:100%; height:32px; font-size:12.5px;"></select>
+        </div>
+      </div>
+      <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:8px; padding:12px 18px;">
+        <button id="btn-split-cancel" class="btn-secondary">Cancel</button>
+        <button id="btn-split-apply" class="btn-primary">Start Split View</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

@@ -259,14 +259,18 @@ function initEncryptedApiKeys() {
   }
 }
 
-function sendDesktopNotification(title, body, tabId) {
+function sendDesktopNotification(title, body, tabId, iconPath) {
   if (config.notificationsEnabled === false) return;
   try {
     if (!Notification.isSupported()) return;
+    let iconObj = getAppIcon();
+    if (iconPath && fs.existsSync(iconPath)) {
+      iconObj = iconPath;
+    }
     const notif = new Notification({
       title,
       body,
-      icon: getAppIcon()
+      icon: iconObj
     });
     notif.on('click', () => {
       if (mainWindow && !mainWindow.isDestroyed()) {
@@ -278,6 +282,104 @@ function sendDesktopNotification(title, body, tabId) {
     });
     notif.show();
   } catch (_) {}
+}
+
+function formatSabSpeed(rawSpeed) {
+  const s = String(rawSpeed || '').trim();
+  if (!s) return '0 B/s';
+  if (/\/s$/i.test(s)) return s;
+  const m = s.match(/^([\d.]+)\s*([KMGTB]?)$/i);
+  if (!m) return s;
+  const num = m[1];
+  const unit = m[2].toUpperCase();
+  if (unit === 'K') return `${num} KB/s`;
+  if (unit === 'M') return `${num} MB/s`;
+  if (unit === 'G') return `${num} GB/s`;
+  if (unit === 'T') return `${num} TB/s`;
+  return `${num} B/s`;
+}
+
+function cleanMediaTitle(rawName) {
+  return String(rawName || '')
+    .replace(/\.[a-z0-9]{2,4}$/i, '')
+    .replace(/[._]+/g, ' ')
+    .replace(/\b(S\d{1,2}E\d{1,2}|Season\s*\d+|(19|20)\d{2}|2160p|1080p|720p|480p|4K|WEB-?DL|WEBRip|BluRay|BDRip|HDR|x264|x265|H\.?264|H\.?265|HEVC|REMUX|PROPER|REPACK|AMZN|NF|DSNP|ATVP).*$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function downloadArtworkTemp(imageUrl, cacheKey) {
+  return new Promise((resolve) => {
+    try {
+      const artDir = path.join(app.getPath('temp'), 'MaceCommandArtwork');
+      fs.mkdirSync(artDir, { recursive: true });
+      const safeKey = String(cacheKey || 'art').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60);
+      const dest = path.join(artDir, `${safeKey}.jpg`);
+      const parsed = new URL(imageUrl);
+      const client = parsed.protocol === 'https:' ? https : http;
+      const req = client.get(
+        {
+          hostname: parsed.hostname,
+          port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+          path: `${parsed.pathname}${parsed.search}`,
+          headers: { 'User-Agent': 'Mace-Command' },
+          rejectUnauthorized: false,
+          timeout: 4000
+        },
+        (res) => {
+          if (res.statusCode !== 200) {
+            res.resume();
+            return resolve(null);
+          }
+          const out = fs.createWriteStream(dest);
+          res.pipe(out);
+          out.on('finish', () => { out.close(); resolve(dest); });
+          out.on('error', () => resolve(null));
+        }
+      );
+      req.on('timeout', () => { req.destroy(); resolve(null); });
+      req.on('error', () => resolve(null));
+    } catch (_) {
+      resolve(null);
+    }
+  });
+}
+
+async function notifySabCompletedWithArtwork(sabBase, sabKey, seerrTab, seerrKey) {
+  let titleText = 'SABnzbd Complete';
+  let bodyText = 'Your download queue has finished.';
+  let iconPath = null;
+
+  try {
+    const hist = await httpGetJson(`${sabBase}/api?mode=history&limit=1&output=json&apikey=${encodeURIComponent(sabKey)}`, 3500);
+    const slot = hist && hist.history && Array.isArray(hist.history.slots) ? hist.history.slots[0] : null;
+    if (slot && slot.name) {
+      const cleanName = cleanMediaTitle(slot.name) || slot.name;
+      const sizeStr = slot.size ? ` (${slot.size})` : '';
+      titleText = `Downloaded: ${cleanName}`;
+      bodyText = `${slot.name}${sizeStr}`;
+
+      if (seerrTab && seerrKey && cleanName) {
+        try {
+          const seerrBase = seerrTab.url.replace(/\/+$/, '');
+          const searchRes = await httpGetJson(
+            `${seerrBase}/api/v1/search?query=${encodeURIComponent(cleanName)}&page=1`,
+            3500,
+            { 'X-Api-Key': seerrKey }
+          );
+          const first = searchRes && Array.isArray(searchRes.results)
+            ? searchRes.results.find((r) => r && r.posterPath)
+            : null;
+          if (first && first.posterPath) {
+            const posterUrl = `https://image.tmdb.org/t/p/w185${first.posterPath}`;
+            iconPath = await downloadArtworkTemp(posterUrl, first.id || cleanName);
+          }
+        } catch (_) {}
+      }
+    }
+  } catch (_) {}
+
+  sendDesktopNotification(titleText, bodyText, 'sabnzbd', iconPath);
 }
 
 function formatCompact(num) {
@@ -1530,7 +1632,7 @@ async function pollStatusesAndTelemetry() {
             const hasSpeed = rawSpeed && !/^0(\s*\.0+)?\s*(b|kb|mb|gb)?(\/s)?$/i.test(rawSpeed);
             const isDownloading = !paused && hasSpeed;
             if (alertState.initialized && alertState.sabDownloading && !isDownloading && !paused) {
-              sendDesktopNotification('SABnzbd Complete', 'Your download queue has finished.', 'sabnzbd');
+              const seerrTabRef = enabled.find((t) => t.id === 'seerr'); notifySabCompletedWithArtwork(base, keys.sabnzbd, seerrTabRef, keys.seerr);
             }
             alertState.sabDownloading = isDownloading;
 
