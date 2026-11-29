@@ -2514,7 +2514,6 @@
       openSettings(true);
     });
 
-$toastHelper
     window.unifiAPI.onUpdateAvailable((info) => {
       if (info && info.updateAvailable) {
         const verTag = info.latestVersion ? `v${info.latestVersion}` : 'new version';

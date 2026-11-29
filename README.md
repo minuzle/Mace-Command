@@ -1,5 +1,26 @@
-## Current Version: v1.9.6
+## Current Version: v1.9.7
 
+### What's New in v1.9.7
+
+- **Restored Top-Bar Tabs**: Removed the stray `    // v195-update-toasts
+    function notifyUpdateToast(msg) {
+      if (typeof showToast === 'function') {
+        showToast(msg);
+        return;
+      }
+      const el = document.getElementById('toast') || document.querySelector('.toast');
+      if (el) {
+        el.textContent = msg;
+        el.classList.add('show', 'visible', 'open');
+        clearTimeout(el._toastTimer);
+        el._toastTimer = setTimeout(() => {
+          el.classList.remove('show', 'visible', 'open');
+        }, 4500);
+      }
+    }` token in `src/shell.html` so script initialization completes and renders service tabs in `#app-switcher`.
+- **Synced Lockfile & macOS `arm64` Build**: Aligned `package-lock.json` with `package.json` and enabled `workflow_dispatch` on `.github/workflows/build-mac.yml` for reliable `.dmg` builds.
+  - **Browser download:** `https://github.com/minuzle/Mace-Command/releases/latest/download/Mace.Command-1.9.7-arm64.dmg`
+  - **macOS `curl` command:** `curl -fL "https://github.com/minuzle/Mace-Command/releases/latest/download/Mace.Command-1.9.7-arm64.dmg" -o ~/Downloads/Mace.Command-1.9.7-arm64.dmg`
 ### What's New in v1.9.6
 
 - **Update Found & Download Ready Toasts**: Shows a toast when a background or manual check finds a newer release (`Mace Command update found (v...)`) and another toast once the installer finishes downloading (`Mace Command v... downloaded and ready to install`), alongside the choice popup and toolbar apply pill.
