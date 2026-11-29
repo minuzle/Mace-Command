@@ -45,7 +45,8 @@
                                                               "arm64"
                                                           ]
                                              }
-                                         ]
+                                         ],
+                              "icon":  "assets/icon.icns"
                           },
                   "publish":  {
                                   "provider":  "github",

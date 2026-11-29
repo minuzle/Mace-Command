@@ -34,3 +34,7 @@
 # Mace Command
 
 Native Windows desktop control center built with Electron for managing UniFi Network, UniFi Protect, unRAID, and local Docker web UIs in a single unified window.
+
+## macOS Build
+
+- **macOS App Icon:** Configured via `build.mac.icon` pointing to `assets/icon.icns` for `arm64` `.dmg` builds.
