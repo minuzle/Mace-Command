@@ -5,7 +5,8 @@ $projectDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $projectDir
 
 $pkgPath = Join-Path $projectDir "package.json"
-$pkgRaw = Get-Content $pkgPath -Raw
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+$pkgRaw = [System.IO.File]::ReadAllText($pkgPath, $utf8NoBom)
 $pkg = $pkgRaw | ConvertFrom-Json
 $currentVersion = [string]$pkg.version
 
@@ -28,7 +29,7 @@ if ($targetVersion -ne $currentVersion) {
     if ($updatedRaw -eq $pkgRaw) {
         throw "Could not update version field in package.json."
     }
-    Set-Content -Path $pkgPath -Value $updatedRaw -Encoding utf8
+    [System.IO.File]::WriteAllText($pkgPath, $updatedRaw, $utf8NoBom)
     Write-Host "Updated package.json version: v$currentVersion -> v$targetVersion" -ForegroundColor Green
     $versionChanged = $true
 } else {
@@ -37,6 +38,9 @@ if ($targetVersion -ne $currentVersion) {
 
 Write-Host "Building & publishing Mace Command v$targetVersion..." -ForegroundColor Cyan
 npm.cmd run publish-release
+if ($LASTEXITCODE -ne 0) {
+    throw "Build or release publish failed (exit code $LASTEXITCODE)."
+}
 
 Write-Host "Committing and pushing changes to origin/main..." -ForegroundColor Cyan
 git add -A
