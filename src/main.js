@@ -92,6 +92,40 @@ async function handleMacDmgUpdate({ downloadToDownloads = true } = {}) {
   _macShell.showItemInFolder(outPath);
   return { version: tagVersion, currentVersion, url: dmgUrl, filePath: outPath };
 }
+function launchMacDmgSelfUpdater(dmgPath) {
+  const { spawn } = require("child_process");
+  const os = require("os");
+  const scriptPath = _macPath.join(os.tmpdir(), `mace-command-update-${Date.now()}.sh`);
+  const mountDir = _macPath.join(os.tmpdir(), `mace-command-mnt-${Date.now()}`);
+  const pid = process.pid;
+
+  const sh = [
+    "#!/bin/sh",
+    `PID=${pid}`,
+    `DMG="${dmgPath.replace(/"/g, '\\"')}"`,
+    `MNT="${mountDir.replace(/"/g, '\\"')}"`,
+    'for i in $(seq 1 60); do',
+    '  kill -0 "$PID" 2>/dev/null || break',
+    '  sleep 0.5',
+    'done',
+    'mkdir -p "$MNT"',
+    'if hdiutil attach "$DMG" -nobrowse -quiet -mountpoint "$MNT"; then',
+    '  if [ -d "$MNT/Mace Command.app" ]; then',
+    '    rm -rf "/Applications/Mace Command.app"',
+    '    ditto "$MNT/Mace Command.app" "/Applications/Mace Command.app"',
+    '    xattr -cr "/Applications/Mace Command.app" 2>/dev/null || true',
+    '  fi',
+    '  hdiutil detach "$MNT" -quiet 2>/dev/null || diskutil eject "$MNT" >/dev/null 2>&1 || true',
+    'fi',
+    'rmdir "$MNT" 2>/dev/null || true',
+    'open -a "/Applications/Mace Command.app"',
+    'rm -f "$0"'
+  ].join("\n") + "\n";
+
+  _macFs.writeFileSync(scriptPath, sh, { mode: 0o755 });
+  const child = spawn("/bin/sh", [scriptPath], { detached: true, stdio: "ignore" });
+  child.unref();
+}
 // --- end macOS .dmg update helper ---
 
 const {
@@ -1254,6 +1288,11 @@ async function performDownloadUpdate({ url, version, sha256, autoRun = false }) 
         mainWindow.webContents.send('download-progress', { percent: 15, receivedBytes: 0, totalBytes: 0 });
       }
       const macRes = await handleMacDmgUpdate({ downloadToDownloads: true });
+      if (autoRun && macRes && macRes.filePath) {
+        launchMacDmgSelfUpdater(macRes.filePath);
+        setTimeout(() => { isQuitting = true; app.quit(); }, 400);
+        return { ok: true, filePath: macRes.filePath, version: macRes.version || version || app.getVersion(), downloaded: true, launched: true };
+      }
       const verLabel = macRes.version || version || app.getVersion();
       if (mainWindow && !mainWindow.isDestroyed()) {
         mainWindow.webContents.send('download-progress', { percent: 100, receivedBytes: 1, totalBytes: 1 });

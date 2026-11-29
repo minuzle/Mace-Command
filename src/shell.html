@@ -2376,8 +2376,15 @@
       openReadmeModal({ postInstall: false });
     });
     document.getElementById('btn-export-cfg').addEventListener('click', () => window.unifiAPI.exportConfig());
-    document.getElementById('btn-toggle-import').addEventListener('click', () => {
-      document.getElementById('import-box').classList.toggle('open');
+    document.getElementById('btn-toggle-import').addEventListener('click', async () => {
+      const picked = await window.unifiAPI.pickImportConfigFile();
+      if (!picked || picked.canceled) return;
+      if (picked.error || !picked.content) {
+        showToast('Failed to read JSON file');
+        return;
+      }
+      document.getElementById('import-area').value = picked.content;
+      document.getElementById('btn-apply-import').click();
     });
     document.getElementById('btn-apply-import').addEventListener('click', async () => {
       const raw = document.getElementById('import-area').value;
