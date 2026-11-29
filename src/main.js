@@ -66,7 +66,7 @@ function downloadFileToPath(url, destPath) {
   });
 }
 
-async function handleMacDmgUpdate({ downloadToDownloads = true } = {}) {
+async function handleMacDmgUpdate({ downloadToDownloads = true, skipReveal = false } = {}) {
   const release = await fetchLatestGithubRelease("minuzle", "Mace-Command");
   const tagVersion = String(release.tag_name || "").replace(/^v/i, "");
   const currentVersion = _macApp.getVersion();
@@ -89,7 +89,7 @@ async function handleMacDmgUpdate({ downloadToDownloads = true } = {}) {
 
   const outPath = _macPath.join(_macApp.getPath("downloads"), fileName);
   await downloadFileToPath(dmgUrl, outPath);
-  _macShell.showItemInFolder(outPath);
+  if (!skipReveal) { _macShell.showItemInFolder(outPath); }
   return { version: tagVersion, currentVersion, url: dmgUrl, filePath: outPath };
 }
 function launchMacDmgSelfUpdater(dmgPath) {
@@ -1287,7 +1287,7 @@ async function performDownloadUpdate({ url, version, sha256, autoRun = false }) 
       if (mainWindow && !mainWindow.isDestroyed()) {
         mainWindow.webContents.send('download-progress', { percent: 15, receivedBytes: 0, totalBytes: 0 });
       }
-      const macRes = await handleMacDmgUpdate({ downloadToDownloads: true });
+      const macRes = await handleMacDmgUpdate({ downloadToDownloads: true, skipReveal: Boolean(autoRun) });
       if (autoRun && macRes && macRes.filePath) {
         launchMacDmgSelfUpdater(macRes.filePath);
         setTimeout(() => { isQuitting = true; app.quit(); }, 400);

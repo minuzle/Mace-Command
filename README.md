@@ -1,14 +1,26 @@
-# Mace Command (v1.10.5)
+# Mace Command (v1.10.6)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
 
 
+
+## What's New in v1.10.6
+
+- **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
+
+---
 ## What's New in v1.10.5
 
 - **macOS Import JSON Dialog Fix:** Opens a standalone file picker on macOS after focusing the app so the dialog surfaces reliably.
 - **README & Release Script Fixes:** Fixed Update-ReadmeVersion in publish.ps1 so it updates the title in place without prepending headers above it.
+
+---
+
+## What's New in v1.10.6
+
+- **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
 
 ---
 ## What's New in v1.10.4
@@ -19,10 +31,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.6
+
+- **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
+
+---
 ## What's New in v1.10.5
 
 - **macOS Import JSON Dialog Fix:** Opens a standalone file picker on macOS after focusing the app so the dialog surfaces reliably.
 - **README & Release Script Fixes:** Fixed Update-ReadmeVersion in publish.ps1 so it updates the title in place without prepending headers above it.
+
+---
+
+## What's New in v1.10.6
+
+- **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
 
 ---
 ## What's New in v1.10.3
@@ -37,10 +61,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.6
+
+- **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
+
+---
 ## What's New in v1.10.5
 
 - **macOS Import JSON Dialog Fix:** Opens a standalone file picker on macOS after focusing the app so the dialog surfaces reliably.
 - **README & Release Script Fixes:** Fixed Update-ReadmeVersion in publish.ps1 so it updates the title in place without prepending headers above it.
+
+---
+
+## What's New in v1.10.6
+
+- **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
 
 ---
 ## Key Features
