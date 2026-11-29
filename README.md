@@ -1,4 +1,4 @@
-# Mace Command (v1.10.9)
+# Mace Command (v1.10.10)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
@@ -7,7 +7,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
@@ -24,7 +24,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
@@ -43,7 +43,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ---
 
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
@@ -60,7 +60,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
@@ -81,7 +81,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
@@ -98,7 +98,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
@@ -117,7 +117,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ---
 
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
@@ -134,7 +134,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
@@ -159,7 +159,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
@@ -176,7 +176,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
@@ -195,7 +195,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ---
 
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
@@ -212,7 +212,7 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
-## What's New in v1.10.9
+## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 

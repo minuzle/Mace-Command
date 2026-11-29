@@ -1446,8 +1446,47 @@ async function performUpdateCheck(overrideUrl, { interactive = false } = {}) {
     return { ok: false, error: 'No update manifest URL configured.', currentVersion };
   }
   try {
-    const manifest = await httpGetJson(targetUrl);
-    const latestVersion = String(manifest.version || manifest.tag_name || '').replace(/^v/i, '').trim();
+let manifest = null;
+try {
+  manifest = await httpGetJson(targetUrl);
+} catch (jsonErr) {
+  if (process.platform === 'darwin') {
+    const ymlUrl = targetUrl.replace(/latest\.json(\?.*)?$/i, 'latest-mac.yml');
+    const ymlText = await new Promise((resolve, reject) => {
+      const parsed = new URL(ymlUrl);
+      const client = parsed.protocol === 'https:' ? https : http;
+      const req = client.get({
+        hostname: parsed.hostname,
+        port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+        path: `${parsed.pathname}${parsed.search}`,
+        headers: { 'User-Agent': 'Mace-Command-Updater' },
+        family: 4,
+        rejectUnauthorized: false,
+        timeout: 8000
+      }, (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          res.resume();
+          return resolve('');
+        }
+        if (res.statusCode && res.statusCode >= 400) {
+          res.resume();
+          return reject(new Error(HTTP ));
+        }
+        let d = '';
+        res.on('data', (c) => { d += c.toString('utf8'); });
+        res.on('end', () => resolve(d));
+      });
+      req.on('timeout', () => { req.destroy(); reject(new Error('Request timed out')); });
+      req.on('error', reject);
+    });
+    const verMatch = String(ymlText || '').match(/^version:\s*["']?([^"'\r\n]+)["']?/m);
+    if (verMatch && verMatch[1]) {
+      manifest = { version: verMatch[1].trim(), notes: `Mace Command v${verMatch[1].trim()}` };
+    }
+  }
+  if (!manifest) throw jsonErr;
+}
+const latestVersion = String(manifest.version || manifest.tag_name || '').replace(/^v/i, '').trim();
     let downloadUrl = String(manifest.url || manifest.downloadUrl || manifest.browser_download_url || '').trim();
     if (process.platform === 'darwin' && latestVersion) {
       const darwinDmgUrl = `https://github.com/minuzle/Mace-Command/releases/download/v${latestVersion}/Mace.Command-${latestVersion}-arm64.dmg`;
