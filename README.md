@@ -2,9 +2,10 @@
 
 Native Windows desktop dashboard built with Electron for managing UniFi Network, UniFi Protect, unRAID, and Docker web UIs in a single window.
 
-## Current Version: v1.8.4
+## Current Version: v1.8.5
 
-### What's New in v1.8.4
+### What's New in v1.8.5
+* **v1.8.5 Release & BOM-Safe Publishing:** Bumped release to v1.8.5 with BOM-free UTF-8 file handling in publish.ps1 so electron-builder reads package.json cleanly before publishing to GitHub Releases.
 * **Periodic Background Update Checks:** Automatically checks for updates on launch and every 2 hours while running, downloading the installer, verifying its SHA-256 hash, launching the setup wizard, and quitting the old instance cleanly when enabled.
 * **One-Script Version Bump, Build, Release & Git Push (publish.ps1):** Prompts for or suggests the next patch version, updates package.json, runs npm.cmd run publish-release, and commits/pushes changes to origin main on minuzle/Mace-Command.
 * **GitHub Release Auto-Publish (scripts/post-build.js):** Generates dist/latest.json with SHA-256 checksums and GitHub Release asset URLs (Mace.Command.Setup.X.Y.Z.exe) and publishes releases via GitHub CLI (gh).
@@ -23,7 +24,8 @@ Run publish.ps1 from the project root to bump package.json, build the NSIS insta
 
 You can also run npm.cmd run publish-release directly after updating version in package.json and README.md.
 
-### Previous Highlights (v1.0.0 - v1.8.3)
+### Previous Highlights (v1.0.0 - v1.8.4)
+* **Periodic Background Update Checks & GitHub Release Workflow (v1.8.4):** Added 2-hour background update checks, automatic download/install flow, and publish.ps1 automation.
 * **GitHub Release Auto-Publish & Update Verification (v1.8.3):** Added automated latest.json generation, SHA-256 verification, and release publishing.
 * **Tautulli Telemetry Pill Theme Styling (v1.8.2):** Wired active-stream telemetry pills to adapt with active theme and badge styling.
 * **First-Install Setup Wizard & Dynamic Telemetry Contrast:** Added first-run setup guidance and theme-adaptive badge contrast across dark and light palettes.
