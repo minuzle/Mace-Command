@@ -634,6 +634,7 @@
     .pill-style-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
     }
+      .readme-body h4, #readme-content h4 { margin: 12px 0 6px; font-size: 13px; font-weight: 600; color: var(--accent-hover); }
   </style>
 </head>
 <body>
@@ -917,15 +918,7 @@
           </div>
         </div>
 
-        <div class="section-card">
-          <div class="section-head">
-            <div>
-              <span class="section-title">Telemetry Metrics & Per-Service Toggles</span>
-              <span class="section-sub">Choose exactly which services and individual metrics appear on each tab</span>
-            </div>
-          </div>
-          <div id="telemetry-prefs-grid" class="telem-prefs-grid"></div>
-        </div>
+        
 
                 <div class="section-card">
           <div class="section-head">
@@ -1369,7 +1362,9 @@
           closeList();
           continue;
         }
-        if (trimmed.startsWith('### ')) {
+        if (trimmed.startsWith('#### ')) { html += `<h4>${escapeHtml(trimmed.slice(5))}</h4>`; continue; }
+      else if (trimmed.startsWith('#### ')) { html += `<h4>${escapeHtml(trimmed.slice(5))}</h4>`; continue; }
+      else if (trimmed.startsWith('### ')) {
           closeList();
           html += `<h3>${formatInlineMd(trimmed.slice(4))}</h3>`;
         } else if (trimmed.startsWith('## ')) {
@@ -2674,6 +2669,119 @@
       window.addEventListener('keydown', (e) => {
         if (e.ctrlKey && e.key === ',') hydrateTelemetryUi();
       });
+    })();
+  
+    (function maceInitPerAppTelemetry() {
+      const SCHEMA = [
+        { id: 'network', label: 'Network', fields: [
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'clients', l: 'Total Clients' },
+          { k: 'split', l: 'Wi-Fi / Wired Split' }, { k: 'throughput', l: 'WAN Throughput' }
+        ]},
+        { id: 'protect', label: 'Protect', fields: [
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'cameras', l: 'Online / Total Cams' },
+          { k: 'offlineAlert', l: 'Offline Alert' }
+        ]},
+        { id: 'unraid', label: 'unRAID', fields: [
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'array', l: 'Array %' },
+          { k: 'dockers', l: 'Running Dockers' }, { k: 'ram', l: 'RAM %' }
+        ]},
+        { id: 'plex', label: 'Plex', fields: [
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'streams', l: 'Active Streams' }
+        ]},
+        { id: 'sonarr', label: 'Sonarr', fields: [
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'queue', l: 'Queue' }, { k: 'missing', l: 'Missing Episodes' }
+        ]},
+        { id: 'radarr', label: 'Radarr', fields: [
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'queue', l: 'Queue' }, { k: 'missing', l: 'Missing Movies' }
+        ]},
+        { id: 'sabnzbd', label: 'SABnzbd', fields: [
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'speed', l: 'Speed / Paused' }, { k: 'left', l: 'Remaining Size' }
+        ]},
+        { id: 'seerr', label: 'Seerr', fields: [
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'pending', l: 'Pending Requests' }, { k: 'processing', l: 'Processing Count' }
+        ]},
+        { id: 'tautulli', label: 'Tautulli', fields: [
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'streams', l: 'Streams' }, { k: 'bandwidth', l: 'Bandwidth' }
+        ]},
+        { id: 'pihole', label: 'Pi-hole', fields: [
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'percent', l: '% Blocked' },
+          { k: 'blocked', l: 'Queries Blocked' }, { k: 'domains', l: 'Blocklist Domains' }
+        ]}
+      ];
+
+      let activeApp = 'network';
+      window.__maceTelemPrefs = window.__maceTelemPrefs || {};
+
+      function syncFromConfig() {
+        const src = (typeof currentConfig !== 'undefined' && currentConfig && currentConfig.telemetryPrefs)
+          ? currentConfig.telemetryPrefs
+          : {};
+        window.__maceTelemPrefs = JSON.parse(JSON.stringify(src));
+        if (typeof draftTelemPrefs !== 'undefined') {
+          draftTelemPrefs = window.__maceTelemPrefs;
+        }
+      }
+
+      function renderTabs() {
+        const bar = document.getElementById('telem-tab-bar');
+        const panel = document.getElementById('telem-panel');
+        if (!bar || !panel) return;
+
+        bar.innerHTML = '';
+        SCHEMA.forEach((app) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'telem-tab-btn' + (app.id === activeApp ? ' active' : '');
+          btn.textContent = app.label;
+          btn.addEventListener('click', () => {
+            activeApp = app.id;
+            renderTabs();
+          });
+          bar.appendChild(btn);
+        });
+
+        const cur = SCHEMA.find((a) => a.id === activeApp) || SCHEMA[0];
+        if (!window.__maceTelemPrefs[cur.id]) window.__maceTelemPrefs[cur.id] = {};
+        panel.innerHTML = '';
+
+        cur.fields.forEach((f) => {
+          const lbl = document.createElement('label');
+          lbl.className = 'telem-chk-label';
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          const fallback = (cur.id === 'seerr' && f.k === 'processing') ? false : true;
+          const val = window.__maceTelemPrefs[cur.id][f.k];
+          chk.checked = typeof val === 'boolean' ? val : fallback;
+          window.__maceTelemPrefs[cur.id][f.k] = chk.checked;
+          chk.addEventListener('change', () => {
+            window.__maceTelemPrefs[cur.id][f.k] = chk.checked;
+            if (typeof draftTelemPrefs !== 'undefined') {
+              draftTelemPrefs = window.__maceTelemPrefs;
+            }
+          });
+          const span = document.createElement('span');
+          span.textContent = f.l;
+          lbl.appendChild(chk);
+          lbl.appendChild(span);
+          panel.appendChild(lbl);
+        });
+      }
+
+      // Render immediately on load
+      syncFromConfig();
+      renderTabs();
+
+      // Re-sync whenever the Settings modal becomes visible
+      const settingsModal = document.getElementById('telem-tab-bar')?.closest('.modal-backdrop');
+      if (settingsModal && typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver(() => {
+          if (settingsModal.style.display !== 'none' && !settingsModal.classList.contains('hidden')) {
+            syncFromConfig();
+            renderTabs();
+          }
+        });
+        obs.observe(settingsModal, { attributes: true, attributeFilter: ['style', 'class'] });
+      }
     })();
   </script>
   <div id="split-picker-backdrop" class="modal-backdrop" style="display:none; z-index:9500;">
