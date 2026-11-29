@@ -513,7 +513,8 @@ function downloadArtworkTemp(imageUrl, cacheKey) {
           port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
           path: `${parsed.pathname}${parsed.search}`,
           headers: { 'User-Agent': 'Mace-Command' },
-          rejectUnauthorized: false,
+          family: 4,
+        rejectUnauthorized: false,
           timeout: 4000
         },
         (res) => {
@@ -1192,6 +1193,7 @@ function httpGetJson(rawUrl, timeoutMs = 8000, extraHeaders = {}) {
         port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
         path: `${parsed.pathname}${parsed.search}`,
         headers: { 'User-Agent': 'Mace-Command-Updater', ...extraHeaders },
+        family: 4,
         rejectUnauthorized: false,
         timeout: timeoutMs
       },
@@ -1242,6 +1244,7 @@ function httpPostJson(rawUrl, payload, timeoutMs = 3500, extraHeaders = {}) {
           'User-Agent': 'Mace-Command',
           ...extraHeaders
         },
+        family: 4,
         rejectUnauthorized: false,
         timeout: timeoutMs
       },
@@ -1284,7 +1287,8 @@ function downloadFileWithHash(rawUrl, destPath, onProgress) {
           port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
           path: `${parsed.pathname}${parsed.search}`,
           headers: { 'User-Agent': 'Mace-Command-Updater' },
-          rejectUnauthorized: false,
+          family: 4,
+        rejectUnauthorized: false,
           timeout: 30000
         },
         (res) => {
@@ -1444,7 +1448,13 @@ async function performUpdateCheck(overrideUrl, { interactive = false } = {}) {
   try {
     const manifest = await httpGetJson(targetUrl);
     const latestVersion = String(manifest.version || manifest.tag_name || '').replace(/^v/i, '').trim();
-    const downloadUrl = String(manifest.url || manifest.downloadUrl || manifest.browser_download_url || '').trim();
+    let downloadUrl = String(manifest.url || manifest.downloadUrl || manifest.browser_download_url || '').trim();
+    if (process.platform === 'darwin' && latestVersion) {
+      const darwinDmgUrl = `https://github.com/minuzle/Mace-Command/releases/download/v${latestVersion}/Mace.Command-${latestVersion}-arm64.dmg`;
+      if (!downloadUrl || !/\.dmg(\?|$)/i.test(downloadUrl)) {
+        downloadUrl = darwinDmgUrl;
+      }
+    }
     const sha256 = String(manifest.sha256 || '').trim();
     const notes = String(manifest.notes || manifest.body || '').trim();
 
@@ -1504,6 +1514,7 @@ function probeTabUrl(rawUrl, timeoutMs = 2500) {
         hostname: parsed.hostname,
         port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
         path: `${parsed.pathname}${parsed.search}`,
+        family: 4,
         rejectUnauthorized: false,
         timeout: timeoutMs
       },
@@ -2827,6 +2838,7 @@ ipcMain.handle('test-connection', async (_, payload) => {
         hostname: parsed.hostname,
         port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
         path: parsed.pathname || '/',
+        family: 4,
         rejectUnauthorized: false,
         timeout: 4000
       }, (res) => { res.resume(); resolve(res.statusCode); });
@@ -2835,7 +2847,8 @@ ipcMain.handle('test-connection', async (_, payload) => {
     });
     return { ok: statusCode >= 200 && statusCode < 500, message: `HTTP ${statusCode} (${Date.now() - start}ms)` };
   } catch (err) {
-    return { ok: false, message: err && err.message ? err.message : 'Connection failed' };
+    const codePrefix = err && err.code && (!err.message || !err.message.includes(err.code)) ? `[${err.code}] ` : '';
+    return { ok: false, message: `` };
   }
 });
 
