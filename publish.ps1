@@ -97,39 +97,35 @@ function Update-ReadmeVersion {
         [System.Text.Encoding]$Encoding
     )
 
-    $newSection = "## What's New in v" + $Version + "`n`n- Maintenance release v" + $Version + "."
-
     if (-not (Test-Path $FilePath)) {
-        $initialReadme = "# Mace Command (v" + $Version + ")`n`nA cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs.`n`n---`n`n" + $newSection + "`n"
-        [System.IO.File]::WriteAllText($FilePath, $initialReadme, $Encoding)
         return
     }
 
     $updated = [System.IO.File]::ReadAllText($FilePath, $Encoding)
+    $nl = if ($updated.Contains("`r`n")) { "`r`n" } else { "`n" }
 
-    # 1. Update main title version in place (# Mace Command (vX.Y.Z))
+    # Remove any stray "## Current Version:" lines
+    $updated = [regex]::Replace($updated, '(?m)^## Current Version:.*(?:\r?\n)+', '')
+
+    # Update main title in place: "# Mace Command (vX.Y.Z)"
     if ($updated -match '(?m)^#\s+Mace Command\s*\(v?[^)]+\)\s*$') {
         $updated = [regex]::Replace($updated, '(?m)^#\s+Mace Command\s*\(v?[^)]+\)\s*$', ("# Mace Command (v" + $Version + ")"), 1)
     } elseif ($updated -match '(?m)^#\s+Mace Command\s*$') {
         $updated = [regex]::Replace($updated, '(?m)^#\s+Mace Command\s*$', ("# Mace Command (v" + $Version + ")"), 1)
     }
 
-    # 2. Only insert a What's New section if this version isn't already documented
+    # Only add a short release bullet under What's New if this version isn't already there
     $headingPattern = "(?m)^#{2,3}\s+What's New in v" + [regex]::Escape($Version) + "\b"
     if ($updated -notmatch $headingPattern) {
+        $newBlock = "## What's New in v" + $Version + $nl + $nl + "- Release v" + $Version + "." + $nl + $nl + "---" + $nl
         if ($updated -match '(?m)^---\s*$') {
-            $updated = [regex]::Replace($updated, '(?m)^(---\s*\r?\n)', { param($m) $m.Groups[1].Value + "`n" + $newSection + "`n`n---`n" }, 1)
-        } elseif ($updated -match '(?m)^#\s+Mace Command.*$') {
-            $updated = [regex]::Replace($updated, '(?m)^(#\s+Mace Command.*\r?\n)', { param($m) $m.Groups[1].Value + "`n" + $newSection + "`n" }, 1)
-        } else {
-            $updated = $updated.TrimEnd() + "`n`n" + $newSection + "`n"
+            $updated = [regex]::Replace($updated, '(?m)^(---\s*\r?\n)', { param($m) $m.Groups[1].Value + $nl + $newBlock }, 1)
         }
     }
 
-    $updated = $updated.TrimEnd() + "`n"
+    $updated = $updated.TrimEnd() + $nl
     [System.IO.File]::WriteAllText($FilePath, $updated, $Encoding)
 }
-
 # Abort early before modifying any files if anything has a syntax or JSON error
 Invoke-PreFlightChecks -RootDir $projectDir -Encoding $utf8NoBom
 
