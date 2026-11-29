@@ -1,4 +1,4 @@
-# Mace Command (v1.10.7)
+# Mace Command (v1.10.8)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
@@ -6,6 +6,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
 ## What's New in v1.10.7
 
@@ -19,6 +23,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
 
 ---
+
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
 ## What's New in v1.10.7
 
@@ -35,6 +43,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ---
 
 
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
+
 ## What's New in v1.10.7
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -47,6 +59,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
 
 ---
+
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
 ## What's New in v1.10.7
 
@@ -65,6 +81,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
+
 ## What's New in v1.10.7
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -77,6 +97,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
 
 ---
+
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
 ## What's New in v1.10.7
 
@@ -93,6 +117,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ---
 
 
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
+
 ## What's New in v1.10.7
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -105,6 +133,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
 
 ---
+
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
 ## What's New in v1.10.7
 
@@ -127,6 +159,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
+
 ## What's New in v1.10.7
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -139,6 +175,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
 
 ---
+
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
 ## What's New in v1.10.7
 
@@ -155,6 +195,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ---
 
 
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
+
 ## What's New in v1.10.7
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -167,6 +211,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
 
 ---
+
+## What's New in v1.10.8
+
+- **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
 ## What's New in v1.10.7
 
