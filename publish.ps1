@@ -219,3 +219,30 @@ if (Get-Command gh -ErrorAction SilentlyContinue) {
     }
 }
 Write-Host "Done! Release v$targetVersion published and pushed to main." -ForegroundColor Green
+# Watch the macOS GitHub Actions build so we know when the .dmg is ready
+if (Get-Command gh -ErrorAction SilentlyContinue) {
+    Write-Host "`nWaiting for macOS GitHub Actions build (build-mac.yml) to start..." -ForegroundColor Cyan
+    $runId = $null
+    for ($i = 0; $i -lt 12; $i++) {
+        Start-Sleep -Seconds 5
+        try {
+            $runs = gh run list --workflow "build-mac.yml" --limit 1 --json databaseId,status | ConvertFrom-Json
+            if ($runs -and $runs.Count -gt 0 -and ($runs[0].status -in @("queued", "in_progress", "waiting", "pending", "requested"))) {
+                $runId = $runs[0].databaseId
+                break
+            }
+        } catch {}
+    }
+
+    if ($runId) {
+        Write-Host "Watching macOS build run #$runId (Ctrl+C stops watching without cancelling the build)..." -ForegroundColor Cyan
+        gh run watch $runId --exit-status
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host "`nmacOS .dmg for v$targetVersion is live! Ready to trigger the update on your Mac." -ForegroundColor Green
+        } else {
+            Write-Host "`nmacOS build failed (exit code $LASTEXITCODE). Check GitHub Actions for details." -ForegroundColor Red
+        }
+    } else {
+        Write-Host "No active build-mac.yml run detected yet. You can run 'gh run watch' manually in a moment." -ForegroundColor Yellow
+    }
+}
