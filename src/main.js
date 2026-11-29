@@ -1,4 +1,4 @@
-const {
+﻿const {
   app,
   BrowserWindow,
   BrowserView,
@@ -93,6 +93,11 @@ let isQuitting = false;
 let statusTimer = null;
 let updateTimer = null;
 let pendingUpdate = null;
+
+app.on('certificate-error', (event, webContents, url, error, certificate, callback) => {
+  event.preventDefault();
+  callback(true);
+});
 
 function compareVersions(a, b) {
   const pa = String(a || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
