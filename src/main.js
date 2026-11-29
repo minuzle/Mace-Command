@@ -421,10 +421,14 @@ function downloadFileWithHash(rawUrl, destPath, onProgress) {
           }
           if (res.statusCode && res.statusCode >= 400) {
             res.resume();
-            return reject(new Error(`Download failed with HTTP ${res.statusCode}`)); } const totalBytes = Number(res.headers['content-length'] \vert{}\vert{} 0); let receivedBytes = 0; const hash = crypto.createHash('sha256'); fs.mkdirSync(path.dirname(destPath), { recursive: true }); const out = fs.createWriteStream(destPath);  res.on('data', (chunk) => { receivedBytes += chunk.length; hash.update(chunk); out.write(chunk); if (onProgress && totalBytes > 0) { onProgress({ percent: Math.min(100, Math.round((receivedBytes / totalBytes) * 100)), receivedBytes, totalBytes }); } });  res.on('end', () => { out.end(() => { resolve({ filePath: destPath, sha256: hash.digest('hex') }); }); });  res.on('error', (err) => { out.destroy(); reject(err); }); } ); req.on('timeout', () => { req.destroy(); reject(new Error('Download timed out')); }); req.on('error', reject); } startRequest(rawUrl); }); }  async function performDownloadUpdate({ url, version, sha256, autoRun = false }) { if (!url \vert{}\vert{} !/^https?:\/\//i.test(url)) { return { ok: false, error: 'Invalid installer download URL.' }; } const safeVer = String(version \vert{}\vert{} 'latest').replace(/[^a-zA-Z0-9._-]/g, '_'); const updatesDir = path.join(app.getPath('temp'), 'MaceCommandUpdates'); const fileName = `Mace-Command-Setup-${safeVer}.exe`;
+            return reject(new Error(`Download failed with HTTP ${res.statusCode}`)); } const totalBytes = Number(res.headers['content-length'] \vert{}\vert{} 0); let receivedBytes = 0; const hash = crypto.createHash('sha256'); fs.mkdirSync(path.dirname(destPath), { recursive: true }); const out = fs.createWriteStream(destPath);  res.on('data', (chunk) => { receivedBytes += chunk.length; hash.update(chunk); out.write(chunk); const percent = totalBytes > 0 ? Math.min(100, Math.round((receivedBytes / totalBytes) * 100)) : 0; if (onProgress) { onProgress({ percent, receivedBytes, totalBytes }); } });  res.on('end', () => { out.end(() => { resolve({ filePath: destPath, sha256: hash.digest('hex') }); }); });  res.on('error', (err) => { out.destroy(); reject(err); }); } ); req.on('timeout', () => { req.destroy(); reject(new Error('Download timed out')); }); req.on('error', reject); } startRequest(rawUrl); }); }  async function performDownloadUpdate({ url, version, sha256, autoRun = false }) { if (!url \vert{}\vert{} !/^https?:\/\//i.test(url)) { return { ok: false, error: 'Invalid installer download URL.' }; } const safeVer = String(version \vert{}\vert{} 'latest').replace(/[^a-zA-Z0-9._-]/g, '_'); const updatesDir = path.join(app.getPath('temp'), 'MaceCommandUpdates'); const fileName = `Mace-Command-Setup-${safeVer}.exe`;
   const destPath = path.join(updatesDir, fileName);
 
   try {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('download-progress', { percent: 0, receivedBytes: 0, totalBytes: 0 });
+    }
+
     const result = await downloadFileWithHash(url, destPath, (prog) => {
       if (mainWindow && !mainWindow.isDestroyed()) {
         mainWindow.webContents.send('download-progress', prog);
@@ -439,6 +443,10 @@ function downloadFileWithHash(rawUrl, destPath, onProgress) {
       }
     }
 
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('download-progress', { percent: 100, receivedBytes: 1, totalBytes: 1 });
+    }
+
     const verLabel = version || app.getVersion();
     savePendingUpdateState({
       filePath: destPath,
@@ -448,7 +456,7 @@ function downloadFileWithHash(rawUrl, destPath, onProgress) {
 
     if (autoRun) {
       launchDownloadedInstaller(destPath);
-      return { ok: true, filePath: destPath, version: verLabel, launched: true };
+      return { ok: true, filePath: destPath, version: verLabel, downloaded: true, launched: true };
     }
 
     const promptPayload = {
@@ -496,19 +504,6 @@ async function performUpdateCheck(overrideUrl, { interactive = false } = {}) {
       sha256,
       notes
     };
-
-    if (updateAvailable && downloadUrl && config.autoInstallUpdates !== false) {
-      if (mainWindow && !mainWindow.isDestroyed()) {
-        mainWindow.webContents.send('update-available', info);
-      }
-      await performDownloadUpdate({
-        url: downloadUrl,
-        version: latestVersion,
-        sha256,
-        autoRun: false
-      });
-      return info;
-    }
 
     if (updateAvailable && mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('update-available', info);
@@ -749,7 +744,7 @@ ipcMain.handle('import-config', (_, rawText) => {
 ipcMain.handle('clear-session', async () => {
   const active = getActiveTabObj();
   if (active) {
-    const ses = session.fromPartition(`persist:${active.id}`); await ses.clearStorageData().catch(() => {}); const view = views.get(active.id); if (view && !view.webContents.isDestroyed()) view.webContents.reload(); } return { ok: true }; });  ipcMain.handle('check-for-updates', async (_, overrideUrl) => { return performUpdateCheck(overrideUrl, { interactive: true }); });  ipcMain.handle('download-update', async (_, payload) => { return performDownloadUpdate({ ...(payload \vert{}\vert{} {}), autoRun: false }); });  ipcMain.handle('apply-pending-update', async () => { if (!pendingUpdate \vert{}\vert{} !pendingUpdate.filePath \vert{}\vert{} !fs.existsSync(pendingUpdate.filePath)) { return { ok: false, error: 'No downloaded update is waiting.' }; } const launched = launchDownloadedInstaller(pendingUpdate.filePath); return launched ? { ok: true } : { ok: false, error: 'Could not launch installer.' }; });  ipcMain.handle('defer-pending-update', async () => { return { ok: true, pending: pendingUpdate }; });  ipcMain.on('switch-tab', (_, id) => switchToTab(id)); ipcMain.on('cycle-tab', (_, dir) => cycleTab(dir)); ipcMain.on('set-modal-open', (_, open) => { modalOpen = Boolean(open); layoutViews(); });  ipcMain.on('mark-setup-complete', () => { config.firstSetupCompleted = true; config.lastSeenReadmeVersion = app.getVersion(); saveConfig(); });  ipcMain.on('toggle-theater', (_, force) => { config.theaterMode = typeof force === 'boolean' ? force : !config.theaterMode; saveConfig(); layoutViews(); if (mainWindow && !mainWindow.isDestroyed()) { mainWindow.webContents.send('theater-mode-changed', config.theaterMode); } });  ipcMain.on('open-pip', () => openProtectPip()); ipcMain.on('refresh-statuses', () => pollStatusesAndTelemetry());  ipcMain.on('sab-toggle-pause', async () => { const sabTab = (config.tabs \vert{}\vert{} []).find((t) => t.id === 'sabnzbd'); const key = (config.apiKeys && config.apiKeys.sabnzbd) \vert{}\vert{} ''; if (!sabTab \vert{}\vert{} !key) return; try { const base = sabTab.url.replace(/\/+$/, ''); const q = await httpGetJson(`${base}/api?mode=queue&output=json&apikey=${encodeURIComponent(key)}`, 3000); const paused = Boolean(q && q.queue ? q.queue.paused : q && q.paused); const mode = paused ? 'resume' : 'pause'; await httpGetJson(`${base}/api?mode=${mode}&output=json&apikey=${encodeURIComponent(key)}`, 3000);
+    const ses = session.fromPartition(`persist:${active.id}`); await ses.clearStorageData().catch(() => {}); const view = views.get(active.id); if (view && !view.webContents.isDestroyed()) view.webContents.reload(); } return { ok: true }; });  ipcMain.handle('check-for-updates', async (_, overrideUrl) => { return performUpdateCheck(overrideUrl, { interactive: true }); });  ipcMain.handle('download-update', async (_, payload) => { const opts = payload \vert{}\vert{} {}; return performDownloadUpdate({ url: opts.url, version: opts.version, sha256: opts.sha256, autoRun: Boolean(opts.autoRun) }); });  ipcMain.handle('apply-pending-update', async () => { if (!pendingUpdate \vert{}\vert{} !pendingUpdate.filePath \vert{}\vert{} !fs.existsSync(pendingUpdate.filePath)) { return { ok: false, error: 'No downloaded update is waiting.' }; } const launched = launchDownloadedInstaller(pendingUpdate.filePath); return launched ? { ok: true } : { ok: false, error: 'Could not launch installer.' }; });  ipcMain.handle('defer-pending-update', async () => { return { ok: true, pending: pendingUpdate }; });  ipcMain.on('switch-tab', (_, id) => switchToTab(id)); ipcMain.on('cycle-tab', (_, dir) => cycleTab(dir)); ipcMain.on('set-modal-open', (_, open) => { modalOpen = Boolean(open); layoutViews(); });  ipcMain.on('mark-setup-complete', () => { config.firstSetupCompleted = true; config.lastSeenReadmeVersion = app.getVersion(); saveConfig(); });  ipcMain.on('toggle-theater', (_, force) => { config.theaterMode = typeof force === 'boolean' ? force : !config.theaterMode; saveConfig(); layoutViews(); if (mainWindow && !mainWindow.isDestroyed()) { mainWindow.webContents.send('theater-mode-changed', config.theaterMode); } });  ipcMain.on('open-pip', () => openProtectPip()); ipcMain.on('refresh-statuses', () => pollStatusesAndTelemetry());  ipcMain.on('sab-toggle-pause', async () => { const sabTab = (config.tabs \vert{}\vert{} []).find((t) => t.id === 'sabnzbd'); const key = (config.apiKeys && config.apiKeys.sabnzbd) \vert{}\vert{} ''; if (!sabTab \vert{}\vert{} !key) return; try { const base = sabTab.url.replace(/\/+$/, ''); const q = await httpGetJson(`${base}/api?mode=queue&output=json&apikey=${encodeURIComponent(key)}`, 3000); const paused = Boolean(q && q.queue ? q.queue.paused : q && q.paused); const mode = paused ? 'resume' : 'pause'; await httpGetJson(`${base}/api?mode=${mode}&output=json&apikey=${encodeURIComponent(key)}`, 3000);
     pollStatusesAndTelemetry();
   } catch (_) {}
 });
