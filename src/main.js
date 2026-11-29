@@ -40,30 +40,57 @@ function fetchLatestGithubRelease(owner = "minuzle", repo = "Mace-Command") {
   });
 }
 
-function downloadFileToPath(url, destPath) {
-  return new Promise((resolve, reject) => {
-    const file = _macFs.createWriteStream(destPath);
-    const getUrl = (targetUrl, hops = 0) => {
-      if (hops > 5) return reject(new Error("Too many redirects while downloading .dmg"));
-      _macHttps.get(targetUrl, { headers: { "User-Agent": "Mace-Command-Updater" } }, (res) => {
-        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-          return getUrl(res.headers.location, hops + 1);
+async function downloadFileToPath(url, destPath) {
+  const https = require('https');
+  const http = require('http');
+  const sendProgress = (receivedBytes, totalBytes, fallbackPct) => {
+    if (typeof mainWindow !== 'undefined' && mainWindow && !mainWindow.isDestroyed()) {
+      const pct = totalBytes > 0
+        ? Math.min(99, Math.max(15, Math.round((receivedBytes / totalBytes) * 100)))
+        : fallbackPct;
+      mainWindow.webContents.send('download-progress', { percent: pct, receivedBytes, totalBytes });
+    }
+  };
+  const requestOnce = (targetUrl, redirectsLeft = 5) => new Promise((resolve, reject) => {
+    const client = targetUrl.startsWith('https:') ? https : http;
+    const req = client.get(targetUrl, { headers: { 'User-Agent': 'Mace-Command-Updater' } }, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirectsLeft > 0) {
+        res.resume();
+        const nextUrl = new URL(res.headers.location, targetUrl).toString();
+        requestOnce(nextUrl, redirectsLeft - 1).then(resolve, reject);
+        return;
+      }
+      if (res.statusCode !== 200) {
+        res.resume();
+        reject(new Error('HTTP ' + res.statusCode + ' downloading update'));
+        return;
+      }
+      const totalBytes = parseInt(res.headers['content-length'] || '0', 10) || 0;
+      let receivedBytes = 0;
+      let lastTick = 0;
+      const outStream = _macFs.createWriteStream(destPath);
+      res.on('data', (chunk) => {
+        receivedBytes += chunk.length;
+        outStream.write(chunk);
+        const now = Date.now();
+        if (now - lastTick >= 120) {
+          lastTick = now;
+          sendProgress(receivedBytes, totalBytes, 50);
         }
-        if (res.statusCode !== 200) {
-          file.close();
-          _macFs.unlink(destPath, () => {});
-          return reject(new Error(`Failed to download .dmg: HTTP ${res.statusCode}`));
-        }
-        res.pipe(file);
-        file.on("finish", () => file.close(() => resolve(destPath)));
-      }).on("error", (err) => {
-        file.close();
-        _macFs.unlink(destPath, () => {});
+      });
+      res.on('end', () => {
+        sendProgress(receivedBytes, totalBytes, 99);
+        outStream.end(() => resolve());
+      });
+      res.on('error', (err) => {
+        outStream.destroy();
         reject(err);
       });
-    };
-    getUrl(url);
+      outStream.on('error', (err) => reject(err));
+    });
+    req.on('error', reject);
   });
+  await requestOnce(url);
 }
 
 async function handleMacDmgUpdate({ downloadToDownloads = true, skipReveal = false } = {}) {
