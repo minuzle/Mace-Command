@@ -2,10 +2,19 @@
 
 Native Windows desktop dashboard built with Electron for managing UniFi Network, UniFi Protect, unRAID, and Docker web UIs in a single window.
 
-## Current Version: v1.8.12
+## Current Version: v1.8.13
+
+### What's New in v1.8.13
+* **Release v1.8.13:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
 
 ### What's New in v1.8.12
-* **Release v1.8.12:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.
+* **In-App OAuth & Login Popups:** Restored internal Electron popup handling for Plex, Seerr, and Tautulli authentication flows so pp.plex.tv and local login windows stay inside Mace Command with shared session cookies instead of opening externally.
+* **UniFi Protect Browser Fix:** Applied a standard desktop Chrome User-Agent globally and across all BrowserView and PiP windows to eliminate UniFi Protect's "Unsupported Browser" warning.
+* **UniFi Network Telemetry:** Added an API key field in Settings to display live connected client counts and WAN throughput directly on the Network tab.
+* **UniFi Protect Camera Alerts:** Added an API key field in Settings to monitor cameras via the Protect Integration API and display a red alert badge whenever a camera goes offline.
+* **unRAID Array Telemetry:** Added an API key field in Settings to poll the unRAID GraphQL API and display live array capacity usage (with a high-usage alert at 90%+).
+* **Expanded Pi-hole Telemetry:** Updated Pi-hole polling (v6 and v5) to display blocked percentage, total queries blocked, and total domains on the blocklist directly on the tab pill.
+* **Restored *arr & Media Telemetry:** Re-enabled background queue and activity badges for Sonarr, Radarr, Seerr, SABnzbd, and Tautulli while keeping idle/zero badges hidden.
 
 ### What's New in v1.8.11
 * **Release v1.8.11:** Automated installer cleanup in dist via publish.ps1, BOM-safe UTF-8 file handling, and update prompt/progress improvements.

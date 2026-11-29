@@ -1,4 +1,4 @@
-﻿const {
+const {
   app,
   BrowserWindow,
   BrowserView,
@@ -16,7 +16,9 @@ const fs = require('fs');
 const http = require('http');
 const https = require('https');
 const crypto = require('crypto');
-const { spawn } = require('child_process');
+
+const CHROME_USER_AGENT = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${process.versions.chrome} Safari/537.36`;
+app.userAgentFallback = CHROME_USER_AGENT;
 
 const CONFIG_PATH = path.join(app.getPath('userData'), 'unifi-config.json');
 const PENDING_UPDATE_FILE = path.join(app.getPath('userData'), 'pending-update.json');
@@ -70,6 +72,9 @@ const DEFAULT_CONFIG = {
   profiles: {},
   tabZooms: {},
   apiKeys: {
+    network: '',
+    protect: '',
+    unraid: '',
     sabnzbd: '',
     tautulli: '',
     pihole: '',
@@ -99,6 +104,21 @@ app.on('certificate-error', (event, webContents, url, error, certificate, callba
   callback(true);
 });
 
+function formatCompact(num) {
+  const n = Number(num) || 0;
+  if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+  return String(Math.round(n));
+}
+
+function formatThroughputBps(bytesPerSec) {
+  const bitsPerSec = (Number(bytesPerSec) || 0) * 8;
+  if (bitsPerSec >= 1000000000) return `${(bitsPerSec / 1000000000).toFixed(1)} Gbps`;
+  if (bitsPerSec >= 1000000) return `${(bitsPerSec / 1000000).toFixed(1)} Mbps`;
+  if (bitsPerSec >= 1000) return `${Math.round(bitsPerSec / 1000)} Kbps`;
+  return `${Math.round(bitsPerSec)} bps`;
+}
+
 function compareVersions(a, b) {
   const pa = String(a || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
   const pb = String(b || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
@@ -125,19 +145,15 @@ function savePendingUpdateState(info) {
 
 function launchDownloadedInstaller(filePath) {
   if (!filePath || !fs.existsSync(filePath)) return false;
-  try {
-    const child = spawn(filePath, [], {
-      detached: true,
-      stdio: 'ignore',
-      windowsHide: false
-    });
-    child.unref();
-    isQuitting = true;
-    app.quit();
-    return true;
-  } catch (_) {
-    return false;
-  }
+  shell.openPath(filePath).then((errMsg) => {
+    if (!errMsg) {
+      isQuitting = true;
+      app.quit();
+    } else if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('toast', `Installer error: ${errMsg}`);
+    }
+  }).catch(() => {});
+  return true;
 }
 
 function checkAndApplyQueuedUpdateOnStartup() {
@@ -346,6 +362,7 @@ function createViewForTab(tab) {
     }
   });
 
+  view.webContents.setUserAgent(CHROME_USER_AGENT);
   const savedZoom = Number(config.tabZooms[tab.id]) || 1;
   view.webContents.setZoomFactor(savedZoom);
 
@@ -396,10 +413,39 @@ function createViewForTab(tab) {
   });
 
   view.webContents.setWindowOpenHandler(({ url }) => {
+    const isAuthOrLocalPopup =
+      !url ||
+      url === 'about:blank' ||
+      /plex\.tv/i.test(url) ||
+      /oauth|auth|login|signin|sso|account/i.test(url) ||
+      /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.|mace|mediasrv)/i.test(url);
+
+    if (isAuthOrLocalPopup) {
+      return {
+        action: 'allow',
+        overrideBrowserWindowOptions: {
+          width: 540,
+          height: 720,
+          autoHideMenuBar: true,
+          icon: getAppIcon(),
+          webPreferences: {
+            partition: `persist:${tab.id}`,
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true
+          }
+        }
+      };
+    }
+
     if (url && /^https?:\/\//i.test(url)) {
       shell.openExternal(url);
     }
     return { action: 'deny' };
+  });
+
+  view.webContents.on('did-create-window', (childWin) => {
+    childWin.webContents.setUserAgent(CHROME_USER_AGENT);
   });
 
   views.set(tab.id, view);
@@ -407,7 +453,7 @@ function createViewForTab(tab) {
   setupReloadTimer(tab);
 
   if (tab.url) {
-    view.webContents.loadURL(tab.url).catch(() => {});
+    view.webContents.loadURL(tab.url, { userAgent: CHROME_USER_AGENT }).catch(() => {});
   }
   return view;
 }
@@ -442,10 +488,11 @@ function ensureAllConfiguredViews() {
     if (!view) {
       view = createViewForTab(tab);
     } else {
+      view.webContents.setUserAgent(CHROME_USER_AGENT);
       setupReloadTimer(tab);
       const currentUrl = view.webContents.getURL();
       if (tab.url && currentUrl && currentUrl !== tab.url && !currentUrl.startsWith(tab.url)) {
-        view.webContents.loadURL(tab.url).catch(() => {});
+        view.webContents.loadURL(tab.url, { userAgent: CHROME_USER_AGENT }).catch(() => {});
       }
       applyTabCss(tab.id, tab.customCss);
     }
@@ -504,13 +551,14 @@ function openProtectPip() {
     icon: getAppIcon(),
     title: `${protectTab.label} — PiP`
   });
-  pipWindow.loadURL(protectTab.url).catch(() => {});
+  pipWindow.webContents.setUserAgent(CHROME_USER_AGENT);
+  pipWindow.loadURL(protectTab.url, { userAgent: CHROME_USER_AGENT }).catch(() => {});
   pipWindow.on('closed', () => {
     pipWindow = null;
   });
 }
 
-function httpGetJson(rawUrl, timeoutMs = 8000) {
+function httpGetJson(rawUrl, timeoutMs = 8000, extraHeaders = {}) {
   return new Promise((resolve, reject) => {
     let parsed;
     try {
@@ -524,7 +572,7 @@ function httpGetJson(rawUrl, timeoutMs = 8000) {
         hostname: parsed.hostname,
         port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
         path: `${parsed.pathname}${parsed.search}`,
-        headers: { 'User-Agent': 'Mace-Command-Updater' },
+        headers: { 'User-Agent': 'Mace-Command-Updater', ...extraHeaders },
         rejectUnauthorized: false,
         timeout: timeoutMs
       },
@@ -532,7 +580,7 @@ function httpGetJson(rawUrl, timeoutMs = 8000) {
         if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
           const nextUrl = new URL(res.headers.location, rawUrl).toString();
           res.resume();
-          return resolve(httpGetJson(nextUrl, timeoutMs));
+          return resolve(httpGetJson(nextUrl, timeoutMs, extraHeaders));
         }
         let body = '';
         res.on('data', (chunk) => { body += chunk.toString('utf8'); });
@@ -550,6 +598,53 @@ function httpGetJson(rawUrl, timeoutMs = 8000) {
     );
     req.on('timeout', () => { req.destroy(); reject(new Error('Request timed out')); });
     req.on('error', reject);
+  });
+}
+
+function httpPostJson(rawUrl, payload, timeoutMs = 3500, extraHeaders = {}) {
+  return new Promise((resolve, reject) => {
+    let parsed;
+    try {
+      parsed = new URL(rawUrl);
+    } catch (err) {
+      return reject(err);
+    }
+    const bodyStr = JSON.stringify(payload || {});
+    const client = parsed.protocol === 'https:' ? https : http;
+    const req = client.request(
+      {
+        hostname: parsed.hostname,
+        port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+        path: `${parsed.pathname}${parsed.search}`,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(bodyStr),
+          'User-Agent': 'Mace-Command',
+          ...extraHeaders
+        },
+        rejectUnauthorized: false,
+        timeout: timeoutMs
+      },
+      (res) => {
+        let body = '';
+        res.on('data', (chunk) => { body += chunk.toString('utf8'); });
+        res.on('end', () => {
+          if (res.statusCode && res.statusCode >= 400) {
+            return reject(new Error(`HTTP ${res.statusCode}`));
+          }
+          try {
+            resolve(JSON.parse(body));
+          } catch (e) {
+            reject(e);
+          }
+        });
+      }
+    );
+    req.on('timeout', () => { req.destroy(); reject(new Error('Request timed out')); });
+    req.on('error', reject);
+    req.write(bodyStr);
+    req.end();
   });
 }
 
@@ -778,46 +873,262 @@ async function pollStatusesAndTelemetry() {
   if (config.telemetryEnabled !== false) {
     const telemetryMap = {};
     const keys = config.apiKeys || {};
+    const tasks = [];
 
-    const sabTab = enabled.find((t) => t.id === 'sabnzbd');
-    if (sabTab && keys.sabnzbd) {
-      try {
-        const base = sabTab.url.replace(/\/+$/, '');
-        const q = await httpGetJson(`${base}/api?mode=queue&output=json&apikey=${encodeURIComponent(keys.sabnzbd)}`, 3500);
-        const queueObj = q && q.queue ? q.queue : q;
-        if (queueObj) {
-          const paused = Boolean(queueObj.paused);
-          const rawSpeed = String(queueObj.speed || '').trim();
-          const hasSpeed = rawSpeed && !/^0(\s*\.0+)?\s*(b|kb|mb|gb)?(\/s)?$/i.test(rawSpeed);
-          if (paused || hasSpeed) {
-            const speedLabel = rawSpeed || '0 B/s';
-            const sizeLeft = queueObj.sizeleft || '';
-            telemetryMap.sabnzbd = {
-              text: paused ? 'SAB PAUSED' : `SAB ${speedLabel}`,
-              tone: paused ? 'muted' : 'normal',
-              tooltip: paused ? 'SABnzbd is paused' : `SABnzbd: ${speedLabel} (${sizeLeft} left)`
+    // UniFi Network: Connected clients + WAN throughput
+    const netTab = enabled.find((t) => t.id === 'network');
+    if (netTab && keys.network) {
+      tasks.push((async () => {
+        try {
+          const origin = new URL(netTab.url).origin;
+          const headers = { 'X-API-Key': keys.network, Accept: 'application/json' };
+          let clientCount = null;
+          let throughputBps = null;
+
+          try {
+            const sitesRes = await httpGetJson(`${origin}/proxy/network/integration/v1/sites`, 3500, headers);
+            const sites = Array.isArray(sitesRes && sitesRes.data) ? sitesRes.data : [];
+            const siteId = sites[0] && sites[0].id;
+            if (siteId) {
+              const clientsRes = await httpGetJson(`${origin}/proxy/network/integration/v1/sites/${siteId}/clients?limit=1`, 3500, headers);
+              if (typeof clientsRes.totalCount === 'number') {
+                clientCount = clientsRes.totalCount;
+              } else if (Array.isArray(clientsRes.data)) {
+                clientCount = clientsRes.data.length;
+              }
+            }
+          } catch (_) {}
+
+          try {
+            const healthRes = await httpGetJson(`${origin}/proxy/network/api/s/default/stat/health`, 3500, headers);
+            const subs = Array.isArray(healthRes && healthRes.data) ? healthRes.data : [];
+            const wan = subs.find((s) => s.subsystem === 'wan');
+            if (wan) {
+              const rx = Number(wan['rx_bytes-r']) || 0;
+              const tx = Number(wan['tx_bytes-r']) || 0;
+              throughputBps = rx + tx;
+            }
+            if (clientCount === null) {
+              const wlan = subs.find((s) => s.subsystem === 'wlan');
+              const lan = subs.find((s) => s.subsystem === 'lan');
+              const sum = (Number(wlan && wlan.num_user) || 0) + (Number(lan && lan.num_user) || 0);
+              if (sum > 0) clientCount = sum;
+            }
+          } catch (_) {}
+
+          const parts = [];
+          if (clientCount !== null) parts.push(`${clientCount}`);
+          if (throughputBps !== null) parts.push(formatThroughputBps(throughputBps));
+          if (parts.length) {
+            telemetryMap.network = {
+              text: parts.join(' • '),
+              tone: 'normal',
+              tooltip: `UniFi Network: ${clientCount !== null ? `${clientCount} clients` : ''}${clientCount !== null && throughputBps !== null ? ' | ' : ''}${throughputBps !== null ? `Throughput ${formatThroughputBps(throughputBps)}` : ''}`
             };
           }
-        }
-      } catch (_) {}
+        } catch (_) {}
+      })());
     }
 
+    // UniFi Protect: Offline camera alert
+    const protectTab = enabled.find((t) => t.id === 'protect');
+    if (protectTab && keys.protect) {
+      tasks.push((async () => {
+        try {
+          const origin = new URL(protectTab.url).origin;
+          const headers = { 'X-API-Key': keys.protect, Accept: 'application/json' };
+          const cams = await httpGetJson(`${origin}/proxy/protect/integration/v1/cameras`, 3500, headers);
+          const list = Array.isArray(cams) ? cams : (Array.isArray(cams && cams.data) ? cams.data : []);
+          const offline = list.filter((c) => {
+            const st = String(c.state || '').toUpperCase();
+            if (st) return st !== 'CONNECTED';
+            return c.isConnected === false;
+          });
+          if (offline.length > 0) {
+            const names = offline.map((c) => c.name || 'Camera').join(', ');
+            telemetryMap.protect = {
+              text: `${offline.length} cam offline`,
+              tone: 'danger',
+              tooltip: `Offline cameras (${offline.length}): ${names}`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // unRAID: Array capacity %
+    const unraidTab = enabled.find((t) => t.id === 'unraid');
+    if (unraidTab && keys.unraid) {
+      tasks.push((async () => {
+        try {
+          const origin = new URL(unraidTab.url).origin;
+          const gql = { query: '{ array { state capacity { disks { used total } } } }' };
+          const res = await httpPostJson(`${origin}/graphql`, gql, 3500, { 'x-api-key': keys.unraid });
+          const arr = res && res.data && res.data.array;
+          const cap = arr && arr.capacity && arr.capacity.disks;
+          const used = Number(cap && cap.used) || 0;
+          const total = Number(cap && cap.total) || 0;
+          if (total > 0) {
+            const pct = Math.round((used / total) * 100);
+            telemetryMap.unraid = {
+              text: `Array ${pct}%`,
+              tone: pct >= 90 ? 'danger' : 'normal',
+              tooltip: `unRAID Array (${arr.state || 'started'}): ${pct}% used`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // SABnzbd
+    const sabTab = enabled.find((t) => t.id === 'sabnzbd');
+    if (sabTab && keys.sabnzbd) {
+      tasks.push((async () => {
+        try {
+          const base = sabTab.url.replace(/\/+$/, '');
+          const q = await httpGetJson(`${base}/api?mode=queue&output=json&apikey=${encodeURIComponent(keys.sabnzbd)}`, 3500);
+          const queueObj = q && q.queue ? q.queue : q;
+          if (queueObj) {
+            const paused = Boolean(queueObj.paused);
+            const rawSpeed = String(queueObj.speed || '').trim();
+            const hasSpeed = rawSpeed && !/^0(\s*\.0+)?\s*(b|kb|mb|gb)?(\/s)?$/i.test(rawSpeed);
+            if (paused || hasSpeed) {
+              const speedLabel = rawSpeed || '0 B/s';
+              const sizeLeft = queueObj.sizeleft || '';
+              telemetryMap.sabnzbd = {
+                text: paused ? 'SAB PAUSED' : `SAB ${speedLabel}`,
+                tone: paused ? 'muted' : 'normal',
+                tooltip: paused ? 'SABnzbd is paused' : `SABnzbd: ${speedLabel} (${sizeLeft} left)`
+              };
+            }
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // Tautulli
     const tautTab = enabled.find((t) => t.id === 'tautulli');
     if (tautTab && keys.tautulli) {
-      try {
-        const base = tautTab.url.replace(/\/+$/, '');
-        const res = await httpGetJson(`${base}/api/v2?apikey=${encodeURIComponent(keys.tautulli)}&cmd=get_activity`, 3500);
-        const count = Number(res && res.response && res.response.data ? res.response.data.stream_count : 0) || 0;
-        if (count > 0) {
-          telemetryMap.tautulli = {
-            text: `${count} stream${count === 1 ? '' : 's'}`,
-            tone: 'normal',
-            tooltip: `Tautulli active streams: ${count}`
-          };
-        }
-      } catch (_) {}
+      tasks.push((async () => {
+        try {
+          const base = tautTab.url.replace(/\/+$/, '');
+          const res = await httpGetJson(`${base}/api/v2?apikey=${encodeURIComponent(keys.tautulli)}&cmd=get_activity`, 3500);
+          const count = Number(res && res.response && res.response.data ? res.response.data.stream_count : 0) || 0;
+          if (count > 0) {
+            telemetryMap.tautulli = {
+              text: `${count} stream${count === 1 ? '' : 's'}`,
+              tone: 'normal',
+              tooltip: `Tautulli active streams: ${count}`
+            };
+          }
+        } catch (_) {}
+      })());
     }
 
+    // Sonarr
+    const sonarrTab = enabled.find((t) => t.id === 'sonarr');
+    if (sonarrTab && keys.sonarr) {
+      tasks.push((async () => {
+        try {
+          const base = sonarrTab.url.replace(/\/+$/, '');
+          const res = await httpGetJson(`${base}/api/v3/queue?pageSize=1`, 3500, { 'X-Api-Key': keys.sonarr });
+          const count = Number(res && res.totalRecords) || 0;
+          if (count > 0) {
+            telemetryMap.sonarr = {
+              text: `${count} queued`,
+              tone: 'normal',
+              tooltip: `Sonarr queue: ${count} item${count === 1 ? '' : 's'}`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // Radarr
+    const radarrTab = enabled.find((t) => t.id === 'radarr');
+    if (radarrTab && keys.radarr) {
+      tasks.push((async () => {
+        try {
+          const base = radarrTab.url.replace(/\/+$/, '');
+          const res = await httpGetJson(`${base}/api/v3/queue?pageSize=1`, 3500, { 'X-Api-Key': keys.radarr });
+          const count = Number(res && res.totalRecords) || 0;
+          if (count > 0) {
+            telemetryMap.radarr = {
+              text: `${count} queued`,
+              tone: 'normal',
+              tooltip: `Radarr queue: ${count} item${count === 1 ? '' : 's'}`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // Seerr
+    const seerrTab = enabled.find((t) => t.id === 'seerr');
+    if (seerrTab && keys.seerr) {
+      tasks.push((async () => {
+        try {
+          const base = seerrTab.url.replace(/\/+$/, '');
+          const res = await httpGetJson(`${base}/api/v1/request/count`, 3500, { 'X-Api-Key': keys.seerr });
+          const pending = Number(res && res.pending) || 0;
+          if (pending > 0) {
+            telemetryMap.seerr = {
+              text: `${pending} pending`,
+              tone: 'normal',
+              tooltip: `Seerr pending requests: ${pending}`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    // Pi-hole: % blocked, queries blocked, domains on blocklist
+    const piholeTab = enabled.find((t) => t.id === 'pihole');
+    if (piholeTab && keys.pihole) {
+      tasks.push((async () => {
+        try {
+          const origin = new URL(piholeTab.url).origin;
+          let pct = null;
+          let blocked = null;
+          let domains = null;
+
+          try {
+            const auth = await httpPostJson(`${origin}/api/auth`, { password: keys.pihole }, 3000);
+            const sid = auth && auth.session && auth.session.sid;
+            if (sid) {
+              const stats = await httpGetJson(`${origin}/api/stats/summary`, 3000, { sid });
+              const rawPct = stats && stats.queries && stats.queries.percent_blocked;
+              if (typeof rawPct === 'number' && !Number.isNaN(rawPct)) {
+                pct = rawPct;
+                blocked = Number(stats.queries.blocked) || 0;
+                domains = Number(stats.gravity && stats.gravity.domains_being_blocked) || 0;
+              }
+            }
+          } catch (_) {}
+
+          if (pct === null) {
+            const v5 = await httpGetJson(`${origin}/admin/api.php?summaryRaw&auth=${encodeURIComponent(keys.pihole)}`, 3000);
+            const rawPct = Number(v5 && v5.ads_percentage_today);
+            if (!Number.isNaN(rawPct) && v5 && v5.ads_percentage_today !== undefined) {
+              pct = rawPct;
+              blocked = Number(v5.ads_blocked_today) || 0;
+              domains = Number(v5.domains_being_blocked) || 0;
+            }
+          }
+
+          if (pct !== null) {
+            const rounded = Math.round(pct * 10) / 10;
+            telemetryMap.pihole = {
+              text: `${rounded}% • ${formatCompact(blocked)} / ${formatCompact(domains)}`,
+              tone: 'normal',
+              tooltip: `Pi-hole: ${rounded}% blocked | ${Number(blocked).toLocaleString()} queries blocked | ${Number(domains).toLocaleString()} domains on blocklist`
+            };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    await Promise.all(tasks);
     mainWindow.webContents.send('tab-telemetry', telemetryMap);
   } else {
     mainWindow.webContents.send('tab-telemetry', {});
@@ -1145,7 +1456,7 @@ ipcMain.on('nav-action', (_, action) => {
   else if (action === 'reload') view.webContents.reload();
   else if (action === 'home' && active.url) {
     viewErrors.delete(active.id);
-    view.webContents.loadURL(active.url).catch(() => {});
+    view.webContents.loadURL(active.url, { userAgent: CHROME_USER_AGENT }).catch(() => {});
   }
 });
 
