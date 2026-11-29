@@ -1577,8 +1577,8 @@ async function pollStatusesAndTelemetry() {
     }
 
     // 4. Plex: Active streams
-    const plexTab = enabled.find((t) => t.id === 'plex');
-    if (plexTab && prefs.plex.enabled && prefs.plex.streams) {
+    const plexTab = null; // Plex telemetry disabled
+    if (false && plexTab && prefs.plex.enabled && prefs.plex.streams) {
       tasks.push((async () => {
         try {
           const origin = new URL(plexTab.url).origin;
