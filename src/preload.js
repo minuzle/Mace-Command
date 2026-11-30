@@ -25,6 +25,7 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   switchTab: (id) => ipcRenderer.send('switch-tab', id),
   cycleTab: (dir) => ipcRenderer.send('cycle-tab', dir),
   setModalOpen: (open) => ipcRenderer.send('set-modal-open', open),
+  setTopbarHeight: (height) => ipcRenderer.send('set-topbar-height', height),
   markSetupComplete: () => ipcRenderer.send('mark-setup-complete'),
   toggleTheater: (force) => ipcRenderer.send('toggle-theater', force),
   toggleSplit: (force) => ipcRenderer.send('toggle-split', force),

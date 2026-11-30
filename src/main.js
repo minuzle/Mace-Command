@@ -224,6 +224,7 @@ const CONFIG_PATH = path.join(app.getPath('userData'), 'unifi-config.json');
 const PENDING_UPDATE_FILE = path.join(app.getPath('userData'), 'pending-update.json');
 const DEFAULT_UPDATE_URL = 'https://github.com/minuzle/Mace-Command/releases/latest/download/latest.json';
 const TOPBAR_HEIGHT = 44;
+let currentTopbarHeight = TOPBAR_HEIGHT;
 const THEATER_STRIP_HEIGHT = 22;
 const UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000;
 const ENC_PREFIX = 'enc:';
@@ -790,7 +791,7 @@ function getViewBounds() {
     return { x: 0, y: TOPBAR_HEIGHT, width: 1200, height: 700 };
   }
   const { width, height } = mainWindow.getContentBounds();
-  const topOffset = config.theaterMode ? THEATER_STRIP_HEIGHT : TOPBAR_HEIGHT;
+  const topOffset = config.theaterMode ? THEATER_STRIP_HEIGHT : currentTopbarHeight;
   return {
     x: 0,
     y: topOffset,
@@ -2456,6 +2457,14 @@ ipcMain.handle('clear-session', async () => {
     if (view && !view.webContents.isDestroyed()) view.webContents.reload();
   }
   return { ok: true };
+});
+
+ipcMain.on('set-topbar-height', (_, height) => {
+  const h = Math.max(TOPBAR_HEIGHT, Math.min(200, Math.ceil(Number(height) || TOPBAR_HEIGHT)));
+  if (h !== currentTopbarHeight) {
+    currentTopbarHeight = h;
+    layoutViews();
+  }
 });
 
 ipcMain.handle('check-for-updates', async (_, overrideUrl) => {
