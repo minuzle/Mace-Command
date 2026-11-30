@@ -1,5 +1,14 @@
-# Mace Command (v1.10.27)
+# Mace Command (v1.10.28)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.10.28
+
+- Detail v1.10.27 release notes in README.md
+- Polish v1.10.26 release notes and release bullet formatting
+- Update release notes generator, toasts, and documentation
+- Update v1.10.25 release notes, toast notifications, and publish script
 
 ---
 
@@ -9,17 +18,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Toast & Notification Consistency:** Kept `.toast` anchored at `bottom: 16px; right: 16px;` in `src\shell.html` with `sendDesktopNotification` dispatching in-app `'toast'` events alongside OS notifications across platforms.
 
 ---
-
 ## What's New in v1.10.26
 
 - **Automated Commit-Driven Release Notes:** Updated `publish.ps1` (`Update-ReadmeVersion` and `Get-ReleaseDetailBullets`) to generate versioned release notes automatically from recent commits, keep the 3 most recent `What's New` sections above `Key Features`, and collapse duplicate `---` dividers.
 - **Toast & Notification Reliability + Release Workflow Docs:** Paired `sendDesktopNotification` in `src\main.js` with in-app bottom-right toasts (`bottom: 16px; right: 16px;`), documented first-install macOS Gatekeeper steps (`xattr -cr`), and added the `.\publish.ps1` workflow to `README.md`.
-
----
-## What's New in v1.10.25
-
-- **Bottom-Right In-App Toasts & Desktop Notifications:** Anchored the in-app `.toast` element to the bottom-right corner (`bottom: 16px; right: 16px;`) and updated `sendDesktopNotification` in `src\main.js` to dispatch an in-app `'toast'` event alongside OS notifications so alerts stay visible even when Windows suppresses or queues desktop banners.
-- **3-Release Changelog Cap & Release Command Docs:** Updated `Update-ReadmeVersion` in `publish.ps1` to retain only the 3 most recent `What's New` release sections, collapsed duplicate `---` dividers, and documented the `.\publish.ps1` release workflow in `README.md`.
 
 ---
 ## Key Features
