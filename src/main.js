@@ -2658,11 +2658,20 @@ app.whenReady().then(async () => {
   registerGlobalHotkey();
 
   statusTimer = setInterval(pollStatusesAndTelemetry, 15000);
-  updateTimer = setInterval(() => {
-    if (config.autoCheckUpdates !== false) {
-      performUpdateCheck(null, { interactive: false });
+  const runBackgroundUpdateCheck = async (trigger) => {
+    if (config.autoCheckUpdates === false) return;
+    try {
+      const res = await performUpdateCheck(null, { interactive: false });
+      const line = `[${new Date().toISOString()}] (${trigger}) ok=${res && res.ok} avail=${res && res.updateAvailable} cur=${res && res.currentVersion} latest=${res && res.latestVersion} err=${(res && res.error) || ''}\n`;
+      fs.appendFileSync(path.join(app.getPath('userData'), 'update-check.log'), line, 'utf8');
+    } catch (err) {
+      try {
+        fs.appendFileSync(path.join(app.getPath('userData'), 'update-check.log'), `[${new Date().toISOString()}] (${trigger}) THROW ${err && err.message ? err.message : err}\n`, 'utf8');
+      } catch (_) {}
     }
-  }, UPDATE_CHECK_INTERVAL_MS);
+  };
+  setTimeout(() => runBackgroundUpdateCheck('startup'), 15000);
+  updateTimer = setInterval(() => runBackgroundUpdateCheck('interval'), UPDATE_CHECK_INTERVAL_MS);
 
   app.on('activate', () => {
     if (!mainWindow || mainWindow.isDestroyed()) createMainWindow();

@@ -1,5 +1,11 @@
-# Mace Command (v1.10.15)
+# Mace Command (v1.10.16)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -7,6 +13,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -17,10 +29,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -30,10 +54,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -44,10 +80,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -58,10 +106,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -72,10 +132,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -85,10 +157,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -99,10 +183,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -111,10 +207,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -125,10 +233,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -138,10 +258,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -152,10 +284,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -166,10 +310,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -180,10 +336,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -193,10 +361,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -207,10 +387,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -225,10 +417,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -239,10 +443,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -252,10 +468,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -266,10 +494,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -280,10 +520,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -294,10 +546,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -307,10 +571,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -321,10 +597,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -333,10 +621,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -347,10 +647,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -360,10 +672,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -374,10 +698,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -388,10 +724,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -402,10 +750,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -415,10 +775,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -429,10 +801,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.6
@@ -441,10 +825,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -455,10 +851,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -468,10 +876,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -482,10 +902,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -496,10 +928,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -510,10 +954,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -523,10 +979,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -537,10 +1005,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -549,10 +1029,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -563,10 +1055,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -576,10 +1080,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -590,10 +1106,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -604,10 +1132,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -618,10 +1158,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -631,10 +1183,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -645,10 +1209,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -663,10 +1239,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -677,10 +1265,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -690,10 +1290,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -704,10 +1316,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -718,10 +1342,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -732,10 +1368,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -745,10 +1393,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -759,10 +1419,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -771,10 +1443,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -785,10 +1469,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -798,10 +1494,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -812,10 +1520,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -826,10 +1546,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -840,10 +1572,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -853,10 +1597,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -867,10 +1623,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.5
@@ -880,10 +1648,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -894,10 +1674,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -907,10 +1699,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -921,10 +1725,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -935,10 +1751,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -949,10 +1777,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -962,10 +1802,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -976,10 +1828,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -988,10 +1852,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1002,10 +1878,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1015,10 +1903,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1029,10 +1929,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1043,10 +1955,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1057,10 +1981,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1070,10 +2006,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1084,10 +2032,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -1102,10 +2062,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1116,10 +2088,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1129,10 +2113,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1143,10 +2139,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1157,10 +2165,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1171,10 +2191,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1184,10 +2216,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1198,10 +2242,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -1210,10 +2266,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1224,10 +2292,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1237,10 +2317,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1251,10 +2343,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1265,10 +2369,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1279,10 +2395,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1292,10 +2420,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1306,10 +2446,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.6
@@ -1318,10 +2470,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1332,10 +2496,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1345,10 +2521,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1359,10 +2547,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1373,10 +2573,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1387,10 +2599,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1400,10 +2624,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1414,10 +2650,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -1426,10 +2674,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1440,10 +2700,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1453,10 +2725,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1467,10 +2751,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1481,10 +2777,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1495,10 +2803,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1508,10 +2828,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1522,10 +2854,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -1540,10 +2884,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1554,10 +2910,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1567,10 +2935,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1581,10 +2961,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1595,10 +2987,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1609,10 +3013,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1622,10 +3038,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1636,10 +3064,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -1648,10 +3088,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1662,10 +3114,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1675,10 +3139,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1689,10 +3165,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1703,10 +3191,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1717,10 +3217,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1730,10 +3242,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1744,10 +3268,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.4
@@ -1758,10 +3294,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1772,10 +3320,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1785,10 +3345,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1799,10 +3371,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1813,10 +3397,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1827,10 +3423,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1840,10 +3448,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1854,10 +3474,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -1866,10 +3498,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1880,10 +3524,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1893,10 +3549,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1907,10 +3575,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1921,10 +3601,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1935,10 +3627,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1948,10 +3652,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1962,10 +3678,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -1980,10 +3708,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -1994,10 +3734,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2007,10 +3759,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2021,10 +3785,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2035,10 +3811,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2049,10 +3837,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2062,10 +3862,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2076,10 +3888,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -2088,10 +3912,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2102,10 +3938,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2115,10 +3963,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2129,10 +3989,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2143,10 +4015,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2157,10 +4041,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2170,10 +4066,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2184,10 +4092,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.6
@@ -2196,10 +4116,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2210,10 +4142,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2223,10 +4167,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2237,10 +4193,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2251,10 +4219,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2265,10 +4245,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2278,10 +4270,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2292,10 +4296,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -2304,10 +4320,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2318,10 +4346,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2331,10 +4371,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2345,10 +4397,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2359,10 +4423,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2373,10 +4449,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2386,10 +4474,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2400,10 +4500,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -2418,10 +4530,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2432,10 +4556,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2445,10 +4581,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2459,10 +4607,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2473,10 +4633,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2487,10 +4659,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2500,10 +4684,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2514,10 +4710,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -2526,10 +4734,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2540,10 +4760,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2553,10 +4785,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2567,10 +4811,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2581,10 +4837,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2595,10 +4863,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2608,10 +4888,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2622,10 +4914,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.5
@@ -2635,10 +4939,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2649,10 +4965,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2662,10 +4990,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2676,10 +5016,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2690,10 +5042,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2704,10 +5068,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2717,10 +5093,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2731,10 +5119,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -2743,10 +5143,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2757,10 +5169,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2770,10 +5194,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2784,10 +5220,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2798,10 +5246,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2812,10 +5272,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2825,10 +5297,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2839,10 +5323,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -2857,10 +5353,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2871,10 +5379,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2884,10 +5404,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2898,10 +5430,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2912,10 +5456,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2926,10 +5482,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2939,10 +5507,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2953,10 +5533,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -2965,10 +5557,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2979,10 +5583,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -2992,10 +5608,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3006,10 +5634,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3020,10 +5660,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3034,10 +5686,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3047,10 +5711,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3061,10 +5737,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.6
@@ -3073,10 +5761,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3087,10 +5787,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3100,10 +5812,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3114,10 +5838,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3128,10 +5864,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3142,10 +5890,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3155,10 +5915,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3169,10 +5941,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -3181,10 +5965,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3195,10 +5991,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3208,10 +6016,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3222,10 +6042,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3236,10 +6068,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3250,10 +6094,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3263,10 +6119,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3277,10 +6145,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -3295,10 +6175,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3309,10 +6201,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3322,10 +6226,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3336,10 +6252,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3350,10 +6278,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3364,10 +6304,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3377,10 +6329,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3391,10 +6355,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -3403,10 +6379,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3417,10 +6405,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3430,10 +6430,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3444,10 +6456,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3458,10 +6482,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3472,10 +6508,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3485,10 +6533,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3499,10 +6559,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.3
@@ -3515,10 +6587,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3529,10 +6613,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3542,10 +6638,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3556,10 +6664,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3570,10 +6690,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3584,10 +6716,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3597,10 +6741,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3611,10 +6767,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -3623,10 +6791,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3637,10 +6817,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3650,10 +6842,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3664,10 +6868,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3678,10 +6894,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3692,10 +6920,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3705,10 +6945,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3719,10 +6971,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -3737,10 +7001,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3751,10 +7027,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3764,10 +7052,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3778,10 +7078,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3792,10 +7104,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3806,10 +7130,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3819,10 +7155,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3833,10 +7181,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -3845,10 +7205,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3859,10 +7231,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3872,10 +7256,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3886,10 +7282,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3900,10 +7308,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3914,10 +7334,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3927,10 +7359,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3941,10 +7385,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.6
@@ -3953,10 +7409,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3967,10 +7435,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3980,10 +7460,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -3994,10 +7486,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4008,10 +7512,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4022,10 +7538,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4035,10 +7563,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4049,10 +7589,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -4061,10 +7613,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4075,10 +7639,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4088,10 +7664,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4102,10 +7690,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4116,10 +7716,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4130,10 +7742,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4143,10 +7767,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4157,10 +7793,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -4175,10 +7823,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4189,10 +7849,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4202,10 +7874,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4216,10 +7900,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4230,10 +7926,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4244,10 +7952,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4257,10 +7977,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4271,10 +8003,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -4283,10 +8027,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4297,10 +8053,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4310,10 +8078,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4324,10 +8104,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4338,10 +8130,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4352,10 +8156,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4365,10 +8181,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4379,10 +8207,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.5
@@ -4392,10 +8232,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4406,10 +8258,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4419,10 +8283,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4433,10 +8309,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4447,10 +8335,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4461,10 +8361,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4474,10 +8386,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4488,10 +8412,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -4500,10 +8436,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4514,10 +8462,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4527,10 +8487,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4541,10 +8513,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4555,10 +8539,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4569,10 +8565,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4582,10 +8590,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4596,10 +8616,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -4614,10 +8646,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4628,10 +8672,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4641,10 +8697,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4655,10 +8723,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4669,10 +8749,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4683,10 +8775,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4696,10 +8800,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4710,10 +8826,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -4722,10 +8850,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4736,10 +8876,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4749,10 +8901,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4763,10 +8927,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4777,10 +8953,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4791,10 +8979,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4804,10 +9004,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4818,10 +9030,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.6
@@ -4830,10 +9054,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4844,10 +9080,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4857,10 +9105,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4871,10 +9131,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4885,10 +9157,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4899,10 +9183,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4912,10 +9208,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4926,10 +9234,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -4938,10 +9258,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4952,10 +9284,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4965,10 +9309,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4979,10 +9335,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -4993,10 +9361,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5007,10 +9387,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5020,10 +9412,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5034,10 +9438,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.10
@@ -5052,10 +9468,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5066,10 +9494,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5079,10 +9519,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5093,10 +9545,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5107,10 +9571,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5121,10 +9597,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5134,10 +9622,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5148,10 +9648,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## What's New in v1.10.11
@@ -5160,10 +9672,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5174,10 +9698,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5187,10 +9723,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5201,10 +9749,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5215,10 +9775,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5229,10 +9801,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5242,10 +9826,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
@@ -5256,10 +9852,22 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
 - **Settings Flanking Logos:** Added matching glowing Mace Command emblems on the left and right sides of the Settings modal on wide displays.
+
+---
+
+## What's New in v1.10.16
+
+- **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 ## Key Features

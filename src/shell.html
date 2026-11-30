@@ -2634,12 +2634,14 @@
     window.unifiAPI.onUpdateAvailable((info) => {
       if (info && info.updateAvailable) {
         const verTag = info.latestVersion ? `v${info.latestVersion}` : 'new version';
-        notifyUpdateToast(`Mace Command update found (${verTag})`);
+        try { notifyUpdateToast(`Mace Command update found (${verTag})`); } catch (_) {}
       }
-      if (modal.classList.contains('open')) {
-        renderUpdateResult(info);
-      }
-      if (info && info.updateAvailable && currentConfig.autoInstallUpdates !== false) {
+      try {
+        if (modal && modal.classList.contains('open')) {
+          renderUpdateResult(info);
+        }
+      } catch (_) {}
+      if (info && info.updateAvailable && (!currentConfig || currentConfig.autoInstallUpdates !== false)) {
         openUpdateChoicePopup(info);
       }
     });
