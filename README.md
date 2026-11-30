@@ -1,5 +1,12 @@
-# Mace Command (v1.10.20)
+# Mace Command (v1.10.21)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.10.21
+
+- **Removed Hidden PowerShell Cleanup:** Removed cleanupLegacyProgramFilesInstall() and hidden powershell.exe shortcut/registry scans so Bitdefender no longer flags Mace Command for suspicious command lines.
+- **Wired Inactivity Auto-Lock Timer:** Added a background idle poll against getSystemIdleTime() so configuring utoLockMinutes locks the app automatically after the set idle duration.
 
 ---
 

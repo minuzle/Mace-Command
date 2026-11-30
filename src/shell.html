@@ -3489,8 +3489,39 @@
       initV195LockScreen();
     }
 
-    // Keep post-update README / modal overlays above the active web view
-    (function initPostUpdateModalGuard() {
+    // Poll OS idle time and lock when idle seconds >= autoLockMinutes * 60
+    (function initInactivityAutoLockWatcher() {
+      let lastLockedAt = 0;
+      setInterval(async () => {
+        try {
+          const mins = Number(typeof autoLockMinutes !== 'undefined' ? autoLockMinutes : 0) || 0;
+          if (mins <= 0) return;
+          if (!window.unifiAPI || typeof window.unifiAPI.getSystemIdleTime !== 'function') return;
+
+          const overlay = document.getElementById('lock-screen-overlay') || document.querySelector('[id*="lock-screen"]');
+          if (overlay) {
+            const st = window.getComputedStyle(overlay);
+            if (st.display !== 'none' && st.visibility !== 'hidden' && overlay.offsetHeight > 0) return;
+          }
+
+          if (Date.now() - lastLockedAt < 15000) return;
+
+          const idleSec = Number(await window.unifiAPI.getSystemIdleTime()) || 0;
+          if (idleSec >= mins * 60) {
+            lastLockedAt = Date.now();
+            if (typeof showLockScreen === 'function') {
+              showLockScreen();
+            } else if (typeof triggerLock === 'function') {
+              triggerLock();
+            } else {
+              const lockBtn = document.getElementById('btn-lock-app') || document.querySelector('[id*="lock"]');
+              if (lockBtn) lockBtn.click();
+            }
+          }
+        } catch (_) {}
+      }, 5000);
+    })();
+(function initPostUpdateModalGuard() {
       const checkVisibleModals = () => {
         const modals = document.querySelectorAll('.modal-backdrop, [id*="readme"], [id*="whats"]');
         for (const el of modals) {

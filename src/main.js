@@ -1,35 +1,3 @@
-function cleanupLegacyProgramFilesInstall() {
-if (process.platform !== 'win32') return;
-const curVer = String(app.getVersion() || '');
-if (!curVer || curVer === '1.9.0') return;
-if (config && config.cleanedLegacy190Version === curVer) return;
-const fs = require('fs');
-const path = require('path');
-const { execFileSync } = require('child_process');
-const legacyDir = 'C:\\Program Files\\Mace Command';
-const targetExe = path.join(process.env.LOCALAPPDATA || '', 'Programs', 'mace-command', 'Mace Command.exe');
-try {
-if (fs.existsSync(legacyDir)) {
-  fs.rmSync(legacyDir, { recursive: true, force: true });
-}
-} catch (_) {}
-try {
-const psLines = [
-  "$bad = 'C:\\Program Files\\Mace Command'",
-  "$good = '" + targetExe.replace(/'/g, "''") + "'",
-  "$wsh = New-Object -ComObject WScript.Shell",
-  "$roots = @($env:USERPROFILE + '\\Desktop', $env:APPDATA + '\\Microsoft\\Windows\\Start Menu', $env:PROGRAMDATA + '\\Microsoft\\Windows\\Start Menu')",
-  "foreach ($r in $roots) { if (Test-Path $r) { Get-ChildItem $r -Filter '*.lnk' -Recurse -ErrorAction SilentlyContinue | ForEach-Object { $sc = $wsh.CreateShortcut($_.FullName); if ($sc.TargetPath -like ($bad + '*')) { if (Test-Path $good) { $sc.TargetPath = $good; $sc.WorkingDirectory = Split-Path $good; $sc.Save() } else { Remove-Item $_.FullName -Force } } } } }",
-  "$regRoots = @('HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run','HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce','HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run','HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce','HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall','HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall','HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall','HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths','HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths')",
-  "foreach ($rr in $regRoots) { if (Test-Path $rr) { $all = @(); $ri = Get-Item $rr -ErrorAction SilentlyContinue; if ($ri) { $all += $ri }; $all += Get-ChildItem $rr -Recurse -ErrorAction SilentlyContinue; foreach ($k in $all) { foreach ($p in $k.Property) { $v = $k.GetValue($p, $null); if ($v -is [string] -and $v -like ('*' + $bad + '*')) { Remove-ItemProperty -Path $k.PSPath -Name $p -ErrorAction SilentlyContinue } } } } }"
-].join('; ');
-execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden', '-Command', psLines], { windowsHide: true, timeout: 10000 });
-} catch (_) {}
-try {
-if (config) { config.cleanedLegacy190Version = curVer; saveConfig(); }
-} catch (_) {}
-}
-
 // --- macOS .dmg update helper (avoids Squirrel signature verification on unsigned builds) ---
 const _macHttps = require("https");
 const _macFs = require("fs");
