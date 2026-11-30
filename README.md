@@ -1,5 +1,11 @@
-# Mace Command (v1.10.19)
+# Mace Command (v1.10.20)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.10.20
+
+- **Removed Hidden PowerShell Cleanup:** Removed the background hidden PowerShell shortcut/registry scan so antivirus tools like Bitdefender no longer flag Mace Command for suspicious command-line activity.
 
 ---
 
