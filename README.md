@@ -1,8 +1,26 @@
-# Mace Command (v1.11.9)
+# Mace Command (v1.12.0)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
+## What's New in v1.12.0
+
+- **Dedicated Nightscout Site URL & Instant Telemetry:** Added a separate **Nightscout Site URL (Telemetry)** setting (pre-configured for personal Nightscout Pro sites) so the **Nightscout** tab can remain pointed at `https://my.nightscoutpro.com/` for site administration. Fixed the inline **Test** button (`/pebble` with `/api/v1/entries/sgv.json` fallback), wired immediate polling on launch and on **Refresh Status & Telemetry**, and added **Reading Age**, **Uploader Battery %**, and **Basal Rate** metrics.
+- **Expanded Per-App Telemetry Across All 12 Tabs:** Added toggleable metrics under **Settings → Telemetry & Alerts → Per-App Telemetry Metrics** for every service:
+  - **UniFi Network:** API-key `/stat/health` fallback for reliable **WAN Throughput**, plus **WAN Latency (ms)**, **Gateway CPU / RAM**, **WAN Status**, and **Offline Devices**.
+  - **UniFi Protect:** **Active Motion** count and **NVR Storage %**.
+  - **unRAID:** **CPU %**, **Hottest Drive Temp**, **Running VMs**, **UPS Battery %**, and **Uptime**.
+  - **Plex:** Re-enabled **Active Streams**, **Transcodes**, and **Library Count**.
+  - **SABnzbd:** **ETA / Time Left**, **Queue Count**, and **Free Disk (GB)**.
+  - **Sonarr & Radarr:** **Upcoming Today**, **Health Warnings**, and **Low Disk Alerts**.
+  - **Seerr:** **Approved Count**, **Available Count**, and **Open Issues**.
+  - **Tautulli:** **Direct Play / Direct Stream** split and **LAN / WAN Bandwidth** split.
+  - **Pi-hole:** **Total Queries**, **Active Clients**, and **Paused Status** alert.
+  - **Nightscout & Tidepool:** Full CGM metric toggles (arrow, 5-min delta, IOB, COB, reading age, uploader battery, basal rate).
+- **2-Line Telemetry Pill Wrapping & Per-Tab Font Sizing:** Telemetry pills automatically wrap onto two lines when 3+ metrics are enabled, and each tab now includes its own **Pill Font (default 10px)** size control with a one-click **Reset** button so priority tabs like Nightscout can be sized larger than others.
+- **App Lock Screen & Settings UI Polish:** Removed conflicting `!important` lock-overlay guards that caused a blank screen on startup, added `#lock-screen-overlay` to `anyOverlayOpen()` so active tabs never cover the lock screen, aliased `--surface` and `--surface-2` theme variables for the lock card, and standardized the Nightscout API key label styling (`api-field`) to match all other settings fields.
+
+---
 ## What's New in v1.11.9
 
 - **macOS Build Runner Migration (`macos-15`):** Updated `.github\workflows\build-mac.yml` to build Apple Silicon (`.dmg`) releases on GitHub's `macos-15` runner pool, resolving retired `macos-14` failures and `macos-latest` queue timeouts.
@@ -14,13 +32,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Native Nightscout Access Token Field:** Added a dedicated **Nightscout Access Token** input (`key-nightscout`) directly under **Settings → Connections & APIs → Live Tab Telemetry Keys / Passwords** right below Pi-hole.
 - **Settings Save & Apply Persistence:** Wired `key-nightscout` hydration on Settings open and ensured clicking **Save & Apply** preserves and saves the Nightscout token alongside all other API keys.
 - **Per-App Telemetry Integration:** Added **Nightscout** natively into the **Per-App Telemetry Metrics** tab bar next to Pi-hole for quick toggling of **Enable Badge**, **Trend Arrow**, **5-Min Delta**, **IOB**, and **COB**.
-
----
-## What's New in v1.11.7
-
-- **Nightscout API & Telemetry Settings UI:** Added a **Nightscout CGM API & Admin** card (readable token, live **Test** button, and **Nightscout Pro Admin** shortcut) and a **Nightscout CGM Telemetry & Alerts** card inside **Settings** with toggles for **Trend Arrow (`⇈ ↑ ↗ → ↘ ↓ ⇊`)**, **5-Min Delta**, **IOB**, and **COB**.
-- **Custom Glucose Thresholds & Color-Coded Pill Zones:** Added customizable **Low**, **High**, and **Stale Reading (min)** alert thresholds with automatic green/amber/red pill styling on the Nightscout tab.
-- **Dynamic Quick Actions Header Version:** Updated the Quick-Action Drawer title to pull the live app version from `getAppInfo()` instead of showing a static version number.
 
 ---
 ## Key Features

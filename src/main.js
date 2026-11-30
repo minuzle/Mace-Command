@@ -241,16 +241,18 @@ const DEFAULT_TABS = [
 ];
 
 const DEFAULT_TELEMETRY_PREFS = {
-  network: { enabled: true, total: true, wifiWired: true, throughput: true },
-  protect: { enabled: true, onlineCount: true, offlineAlert: true },
-  unraid: { enabled: true, arrayPct: true, dockers: true, memory: true },
-  plex: { enabled: true, streams: true },
-  sonarr: { enabled: true, queue: true, missing: true },
-  radarr: { enabled: true, queue: true, missing: true },
-  sabnzbd: { enabled: true, speed: true, sizeLeft: true, showIdle: false },
-  seerr: { enabled: true, pending: true, processing: false },
-  tautulli: { enabled: true, streams: true, bandwidth: true, transcodes: true },
-  pihole: { enabled: true, pct: true, blocked: true, domains: true }
+  network: { enabled: true, total: true, wifiWired: true, throughput: true, latency: false, gwStats: false, wanStatus: false, offlineDevices: false },
+  protect: { enabled: true, onlineCount: true, offlineAlert: true, motion: false, storage: false },
+  unraid: { enabled: true, arrayPct: true, dockers: true, memory: true, cpu: false, cpuTemp: false, driveTemp: false, vms: false, ups: false, uptime: false },
+  plex: { enabled: true, streams: true, transcodes: false, libraries: false },
+  sonarr: { enabled: true, queue: true, missing: true, upcoming: false, health: false, diskLow: false },
+  radarr: { enabled: true, queue: true, missing: true, upcoming: false, health: false, diskLow: false },
+  sabnzbd: { enabled: true, speed: true, sizeLeft: true, eta: false, queueCount: false, diskFree: false, showIdle: false },
+  seerr: { enabled: true, pending: true, processing: false, approved: false, available: false, issues: false },
+  tautulli: { enabled: true, streams: true, bandwidth: true, transcodes: true, directPlay: false, lanWan: false },
+  pihole: { enabled: true, pct: true, blocked: true, domains: true, totalQueries: false, clients: false, blockingState: false },
+  nightscout: { enabled: true, arrow: true, delta: true, iob: false, cob: false, age: false, battery: false, basal: false, low: 70, high: 250, staleMin: 15 },
+  tidepool: { enabled: false, tir: true, avgBg: true, lastUpload: false }
 };
 
 function mergeTelemetryPrefs(raw) {
@@ -271,6 +273,7 @@ const DEFAULT_CONFIG = {
   firstSetupCompleted: false,
   lastSeenReadmeVersion: '',
   updateUrl: DEFAULT_UPDATE_URL,
+  nightscoutSiteUrl: 'https://mace.nightscoutpro.com',
   autoCheckUpdates: true,
   autoInstallUpdates: true,
   minimizeToTray: true,
@@ -293,6 +296,7 @@ const DEFAULT_CONFIG = {
     sabnzbd: '',
     tautulli: '',
     pihole: '',
+    nightscout: '',
     sonarr: '',
     radarr: '',
     seerr: ''
@@ -788,11 +792,18 @@ function setViewHidden(view) {
   try {
     if (typeof view.setVisible === 'function') view.setVisible(false);
     view.setBounds({ x: 0, y: 0, width: 0, height: 0 });
+    if (mainWindow && !mainWindow.isDestroyed() && mainWindow.contentView && typeof mainWindow.contentView.removeChildView === 'function') {
+      mainWindow.contentView.removeChildView(view);
+    }
   } catch (_) {}
 }
 
 function setViewVisibleBounds(view, bounds) {
   try {
+    if (mainWindow && !mainWindow.isDestroyed() && mainWindow.contentView && typeof mainWindow.contentView.addChildView === 'function') {
+      const children = mainWindow.contentView.children || [];
+      if (!children.includes(view)) mainWindow.contentView.addChildView(view);
+    }
     if (typeof view.setVisible === 'function') view.setVisible(true);
     view.setBounds(bounds);
   } catch (_) {}
@@ -1680,6 +1691,32 @@ async function pollStatusesAndTelemetry() {
             }
           } catch (_) {}
 
+          // API-key /stat/health fallback (pulls live WAN throughput even without an active browser session)
+          if (throughputBps === null && keys.network) {
+            try {
+              const healthRes = await httpGetJson(`${origin}/proxy/network/api/s/default/stat/health`, 3500, {
+                'X-API-KEY': keys.network,
+                Accept: 'application/json'
+              });
+              const subs = Array.isArray(healthRes && healthRes.data) ? healthRes.data : [];
+              const wan = subs.find((s) => s && (s.subsystem === 'wan' || s.subsystem === 'www'));
+              if (wan) {
+                const rx = Number(wan['rx_bytes-r']) || 0;
+                const tx = Number(wan['tx_bytes-r']) || 0;
+                throughputBps = rx + tx;
+              }
+              if (totalCount === null || wifiCount === null) {
+                const wlan = subs.find((s) => s && s.subsystem === 'wlan');
+                const lan = subs.find((s) => s && s.subsystem === 'lan');
+                if (wlan || lan) {
+                  wifiCount = Number(wlan && wlan.num_user) || 0;
+                  wiredCount = Number(lan && lan.num_user) || 0;
+                  totalCount = wifiCount + wiredCount;
+                }
+              }
+            } catch (_) {}
+          }
+
           // Integration API fallback (fetches client list so Wi-Fi vs Wired counts work even without browser login)
           if ((totalCount === null || wifiCount === null) && keys.network) {
             try {
@@ -2193,9 +2230,324 @@ async function pollStatusesAndTelemetry() {
       })());
     }
 
-    await Promise.all(tasks);
+    // mace-v1119-telem-diag
+    await Promise.allSettled(tasks).then((results) => {
+      const failed = results.filter((x) => x.status === 'rejected').length;
+      console.log('[telemetry] keys:', Object.keys(telemetryMap), 'failedTasks:', failed);
+    });
     alertState.initialized = true;
-    mainWindow.webContents.send('tab-telemetry', telemetryMap);
+    if (typeof lastTelemetry === 'object' && lastTelemetry !== null) {
+      Object.assign(lastTelemetry, telemetryMap);
+    }
+    const payloadMap = { ...(typeof lastTelemetry === 'object' && lastTelemetry !== null ? lastTelemetry : {}), ...telemetryMap };
+    for (const k of Object.keys(payloadMap)) {
+      if (payloadMap[k] && payloadMap[k].title && !payloadMap[k].tooltip) {
+        payloadMap[k] = { ...payloadMap[k], tooltip: payloadMap[k].title };
+      }
+    }
+        // === Extended Telemetry Metrics (all toggleable per-app in Settings) ===
+    const extTasks = [];
+    const tMap = (typeof payloadMap !== 'undefined' && payloadMap) ? payloadMap : telemetryMap;
+
+    if (typeof netTab !== 'undefined' && netTab && prefs.network.enabled && (prefs.network.latency || prefs.network.gwStats || prefs.network.wanStatus || prefs.network.offlineDevices)) {
+      extTasks.push((async () => {
+        try {
+          const origin = new URL(netTab.url).origin;
+          const headers = keys.network ? { 'X-API-KEY': keys.network, Accept: 'application/json' } : { Accept: 'application/json' };
+          let healthRes = null;
+          if (keys.network) {
+            healthRes = await httpGetJson(`${origin}/proxy/network/api/s/default/stat/health`, 3500, headers).catch(() => null);
+          }
+          if (!healthRes) {
+            const netSes = session.fromPartition(`persist:${netTab.id}`);
+            const resp = await netSes.fetch(`${origin}/proxy/network/api/s/default/stat/health`, { headers: { Accept: 'application/json' } }).catch(() => null);
+            if (resp && resp.ok) healthRes = await resp.json().catch(() => null);
+          }
+          const subs = Array.isArray(healthRes && healthRes.data) ? healthRes.data : [];
+          const wan = subs.find((s) => s && s.subsystem === 'wan');
+          const www = subs.find((s) => s && s.subsystem === 'www');
+          const extra = [];
+          if (prefs.network.latency && www && typeof www.latency === 'number') extra.push(`${Math.round(www.latency)}ms`);
+          if (prefs.network.gwStats && wan && wan['gw_system-stats']) {
+            const gs = wan['gw_system-stats'];
+            if (gs.cpu || gs.mem) extra.push(`GW ${Math.round(Number(gs.cpu) || 0)}%/${Math.round(Number(gs.mem) || 0)}%`);
+          }
+          if (prefs.network.wanStatus && wan && wan.status) extra.push(`WAN ${String(wan.status).toUpperCase()}`);
+          if (prefs.network.offlineDevices) {
+            const off = subs.reduce((acc, s) => acc + (Number(s && s.num_disconnected) || 0), 0);
+            if (off > 0) extra.push(`${off} dev off`);
+          }
+          if (extra.length) {
+            const cur = tMap.network || { text: '', tone: 'normal', tooltip: 'UniFi Network' };
+            cur.text = cur.text ? `${cur.text} \u2022 ${extra.join(' \u2022 ')}` : extra.join(' \u2022 ');
+            cur.tooltip = `${cur.tooltip} | ${extra.join(' | ')}`;
+            tMap.network = cur;
+          }
+        } catch (_) {}
+      })());
+    }
+
+    if (typeof protectTab !== 'undefined' && protectTab && prefs.protect.enabled && keys.protect && (prefs.protect.motion || prefs.protect.storage)) {
+      extTasks.push((async () => {
+        try {
+          const origin = new URL(protectTab.url).origin;
+          const headers = { 'X-API-Key': keys.protect, Accept: 'application/json' };
+          const extra = [];
+          if (prefs.protect.motion) {
+            const cams = await httpGetJson(`${origin}/proxy/protect/integration/v1/cameras`, 3500, headers).catch(() => null);
+            const list = Array.isArray(cams) ? cams : (Array.isArray(cams && cams.data) ? cams.data : []);
+            const activeMotion = list.filter((c) => c && (c.isMotionDetected || c.isMotionCurrentlyDetected)).length;
+            if (activeMotion > 0) extra.push(`${activeMotion} motion`);
+          }
+          if (prefs.protect.storage) {
+            const nvr = await httpGetJson(`${origin}/proxy/protect/integration/v1/nvrs`, 3500, headers).catch(() => null);
+            const obj = Array.isArray(nvr) ? nvr[0] : (nvr && nvr.data ? nvr.data[0] : nvr);
+            const used = Number(obj && obj.storageInfo && obj.storageInfo.totalSpaceUsed) || 0;
+            const total = Number(obj && obj.storageInfo && obj.storageInfo.totalSize) || 0;
+            if (total > 0) extra.push(`NVR ${Math.round((used / total) * 100)}%`);
+          }
+          if (extra.length) {
+            const cur = tMap.protect || { text: '', tone: 'normal', tooltip: 'UniFi Protect' };
+            cur.text = cur.text ? `${cur.text} \u2022 ${extra.join(' \u2022 ')}` : extra.join(' \u2022 ');
+            cur.tooltip = `${cur.tooltip} | ${extra.join(' | ')}`;
+            tMap.protect = cur;
+          }
+        } catch (_) {}
+      })());
+    }
+
+    if (typeof unraidTab !== 'undefined' && unraidTab && prefs.unraid.enabled && keys.unraid && (prefs.unraid.cpu || prefs.unraid.cpuTemp || prefs.unraid.driveTemp || prefs.unraid.vms || prefs.unraid.ups || prefs.unraid.uptime)) {
+      extTasks.push((async () => {
+        try {
+          const origin = new URL(unraidTab.url).origin;
+          const headers = { 'x-api-key': keys.unraid };
+          const extra = [];
+          if (prefs.unraid.cpu) {
+            const r = await httpPostJson(`${origin}/graphql`, { query: '{ metrics { cpu { percentTotal } } }' }, 3500, headers).catch(() => null);
+            const pct = r && r.data && r.data.metrics && r.data.metrics.cpu && r.data.metrics.cpu.percentTotal;
+            if (typeof pct === 'number' && !Number.isNaN(pct)) extra.push(`CPU ${Math.round(pct)}%`);
+          }
+          if (prefs.unraid.driveTemp) {
+            const r = await httpPostJson(`${origin}/graphql`, { query: '{ array { disks { temp } parities { temp } caches { temp } } }' }, 3500, headers).catch(() => null);
+            const arr = r && r.data && r.data.array;
+            if (arr) {
+              const all = [...(arr.disks || []), ...(arr.parities || []), ...(arr.caches || [])];
+              const temps = all.map((d) => Number(d && d.temp)).filter((n) => Number.isFinite(n) && n > 0);
+              if (temps.length) extra.push(`Max ${Math.max(...temps)}\u00b0C`);
+            }
+          }
+          if (prefs.unraid.vms) {
+            const r = await httpPostJson(`${origin}/graphql`, { query: '{ vms { domains { state } } }' }, 3500, headers).catch(() => null);
+            const doms = r && r.data && r.data.vms && r.data.vms.domains;
+            if (Array.isArray(doms)) {
+              const running = doms.filter((v) => String(v && v.state || '').toUpperCase() === 'RUNNING').length;
+              extra.push(`${running}/${doms.length} VMs`);
+            }
+          }
+          if (prefs.unraid.ups) {
+            const r = await httpPostJson(`${origin}/graphql`, { query: '{ upsDevices { battery { chargeLevel } } }' }, 3500, headers).catch(() => null);
+            const ups = r && r.data && Array.isArray(r.data.upsDevices) && r.data.upsDevices[0];
+            const lvl = ups && ups.battery && ups.battery.chargeLevel;
+            if (typeof lvl === 'number') extra.push(`UPS ${Math.round(lvl)}%`);
+          }
+          if (prefs.unraid.uptime) {
+            const r = await httpPostJson(`${origin}/graphql`, { query: '{ info { os { uptime } } }' }, 3500, headers).catch(() => null);
+            const up = r && r.data && r.data.info && r.data.info.os && r.data.info.os.uptime;
+            if (up) {
+              const sec = typeof up === 'number' ? up : Math.max(0, Math.floor((Date.now() - Date.parse(up)) / 1000));
+              if (Number.isFinite(sec) && sec > 0) extra.push(`Up ${Math.floor(sec / 86400)}d`);
+            }
+          }
+          if (extra.length) {
+            const cur = tMap.unraid || { text: '', tone: 'normal', tooltip: 'unRAID' };
+            cur.text = cur.text ? `${cur.text} \u2022 ${extra.join(' \u2022 ')}` : extra.join(' \u2022 ');
+            cur.tooltip = `${cur.tooltip} | ${extra.join(' | ')}`;
+            tMap.unraid = cur;
+          }
+        } catch (_) {}
+      })());
+    }
+
+    const plexActiveTab = enabled.find((t) => t.id === 'plex');
+    if (plexActiveTab && prefs.plex.enabled && (prefs.plex.streams || prefs.plex.transcodes || prefs.plex.libraries)) {
+      extTasks.push((async () => {
+        try {
+          const origin = new URL(plexActiveTab.url).origin;
+          const fetchPlex = async (pathStr) => {
+            if (keys.plex) {
+              const sep = pathStr.includes('?') ? '&' : '?';
+              const res = await httpGetJson(`${origin}${pathStr}${sep}X-Plex-Token=${encodeURIComponent(keys.plex)}`, 3500, { Accept: 'application/json' }).catch(() => null);
+              if (res) return res;
+            }
+            const plexSes = session.fromPartition(`persist:${plexActiveTab.id}`);
+            const resp = await plexSes.fetch(`${origin}${pathStr}`, { headers: { Accept: 'application/json' } }).catch(() => null);
+            return resp && resp.ok ? await resp.json().catch(() => null) : null;
+          };
+          const parts = [];
+          if (prefs.plex.streams || prefs.plex.transcodes) {
+            const ses = await fetchPlex('/status/sessions');
+            const mc = ses && ses.MediaContainer;
+            if (mc && typeof mc.size === 'number') {
+              if (prefs.plex.streams && mc.size > 0) parts.push(`${mc.size} playing`);
+              if (prefs.plex.transcodes && Array.isArray(mc.Metadata)) {
+                const tc = mc.Metadata.filter((m) => m && m.TranscodeSession).length;
+                if (tc > 0) parts.push(`${tc} trans`);
+              }
+            }
+          }
+          if (prefs.plex.libraries) {
+            const libs = await fetchPlex('/library/sections');
+            const sz = libs && libs.MediaContainer && libs.MediaContainer.size;
+            if (typeof sz === 'number') parts.push(`${sz} libs`);
+          }
+          if (parts.length) {
+            tMap.plex = { text: parts.join(' \u2022 '), tone: 'normal', tooltip: `Plex: ${parts.join(' | ')}` };
+          }
+        } catch (_) {}
+      })());
+    }
+
+    if (typeof sabTab !== 'undefined' && sabTab && prefs.sabnzbd.enabled && keys.sabnzbd && (prefs.sabnzbd.eta || prefs.sabnzbd.queueCount || prefs.sabnzbd.diskFree)) {
+      extTasks.push((async () => {
+        try {
+          const base = sabTab.url.replace(/\/+$/, '');
+          const q = await httpGetJson(`${base}/api?mode=queue&output=json&apikey=${encodeURIComponent(keys.sabnzbd)}`, 3500).catch(() => null);
+          const qo = q && q.queue ? q.queue : q;
+          if (!qo) return;
+          const extra = [];
+          if (prefs.sabnzbd.eta && qo.timeleft && qo.timeleft !== '0:00:00') extra.push(`ETA ${qo.timeleft}`);
+          if (prefs.sabnzbd.queueCount && Number(qo.noofslots) > 0) extra.push(`${qo.noofslots} in Q`);
+          if (prefs.sabnzbd.diskFree && qo.diskspace1) extra.push(`${Math.round(Number(qo.diskspace1))} GB free`);
+          if (extra.length) {
+            const cur = tMap.sabnzbd || { text: '', tone: 'normal', tooltip: 'SABnzbd' };
+            cur.text = cur.text ? `${cur.text} \u2022 ${extra.join(' \u2022 ')}` : extra.join(' \u2022 ');
+            cur.tooltip = `${cur.tooltip} | ${extra.join(' | ')}`;
+            tMap.sabnzbd = cur;
+          }
+        } catch (_) {}
+      })());
+    }
+
+    for (const arrId of ['sonarr', 'radarr']) {
+      const arrTab = enabled.find((t) => t.id === arrId);
+      const arrPref = prefs[arrId];
+      const arrKey = keys[arrId];
+      if (arrTab && arrPref && arrPref.enabled && arrKey && (arrPref.upcoming || arrPref.health || arrPref.diskLow)) {
+        extTasks.push((async () => {
+          try {
+            const base = arrTab.url.replace(/\/+$/, '');
+            const headers = { 'X-Api-Key': arrKey };
+            const extra = [];
+            let hasWarn = false;
+            if (arrPref.upcoming) {
+              const today = new Date().toISOString().slice(0, 10);
+              const cal = await httpGetJson(`${base}/api/v3/calendar?start=${today}&end=${today}`, 3500, headers).catch(() => null);
+              if (Array.isArray(cal) && cal.length > 0) extra.push(`${cal.length} today`);
+            }
+            if (arrPref.health) {
+              const h = await httpGetJson(`${base}/api/v3/health`, 3500, headers).catch(() => null);
+              if (Array.isArray(h) && h.length > 0) { extra.push(`${h.length} warn`); hasWarn = true; }
+            }
+            if (arrPref.diskLow) {
+              const ds = await httpGetJson(`${base}/api/v3/diskspace`, 3500, headers).catch(() => null);
+              if (Array.isArray(ds)) {
+                const low = ds.find((d) => d && d.totalSpace > 0 && (d.freeSpace / d.totalSpace) < 0.1);
+                if (low) { extra.push(`${Math.round(low.freeSpace / 1073741824)}GB free`); hasWarn = true; }
+              }
+            }
+            if (extra.length) {
+              const cur = tMap[arrId] || { text: '', tone: 'normal', tooltip: arrTab.label };
+              cur.text = cur.text ? `${cur.text} \u2022 ${extra.join(' \u2022 ')}` : extra.join(' \u2022 ');
+              if (hasWarn) cur.tone = 'danger';
+              cur.tooltip = `${cur.tooltip} | ${extra.join(' | ')}`;
+              tMap[arrId] = cur;
+            }
+          } catch (_) {}
+        })());
+      }
+    }
+
+    if (typeof seerrTab !== 'undefined' && seerrTab && prefs.seerr.enabled && keys.seerr && (prefs.seerr.approved || prefs.seerr.available || prefs.seerr.issues)) {
+      extTasks.push((async () => {
+        try {
+          const base = seerrTab.url.replace(/\/+$/, '');
+          const headers = { 'X-Api-Key': keys.seerr };
+          const extra = [];
+          if (prefs.seerr.approved || prefs.seerr.available) {
+            const rc = await httpGetJson(`${base}/api/v1/request/count`, 3500, headers).catch(() => null);
+            if (prefs.seerr.approved && rc && Number(rc.approved) > 0) extra.push(`${rc.approved} appr`);
+            if (prefs.seerr.available && rc && Number(rc.available) > 0) extra.push(`${rc.available} avail`);
+          }
+          if (prefs.seerr.issues) {
+            const ic = await httpGetJson(`${base}/api/v1/issue/count`, 3500, headers).catch(() => null);
+            if (ic && Number(ic.open) > 0) extra.push(`${ic.open} issues`);
+          }
+          if (extra.length) {
+            const cur = tMap.seerr || { text: '', tone: 'normal', tooltip: 'Seerr' };
+            cur.text = cur.text ? `${cur.text} \u2022 ${extra.join(' \u2022 ')}` : extra.join(' \u2022 ');
+            cur.tooltip = `${cur.tooltip} | ${extra.join(' | ')}`;
+            tMap.seerr = cur;
+          }
+        } catch (_) {}
+      })());
+    }
+
+    if (typeof tautTab !== 'undefined' && tautTab && prefs.tautulli.enabled && keys.tautulli && (prefs.tautulli.directPlay || prefs.tautulli.lanWan)) {
+      extTasks.push((async () => {
+        try {
+          const base = tautTab.url.replace(/\/+$/, '');
+          const res = await httpGetJson(`${base}/api/v2?apikey=${encodeURIComponent(keys.tautulli)}&cmd=get_activity`, 3500).catch(() => null);
+          const d = res && res.response && res.response.data;
+          if (!d || !(Number(d.stream_count) > 0)) return;
+          const extra = [];
+          if (prefs.tautulli.directPlay) {
+            const dp = Number(d.stream_count_direct_play) || 0;
+            const ds = Number(d.stream_count_direct_stream) || 0;
+            if (dp || ds) extra.push(`${dp}DP/${ds}DS`);
+          }
+          if (prefs.tautulli.lanWan) {
+            const lan = ((Number(d.lan_bandwidth) || 0) / 1000).toFixed(1);
+            const wan = ((Number(d.wan_bandwidth) || 0) / 1000).toFixed(1);
+            extra.push(`L:${lan}/W:${wan}M`);
+          }
+          if (extra.length) {
+            const cur = tMap.tautulli || { text: '', tone: 'normal', tooltip: 'Tautulli' };
+            cur.text = cur.text ? `${cur.text} \u2022 ${extra.join(' \u2022 ')}` : extra.join(' \u2022 ');
+            cur.tooltip = `${cur.tooltip} | ${extra.join(' | ')}`;
+            tMap.tautulli = cur;
+          }
+        } catch (_) {}
+      })());
+    }
+
+    if (typeof piholeTab !== 'undefined' && piholeTab && piPref.enabled !== false && (piPref.totalQueries || piPref.clients || piPref.blockingState)) {
+      extTasks.push((async () => {
+        try {
+          const origin = new URL(piholeTab.url).origin;
+          const headers = cachedPiholeSid ? { 'X-FTL-SID': cachedPiholeSid, Accept: 'application/json' } : { Accept: 'application/json' };
+          const stats = await httpGetJson(`${origin}/api/stats/summary`, 3000, headers).catch(() => null);
+          const extra = [];
+          if (stats) {
+            if (piPref.totalQueries && stats.queries && stats.queries.total !== undefined) extra.push(`${formatCompact(stats.queries.total)} tot`);
+            if (piPref.clients && stats.clients && stats.clients.active !== undefined) extra.push(`${stats.clients.active} cli`);
+          }
+          if (piPref.blockingState) {
+            const blk = await httpGetJson(`${origin}/api/dns/blocking`, 3000, headers).catch(() => null);
+            if (blk && blk.blocking === 'disabled') extra.push('PAUSED');
+          }
+          if (extra.length) {
+            const cur = tMap.pihole || { text: '', tone: 'normal', tooltip: 'Pi-hole' };
+            cur.text = cur.text ? `${cur.text} \u2022 ${extra.join(' \u2022 ')}` : extra.join(' \u2022 ');
+            if (extra.includes('PAUSED')) cur.tone = 'danger';
+            cur.tooltip = `${cur.tooltip} | ${extra.join(' | ')}`;
+            tMap.pihole = cur;
+          }
+        } catch (_) {}
+      })());
+    }
+
+    await Promise.all(extTasks);
+    mainWindow.webContents.send('tab-telemetry', payloadMap);
   } else {
     mainWindow.webContents.send('tab-telemetry', {});
   }
@@ -2291,6 +2643,7 @@ function createMainWindow() {
     modalOpen = false;
     ensureAllConfiguredViews();
     pollStatusesAndTelemetry();
+    if (typeof pollNightscoutTelemetryOnce === 'function') pollNightscoutTelemetryOnce();
     if (config.autoCheckUpdates !== false) {
       setTimeout(() => performUpdateCheck(null, { interactive: false }), 1500);
     }
@@ -2349,6 +2702,7 @@ ipcMain.handle('save-config', (_, partial) => {
   registerGlobalHotkey();
   ensureAllConfiguredViews();
   pollStatusesAndTelemetry();
+  if (typeof pollNightscoutTelemetryOnce === 'function') pollNightscoutTelemetryOnce();
   return config;
 });
 
@@ -2533,7 +2887,7 @@ ipcMain.on('set-split-tab', (_, id) => {
 });
 
 ipcMain.on('open-pip', () => openProtectPip());
-ipcMain.on('refresh-statuses', () => pollStatusesAndTelemetry());
+ipcMain.on('refresh-statuses', () => { pollStatusesAndTelemetry(); if (typeof pollNightscoutTelemetryOnce === 'function') pollNightscoutTelemetryOnce(); });
 ipcMain.on('pihole-pause', (_, seconds) => togglePiholeBlocking(seconds));
 
 ipcMain.on('sab-toggle-pause', async () => {
@@ -2920,7 +3274,7 @@ ipcMain.handle('test-connection', async (_, payload) => {
   const serviceId = String((payload && payload.serviceId) || '').trim();
   const apiKey = String((payload && payload.apiKey) || '').trim();
   const tab = (config.tabs || []).find((t) => t.id === serviceId);
-  const rawUrl = String((payload && payload.url) || (tab && tab.url) || '').trim();
+  const rawUrl = String((payload && payload.url) || (serviceId === 'nightscout' && config.nightscoutSiteUrl) || (tab && tab.url) || '').trim();
   if (!rawUrl) return { ok: false, message: 'No URL configured for this tab.' };
 
   const start = Date.now();
@@ -2928,17 +3282,26 @@ ipcMain.handle('test-connection', async (_, payload) => {
     const base = rawUrl.replace(/\/+$/, '');
     const origin = new URL(rawUrl).origin;
     if (serviceId === 'nightscout') {
-      const base = String(url || '').trim().replace(/\/+$/, '');
-      if (!base) return { ok: false, message: 'Nightscout site URL is required.' };
-      const tokenParam = apiKey ? `?token=${encodeURIComponent(apiKey)}` : '';
-      const pebble = await httpGetJson(`${base}/pebble${tokenParam}`, 4500);
-      if (pebble && Array.isArray(pebble.bgs) && pebble.bgs[0] && pebble.bgs[0].sgv !== undefined) {
-        const bg = pebble.bgs[0];
-        const arrows = { DoubleUp: '⇈', SingleUp: '↑', FortyFiveUp: '↗', Flat: '→', FortyFiveDown: '↘', SingleDown: '↓', DoubleDown: '⇊' };
-        const arrow = arrows[bg.direction] || '';
-        return { ok: true, message: `Nightscout OK: ${bg.sgv} ${arrow} (${Date.now() - start}ms)` };
+      const nsOrigin = new URL(rawUrl).origin;
+      if (!nsOrigin || nsOrigin === 'https://my.nightscoutpro.com') {
+        return { ok: false, message: 'Set the Nightscout tab URL to your personal Nightscout site (not my.nightscoutpro.com).' };
       }
-      return { ok: false, message: 'Connected, but no CGM readings returned from /pebble.' };
+      const tokenParam = apiKey ? `token=${encodeURIComponent(apiKey)}` : '';
+      const arrows = { DoubleUp: '⇈', SingleUp: '↑', FortyFiveUp: '↗', Flat: '→', FortyFiveDown: '↘', SingleDown: '↓', DoubleDown: '⇊' };
+      try {
+        const pebble = await httpGetJson(`${nsOrigin}/pebble${tokenParam ? '?' + tokenParam : ''}`, 4500);
+        if (pebble && Array.isArray(pebble.bgs) && pebble.bgs[0] && pebble.bgs[0].sgv !== undefined) {
+          const bg = pebble.bgs[0];
+          const arrow = arrows[bg.direction] || '';
+          return { ok: true, message: `Nightscout OK: ${bg.sgv} ${arrow} (${Date.now() - start}ms)` };
+        }
+      } catch (_) {}
+      const entries = await httpGetJson(`${nsOrigin}/api/v1/entries/sgv.json?count=2${tokenParam ? '&' + tokenParam : ''}`, 4500);
+      if (Array.isArray(entries) && entries[0] && typeof entries[0].sgv === 'number') {
+        const arrow = arrows[entries[0].direction] || '';
+        return { ok: true, message: `Nightscout API OK: ${Math.round(entries[0].sgv)} ${arrow} (${Date.now() - start}ms)` };
+      }
+      return { ok: false, message: 'Connected, but no CGM readings returned from /pebble or /api/v1/entries/sgv.json.' };
     }
     if (serviceId === 'sabnzbd' && apiKey) {
       await httpGetJson(`${base}/api?mode=version&output=json&apikey=${encodeURIComponent(apiKey)}`, 4000);
@@ -2985,7 +3348,7 @@ ipcMain.handle('test-connection', async (_, payload) => {
     return { ok: statusCode >= 200 && statusCode < 500, message: `HTTP ${statusCode} (${Date.now() - start}ms)` };
   } catch (err) {
     const codePrefix = err && err.code && (!err.message || !err.message.includes(err.code)) ? `[${err.code}] ` : '';
-    return { ok: false, message: `` };
+    return { ok: false, message: `${codePrefix}${(err && err.message) || 'Connection failed'}` };
   }
 });
 
@@ -3514,6 +3877,9 @@ function getNightscoutTelemetryPrefs() {
     delta: raw.delta !== false,
     iob: Boolean(raw.iob),
     cob: Boolean(raw.cob),
+    age: Boolean(raw.age),
+    battery: Boolean(raw.battery),
+    basal: Boolean(raw.basal),
     low: Number.isFinite(Number(raw.low)) && Number(raw.low) > 0 ? Number(raw.low) : 70,
     high: Number.isFinite(Number(raw.high)) && Number(raw.high) > 0 ? Number(raw.high) : 250,
     staleMin: Number.isFinite(Number(raw.staleMin)) && Number(raw.staleMin) > 0 ? Number(raw.staleMin) : 15
@@ -3533,7 +3899,8 @@ async function pollNightscoutTelemetryOnce() {
       return;
     }
 
-    const base = String(nsTab.url).trim().replace(/\/+$/, '');
+    const siteUrl = String((config && config.nightscoutSiteUrl) || nsTab.url || '').trim();
+    const base = new URL(siteUrl).origin;
     if (!base || base === 'https://my.nightscoutpro.com') return;
 
     const rawToken = (config.apiKeys && config.apiKeys.nightscout) || '';
@@ -3590,7 +3957,30 @@ async function pollNightscoutTelemetryOnce() {
     if (prefs.delta && deltaVal !== null) pillParts.push(deltaVal >= 0 ? `+${deltaVal}` : `${deltaVal}`);
     if (prefs.iob && iob !== null) pillParts.push(`${iob}u`);
     if (prefs.cob && cob !== null) pillParts.push(`${cob}g`);
-    if (isStale) pillParts.push(`(${ageMin}m)`);
+    if (prefs.age || isStale) pillParts.push(`${ageMin}m`);
+    if (prefs.battery || prefs.basal) {
+      try {
+        const ds = await httpGetJson(`${base}/api/v1/devicestatus.json?count=3${tokenParam ? '&' + tokenParam : ''}`, 3500).catch(() => null);
+        const list = Array.isArray(ds) ? ds : [];
+        let batt = null;
+        let rate = null;
+        for (const st of list) {
+          if (!st) continue;
+          if (batt === null) {
+            const b = st.uploaderBattery ?? (st.uploader && st.uploader.battery) ?? (st.pump && st.pump.battery && st.pump.battery.percent);
+            if (typeof b === 'number' && !Number.isNaN(b)) batt = b;
+          }
+          if (rate === null) {
+            const r = (st.loop && st.loop.enacted && st.loop.enacted.rate)
+              ?? (st.openaps && st.openaps.enacted && st.openaps.enacted.rate)
+              ?? (st.pump && st.pump.status && st.pump.status.basal);
+            if (typeof r === 'number' && !Number.isNaN(r)) rate = r;
+          }
+        }
+        if (prefs.battery && batt !== null) pillParts.push(`${Math.round(batt)}%`);
+        if (prefs.basal && rate !== null) pillParts.push(`${rate.toFixed(2).replace(/0$/, '')}u/h`);
+      } catch (_) {}
+    }
     const text = pillParts.join(' ');
 
     const extras = [];
@@ -3600,8 +3990,11 @@ async function pollNightscoutTelemetryOnce() {
     const title = `Nightscout CGM: ${sgv}${arrow ? ' ' + arrow : ''} mg/dL • ${extras.join(' • ')}`;
 
     if (mainWindow && !mainWindow.isDestroyed()) {
+      if (typeof lastTelemetry === 'object' && lastTelemetry !== null) {
+        lastTelemetry.nightscout = { text, alert: isAlert, zone, title, tooltip: title };
+      }
       mainWindow.webContents.send('tab-telemetry', {
-        nightscout: { text, alert: isAlert, zone, title }
+        nightscout: { text, alert: isAlert, zone, title, tooltip: title }
       });
     }
 

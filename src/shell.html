@@ -9,6 +9,8 @@
       --bg-bar: #141322;
       --bg-surface: #1d1b30;
       --bg-elevated: #282542;
+      --surface: var(--bg-surface);
+      --surface-2: var(--bg-elevated);
       --border: #3a365e;
       --border-strong: #494475;
       --text-primary: #f4f3ff;
@@ -151,7 +153,7 @@
       border: 1px solid var(--pill-border);
       color: var(--pill-text);
     }
-    .telemetry-pill.visible { display: inline-flex; }
+    .telemetry-pill.visible { display: inline-flex !important; }
     .telemetry-pill.tone-muted { opacity: 0.68; }
     .telemetry-pill.tone-danger { background: var(--offline); border-color: var(--offline); color: #ffffff; }
 
@@ -1037,9 +1039,13 @@
               <label for="key-pihole">Pi-hole Password / App Password</label>
               <input id="key-pihole" class="field-input" type="password" placeholder="Pi-hole v6 password or v5 API token" />
             </div>
-            <div class="field">
-              <label for="key-nightscout">Nightscout Access Token</label>
-              <input id="key-nightscout" class="field-input" type="password" placeholder="Readable token (e.g. nsfollow-...)" />
+            <div class="api-field">
+              <label for="url-nightscout">Nightscout Site URL (Telemetry)</label>
+              <input id="url-nightscout" class="field-input" type="text" placeholder="https://mace.nightscoutpro.com" />
+            </div>
+            <div class="api-field">
+              <label for="key-nightscout">Nightscout Access Token (Optional)</label>
+              <input id="key-nightscout" class="field-input" type="password" placeholder="Read token (e.g. nsfollow-...) or leave blank if public" />
             </div>
             <div class="api-field">
               <label for="key-sonarr">Sonarr API Key</label>
@@ -1603,7 +1609,10 @@
     });
 
     function anyOverlayOpen() {
+      const lockEl = document.getElementById('lock-screen-overlay');
+      const lockOpen = Boolean(lockEl && lockEl.style.display === 'flex');
       return (
+        lockOpen ||
         modal.classList.contains('open') ||
         paletteModal.classList.contains('open') ||
         readmeModal.classList.contains('open') ||
@@ -1949,10 +1958,13 @@
         if (!pill) return;
         const item = tabTelemetry[id];
         const ms = btn.dataset.latencySuffix || '';
+        const zoneClasses = Array.from(pill.classList).filter((c) => c.startsWith('ns-zone-'));
         pill.className = 'telemetry-pill';
-        if (item && item.text) {
-          pill.textContent = item.text;
+        zoneClasses.forEach((c) => pill.classList.add(c));
+        if (item && String(item.text || '').trim()) {
+          pill.textContent = String(item.text).trim();
           pill.classList.add('visible');
+          pill.style.display = 'inline-flex';
           if (item.tone === 'muted') pill.classList.add('tone-muted');
           if (item.tone === 'danger') pill.classList.add('tone-danger');
           if (item.tooltip) {
@@ -1960,6 +1972,7 @@
           }
         } else {
           pill.textContent = '';
+          pill.style.display = '';
           if (btn.dataset.baseTitle) {
             btn.title = btn.dataset.baseTitle + ms;
           }
@@ -2379,6 +2392,8 @@
         document.getElementById('key-pihole').value = keys.pihole || '';
         const nsKeyEl = document.getElementById('key-nightscout');
         if (nsKeyEl) nsKeyEl.value = keys.nightscout || '';
+        const nsUrlEl = document.getElementById('url-nightscout');
+        if (nsUrlEl) nsUrlEl.value = currentConfig.nightscoutSiteUrl || 'https://mace.nightscoutpro.com';
         document.getElementById('key-sonarr').value = keys.sonarr || '';
         document.getElementById('key-radarr').value = keys.radarr || '';
         document.getElementById('key-seerr').value = keys.seerr || '';
@@ -2395,6 +2410,7 @@
         renderDraftEditor();
         renderThemeEditor();
         renderProfileList();
+        if (typeof window.__maceSyncLockOverlay === 'function') window.__maceSyncLockOverlay();
         modal.classList.add('open');
         window.unifiAPI.setModalOpen(true);
       } else {
@@ -2578,6 +2594,7 @@
           radarr: document.getElementById('key-radarr').value,
           seerr: document.getElementById('key-seerr').value
         },
+        nightscoutSiteUrl: (document.getElementById('url-nightscout')?.value || '').trim() || 'https://mace.nightscoutpro.com',
         telemetryEnabled: document.getElementById('toggle-telemetry').checked,
         telemetryPrefs: window.__maceTelemPrefs || readTelemetryPrefsFromDom(),
         notificationsEnabled: document.getElementById('toggle-notifications').checked,
@@ -2640,8 +2657,18 @@
     });
 
     window.unifiAPI.onTabTelemetry((map) => {
-      tabTelemetry = map || {};
+      tabTelemetry = { ...(tabTelemetry || {}) };
+      if (map && typeof map === 'object') {
+        for (const [k, v] of Object.entries(map)) {
+          if (v && typeof v === 'object' && String(v.text || '').trim()) {
+            tabTelemetry[k] = { ...v, tooltip: v.tooltip || v.title || '' };
+          } else {
+            delete tabTelemetry[k];
+          }
+        }
+      }
       applyTelemetryBadges();
+      setTimeout(applyTelemetryBadges, 120);
     });
 
     window.unifiAPI.onShowReadme((payload) => {
@@ -2873,41 +2900,105 @@
     (function maceInitPerAppTelemetry() {
       const SCHEMA = [
         { id: 'network', label: 'Network', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'total', l: 'Total Clients' },
-          { k: 'wifiWired', l: 'Wi-Fi / Wired Split' }, { k: 'throughput', l: 'WAN Throughput' }
+          { k: 'enabled', l: 'Enable Badge', def: true },
+          { k: 'total', l: 'Total Clients', def: true },
+          { k: 'wifiWired', l: 'Wi-Fi / Wired Split', def: true },
+          { k: 'throughput', l: 'WAN Throughput', def: true },
+          { k: 'latency', l: 'WAN Latency (ms)', def: false },
+          { k: 'gwStats', l: 'Gateway CPU / RAM', def: false },
+          { k: 'wanStatus', l: 'WAN Status', def: false },
+          { k: 'offlineDevices', l: 'Offline Devices', def: false }
         ]},
         { id: 'protect', label: 'Protect', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'onlineCount', l: 'Online / Total Cams' },
-          { k: 'offlineAlert', l: 'Offline Alert' }
+          { k: 'enabled', l: 'Enable Badge', def: true },
+          { k: 'onlineCount', l: 'Online / Total Cams', def: true },
+          { k: 'offlineAlert', l: 'Offline Alert', def: true },
+          { k: 'motion', l: 'Active Motion', def: false },
+          { k: 'storage', l: 'NVR Storage %', def: false }
         ]},
         { id: 'unraid', label: 'unRAID', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'arrayPct', l: 'Array %' },
-          { k: 'dockers', l: 'Running Dockers' }, { k: 'memory', l: 'RAM %' }
+          { k: 'enabled', l: 'Enable Badge', def: true },
+          { k: 'arrayPct', l: 'Array %', def: true },
+          { k: 'dockers', l: 'Running Dockers', def: true },
+          { k: 'memory', l: 'RAM %', def: true },
+          { k: 'cpu', l: 'CPU %', def: false },
+          { k: 'cpuTemp', l: 'CPU Temp', def: false },
+          { k: 'driveTemp', l: 'Hottest Drive Temp', def: false },
+          { k: 'vms', l: 'Running VMs', def: false },
+          { k: 'ups', l: 'UPS Battery %', def: false },
+          { k: 'uptime', l: 'Uptime', def: false }
+        ]},
+        { id: 'plex', label: 'Plex', fields: [
+          { k: 'enabled', l: 'Enable Badge', def: true },
+          { k: 'streams', l: 'Active Streams', def: true },
+          { k: 'transcodes', l: 'Transcodes', def: false },
+          { k: 'libraries', l: 'Library Count', def: false }
         ]},
         { id: 'sonarr', label: 'Sonarr', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'queue', l: 'Queue' }, { k: 'missing', l: 'Missing Episodes' }
+          { k: 'enabled', l: 'Enable Badge', def: true },
+          { k: 'queue', l: 'Queue', def: true },
+          { k: 'missing', l: 'Missing Episodes', def: true },
+          { k: 'upcoming', l: 'Upcoming Today', def: false },
+          { k: 'health', l: 'Health Warnings', def: false },
+          { k: 'diskLow', l: 'Low Disk Alert', def: false }
         ]},
         { id: 'radarr', label: 'Radarr', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'queue', l: 'Queue' }, { k: 'missing', l: 'Missing Movies' }
+          { k: 'enabled', l: 'Enable Badge', def: true },
+          { k: 'queue', l: 'Queue', def: true },
+          { k: 'missing', l: 'Missing Movies', def: true },
+          { k: 'upcoming', l: 'Upcoming Today', def: false },
+          { k: 'health', l: 'Health Warnings', def: false },
+          { k: 'diskLow', l: 'Low Disk Alert', def: false }
         ]},
         { id: 'sabnzbd', label: 'SABnzbd', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'speed', l: 'Speed / Paused' },
-          { k: 'sizeLeft', l: 'Remaining Size' }, { k: 'showIdle', l: 'Show When Idle' }
+          { k: 'enabled', l: 'Enable Badge', def: true },
+          { k: 'speed', l: 'Speed / Paused', def: true },
+          { k: 'sizeLeft', l: 'Remaining Size', def: true },
+          { k: 'eta', l: 'ETA / Time Left', def: false },
+          { k: 'queueCount', l: 'Queue Count', def: false },
+          { k: 'diskFree', l: 'Free Disk (GB)', def: false },
+          { k: 'showIdle', l: 'Show When Idle', def: false }
         ]},
         { id: 'seerr', label: 'Seerr', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'pending', l: 'Pending Requests' }, { k: 'processing', l: 'Processing Count' }
+          { k: 'enabled', l: 'Enable Badge', def: true },
+          { k: 'pending', l: 'Pending Requests', def: true },
+          { k: 'processing', l: 'Processing Count', def: false },
+          { k: 'approved', l: 'Approved Count', def: false },
+          { k: 'available', l: 'Available Count', def: false },
+          { k: 'issues', l: 'Open Issues', def: false }
         ]},
         { id: 'tautulli', label: 'Tautulli', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'streams', l: 'Streams' },
-          { k: 'bandwidth', l: 'Bandwidth' }, { k: 'transcodes', l: 'Transcodes' }
+          { k: 'enabled', l: 'Enable Badge', def: true },
+          { k: 'streams', l: 'Streams', def: true },
+          { k: 'bandwidth', l: 'Bandwidth (Mbps)', def: true },
+          { k: 'transcodes', l: 'Transcodes', def: true },
+          { k: 'directPlay', l: 'Direct Play / Stream', def: false },
+          { k: 'lanWan', l: 'LAN / WAN Split', def: false }
         ]},
         { id: 'pihole', label: 'Pi-hole', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'pct', l: '% Blocked' },
-          { k: 'blocked', l: 'Queries Blocked' }, { k: 'domains', l: 'Blocklist Domains' }
+          { k: 'enabled', l: 'Enable Badge', def: true },
+          { k: 'pct', l: '% Blocked', def: true },
+          { k: 'blocked', l: 'Queries Blocked', def: true },
+          { k: 'domains', l: 'Blocklist Domains', def: true },
+          { k: 'totalQueries', l: 'Total Queries', def: false },
+          { k: 'clients', l: 'Active Clients', def: false },
+          { k: 'blockingState', l: 'Paused Status', def: false }
         ]},
         { id: 'nightscout', label: 'Nightscout', fields: [
-          { k: 'enabled', l: 'Enable Badge' }, { k: 'arrow', l: 'Trend Arrow' },
-          { k: 'delta', l: '5-Min Delta' }, { k: 'iob', l: 'IOB (u)' }, { k: 'cob', l: 'COB (g)' }
+          { k: 'enabled', l: 'Enable Badge', def: true },
+          { k: 'arrow', l: 'Trend Arrow', def: true },
+          { k: 'delta', l: '5-Min Delta', def: true },
+          { k: 'iob', l: 'IOB (u)', def: false },
+          { k: 'cob', l: 'COB (g)', def: false },
+          { k: 'age', l: 'Reading Age (m)', def: false },
+          { k: 'battery', l: 'Uploader Battery %', def: false },
+          { k: 'basal', l: 'Basal Rate', def: false }
+        ]},
+        { id: 'tidepool', label: 'Tidepool', fields: [
+          { k: 'enabled', l: 'Enable Badge', def: false },
+          { k: 'tir', l: 'Time in Range %', def: true },
+          { k: 'avgBg', l: 'Avg Glucose', def: true },
+          { k: 'lastUpload', l: 'Last Upload Age', def: false }
         ]}
       ];
 
@@ -2951,7 +3042,7 @@
           lbl.className = 'telem-chk-label';
           const chk = document.createElement('input');
           chk.type = 'checkbox';
-          const fallback = ((cur.id === 'seerr' && f.k === 'processing') || (cur.id === 'sabnzbd' && f.k === 'showIdle')) ? false : true;
+          const fallback = typeof f.def === 'boolean' ? f.def : true;
           const val = window.__maceTelemPrefs[cur.id][f.k];
           chk.checked = typeof val === 'boolean' ? val : fallback;
           window.__maceTelemPrefs[cur.id][f.k] = chk.checked;
@@ -3101,7 +3192,7 @@
         });
 
         // --- C. Add Per-Service "Test" Buttons next to API Keys ---
-        const keyIds = ['network', 'protect', 'unraid', 'sabnzbd', 'tautulli', 'pihole', 'sonarr', 'radarr', 'seerr'];
+        const keyIds = ['network', 'protect', 'unraid', 'sabnzbd', 'tautulli', 'pihole', 'nightscout', 'sonarr', 'radarr', 'seerr'];
         keyIds.forEach((svc) => {
           const inp = document.getElementById('key-' + svc);
           if (!inp || inp.dataset.hasTestBtn) return;
@@ -3115,7 +3206,7 @@
           btn.addEventListener('click', async () => {
             resSpan.textContent = 'Testing...';
             resSpan.style.color = 'var(--text-secondary)';
-            const r = await window.unifiAPI.testConnection({ serviceId: svc, apiKey: inp.value });
+            const r = await window.unifiAPI.testConnection({ serviceId: svc, apiKey: inp.value, url: svc === 'nightscout' ? (document.getElementById('url-nightscout')?.value || '').trim() : undefined });
             resSpan.textContent = r && r.message ? r.message : (r && r.ok ? 'OK' : 'Failed');
             resSpan.style.color = (r && r.ok) ? '#4ade80' : '#f87171';
           });
@@ -3358,13 +3449,29 @@
       let lockEnabled = false;
       let autoLockMinutes = 0;
 
+      function syncLockOverlayState() {
+        if (!overlay) return;
+        overlay.dataset.lockEnabled = lockEnabled ? 'true' : 'false';
+        if (!lockEnabled) {
+          overlay.style.display = 'none';
+        }
+      }
+
       function lockNow() {
-        if (!lockEnabled || !overlay) return;
+        if (!overlay) return;
+        if (!lockEnabled) {
+          overlay.dataset.lockEnabled = 'false';
+          overlay.style.display = 'none';
+          return;
+        }
+        overlay.dataset.lockEnabled = 'true';
         overlay.style.display = 'flex';
         if (pinInput) { pinInput.value = ''; setTimeout(() => pinInput.focus(), 30); }
         if (errMsg) errMsg.textContent = '';
         window.unifiAPI.setModalOpen(true);
       }
+
+      window.__maceSyncLockOverlay = syncLockOverlayState;
 
       async function tryUnlock() {
         if (!pinInput || !window.unifiAPI.verifyLockPin) return;
@@ -3486,14 +3593,25 @@
         });
       }
 
-      // Initialize state on startup
+      // Initialize state on startup (hold views hidden until we know lock is disabled)
       if (window.unifiAPI && typeof window.unifiAPI.getLockConfig === 'function') {
+        if (typeof window.unifiAPI.setModalOpen === 'function') window.unifiAPI.setModalOpen(true);
         window.unifiAPI.getLockConfig().then((cfg) => {
           lockEnabled = Boolean(cfg && cfg.enabled);
           const toggle = document.getElementById('lock-enable-toggle');
           if (toggle) toggle.checked = lockEnabled;
           if (lockBtn) lockBtn.style.display = lockEnabled ? '' : 'none';
-          if (lockEnabled) lockNow();
+          if (lockEnabled) {
+            lockNow();
+          } else {
+            syncLockOverlayState();
+            if (typeof window.unifiAPI.setModalOpen === 'function') {
+              const anyOpen = Boolean(document.querySelector('.modal-backdrop.open')) || Boolean(document.getElementById('v1110-qa-drawer')?.classList.contains('open'));
+              window.unifiAPI.setModalOpen(anyOpen);
+            }
+          }
+        }).catch(() => {
+          if (typeof window.unifiAPI.setModalOpen === 'function') window.unifiAPI.setModalOpen(false);
         });
       }
 
@@ -3625,7 +3743,7 @@
     <button id="btn-autofill-yes" type="button" class="btn-primary" style="padding:4px 10px; font-size:12px;">Auto-Fill</button>
     <button id="btn-autofill-no" type="button" class="icon-btn" title="Dismiss" style="padding:2px 6px;">✕</button>
   </div>
-  <div id="lock-screen-overlay" class="lock-screen-overlay">
+  <div id="lock-screen-overlay" class="lock-screen-overlay" data-lock-enabled="false">
     <div class="lock-card">
       <img src="../assets/icon.ico" alt="Mace Command" class="lock-logo" onerror="this.style.display='none'" />
       <div>
@@ -4246,7 +4364,7 @@
       if (!map || !Object.prototype.hasOwnProperty.call(map, 'nightscout')) return;
       const ns = map.nightscout;
       setTimeout(() => {
-        const pill = document.querySelector('[data-tab-id="nightscout"] .telemetry-badge, [data-id="nightscout"] .telemetry-badge, #tab-nightscout .telemetry-badge');
+        const pill = document.querySelector('[data-id="nightscout"] .telemetry-pill, [data-tab-id="nightscout"] .telemetry-pill, #tab-nightscout .telemetry-pill');
         if (!pill) return;
         pill.classList.remove('ns-zone-ok', 'ns-zone-warn', 'ns-zone-stale', 'ns-zone-alert');
         if (ns && ns.zone) pill.classList.add('ns-zone-' + ns.zone);
@@ -4275,9 +4393,10 @@
       apiCard.className = 'v1117-ns-card';
       apiCard.setAttribute('data-settings-group', 'connections');
       apiCard.innerHTML = `
-        <h4>Nightscout CGM API &amp; Admin</h4>
+        <h4>Nightscout CGM Token &amp; Admin</h4>
+        <div style="font-size:11px; color:var(--text-secondary); margin-bottom:6px;">Optional read token (e.g. nsfollow-...) for restricted Nightscout instances; leave blank if unauthenticated read is enabled.</div>
         <div class="v1117-ns-row">
-          <input id="v1117-settings-ns-token" class="v1117-ns-text" type="password" placeholder="Readable access token (e.g. nsfollow-...)" />
+          <input id="v1117-settings-ns-token" class="v1117-ns-text" type="password" value="${String(nsKey).replace(/"/g, '&quot;')}" placeholder="Read token (e.g. nsfollow-...) or leave blank if public" />
           <button type="button" class="v1110-btn" id="v1117-ns-test-btn">Test</button>
           <button type="button" class="v1110-btn" id="v1117-ns-save-key-btn">Save Token</button>
           <button type="button" class="v1110-btn" id="v1117-ns-admin-btn">Nightscout Pro Admin</button>
@@ -4380,5 +4499,282 @@
   }
 })();
 </script>
+<style id="mace-lock-topbar-fix">
+  header.titlebar, .theater-strip {
+    position: relative !important;
+    z-index: 10050 !important;
+    backdrop-filter: none !important;
+  }
+</style>
+<script id="mace-v1119-telemetry-and-lock-fix">
+(function () {
+  function forceHideDisabledLock() {
+    const overlay = document.getElementById('lock-screen-overlay');
+    if (!overlay) return;
+    if (overlay.dataset.lockEnabled !== 'true') {
+      overlay.style.display = 'none';
+      overlay.style.visibility = '';
+    }
+  }
+
+  // Re-apply telemetry badges whenever DOM mutates (e.g., tab bar renders)
+  if (typeof MutationObserver !== 'undefined' && document.body) {
+    let timer = null;
+    const obs = new MutationObserver(() => {
+      forceHideDisabledLock();
+      if (typeof applyTelemetryBadges === 'function') {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          try { applyTelemetryBadges(); } catch (_) {}
+        }, 60);
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+  }
+
+  // Request an immediate status/telemetry poll once renderer is ready
+  window.addEventListener('DOMContentLoaded', () => {
+    forceHideDisabledLock();
+    try {
+      if (window.unifiAPI && typeof window.unifiAPI.refreshStatuses === 'function') {
+        setTimeout(() => window.unifiAPI.refreshStatuses(), 300);
+      }
+    } catch (_) {}
+    if (typeof applyTelemetryBadges === 'function') {
+      setTimeout(() => {
+        try { applyTelemetryBadges(); } catch (_) {}
+      }, 500);
+    }
+  });
+})();
+</script>
+
+<!-- mace-per-tab-pill-start -->
+<style id="mace-per-tab-pill-style">
+  .app-tab {
+    height: auto !important;
+    min-height: 28px !important;
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+  }
+  .telemetry-pill {
+    height: auto !important;
+    min-height: 17px !important;
+    padding: 2px 7px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+  .telemetry-pill.pill-multiline {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1.15 !important;
+    padding: 2px 7px !important;
+  }
+  .mace-pill-size-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    padding-left: 10px;
+    border-left: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-secondary);
+  }
+  .mace-pill-size-ctrl input[type="number"] {
+    width: 56px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-bar);
+    color: var(--text-primary);
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    outline: none;
+  }
+  .mace-pill-size-ctrl input[type="number"]:focus {
+    border-color: var(--accent);
+  }
+  .mace-pill-size-reset {
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 10.5px;
+    cursor: pointer;
+  }
+  .mace-pill-size-reset:hover {
+    color: var(--text-primary);
+    border-color: var(--accent);
+  }
+</style>
+<script id="mace-per-tab-pill-script">
+(function initPerTabPillSizingAndWrap() {
+  const LABEL_TO_ID = {
+    'Network': 'network',
+    'Protect': 'protect',
+    'unRAID': 'unraid',
+    'Plex': 'plex',
+    'Sonarr': 'sonarr',
+    'Radarr': 'radarr',
+    'SABnzbd': 'sabnzbd',
+    'Seerr': 'seerr',
+    'Tautulli': 'tautulli',
+    'Pi-hole': 'pihole',
+    'Nightscout': 'nightscout',
+    'Tidepool': 'tidepool'
+  };
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function getPrefsForTab(id) {
+    const live = (window.__maceTelemPrefs && window.__maceTelemPrefs[id]) || null;
+    const saved = (typeof currentConfig !== 'undefined' && currentConfig && currentConfig.telemetryPrefs && currentConfig.telemetryPrefs[id]) || null;
+    return live || saved || {};
+  }
+
+  function formatTwoLinePill(pill, rawText) {
+    const txt = String(rawText || '').trim();
+    if (!txt) {
+      pill.classList.remove('pill-multiline');
+      return;
+    }
+    if (txt.includes(' \u2022 ')) {
+      const parts = txt.split(' \u2022 ').filter(Boolean);
+      if (parts.length >= 3 || (parts.length === 2 && txt.length > 24)) {
+        const mid = Math.ceil(parts.length / 2);
+        const line1 = parts.slice(0, mid).join(' \u2022 ');
+        const line2 = parts.slice(mid).join(' \u2022 ');
+        pill.innerHTML = '<span>' + escHtml(line1) + '</span><span>' + escHtml(line2) + '</span>';
+        pill.classList.add('pill-multiline');
+        return;
+      }
+    } else if (txt.length > 18 && txt.includes(' ')) {
+      const words = txt.split(/\s+/).filter(Boolean);
+      if (words.length >= 4) {
+        const mid = Math.ceil(words.length / 2);
+        const line1 = words.slice(0, mid).join(' ');
+        const line2 = words.slice(mid).join(' ');
+        pill.innerHTML = '<span>' + escHtml(line1) + '</span><span>' + escHtml(line2) + '</span>';
+        pill.classList.add('pill-multiline');
+        return;
+      }
+    }
+    pill.classList.remove('pill-multiline');
+  }
+
+  function applyPerTabPillStyles() {
+    document.querySelectorAll('.app-tab[data-id]').forEach((btn) => {
+      const id = btn.dataset.id;
+      const pill = btn.querySelector('.telemetry-pill');
+      if (!pill) return;
+      const prefs = getPrefsForTab(id);
+      const sz = Number(prefs.fontSize);
+      if (Number.isFinite(sz) && sz >= 8 && sz <= 24) {
+        pill.style.fontSize = sz + 'px';
+      } else {
+        pill.style.fontSize = '';
+      }
+      const item = (typeof tabTelemetry !== 'undefined' && tabTelemetry) ? tabTelemetry[id] : null;
+      const rawText = (item && item.text) ? item.text : pill.textContent;
+      if (pill.classList.contains('visible') && rawText) {
+        formatTwoLinePill(pill, rawText);
+      } else {
+        pill.classList.remove('pill-multiline');
+      }
+    });
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  function injectPerTabSizeControl() {
+    const panel = document.getElementById('telem-panel');
+    const activeBtn = document.querySelector('#telem-tab-bar .telem-tab-btn.active');
+    if (!panel || !activeBtn || panel.querySelector('.mace-pill-size-ctrl')) return;
+
+    const appId = LABEL_TO_ID[activeBtn.textContent.trim()];
+    if (!appId) return;
+
+    window.__maceTelemPrefs = window.__maceTelemPrefs || {};
+    if (!window.__maceTelemPrefs[appId]) window.__maceTelemPrefs[appId] = {};
+
+    const wrap = document.createElement('div');
+    wrap.className = 'mace-pill-size-ctrl';
+
+    const globalPillSize = Math.max(8, Math.min(24, Number(
+      (typeof currentConfig !== 'undefined' && currentConfig && currentConfig.telemetryStyle && currentConfig.telemetryStyle.custom && currentConfig.telemetryStyle.fontSize)
+        ? currentConfig.telemetryStyle.fontSize
+        : 10
+    ) || 10));
+
+    const lbl = document.createElement('span');
+    lbl.textContent = 'Pill Font (default ' + globalPillSize + 'px):';
+
+    const inp = document.createElement('input');
+    inp.type = 'number';
+    inp.min = '8';
+    inp.max = '24';
+    inp.step = '1';
+    inp.placeholder = String(globalPillSize);
+    inp.title = 'Baseline default is ' + globalPillSize + 'px (range 8-24px)';
+    const curSz = Number(window.__maceTelemPrefs[appId].fontSize);
+    inp.value = (Number.isFinite(curSz) && curSz >= 8 && curSz <= 24) ? String(curSz) : String(globalPillSize);
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'mace-pill-size-reset';
+    resetBtn.textContent = 'Reset (' + globalPillSize + 'px)';
+    resetBtn.title = 'Reset to default pill font size (' + globalPillSize + 'px)';
+
+    const updateSize = (rawVal) => {
+      const n = Number(rawVal);
+      if (Number.isFinite(n) && n >= 8 && n <= 24) {
+        window.__maceTelemPrefs[appId].fontSize = Math.round(n);
+      } else {
+        delete window.__maceTelemPrefs[appId].fontSize;
+      }
+      if (typeof draftTelemPrefs !== 'undefined' && draftTelemPrefs) {
+        draftTelemPrefs = window.__maceTelemPrefs;
+      }
+      applyPerTabPillStyles();
+    };
+
+    inp.addEventListener('input', () => updateSize(inp.value));
+    resetBtn.addEventListener('click', () => {
+      inp.value = String(globalPillSize);
+      updateSize('');
+    });
+
+    wrap.appendChild(lbl);
+    wrap.appendChild(inp);
+    wrap.appendChild(resetBtn);
+    panel.appendChild(wrap);
+  }
+
+  const panelEl = document.getElementById('telem-panel');
+  if (panelEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(() => injectPerTabSizeControl()).observe(panelEl, { childList: true });
+    injectPerTabSizeControl();
+  }
+
+  if (window.unifiAPI && typeof window.unifiAPI.onTabTelemetry === 'function') {
+    window.unifiAPI.onTabTelemetry(() => setTimeout(applyPerTabPillStyles, 60));
+  }
+
+  document.getElementById('btn-save')?.addEventListener('click', () => {
+    setTimeout(applyPerTabPillStyles, 150);
+  });
+
+  setTimeout(applyPerTabPillStyles, 500);
+  setTimeout(applyPerTabPillStyles, 1800);
+})();
+</script>
+<!-- mace-per-tab-pill-end -->
 </body>
 </html>
