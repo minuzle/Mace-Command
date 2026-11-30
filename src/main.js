@@ -448,6 +448,12 @@ function sendDesktopNotification(title, body, tabId, iconPath) {
       if (tabId) switchToTab(tabId);
     });
     notif.show();
+    if (mainWindow && !mainWindow.isDestroyed() && mainWindow.webContents) {
+      const toastMsg = title && body ? `${title}: ${body}` : (body || title || '');
+      if (toastMsg) {
+        mainWindow.webContents.send('toast', toastMsg);
+      }
+    }
   } catch (_) {}
 }
 

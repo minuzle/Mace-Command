@@ -101,30 +101,70 @@ function Update-ReadmeVersion {
         return
     }
 
-    $updated = [System.IO.File]::ReadAllText($FilePath, $Encoding)
-    $nl = if ($updated.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $raw = [System.IO.File]::ReadAllText($FilePath, $Encoding)
+    $nl = if ($raw.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $text = $raw.Replace("`r`n", "`n")
 
     # Remove any stray "## Current Version:" lines
-    $updated = [regex]::Replace($updated, '(?m)^## Current Version:.*(?:\r?\n)+', '')
+    $text = [regex]::Replace($text, '(?m)^## Current Version:.*\n?', '')
 
     # Update main title in place: "# Mace Command (vX.Y.Z)"
-    if ($updated -match '(?m)^#\s+Mace Command\s*\(v?[^)]+\)\s*$') {
-        $updated = [regex]::Replace($updated, '(?m)^#\s+Mace Command\s*\(v?[^)]+\)\s*$', ("# Mace Command (v" + $Version + ")"), 1)
-    } elseif ($updated -match '(?m)^#\s+Mace Command\s*$') {
-        $updated = [regex]::Replace($updated, '(?m)^#\s+Mace Command\s*$', ("# Mace Command (v" + $Version + ")"), 1)
+    if ($text -match '(?m)^#\s+Mace Command\s*\(v?[^)]+\)\s*$') {
+        $text = [regex]::Replace($text, '(?m)^#\s+Mace Command\s*\(v?[^)]+\)\s*$', ("# Mace Command (v" + $Version + ")"), 1)
+    } elseif ($text -match '(?m)^#\s+Mace Command\s*$') {
+        $text = [regex]::Replace($text, '(?m)^#\s+Mace Command\s*$', ("# Mace Command (v" + $Version + ")"), 1)
     }
 
-    # Only add a short release bullet under What's New if this version isn't already there
-    $headingPattern = "(?m)^#{2,3}\s+What's New in v" + [regex]::Escape($Version) + "\b"
-    if ($updated -notmatch $headingPattern) {
-        $newBlock = "## What's New in v" + $Version + $nl + $nl + "- Release v" + $Version + "." + $nl + $nl + "---" + $nl
-        if ($updated -match '(?m)^---\s*$') {
-            $updated = [regex]::Replace($updated, '(?m)^(---\s*\r?\n)', { param($m) $m.Groups[1].Value + $nl + $newBlock }, 1)
+    # Split out Key Features if present so it stays intact at the bottom
+    $keyFeaturesMarker = "## Key Features"
+    $kfIdx = $text.IndexOf($keyFeaturesMarker)
+    $keyFeaturesBlock = if ($kfIdx -ge 0) { $text.Substring($kfIdx).Trim() } else { "" }
+    $headerAndNotes = if ($kfIdx -ge 0) { $text.Substring(0, $kfIdx) } else { $text }
+
+    # Extract existing "## What's New in v..." blocks
+    $blockMatches = [regex]::Matches($headerAndNotes, '(?ms)^## What''s New in v[^\r\n]+\n.*?(?=^(?:## What''s New in v|---\s*\n+## Key Features|\z))')
+    $entries = [System.Collections.Generic.List[hashtable]]::new()
+    $seenVersions = @{}
+
+    # Add current release first if not already present
+    $currentBlock = "## What's New in v" + $Version + "`n`n- Release v" + $Version + "."
+    $entries.Add(@{ Version = $Version; Body = $currentBlock })
+    $seenVersions[$Version] = $true
+
+    foreach ($m in $blockMatches) {
+        $b = $m.Value.Trim()
+        if ($b -match '^## What''s New in v([^\s\r\n]+)') {
+            $ver = $matches[1]
+            if (-not $seenVersions.ContainsKey($ver)) {
+                $seenVersions[$ver] = $true
+                $entries.Add(@{ Version = $ver; Body = $b })
+            }
         }
     }
 
-    $updated = $updated.TrimEnd() + $nl
-    [System.IO.File]::WriteAllText($FilePath, $updated, $Encoding)
+    # Keep only the 3 most recent release blocks
+    $kept = @($entries | Select-Object -First 3)
+
+    # Extract top title/subtitle before first "---"
+    $firstRuleIdx = $headerAndNotes.IndexOf("`n---")
+    $topIntro = if ($firstRuleIdx -ge 0) { $headerAndNotes.Substring(0, $firstRuleIdx).Trim() } else { "# Mace Command (v$Version)" }
+
+    $parts = [System.Collections.Generic.List[string]]::new()
+    $parts.Add($topIntro)
+    foreach ($item in $kept) {
+        $parts.Add("---")
+        $parts.Add($item.Body.Trim())
+    }
+    if ($keyFeaturesBlock) {
+        $parts.Add("---")
+        $parts.Add($keyFeaturesBlock)
+    }
+
+    $finalText = ($parts -join "`n`n").TrimEnd() + "`n"
+    if ($nl -eq "`r`n") {
+        $finalText = $finalText.Replace("`n", "`r`n")
+    }
+    [System.IO.File]::WriteAllText($FilePath, $finalText, $Encoding)
 }
 # Abort early before modifying any files if anything has a syntax or JSON error
 Invoke-PreFlightChecks -RootDir $projectDir -Encoding $utf8NoBom

@@ -1,5 +1,11 @@
-# Mace Command (v1.10.24)
+# Mace Command (v1.10.25)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.10.25
+
+- Release v1.10.25.
 
 ---
 
@@ -9,20 +15,19 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+---
+
 ## What's New in v1.10.23
 
 - Release v1.10.23.
 
 ---
 
-## What's New in v1.10.22
-
-- Release v1.10.22.
-
 ---
 
 ## Key Features
 
+- **Bottom-Right In-App Toasts & Desktop Notifications:** Anchors the in-app toast badge to the bottom-right corner (`bottom: 16px; right: 16px;`) and dispatches an in-app toast alongside desktop notifications from `sendDesktopNotification` so updates stay visible even when Windows suppresses or queues OS banners.
 - **macOS First-Install Gatekeeper Note:** When manually mounting or copying an unsigned `.dmg` on macOS, click **Done** if macOS blocks `"Mace Command.app"`, then run `xattr -cr "/Applications/Mace Command.app"` in Terminal (or click **Open Anyway** under **System Settings → Privacy & Security**).
 - **Isolated Service Sessions (`WebContentsView`):** Runs each web service in its own isolated `persist:<id>` Electron session partition so logins, cookies, and local storage never collide.
 - **Encrypted Credential Vault & 1-Click Auto-Fill:**
@@ -37,3 +42,8 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Automated Release Pipeline:**
   - `publish.ps1` runs pre-flight checks, updates `README.md` (retaining the 3 latest release blocks), builds and publishes Windows releases, and prunes GitHub Releases to keep the latest 5 builds.
   - GitHub Actions (`.github/workflows/build-mac.yml`) builds and attaches `Mace.Command-<version>-arm64.dmg` on published releases.
+  - Run `.\publish.ps1` to build and publish releases, update `README.md`, commit/push to `origin/main`, and prune GitHub Releases to the latest 5 builds:
+    ```powershell
+    Set-Location "C:\Users\Justin\Projects\Mace-Command"
+    .\publish.ps1
+    ```
