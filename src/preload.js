@@ -69,5 +69,14 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   onDownloadProgress: (cb) => onChannel('download-progress', cb),
   onViewState: (cb) => onChannel('view-state', cb),
   onToggleSettings: (cb) => onChannel('toggle-settings', cb),
-  onWindowMaximized: (cb) => onChannel('window-maximized', cb)
+  onWindowMaximized: (cb) => onChannel('window-maximized', cb),
+  swapSplitPanes: () => ipcRenderer.invoke('swap-split-panes'),
+  setSplitRatio: (ratio) => ipcRenderer.invoke('set-split-ratio', ratio),
+  setTabReload: (payload) => ipcRenderer.invoke('set-tab-reload', payload),
+  sabSetSpeedLimit: (percent) => ipcRenderer.invoke('sab-set-speedlimit', percent),
+  getWebhooks: () => ipcRenderer.invoke('get-webhooks'),
+  saveWebhooks: (list) => ipcRenderer.invoke('save-webhooks', list),
+  triggerWebhook: (webhook) => ipcRenderer.invoke('trigger-webhook', webhook),
+  exportEncryptedBundle: (passphrase) => ipcRenderer.invoke('export-encrypted-bundle', passphrase),
+  importEncryptedBundle: (passphrase) => ipcRenderer.invoke('import-encrypted-bundle', passphrase)
 });

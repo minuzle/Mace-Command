@@ -259,6 +259,25 @@ if ($targetVersion -ne $currentVersion) {
 Update-ReadmeVersion -FilePath $readmePath -Version $targetVersion -Encoding $utf8NoBom
 Write-Host "Updated README.md for v$targetVersion" -ForegroundColor Green
 
+Write-Host "Committing and pushing version & README changes before publishing release..." -ForegroundColor Cyan
+git add -A
+
+$statusLines = git status --porcelain
+if ($statusLines) {
+    $commitMsg = if ($versionChanged) { "Release v$targetVersion" } else { "Update build v$targetVersion" }
+    git commit -m $commitMsg
+    if ($LASTEXITCODE -ne 0) {
+        throw "git commit failed (exit code $LASTEXITCODE)."
+    }
+} else {
+    Write-Host "No uncommitted repository changes to commit." -ForegroundColor DarkGray
+}
+
+git push -u origin main
+if ($LASTEXITCODE -ne 0) {
+    throw "git push failed before release build (exit code $LASTEXITCODE)."
+}
+
 $distDir = Join-Path $projectDir "dist"
 if (Test-Path $distDir) {
     $oldInstallers = Get-ChildItem -Path $distDir -Filter "Mace Command Setup*" -File -ErrorAction SilentlyContinue
@@ -277,18 +296,13 @@ if ($LASTEXITCODE -ne 0) {
     throw "Build or release publish failed (exit code $LASTEXITCODE)."
 }
 
-Write-Host "Committing and pushing changes to origin/main..." -ForegroundColor Cyan
+# Push any post-publish artifacts/changes if created
 git add -A
-
-$statusLines = git status --porcelain
-if ($statusLines) {
-    $commitMsg = if ($versionChanged) { "Release v$targetVersion" } else { "Update build v$targetVersion" }
-    git commit -m $commitMsg
-} else {
-    Write-Host "No uncommitted repository changes to commit." -ForegroundColor DarkGray
+$postStatus = git status --porcelain
+if ($postStatus) {
+    git commit -m "Post-publish sync v$targetVersion"
+    git push -u origin main
 }
-
-git push -u origin main
 
 # Keep only the 5 most recent GitHub Releases (prunes older installers + tags)
 if (Get-Command gh -ErrorAction SilentlyContinue) {

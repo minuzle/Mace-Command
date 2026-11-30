@@ -3688,5 +3688,186 @@
       setTimeout(syncTopbarHeight, 1500);
     })();
   </script>
+<!-- v1110-quick-drawer -->
+<style>
+  #v1110-qa-fab {
+    position: fixed; bottom: 16px; left: 16px; z-index: 9500;
+    background: var(--accent, #7c3aed); color: #fff; border: none;
+    border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 600;
+    cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+    display: flex; align-items: center; gap: 6px; opacity: 0.92;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  #v1110-qa-fab:hover { opacity: 1; transform: translateY(-1px); }
+  #v1110-qa-drawer {
+    position: fixed; top: 44px; right: 0; bottom: 0; width: 320px; z-index: 9600;
+    background: var(--surface, #161622); color: var(--text, #eef0f7);
+    border-left: 1px solid rgba(255,255,255,0.1); box-shadow: -8px 0 28px rgba(0,0,0,0.55);
+    transform: translateX(100%); transition: transform 0.2s ease;
+    display: flex; flex-direction: column; font-family: inherit;
+  }
+  #v1110-qa-drawer.open { transform: translateX(0); }
+  .v1110-qa-hdr {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-weight: 700; font-size: 13px;
+  }
+  .v1110-qa-body { padding: 12px 14px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .v1110-qa-sec { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 10px; }
+  .v1110-qa-sec h4 { margin: 0 0 8px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; }
+  .v1110-qa-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v1110-btn {
+    background: rgba(255,255,255,0.08); color: inherit; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px; padding: 5px 9px; font-size: 12px; cursor: pointer;
+  }
+  .v1110-btn:hover { background: var(--accent, #7c3aed); border-color: transparent; color: #fff; }
+  .v1110-input {
+    width: 100%; box-sizing: border-box; background: rgba(0,0,0,0.28); color: inherit;
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; padding: 6px 8px; font-size: 12px; margin-bottom: 6px;
+  }
+</style>
+<button id="v1110-qa-fab" title="Quick Actions (Ctrl+Shift+Q / Cmd+Shift+Q)">&#9889; Quick Actions</button>
+<aside id="v1110-qa-drawer" aria-label="Quick Actions Drawer">
+  <div class="v1110-qa-hdr">
+    <span>&#9889; Quick Actions (v1.11.0)</span>
+    <button id="v1110-qa-close" class="v1110-btn">Close</button>
+  </div>
+  <div class="v1110-qa-body">
+    <div class="v1110-qa-sec">
+      <h4>SABnzbd Queue &amp; Speed</h4>
+      <div class="v1110-qa-row">
+        <button class="v1110-btn" data-qa="sab-toggle">Pause / Resume</button>
+        <button class="v1110-btn" data-qa="sab-speed" data-val="100">Unlimited</button>
+        <button class="v1110-btn" data-qa="sab-speed" data-val="50">50%</button>
+        <button class="v1110-btn" data-qa="sab-speed" data-val="25">25%</button>
+        <button class="v1110-btn" data-qa="sab-speed" data-val="10">10%</button>
+      </div>
+    </div>
+    <div class="v1110-qa-sec">
+      <h4>Split-View Controls</h4>
+      <div class="v1110-qa-row">
+        <button class="v1110-btn" data-qa="split-swap">Swap Panes</button>
+        <button class="v1110-btn" data-qa="split-ratio" data-val="0.35">35 / 65</button>
+        <button class="v1110-btn" data-qa="split-ratio" data-val="0.5">50 / 50</button>
+        <button class="v1110-btn" data-qa="split-ratio" data-val="0.65">65 / 35</button>
+      </div>
+    </div>
+    <div class="v1110-qa-sec">
+      <h4>Active Tab Auto-Refresh &amp; Audio</h4>
+      <div class="v1110-qa-row">
+        <button class="v1110-btn" data-qa="tab-reload" data-val="0">Off</button>
+        <button class="v1110-btn" data-qa="tab-reload" data-val="30">30s</button>
+        <button class="v1110-btn" data-qa="tab-reload" data-val="60">60s</button>
+        <button class="v1110-btn" data-qa="tab-reload" data-val="300">5m</button>
+        <button class="v1110-btn" data-qa="tab-mute">Mute / Unmute</button>
+      </div>
+    </div>
+    <div class="v1110-qa-sec">
+      <h4>Encrypted Config + Vault Sync</h4>
+      <input id="v1110-bundle-pass" class="v1110-input" type="password" placeholder="Bundle passphrase (min 4 chars)" />
+      <div class="v1110-qa-row">
+        <button class="v1110-btn" id="v1110-export-bundle">Export Bundle</button>
+        <button class="v1110-btn" id="v1110-import-bundle">Import Bundle</button>
+      </div>
+    </div>
+    <div class="v1110-qa-sec">
+      <h4>Local Webhooks</h4>
+      <div id="v1110-wh-list" class="v1110-qa-row" style="margin-bottom:8px;"></div>
+      <input id="v1110-wh-name" class="v1110-input" type="text" placeholder="Webhook name (e.g. Restart Plex)" />
+      <input id="v1110-wh-url" class="v1110-input" type="text" placeholder="http://192.168.0.x:port/webhook" />
+      <button class="v1110-btn" id="v1110-wh-add">+ Add Webhook</button>
+    </div>
+  </div>
+</aside>
+<script>
+(function initV1110QuickDrawer() {
+  const fab = document.getElementById('v1110-qa-fab');
+  const drawer = document.getElementById('v1110-qa-drawer');
+  const closeBtn = document.getElementById('v1110-qa-close');
+  if (!fab || !drawer || !window.unifiAPI) return;
+
+  function setDrawerOpen(open) {
+    drawer.classList.toggle('open', Boolean(open));
+    try { window.unifiAPI.setModalOpen(Boolean(open)); } catch (_) {}
+    if (open) renderWebhooks();
+  }
+
+  fab.addEventListener('click', () => setDrawerOpen(!drawer.classList.contains('open')));
+  closeBtn?.addEventListener('click', () => setDrawerOpen(false));
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'q') {
+      e.preventDefault();
+      setDrawerOpen(!drawer.classList.contains('open'));
+    } else if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      setDrawerOpen(false);
+    }
+  });
+
+  drawer.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-qa]');
+    if (!btn) return;
+    const action = btn.dataset.qa;
+    const val = btn.dataset.val;
+    if (action === 'sab-toggle') window.unifiAPI.sabTogglePause();
+    else if (action === 'sab-speed') await window.unifiAPI.sabSetSpeedLimit(Number(val));
+    else if (action === 'split-swap') await window.unifiAPI.swapSplitPanes();
+    else if (action === 'split-ratio') await window.unifiAPI.setSplitRatio(Number(val));
+    else if (action === 'tab-reload') await window.unifiAPI.setTabReload({ reloadSec: Number(val) });
+    else if (action === 'tab-mute') window.unifiAPI.toggleMute();
+  });
+
+  document.getElementById('v1110-export-bundle')?.addEventListener('click', async () => {
+    const pass = document.getElementById('v1110-bundle-pass')?.value || '';
+    const res = await window.unifiAPI.exportEncryptedBundle(pass);
+    if (res && !res.ok && !res.canceled && typeof showToast === 'function') showToast(res.message || 'Export failed');
+  });
+
+  document.getElementById('v1110-import-bundle')?.addEventListener('click', async () => {
+    const pass = document.getElementById('v1110-bundle-pass')?.value || '';
+    const res = await window.unifiAPI.importEncryptedBundle(pass);
+    if (res && !res.ok && !res.canceled && typeof showToast === 'function') showToast(res.message || 'Import failed');
+  });
+
+  async function renderWebhooks() {
+    const listEl = document.getElementById('v1110-wh-list');
+    if (!listEl) return;
+    const hooks = (await window.unifiAPI.getWebhooks()) || [];
+    listEl.innerHTML = '';
+    hooks.forEach((wh, idx) => {
+      const runBtn = document.createElement('button');
+      runBtn.className = 'v1110-btn';
+      runBtn.textContent = wh.name;
+      runBtn.title = wh.url;
+      runBtn.addEventListener('click', () => window.unifiAPI.triggerWebhook(wh));
+      const delBtn = document.createElement('button');
+      delBtn.className = 'v1110-btn';
+      delBtn.textContent = '×';
+      delBtn.title = 'Remove webhook';
+      delBtn.addEventListener('click', async () => {
+        const next = hooks.filter((_, i) => i !== idx);
+        await window.unifiAPI.saveWebhooks(next);
+        renderWebhooks();
+      });
+      listEl.appendChild(runBtn);
+      listEl.appendChild(delBtn);
+    });
+  }
+
+  document.getElementById('v1110-wh-add')?.addEventListener('click', async () => {
+    const nameEl = document.getElementById('v1110-wh-name');
+    const urlEl = document.getElementById('v1110-wh-url');
+    const name = (nameEl?.value || '').trim();
+    const url = (urlEl?.value || '').trim();
+    if (!name || !url) return;
+    const hooks = (await window.unifiAPI.getWebhooks()) || [];
+    hooks.push({ name, url, method: 'POST' });
+    await window.unifiAPI.saveWebhooks(hooks);
+    if (nameEl) nameEl.value = '';
+    if (urlEl) urlEl.value = '';
+    renderWebhooks();
+  });
+})();
+</script>
 </body>
 </html>

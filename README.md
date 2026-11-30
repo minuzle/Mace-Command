@@ -1,5 +1,13 @@
-# Mace Command (v1.10.28)
+# Mace Command (v1.11.0)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.11.0
+
+- Detail v1.10.27 release notes in README.md
+- Polish v1.10.26 release notes and release bullet formatting
+- Update release notes generator, toasts, and documentation
 
 ---
 
@@ -11,17 +19,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - Update v1.10.25 release notes, toast notifications, and publish script
 
 ---
-
 ## What's New in v1.10.27
 
 - **Cleaner Changelog & Release Bullets:** Refined `Get-ReleaseDetailBullets` and `Update-ReadmeVersion` in `publish.ps1` so release notes avoid repetitive prefixes, preserve the 3 latest `What's New` sections cleanly, and prevent duplicate `---` dividers.
 - **Toast & Notification Consistency:** Kept `.toast` anchored at `bottom: 16px; right: 16px;` in `src\shell.html` with `sendDesktopNotification` dispatching in-app `'toast'` events alongside OS notifications across platforms.
-
----
-## What's New in v1.10.26
-
-- **Automated Commit-Driven Release Notes:** Updated `publish.ps1` (`Update-ReadmeVersion` and `Get-ReleaseDetailBullets`) to generate versioned release notes automatically from recent commits, keep the 3 most recent `What's New` sections above `Key Features`, and collapse duplicate `---` dividers.
-- **Toast & Notification Reliability + Release Workflow Docs:** Paired `sendDesktopNotification` in `src\main.js` with in-app bottom-right toasts (`bottom: 16px; right: 16px;`), documented first-install macOS Gatekeeper steps (`xattr -cr`), and added the `.\publish.ps1` workflow to `README.md`.
 
 ---
 ## Key Features

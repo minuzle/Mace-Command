@@ -3160,3 +3160,233 @@ ipcMain.handle('verify-lock-pin', (_, pin) => {
   if (!cur.enabled || !cur.pinHash) return { ok: true };
   return { ok: hashLockPin(String(pin || '').trim()) === cur.pinHash };
 });
+// === v1110-enhancements-start ===
+const v1110Crypto = require('crypto');
+
+// 1. Split-View Swap & Ratio Persistence
+ipcMain.handle('swap-split-panes', () => {
+  if (!config.splitMode || !config.splitTabId || !config.activeTabId) {
+    return { ok: false, message: 'Split-View is not active.' };
+  }
+  const prevActive = config.activeTabId;
+  config.activeTabId = config.splitTabId;
+  config.splitTabId = prevActive;
+  saveConfig();
+  if (typeof layoutViews === 'function') layoutViews();
+  if (typeof sendSplitState === 'function') sendSplitState();
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('active-tab-changed', config.activeTabId);
+    mainWindow.webContents.send('toast', 'Swapped Split-View panes');
+  }
+  return { ok: true, activeTabId: config.activeTabId, splitTabId: config.splitTabId };
+});
+
+ipcMain.handle('set-split-ratio', (_, ratio) => {
+  const num = Number(ratio);
+  const clamped = Number.isFinite(num) ? Math.min(0.75, Math.max(0.25, num)) : 0.5;
+  config.splitRatio = clamped;
+  saveConfig();
+  if (typeof layoutViews === 'function') layoutViews();
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('toast', `Split ratio set to ${Math.round(clamped * 100)}% / ${Math.round((1 - clamped) * 100)}%`);
+  }
+  return { ok: true, splitRatio: clamped };
+});
+
+// 2. Per-Service Auto-Refresh Interval Control
+ipcMain.handle('set-tab-reload', (_, payload) => {
+  const tabId = (payload && payload.tabId) || config.activeTabId;
+  const sec = Math.max(0, Number(payload && payload.reloadSec) || 0);
+  const tab = (config.tabs || []).find((t) => t.id === tabId);
+  if (!tab) return { ok: false, message: 'Tab not found.' };
+  tab.reloadSec = sec;
+  saveConfig();
+  if (typeof setupReloadTimer === 'function') setupReloadTimer(tab);
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('toast', sec > 0 ? `${tab.label}: Auto-refresh every ${sec}s` : `${tab.label}: Auto-refresh off`);
+  }
+  return { ok: true, tabId, reloadSec: sec };
+});
+
+// 3. SABnzbd Speed Limit Control (100 = Unlimited, or percentage 1-100)
+ipcMain.handle('sab-set-speedlimit', async (_, percent) => {
+  const sabTab = (config.tabs || []).find((t) => t.id === 'sabnzbd');
+  const rawKey = (config.apiKeys && config.apiKeys.sabnzbd) || '';
+  const apiKey = typeof decryptSecret === 'function' ? decryptSecret(rawKey) || rawKey : rawKey;
+  if (!sabTab || !apiKey) return { ok: false, message: 'SABnzbd URL or API key not configured.' };
+  const base = String(sabTab.url || '').replace(/\/+$/, '');
+  const val = Math.max(0, Math.min(100, Number(percent) || 100));
+  const apiVal = val >= 100 ? '100' : String(val);
+  try {
+    await httpGetJson(`${base}/api?mode=config&name=speedlimit&value=${encodeURIComponent(apiVal)}&output=json&apikey=${encodeURIComponent(apiKey)}`, 4000);
+    const label = val >= 100 ? 'Unlimited' : `${val}%`;
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('toast', `SABnzbd speed limit: ${label}`);
+    }
+    return { ok: true, label };
+  } catch (err) {
+    return { ok: false, message: err.message || 'Failed to set SABnzbd speed limit.' };
+  }
+});
+
+// 4. Custom Local Webhooks (Save / List / Trigger)
+ipcMain.handle('get-webhooks', () => {
+  return Array.isArray(config.webhooks) ? config.webhooks : [];
+});
+
+ipcMain.handle('save-webhooks', (_, list) => {
+  config.webhooks = Array.isArray(list) ? list.filter((w) => w && w.name && w.url) : [];
+  saveConfig();
+  return { ok: true, webhooks: config.webhooks };
+});
+
+ipcMain.handle('trigger-webhook', async (_, webhook) => {
+  if (!webhook || !webhook.url) return { ok: false, message: 'Invalid webhook URL.' };
+  const method = String(webhook.method || 'POST').toUpperCase();
+  try {
+    if (method === 'GET') {
+      await httpGetJson(webhook.url, 5000).catch(() => null);
+    } else {
+      await httpPostJson(webhook.url, webhook.payload || {}, 5000).catch(() => null);
+    }
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('toast', `Triggered webhook: ${webhook.name || webhook.url}`);
+    }
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, message: err.message || 'Webhook request failed.' };
+  }
+});
+
+// 5. Passphrase-Encrypted Config + Vault Sync Bundle (Export / Import)
+ipcMain.handle('export-encrypted-bundle', async (_, passphrase) => {
+  const pass = String(passphrase || '').trim();
+  if (pass.length < 4) return { ok: false, message: 'Passphrase must be at least 4 characters.' };
+  try {
+    const vaultRaw = typeof loadVaultStore === 'function' ? loadVaultStore() : {};
+    const plainVault = {};
+    for (const [tabId, entry] of Object.entries(vaultRaw || {})) {
+      if (!entry) continue;
+      plainVault[tabId] = {
+        username: entry.username ? (typeof decryptSecret === 'function' ? decryptSecret(entry.username) || entry.username : entry.username) : '',
+        password: entry.password ? (typeof decryptSecret === 'function' ? decryptSecret(entry.password) || entry.password : entry.password) : ''
+      };
+    }
+    const payload = JSON.stringify({
+      version: '1.11.0',
+      exportedAt: new Date().toISOString(),
+      config,
+      vault: plainVault
+    });
+
+    const salt = v1110Crypto.randomBytes(16);
+    const iv = v1110Crypto.randomBytes(12);
+    const key = v1110Crypto.scryptSync(pass, salt, 32);
+    const cipher = v1110Crypto.createCipheriv('aes-256-gcm', key, iv);
+    const encrypted = Buffer.concat([cipher.update(payload, 'utf8'), cipher.final()]);
+    const tag = cipher.getAuthTag();
+
+    const bundle = JSON.stringify({
+      format: 'mace-command-bundle-v1',
+      salt: salt.toString('base64'),
+      iv: iv.toString('base64'),
+      tag: tag.toString('base64'),
+      data: encrypted.toString('base64')
+    }, null, 2);
+
+    const { canceled, filePath } = await dialog.showSaveDialog(mainWindow, {
+      title: 'Export Encrypted Mace Command Bundle',
+      defaultPath: `mace-command-sync-${new Date().toISOString().slice(0, 10)}.macebundle.json`,
+      filters: [{ name: 'Mace Command Bundle', extensions: ['json'] }]
+    });
+    if (canceled || !filePath) return { ok: false, canceled: true };
+    fs.writeFileSync(filePath, bundle, 'utf8');
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('toast', 'Encrypted sync bundle exported');
+    }
+    return { ok: true, filePath };
+  } catch (err) {
+    return { ok: false, message: err.message || 'Export failed.' };
+  }
+});
+
+ipcMain.handle('import-encrypted-bundle', async (_, passphrase) => {
+  const pass = String(passphrase || '').trim();
+  if (pass.length < 4) return { ok: false, message: 'Passphrase must be at least 4 characters.' };
+  try {
+    const { canceled, filePaths } = await dialog.showOpenDialog(mainWindow, {
+      title: 'Import Encrypted Mace Command Bundle',
+      properties: ['openFile'],
+      filters: [{ name: 'Mace Command Bundle', extensions: ['json'] }]
+    });
+    if (canceled || !filePaths || !filePaths[0]) return { ok: false, canceled: true };
+    const raw = JSON.parse(fs.readFileSync(filePaths[0], 'utf8'));
+    if (raw.format !== 'mace-command-bundle-v1') {
+      return { ok: false, message: 'Invalid bundle format.' };
+    }
+    const salt = Buffer.from(raw.salt, 'base64');
+    const iv = Buffer.from(raw.iv, 'base64');
+    const tag = Buffer.from(raw.tag, 'base64');
+    const data = Buffer.from(raw.data, 'base64');
+    const key = v1110Crypto.scryptSync(pass, salt, 32);
+    const decipher = v1110Crypto.createDecipheriv('aes-256-gcm', key, iv);
+    decipher.setAuthTag(tag);
+    const decrypted = Buffer.concat([decipher.update(data), decipher.final()]).toString('utf8');
+    const parsed = JSON.parse(decrypted);
+
+    if (parsed.config && typeof parsed.config === 'object') {
+      config = {
+        ...DEFAULT_CONFIG,
+        ...parsed.config,
+        windowBounds: { ...DEFAULT_CONFIG.windowBounds, ...(parsed.config.windowBounds || {}) },
+        apiKeys: { ...DEFAULT_CONFIG.apiKeys, ...(parsed.config.apiKeys || {}) }
+      };
+      saveConfig();
+    }
+    if (parsed.vault && typeof parsed.vault === 'object' && typeof saveVaultStore === 'function') {
+      const reEncrypted = {};
+      for (const [tabId, entry] of Object.entries(parsed.vault)) {
+        if (!entry) continue;
+        reEncrypted[tabId] = {
+          username: entry.username ? (typeof encryptSecret === 'function' ? encryptSecret(entry.username) : entry.username) : '',
+          password: entry.password ? (typeof encryptSecret === 'function' ? encryptSecret(entry.password) : entry.password) : ''
+        };
+      }
+      saveVaultStore(reEncrypted);
+    }
+    if (typeof ensureAllConfiguredViews === 'function') ensureAllConfiguredViews();
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('toast', 'Encrypted sync bundle imported! Reloading...');
+    }
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, message: 'Decryption failed (wrong passphrase or corrupted file).' };
+  }
+});
+
+// 6. Live Service Health Transition Alerts (Online <-> Offline)
+const v1110LastHealthState = new Map();
+setInterval(async () => {
+  try {
+    const enabled = (config.tabs || []).filter((t) => t && t.enabled && t.url);
+    for (const tab of enabled) {
+      if (typeof probeTabUrl !== 'function') break;
+      const start = Date.now();
+      const res = await probeTabUrl(tab.url, 2500);
+      const isUp = Boolean(res && (res.ok || res.online || res === true));
+      const ms = Date.now() - start;
+      const prev = v1110LastHealthState.get(tab.id);
+      v1110LastHealthState.set(tab.id, isUp);
+      if (prev === true && !isUp) {
+        if (typeof sendDesktopNotification === 'function') {
+          sendDesktopNotification(`${tab.label} Offline`, `Service stopped responding (${tab.url})`, tab.id);
+        }
+      } else if (prev === false && isUp) {
+        if (typeof sendDesktopNotification === 'function') {
+          sendDesktopNotification(`${tab.label} Recovered`, `Back online (${ms}ms)`, tab.id);
+        }
+      }
+    }
+  } catch (_) {}
+}, 45000);
+// === v1110-enhancements-end ===
