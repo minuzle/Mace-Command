@@ -127,12 +127,13 @@ function Update-ReadmeVersion {
     $seenVersions = @{}
 
     # Add current release first if not already present
-    $currentBlock = "## What's New in v" + $Version + "`n`n- Release v" + $Version + "."
+    $currentBlock = "## What's New in v" + $Version + "`n`n- **Release v" + $Version + ":** Updated build and documentation for Mace Command v" + $Version + "."
     $entries.Add(@{ Version = $Version; Body = $currentBlock })
     $seenVersions[$Version] = $true
 
     foreach ($m in $blockMatches) {
         $b = $m.Value.Trim()
+        $b = [regex]::Replace($b, '(?m)^---\s*\n(?:\s*\n)+^---\s*$', '---')
         if ($b -match '^## What''s New in v([^\s\r\n]+)') {
             $ver = $matches[1]
             if (-not $seenVersions.ContainsKey($ver)) {
@@ -161,6 +162,7 @@ function Update-ReadmeVersion {
     }
 
     $finalText = ($parts -join "`n`n").TrimEnd() + "`n"
+    $finalText = [regex]::Replace($finalText, '(?m)^---\s*\n(?:\s*\n)+^---\s*$', '---')
     if ($nl -eq "`r`n") {
         $finalText = $finalText.Replace("`n", "`r`n")
     }

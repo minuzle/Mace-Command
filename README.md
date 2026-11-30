@@ -5,23 +5,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ## What's New in v1.10.25
 
-- Release v1.10.25.
+- **Bottom-Right In-App Toasts & Desktop Notifications:** Anchored the in-app `.toast` element to the bottom-right corner (`bottom: 16px; right: 16px;`) and updated `sendDesktopNotification` in `src\main.js` to dispatch an in-app `'toast'` event alongside OS notifications so alerts stay visible even when Windows suppresses or queues desktop banners.
+- **3-Release Changelog Cap & Release Command Docs:** Updated `Update-ReadmeVersion` in `publish.ps1` to retain only the 3 most recent `What's New` release sections, collapsed duplicate `---` dividers, and documented the `.\publish.ps1` release workflow in `README.md`.
 
 ---
 
 ## What's New in v1.10.24
 
-- Release v1.10.24.
-
----
+- **Startup & Modal Stability Fixes:** Removed the orphaned `cleanupLegacyProgramFilesInstall()` call from `src\main.js` and added null-checks and `try/catch` guards around `closeReadmeModal()` and `syncActiveState()` in `src\shell.html` to prevent startup and modal dismissal errors.
+- **macOS Gatekeeper & Quarantine Handling:** Configured `launchMacDmgSelfUpdater` in `src\main.js` to clear `com.apple.quarantine` attributes via `xattr -cr` on `/Applications/Mace Command.app` and added first-install Gatekeeper instructions to `README.md`.
 
 ---
 
 ## What's New in v1.10.23
 
-- Release v1.10.23.
-
----
+- **App Lock Screen & Inactivity Auto-Lock:** Added PIN/password lock protection with custom branding, idle timeout presets (`Off`, `5m`, `15m`, `30m`, `60m`, or custom minutes), immediate setting persistence without forcing PIN re-entry, and background idle polling against `getSystemIdleTime()` across Windows and macOS.
+- **macOS `.dmg` Auto-Updater & Telemetry Diagnostics:** Added `arm64` `.dmg` downloads into `~/Downloads` with progress tracking, detached script self-update handoff, and 15-second startup / 5-minute background update checks with `update-check.log` diagnostics.
 
 ---
 
