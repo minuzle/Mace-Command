@@ -1,28 +1,27 @@
-# Mace Command (v1.11.1)
+# Mace Command (v1.11.2)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
+## What's New in v1.11.2
+
+- **Direct `tryUnlock()` Modal Z-Order Fix:** Updated `tryUnlock()` in `src\shell.html` to check `anyOverlayOpen()` and the Quick-Action Drawer before calling `setModalOpen(false)`, preventing the active `WebContentsView` tab from covering an open automatic update dialog upon unlock.
+- **Verified Release Notes Preservation:** Packages the full `v1.11.2`, `v1.11.1`, and `v1.11.0` changelogs cleanly into both Windows `.exe` and macOS `.dmg` builds.
+
+---
 ## What's New in v1.11.1
 
-- Detail v1.10.27 release notes in README.md
-- Polish v1.10.26 release notes and release bullet formatting
+- **Unlock Modal Z-Order Fix:** Added a `MutationObserver` modal guard in `src\shell.html` so unlocking Mace Command no longer brings the active `WebContentsView` tab in front of an open automatic update dialog or other modal.
+- **Release Notes Preservation:** Fixed `Update-ReadmeVersion` in `publish.ps1` to preserve hand-written `What's New` blocks for the target version and fetch remote Git tags before falling back to `git log`.
 
 ---
-
 ## What's New in v1.11.0
 
-- Detail v1.10.27 release notes in README.md
-- Polish v1.10.26 release notes and release bullet formatting
-- Update release notes generator, toasts, and documentation
-
----
-## What's New in v1.10.28
-
-- Detail v1.10.27 release notes in README.md
-- Polish v1.10.26 release notes and release bullet formatting
-- Update release notes generator, toasts, and documentation
-- Update v1.10.25 release notes, toast notifications, and publish script
+- **Quick-Action Drawer (`Ctrl+Shift+Q` / `Cmd+Shift+Q`):** Added a slide-out Quick-Action Drawer with one-click SABnzbd pause/resume and speed-limit presets (`Unlimited`, `50%`, `25%`, `10%`), Split-View controls, active tab auto-refresh/mute toggles, and custom local webhook triggers.
+- **Split-View Pane Swap & Ratio Presets:** Added `swap-split-panes` and persisted `set-split-ratio` (`35/65`, `50/50`, `65/35`) IPC handlers for faster side-by-side `WebContentsView` layouts.
+- **Passphrase-Encrypted Config + Vault Sync Bundles:** Added AES-256-GCM (`scrypt`) export and import of full app configuration and saved credential vault entries into a single `.macebundle.json` file for Windows ↔ macOS syncing.
+- **Live Service Downtime & Recovery Alerts:** Added background online/offline transition monitoring that fires bottom-right in-app toasts and desktop notifications whenever a configured service drops offline or recovers.
+- **Per-Service Auto-Refresh & Release Pipeline Order Fix:** Added live per-tab auto-refresh intervals (`Off`, `30s`, `60s`, `5m`) and updated `publish.ps1` to commit and push `README.md` before publishing so macOS `.dmg` builds always package the current version's release notes.
 
 ---
 ## Key Features

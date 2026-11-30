@@ -3361,7 +3361,9 @@
         if (res && res.ok) {
           overlay.style.display = 'none';
           pinInput.value = '';
-          window.unifiAPI.setModalOpen(false);
+          const qaOpen = Boolean(document.getElementById('v1110-qa-drawer')?.classList.contains('open'));
+          const keepHidden = (typeof anyOverlayOpen === 'function' && anyOverlayOpen()) || qaOpen;
+          window.unifiAPI.setModalOpen(keepHidden);
         } else {
           if (errMsg) errMsg.textContent = 'Incorrect PIN or password.';
           pinInput.select();

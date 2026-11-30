@@ -176,8 +176,23 @@ function Update-ReadmeVersion {
     $entries = [System.Collections.Generic.List[hashtable]]::new()
     $seenVersions = @{}
 
-    $detailBullets = Get-ReleaseDetailBullets -Version $Version -CustomNotes $Notes
-    $currentBlock = "## What's New in v" + $Version + "`n`n" + ($detailBullets -join "`n")
+    # Preserve existing "## What's New in v$Version" block if already written in README.md
+    $existingCurrent = $null
+    foreach ($m in $blockMatches) {
+        $b = $m.Value.Trim()
+        if ($b -match '^## What''s New in v([^\s\r\n]+)' -and $matches[1] -eq $Version) {
+            $existingCurrent = $b
+            break
+        }
+    }
+
+    if ($existingCurrent -and (-not $Notes -or $Notes.Count -eq 0)) {
+        $currentBlock = $existingCurrent
+    } else {
+        try { git fetch --tags --quiet 2>$null } catch {}
+        $detailBullets = Get-ReleaseDetailBullets -Version $Version -CustomNotes $Notes
+        $currentBlock = "## What's New in v" + $Version + "`n`n" + ($detailBullets -join "`n")
+    }
     $entries.Add(@{ Version = $Version; Body = $currentBlock })
     $seenVersions[$Version] = $true
 
