@@ -1,8 +1,14 @@
-# Mace Command (v1.10.21)
+# Mace Command (v1.10.22)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.21
 
 - **Removed Hidden PowerShell Cleanup:** Removed cleanupLegacyProgramFilesInstall() and hidden powershell.exe shortcut/registry scans so Bitdefender no longer flags Mace Command for suspicious command lines.
@@ -10,12 +16,24 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.20
 
 - **Removed Hidden PowerShell Cleanup:** Removed the background hidden PowerShell shortcut/registry scan so antivirus tools like Bitdefender no longer flag Mace Command for suspicious command-line activity.
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.19
 
 - **No More macOS Keychain Prompts:** Bypassed safeStorage on macOS so ad-hoc signed updates never prompt for login Keychain access.
@@ -24,24 +42,48 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.18
 
 - **Eliminated macOS Keychain Prompts:** Enabled Electron's use-mock-keychain switch on macOS so ad-hoc signed auto-updates no longer trigger repeated login Keychain password prompts after every release.
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.17
 
 - **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.15
 
 - **Fixed Wrapped Topbar Overlap & Live View Resize:** Synced --topbar-h dynamically and added a MutationObserver on #app-switcher so the main web view and modal backdrops cleanly resize below the second row of tabs whenever telemetry pills or narrower screens trigger wrapping.
@@ -49,18 +91,36 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.14
 
 - **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing `notifyUpdateToast` reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
@@ -68,18 +128,36 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.11
 
 - Release v1.10.11.
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.7
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -88,12 +166,24 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.6
 
 - **Suppress Finder Reveal During Auto-Apply:** Skips showItemInFolder on macOS when utoRun is enabled so **Download & Apply** hands off cleanly to the detached .dmg updater.
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.5
 
 - **macOS Import JSON Dialog Fix:** Opens a standalone file picker on macOS after focusing the app so the dialog surfaces reliably.
@@ -101,6 +191,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.4
 
 - **Automated macOS Self-Updater:** Clicking **Download & Apply** on macOS now spawns a detached updater script that waits for Mace Command to close, mounts the .dmg, swaps /Applications/Mace Command.app, clears quarantine, and relaunches automatically.
@@ -109,6 +205,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## What's New in v1.10.3
 
 - **macOS Auto-Updater Wiring:** Connected macOS update downloads directly to the `.dmg` updater helper so updates save to `~/Downloads` and reveal in Finder.
@@ -119,6 +221,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.22
+
+- Release v1.10.22.
+
+---
 ## Key Features
 
 - **Isolated Service Sessions (`WebContentsView`):** Runs each web service in its own isolated `persist:<id>` Electron session partition so logins, cookies, and local storage never collide.

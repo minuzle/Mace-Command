@@ -372,8 +372,7 @@ app.on('certificate-error', (event, webContents, url, error, certificate, callba
 
 function canEncryptSecrets() {
   try {
-    if (process.platform === 'darwin') return false;
-    return app.isReady() && safeStorage && safeStorage.isEncryptionAvailable();
+    return Boolean(app && app.isReady && app.isReady() && safeStorage && typeof safeStorage.isEncryptionAvailable === 'function' && safeStorage.isEncryptionAvailable());
   } catch (_) {
     return false;
   }
@@ -395,8 +394,8 @@ function decryptSecret(stored) {
   const str = String(stored || '');
   if (!str) return '';
   if (!str.startsWith(ENC_PREFIX)) return str;
-  if (!canEncryptSecrets()) return '';
   try {
+    if (!safeStorage || typeof safeStorage.decryptString !== 'function') return '';
     const buf = Buffer.from(str.slice(ENC_PREFIX.length), 'base64');
     return safeStorage.decryptString(buf);
   } catch (_) {
@@ -412,7 +411,10 @@ function initEncryptedApiKeys() {
     const val = String(keys[k] || '');
     if (!val) continue;
     if (val.startsWith(ENC_PREFIX)) {
-      keys[k] = decryptSecret(val);
+      const dec = decryptSecret(val);
+      if (dec) {
+        keys[k] = dec;
+      }
     } else {
       hadPlaintext = true;
     }
