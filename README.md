@@ -1,5 +1,12 @@
-# Mace Command (v1.11.0)
+# Mace Command (v1.11.1)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.11.1
+
+- Detail v1.10.27 release notes in README.md
+- Polish v1.10.26 release notes and release bullet formatting
 
 ---
 
@@ -10,19 +17,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - Update release notes generator, toasts, and documentation
 
 ---
-
 ## What's New in v1.10.28
 
 - Detail v1.10.27 release notes in README.md
 - Polish v1.10.26 release notes and release bullet formatting
 - Update release notes generator, toasts, and documentation
 - Update v1.10.25 release notes, toast notifications, and publish script
-
----
-## What's New in v1.10.27
-
-- **Cleaner Changelog & Release Bullets:** Refined `Get-ReleaseDetailBullets` and `Update-ReadmeVersion` in `publish.ps1` so release notes avoid repetitive prefixes, preserve the 3 latest `What's New` sections cleanly, and prevent duplicate `---` dividers.
-- **Toast & Notification Consistency:** Kept `.toast` anchored at `bottom: 16px; right: 16px;` in `src\shell.html` with `sendDesktopNotification` dispatching in-app `'toast'` events alongside OS notifications across platforms.
 
 ---
 ## Key Features

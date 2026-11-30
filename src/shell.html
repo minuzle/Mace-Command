@@ -3869,5 +3869,49 @@
   });
 })();
 </script>
+<!-- v1111-unlock-modal-guard -->
+<script>
+(function initUnlockModalGuard() {
+  if (!window.unifiAPI || typeof window.unifiAPI.setModalOpen !== 'function') return;
+
+  function isUpdateOrOtherModalVisible() {
+    if (typeof anyOverlayOpen === 'function' && anyOverlayOpen()) return true;
+    const selectors = [
+      '#update-choice-modal',
+      '#update-modal',
+      '#readme-modal',
+      '#settings-modal',
+      '#v1110-qa-drawer.open',
+      '.modal.open',
+      '.modal-backdrop.open'
+    ];
+    for (const sel of selectors) {
+      const el = document.querySelector(sel);
+      if (!el) continue;
+      const st = window.getComputedStyle(el);
+      if (st.display !== 'none' && st.visibility !== 'hidden' && st.opacity !== '0') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function enforceModalState() {
+    if (isUpdateOrOtherModalVisible()) {
+      try { window.unifiAPI.setModalOpen(true); } catch (_) {}
+    }
+  }
+
+  const observer = new MutationObserver(() => {
+    setTimeout(enforceModalState, 30);
+  });
+
+  observer.observe(document.body, {
+    attributes: true,
+    subtree: true,
+    attributeFilter: ['class', 'style', 'hidden']
+  });
+})();
+</script>
 </body>
 </html>
