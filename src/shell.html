@@ -3403,12 +3403,29 @@
         `;
         modalBody.appendChild(card);
 
+        const persistAutoLock = async (rawVal) => {
+          const minsVal = Math.max(0, Math.min(1440, Math.floor(Number(rawVal) || 0)));
+          autoLockMinutes = minsVal;
+          const inp = document.getElementById('lock-auto-minutes');
+          if (inp) inp.value = String(minsVal);
+          if (window.unifiAPI && typeof window.unifiAPI.saveAutoLockMinutes === 'function') {
+            await window.unifiAPI.saveAutoLockMinutes(minsVal);
+          }
+          const st = document.getElementById('lock-save-status');
+          if (st) {
+            st.textContent = minsVal > 0 ? `Auto-lock saved (${minsVal}m)` : 'Auto-lock disabled';
+            st.style.color = '#4ade80';
+          }
+        };
+
         card.querySelectorAll('.lock-preset-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const inp = document.getElementById('lock-auto-minutes');
-            if (inp) inp.value = btn.dataset.mins || '0';
-          });
+          btn.addEventListener('click', () => persistAutoLock(btn.dataset.mins || '0'));
         });
+
+        const autoInp = document.getElementById('lock-auto-minutes');
+        if (autoInp) {
+          autoInp.addEventListener('change', () => persistAutoLock(autoInp.value));
+        }
 
         document.getElementById('btn-save-lock').addEventListener('click', async () => {
           const enabled = document.getElementById('lock-enable-toggle').checked;
@@ -3471,6 +3488,26 @@
     } else {
       initV195LockScreen();
     }
+
+    // Keep post-update README / modal overlays above the active web view
+    (function initPostUpdateModalGuard() {
+      const checkVisibleModals = () => {
+        const modals = document.querySelectorAll('.modal-backdrop, [id*="readme"], [id*="whats"]');
+        for (const el of modals) {
+          const style = window.getComputedStyle(el);
+          if (el.classList.contains('open') || (style.display !== 'none' && style.visibility !== 'hidden' && el.offsetHeight > 50)) {
+            if (window.unifiAPI && typeof window.unifiAPI.setModalOpen === 'function') {
+              window.unifiAPI.setModalOpen(true);
+            }
+            return;
+          }
+        }
+      };
+      const obs = new MutationObserver(checkVisibleModals);
+      obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+      setTimeout(checkVisibleModals, 400);
+      setTimeout(checkVisibleModals, 1200);
+    })();
   </script>
   <div id="split-picker-backdrop" class="modal-backdrop" style="display:none; z-index:9500;">
     <div class="modal-card" style="width:400px; max-width:92vw;">

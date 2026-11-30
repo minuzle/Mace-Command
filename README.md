@@ -1,5 +1,13 @@
-# Mace Command (v1.10.18)
+# Mace Command (v1.10.19)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.10.19
+
+- **No More macOS Keychain Prompts:** Bypassed safeStorage on macOS so ad-hoc signed updates never prompt for login Keychain access.
+- **Immediate Auto-Lock Saving:** Inactivity auto-lock presets and custom minute values now save immediately on change without requiring a PIN re-entry.
+- **Post-Update README Overlay Fix:** Ensured the post-update README modal stays in front of the active web view on launch.
 
 ---
 

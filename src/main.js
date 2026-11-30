@@ -404,6 +404,7 @@ app.on('certificate-error', (event, webContents, url, error, certificate, callba
 
 function canEncryptSecrets() {
   try {
+    if (process.platform === 'darwin') return false;
     return app.isReady() && safeStorage && safeStorage.isEncryptionAvailable();
   } catch (_) {
     return false;
