@@ -1,14 +1,20 @@
-# Mace Command (v1.11.4)
+# Mace Command (v1.11.5)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
-## What's New in v1.11.4
+## What's New in v1.11.5
 
-- **Release v1.11.4:** Updated Mace Command build, release notes, and cross-platform packaging.
+- **Two-Step Login Autofill (Tidepool & Email-First Portals):** Upgraded `autofill-active-tab` and `checkActiveTabForLoginForm()` in `src\main.js` to detect email-only login screens, click **Continue / Next**, and automatically fill and submit the password step across both SPA transitions and auth redirects.
+- **Health Portal Subdomain Autofill Support:** Extended the autofill host safety check to allow `*.tidepool.org` and `*.nightscoutpro.com` auth redirects seamlessly.
 
 ---
+## What's New in v1.11.4
 
+- **In-Tab Nightscout & Tidepool Links:** Updated `setWindowOpenHandler` in `src\main.js` so **Visit Site** and other `nightscoutpro.com` / `tidepool.org` links open directly inside the active tab instead of launching an external browser.
+- **README Modal Dynamic Side Logos:** Added the same 1080p–4K gutter-centered Mace Command side logos to the Release Notes modal whenever it opens after an update or manually.
+
+---
 ## What's New in v1.11.3
 
 - **Optional Nightscout & Tidepool Tabs (Off by Default):** Added isolated **Nightscout** (`https://my.nightscoutpro.com/`) and **Tidepool** (`https://app.tidepool.org/login`) tabs disabled by default so they stay hidden until toggled on in **Settings → Connections & APIs**.
@@ -17,11 +23,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Live GitHub Release Notes Fetch:** Updated `readReadmeText()` in `src\main.js` to fetch the latest `README.md` directly from GitHub (3-second timeout) with automatic fallback to the bundled local copy when offline.
 
 ---
-## What's New in v1.11.2
-
-- **Direct `tryUnlock()` Modal Z-Order Fix:** Updated `tryUnlock()` in `src\shell.html` to check `anyOverlayOpen()` and the Quick-Action Drawer before calling `setModalOpen(false)`, preventing the active `WebContentsView` tab from covering an open automatic update dialog upon unlock.
-- **Verified Release Notes Preservation:** Packages the full `v1.11.2`, `v1.11.1`, and `v1.11.0` changelogs cleanly into both Windows `.exe` and macOS `.dmg` builds.
-
 ---
 ## Key Features
 

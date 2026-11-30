@@ -2797,7 +2797,10 @@ ipcMain.handle('autofill-active-tab', async () => {
         const expectedHost = new URL(tabCfg.url).hostname.toLowerCase();
         const currentHost = new URL(activeView.webContents.getURL()).hostname.toLowerCase();
         const isUnraidRedirect = tabId === 'unraid' && (currentHost.endsWith('.myunraid.net') || currentHost.endsWith('.local'));
-        if (expectedHost && currentHost && expectedHost !== currentHost && !isUnraidRedirect) {
+        const isHealthSubdomain =
+          (tabId === 'tidepool' && (currentHost === 'tidepool.org' || currentHost.endsWith('.tidepool.org'))) ||
+          (tabId === 'nightscout' && (currentHost === 'nightscoutpro.com' || currentHost.endsWith('.nightscoutpro.com')));
+        if (expectedHost && currentHost && expectedHost !== currentHost && !isUnraidRedirect && !isHealthSubdomain) {
           const msg = `Auto-fill blocked: host mismatch (${currentHost} vs ${expectedHost}).`;
           notify(msg);
           return { ok: false, error: msg };
@@ -2817,28 +2820,47 @@ ipcMain.handle('autofill-active-tab', async () => {
         el.dispatchEvent(new Event('input', { bubbles: true }));
         el.dispatchEvent(new Event('change', { bubbles: true }));
       };
-      const passEl = document.querySelector('input[type="password"]:not([disabled]), input[name="password"]:not([disabled])');
-      const userEl = document.querySelector('input[name="username"]:not([disabled]), input[name*="user" i]:not([disabled]), input[id*="user" i]:not([disabled]), input[type="email"]:not([disabled]), input[type="text"]:not([disabled])');
-      if (!passEl && !userEl) return { filled: false };
-      if (userEl && ${uJson}) setVal(userEl, ${uJson});
-      if (passEl) setVal(passEl, ${pJson});
-      setTimeout(() => {
-        const form = (passEl && passEl.form) || (userEl && userEl.form) || document.querySelector('form');
+      const clickSubmit = (targetEl) => {
+        const form = (targetEl && targetEl.form) || document.querySelector('form');
         const scope = form || document;
         const candidates = Array.from(scope.querySelectorAll('button, input[type="submit"]')).filter((el) => {
           if (el.disabled) return false;
           const t = ((el.innerText || el.value || '') + ' ' + (el.id || '') + ' ' + (el.className || '')).toLowerCase();
           if (t.includes('unraid.net') || t.includes('sso') || t.includes('oidc') || t.includes('recovery') || t.includes('forgot')) return false;
-          return el.type === 'submit' || /\b(log\s*in|sign\s*in|submit)\b/.test(t);
+          return el.type === 'submit' || /\b(log\s*in|sign\s*in|submit|continue|next)\b/.test(t);
         });
         if (candidates[0]) {
           candidates[0].click();
         } else if (form && typeof form.requestSubmit === 'function') {
           form.requestSubmit();
-        } else if (passEl) {
-          passEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+        } else if (targetEl) {
+          targetEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
         }
-      }, 120);
+      };
+
+      const passEl = document.querySelector('input[type="password"]:not([disabled]), input[name="password"]:not([disabled])');
+      const userEl = document.querySelector('input[name="username"]:not([disabled]), input[name*="user" i]:not([disabled]), input[id*="user" i]:not([disabled]), input[type="email"]:not([disabled]), input[type="text"]:not([disabled])');
+      if (!passEl && !userEl) return { filled: false };
+      if (userEl && ${uJson}) setVal(userEl, ${uJson});
+      if (passEl) setVal(passEl, ${pJson});
+      setTimeout(() => clickSubmit(passEl || userEl), 120);
+
+      // Two-step SPA login watcher (e.g. Tidepool email-first -> password screen)
+      if (!passEl && userEl && ${pJson}) {
+        let attempts = 0;
+        const timer = setInterval(() => {
+          attempts++;
+          const nextPass = document.querySelector('input[type="password"]:not([disabled]), input[name="password"]:not([disabled])');
+          if (nextPass) {
+            clearInterval(timer);
+            setVal(nextPass, ${pJson});
+            setTimeout(() => clickSubmit(nextPass), 150);
+          } else if (attempts >= 30) {
+            clearInterval(timer);
+          }
+        }, 200);
+      }
+
       return { filled: true, hasUser: !!userEl, hasPass: !!passEl };
     })()`;
 
@@ -2847,6 +2869,44 @@ ipcMain.handle('autofill-active-tab', async () => {
       notify('Auto-fill: No login inputs found on this page.');
       return { ok: false, error: 'No login inputs found on this page.' };
     }
+
+    // Fallback if Step 1 triggers a full-page redirect to Step 2 password page
+    if (res.hasUser && !res.hasPass && plainPass) {
+      const wc = activeView.webContents;
+      const onStep2Load = () => {
+        clearTimeout(expireTimer);
+        setTimeout(() => {
+          if (wc.isDestroyed()) return;
+          const step2Script = `(() => {
+            const passEl = document.querySelector('input[type="password"]:not([disabled]), input[name="password"]:not([disabled])');
+            if (!passEl) return;
+            passEl.focus();
+            const proto = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value');
+            if (proto && proto.set) proto.set.call(passEl, ${pJson});
+            else passEl.value = ${pJson};
+            passEl.dispatchEvent(new Event('input', { bubbles: true }));
+            passEl.dispatchEvent(new Event('change', { bubbles: true }));
+            setTimeout(() => {
+              const form = passEl.form || document.querySelector('form');
+              const scope = form || document;
+              const btn = Array.from(scope.querySelectorAll('button, input[type="submit"]')).find((el) => {
+                if (el.disabled) return false;
+                const t = ((el.innerText || el.value || '') + ' ' + (el.id || '')).toLowerCase();
+                return el.type === 'submit' || /\b(log\s*in|sign\s*in|submit|continue)\b/.test(t);
+              });
+              if (btn) btn.click();
+              else if (form && typeof form.requestSubmit === 'function') form.requestSubmit();
+            }, 150);
+          })()`;
+          wc.executeJavaScript(step2Script, true).catch(() => {});
+        }, 300);
+      };
+      const expireTimer = setTimeout(() => {
+        try { wc.removeListener('did-finish-load', onStep2Load); } catch (_) {}
+      }, 8000);
+      wc.once('did-finish-load', onStep2Load);
+    }
+
     notify(`Auto-filled login for ${tabId}`);
     return { ok: true };
   } catch (err) {
@@ -3087,7 +3147,12 @@ async function checkActiveTabForLoginForm() {
 
     const tabCfg = (config.tabs || []).find((t) => t.id === tabId);
     const hasLoginForm = await activeView.webContents.executeJavaScript(
-      `Boolean(document.querySelector('input[type="password"]:not([disabled]), input[name="password"]:not([disabled])'))`,
+      `(() => {
+        if (document.querySelector('input[type="password"]:not([disabled]), input[name="password"]:not([disabled])')) return true;
+        const isLoginPath = /\/(login|signin|sign-in|auth)\b/i.test(location.pathname) || /auth\./i.test(location.hostname);
+        if (isLoginPath && document.querySelector('input[type="email"]:not([disabled]), input[name="username"]:not([disabled])')) return true;
+        return false;
+      })()`,
       true
     );
     if (hasLoginForm) {
