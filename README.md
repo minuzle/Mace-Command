@@ -1,8 +1,14 @@
-# Mace Command (v1.11.8)
+# Mace Command (v1.11.9)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
+## What's New in v1.11.9
+
+- **macOS Build Runner Migration (`macos-15`):** Updated `.github\workflows\build-mac.yml` to build Apple Silicon (`.dmg`) releases on GitHub's `macos-15` runner pool, resolving retired `macos-14` failures and `macos-latest` queue timeouts.
+- **Full Nightscout Settings & Telemetry Release:** Packages the native `key-nightscout` access token field, **Save & Apply** persistence, and **Per-App Telemetry** toggles into a synced Windows + macOS release.
+
+---
 ## What's New in v1.11.8
 
 - **Native Nightscout Access Token Field:** Added a dedicated **Nightscout Access Token** input (`key-nightscout`) directly under **Settings → Connections & APIs → Live Tab Telemetry Keys / Passwords** right below Pi-hole.
@@ -15,12 +21,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Nightscout API & Telemetry Settings UI:** Added a **Nightscout CGM API & Admin** card (readable token, live **Test** button, and **Nightscout Pro Admin** shortcut) and a **Nightscout CGM Telemetry & Alerts** card inside **Settings** with toggles for **Trend Arrow (`⇈ ↑ ↗ → ↘ ↓ ⇊`)**, **5-Min Delta**, **IOB**, and **COB**.
 - **Custom Glucose Thresholds & Color-Coded Pill Zones:** Added customizable **Low**, **High**, and **Stale Reading (min)** alert thresholds with automatic green/amber/red pill styling on the Nightscout tab.
 - **Dynamic Quick Actions Header Version:** Updated the Quick-Action Drawer title to pull the live app version from `getAppInfo()` instead of showing a static version number.
-
----
-## What's New in v1.11.6
-
-- **Enhanced Nightscout CGM Telemetry (`/pebble` + IOB/COB):** Upgraded the Nightscout poller to query `/pebble` (with `/api/v1/entries/sgv.json` fallback) for accurate 5-minute deltas alongside live `mg/dL`, trend arrows, and **IOB / COB** hover tooltips.
-- **Nightscout Token UI & Pro Admin Shortcut:** Added a **Nightscout CGM** section to the Quick-Action Drawer (`Ctrl+Shift+Q` / `Cmd+Shift+Q`) to save your readable access token, force an immediate telemetry refresh, and jump back to `https://my.nightscoutpro.com/` in one click.
 
 ---
 ## Key Features
