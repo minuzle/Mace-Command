@@ -1872,9 +1872,19 @@
     }
 
     function closeReadmeModal() {
-      readmeModal.classList.remove('open');
-      window.unifiAPI.markSetupComplete();
-      syncActiveState();
+      try {
+        if (readmeModal && readmeModal.classList) {
+          readmeModal.classList.remove('open');
+        }
+        if (window.unifiAPI && typeof window.unifiAPI.markSetupComplete === 'function') {
+          window.unifiAPI.markSetupComplete();
+        }
+        if (typeof syncActiveState === 'function') {
+          syncActiveState();
+        }
+      } catch (err) {
+        console.error('closeReadmeModal error:', err);
+      }
     }
 
     function populateSplitSelect() {
@@ -2018,20 +2028,30 @@
     }
 
     function syncActiveState() {
-      const id = currentConfig.activeTab;
-      document.querySelectorAll('.app-tab').forEach((el) => {
-        el.classList.toggle('active', el.dataset.id === id);
-      });
-      const st = viewStates[id] || { canGoBack: false, canGoForward: false, error: null };
-      btnBack.disabled = !st.canGoBack;
-      btnForward.disabled = !st.canGoForward;
-      if (st.error) {
-        errorMsg.textContent = `${st.error.description} (${st.error.url})`;
-        errorCard.classList.add('visible');
-        window.unifiAPI.setModalOpen(true);
-      } else {
-        errorCard.classList.remove('visible');
-        window.unifiAPI.setModalOpen(anyOverlayOpen());
+      try {
+        const id = (currentConfig && currentConfig.activeTab) || 'network';
+        document.querySelectorAll('.app-tab').forEach((el) => {
+          el.classList.toggle('active', el.dataset.id === id);
+        });
+        const vs = (typeof viewStates !== 'undefined' && viewStates && typeof viewStates === 'object') ? viewStates : {};
+        const st = vs[id] || { canGoBack: false, canGoForward: false, error: null };
+        if (btnBack) btnBack.disabled = !st.canGoBack;
+        if (btnForward) btnForward.disabled = !st.canGoForward;
+        if (st.error) {
+          if (errorMsg) errorMsg.textContent = `${st.error.description} (${st.error.url})`;
+          if (errorCard) errorCard.classList.add('visible');
+          if (window.unifiAPI && typeof window.unifiAPI.setModalOpen === 'function') {
+            window.unifiAPI.setModalOpen(true);
+          }
+        } else {
+          if (errorCard) errorCard.classList.remove('visible');
+          const overlayOpen = (typeof anyOverlayOpen === 'function') ? Boolean(anyOverlayOpen()) : false;
+          if (window.unifiAPI && typeof window.unifiAPI.setModalOpen === 'function') {
+            window.unifiAPI.setModalOpen(overlayOpen);
+          }
+        }
+      } catch (err) {
+        console.error('syncActiveState error:', err);
       }
     }
 

@@ -1,13 +1,25 @@
-# Mace Command (v1.10.23)
+# Mace Command (v1.10.24)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -16,9 +28,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.21
@@ -30,9 +54,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -41,9 +77,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.20
@@ -54,9 +102,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -65,9 +125,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.19
@@ -80,9 +152,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -91,9 +175,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.18
@@ -104,9 +200,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -115,9 +223,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.17
@@ -128,9 +248,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -139,9 +271,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.16
@@ -152,9 +296,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -163,9 +319,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.15
@@ -177,9 +345,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -188,9 +368,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.14
@@ -201,9 +393,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -212,9 +416,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.13
@@ -225,9 +441,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -236,9 +464,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.12
@@ -250,9 +490,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -261,9 +513,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.11
@@ -274,9 +538,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -285,9 +561,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.10
@@ -298,9 +586,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -309,9 +609,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.7
@@ -324,9 +636,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -335,9 +659,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.6
@@ -348,9 +684,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -359,9 +707,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.5
@@ -373,9 +733,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -384,9 +756,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.4
@@ -399,9 +783,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -410,9 +806,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.3
@@ -427,9 +835,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## What's New in v1.10.22
@@ -438,9 +858,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
+
+---
 ## What's New in v1.10.23
 
 - Release v1.10.23.
+
+---
+
+## What's New in v1.10.24
+
+- Release v1.10.24.
 
 ---
 ## Key Features
