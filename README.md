@@ -5,9 +5,8 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ## What's New in v1.10.26
 
-- **Change:** Update release notes generator, toasts, and documentation
-- **Change:** Update v1.10.25 release notes, toast notifications, and publish script
-- **Change:** Add macOS Gatekeeper first-install note to README.md
+- **Automated Commit-Driven Release Notes:** Updated `publish.ps1` (`Update-ReadmeVersion` and `Get-ReleaseDetailBullets`) to generate versioned release notes automatically from recent commits, keep the 3 most recent `What's New` sections above `Key Features`, and collapse duplicate `---` dividers.
+- **Toast & Notification Reliability + Release Workflow Docs:** Paired `sendDesktopNotification` in `src\main.js` with in-app bottom-right toasts (`bottom: 16px; right: 16px;`), documented first-install macOS Gatekeeper steps (`xattr -cr`), and added the `.\publish.ps1` workflow to `README.md`.
 
 ---
 

@@ -111,14 +111,19 @@ function Get-ReleaseDetailBullets {
         $logLines = if ($lastTag) {
             git log "$lastTag..HEAD" --no-merges --pretty=format:"%s" 2>$null
         } else {
-            git log -n 8 --no-merges --pretty=format:"%s" 2>$null
+            git log -n 6 --no-merges --pretty=format:"%s" 2>$null
         }
 
         foreach ($msg in @($logLines)) {
             $clean = ([string]$msg).Trim()
             if (-not $clean) { continue }
             if ($clean -match '^Update build v' -or $clean -match '^Release v') { continue }
-            $bullets.Add("- **Change:** $clean")
+            if ($clean -match '^([^:]+):\s*(.+)$') {
+                $bullets.Add("- **$($matches[1].Trim()):** $($matches[2].Trim())")
+            } else {
+                $formatted = $clean.Substring(0, 1).ToUpper() + $clean.Substring(1)
+                $bullets.Add("- $formatted")
+            }
         }
     } catch {
         # Fall back below if git log is unavailable
