@@ -1,11 +1,25 @@
-# Mace Command (v1.10.13)
+# Mace Command (v1.10.14)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -16,9 +30,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -27,9 +55,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -40,9 +82,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -57,9 +113,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -70,9 +140,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -81,9 +165,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -94,9 +192,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.6
@@ -105,9 +217,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -118,9 +244,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -129,9 +269,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -142,9 +296,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -159,9 +327,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -172,9 +354,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -183,9 +379,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -196,9 +406,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.5
@@ -208,9 +432,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -221,9 +459,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -232,9 +484,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -245,9 +511,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -262,9 +542,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -275,9 +569,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -286,9 +594,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -299,9 +621,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.6
@@ -310,9 +646,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -323,9 +673,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -334,9 +698,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -347,9 +725,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -364,9 +756,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -377,9 +783,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -388,9 +808,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -401,9 +835,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.4
@@ -414,9 +862,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -427,9 +889,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -438,9 +914,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -451,9 +941,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -468,9 +972,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -481,9 +999,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -492,9 +1024,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -505,9 +1051,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.6
@@ -516,9 +1076,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -529,9 +1103,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -540,9 +1128,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -553,9 +1155,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -570,9 +1186,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -583,9 +1213,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -594,9 +1238,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -607,9 +1265,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.5
@@ -619,9 +1291,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -632,9 +1318,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -643,9 +1343,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -656,9 +1370,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -673,9 +1401,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -686,9 +1428,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -697,9 +1453,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -710,9 +1480,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.6
@@ -721,9 +1505,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -734,9 +1532,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -745,9 +1557,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -758,9 +1584,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -775,9 +1615,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -788,9 +1642,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -799,9 +1667,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -812,9 +1694,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.3
@@ -827,9 +1723,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -840,9 +1750,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -851,9 +1775,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -864,9 +1802,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -881,9 +1833,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -894,9 +1860,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -905,9 +1885,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -918,9 +1912,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.6
@@ -929,9 +1937,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -942,9 +1964,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -953,9 +1989,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -966,9 +2016,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -983,9 +2047,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -996,9 +2074,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -1007,9 +2099,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -1020,9 +2126,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.5
@@ -1032,9 +2152,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -1045,9 +2179,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -1056,9 +2204,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -1069,9 +2231,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -1086,9 +2262,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -1099,9 +2289,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -1110,9 +2314,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -1123,9 +2341,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.6
@@ -1134,9 +2366,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -1147,9 +2393,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -1158,9 +2418,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -1171,9 +2445,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.10
@@ -1188,9 +2476,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -1201,9 +2503,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## What's New in v1.10.11
@@ -1212,9 +2528,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 
@@ -1225,9 +2555,23 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
+
+---
+
 ## What's New in v1.10.13
 
 - **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
+## What's New in v1.10.14
+
+- **Fixed 5-Minute Background Auto-Update Popup:** Fixed a missing 
+otifyUpdateToast reference in src/shell.html that threw an error inside onUpdateAvailable before the automatic update prompt could open.
 
 ---
 ## Key Features

@@ -2574,6 +2574,12 @@
       openSettings(true);
     });
 
+    function notifyUpdateToast(msg) {
+      try {
+        if (typeof showToast === 'function') showToast(msg);
+      } catch (_) {}
+    }
+
     window.unifiAPI.onUpdateAvailable((info) => {
       if (info && info.updateAvailable) {
         const verTag = info.latestVersion ? `v${info.latestVersion}` : 'new version';
