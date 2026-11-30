@@ -1,4 +1,4 @@
-# Mace Command (v1.10.10)
+# Mace Command (v1.10.11)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
@@ -7,6 +7,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -16,6 +22,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## What's New in v1.10.6
@@ -24,6 +36,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -33,6 +51,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## What's New in v1.10.5
@@ -43,6 +67,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ---
 
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -52,6 +82,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## What's New in v1.10.6
@@ -60,6 +96,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -69,6 +111,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## What's New in v1.10.4
@@ -81,6 +129,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -90,6 +144,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## What's New in v1.10.6
@@ -98,6 +158,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -107,6 +173,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## What's New in v1.10.5
@@ -117,6 +189,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ---
 
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -126,6 +204,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## What's New in v1.10.6
@@ -134,6 +218,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -143,6 +233,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## What's New in v1.10.3
@@ -159,6 +255,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -168,6 +270,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## What's New in v1.10.6
@@ -176,6 +284,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -185,6 +299,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## What's New in v1.10.5
@@ -195,6 +315,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 ---
 
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -204,6 +330,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## What's New in v1.10.6
@@ -212,6 +344,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
+
+---
 ## What's New in v1.10.10
 
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\Program Files\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\Programs\mace-command`, and clears leftover registry references on newer Windows builds.
@@ -221,6 +359,12 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Legacy Windows 1.9.0 Cleanup:** Automatically removes stale `C:\\Program Files\\Mace Command` installs, updates matching `.lnk` shortcuts to `%LocalAppData%\\Programs\\mace-command`, and clears leftover registry references on newer Windows builds.
 - **Live macOS Download Progress:** Streams byte-level download-progress events (percent, rreceivedBytes, and 	ttotalBytes) from downloadFileToPath in src/main.js so the macOS .dmg update bar advances smoothly instead of stalling until completion.
 - **Immediate Imported Config Apply:** Updates active tab state, draft tabs, theme variables, editors, and modals right away in bbtn-apply-import (src/shell.html) with clear toast feedback on success or failure.
+
+---
+
+## What's New in v1.10.11
+
+- Release v1.10.11.
 
 ---
 ## Key Features
