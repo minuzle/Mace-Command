@@ -204,6 +204,10 @@ const {
   safeStorage,
   powerMonitor,
 } = require('electron');
+
+if (process.platform === 'darwin') {
+  app.commandLine.appendSwitch('use-mock-keychain');
+}
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
