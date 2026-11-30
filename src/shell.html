@@ -1037,6 +1037,10 @@
               <label for="key-pihole">Pi-hole Password / App Password</label>
               <input id="key-pihole" class="field-input" type="password" placeholder="Pi-hole v6 password or v5 API token" />
             </div>
+            <div class="field">
+              <label for="key-nightscout">Nightscout Access Token</label>
+              <input id="key-nightscout" class="field-input" type="password" placeholder="Readable token (e.g. nsfollow-...)" />
+            </div>
             <div class="api-field">
               <label for="key-sonarr">Sonarr API Key</label>
               <input id="key-sonarr" class="field-input" type="text" placeholder="Settings → General → API Key" />
@@ -2373,6 +2377,8 @@
         document.getElementById('key-sabnzbd').value = keys.sabnzbd || '';
         document.getElementById('key-tautulli').value = keys.tautulli || '';
         document.getElementById('key-pihole').value = keys.pihole || '';
+        const nsKeyEl = document.getElementById('key-nightscout');
+        if (nsKeyEl) nsKeyEl.value = keys.nightscout || '';
         document.getElementById('key-sonarr').value = keys.sonarr || '';
         document.getElementById('key-radarr').value = keys.radarr || '';
         document.getElementById('key-seerr').value = keys.seerr || '';
@@ -2567,7 +2573,7 @@
           sabnzbd: document.getElementById('key-sabnzbd').value,
           tautulli: document.getElementById('key-tautulli').value,
           pihole: document.getElementById('key-pihole').value,
-          nightscout: (document.getElementById('v1117-settings-ns-token')?.value ?? (currentConfig.apiKeys && currentConfig.apiKeys.nightscout) ?? ''),
+          nightscout: (document.getElementById('key-nightscout')?.value ?? (currentConfig.apiKeys && currentConfig.apiKeys.nightscout) ?? ''),
           sonarr: document.getElementById('key-sonarr').value,
           radarr: document.getElementById('key-radarr').value,
           seerr: document.getElementById('key-seerr').value

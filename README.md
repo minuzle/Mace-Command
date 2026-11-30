@@ -1,8 +1,15 @@
-# Mace Command (v1.11.7)
+# Mace Command (v1.11.8)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
+## What's New in v1.11.8
+
+- **Native Nightscout Access Token Field:** Added a dedicated **Nightscout Access Token** input (`key-nightscout`) directly under **Settings → Connections & APIs → Live Tab Telemetry Keys / Passwords** right below Pi-hole.
+- **Settings Save & Apply Persistence:** Wired `key-nightscout` hydration on Settings open and ensured clicking **Save & Apply** preserves and saves the Nightscout token alongside all other API keys.
+- **Per-App Telemetry Integration:** Added **Nightscout** natively into the **Per-App Telemetry Metrics** tab bar next to Pi-hole for quick toggling of **Enable Badge**, **Trend Arrow**, **5-Min Delta**, **IOB**, and **COB**.
+
+---
 ## What's New in v1.11.7
 
 - **Nightscout API & Telemetry Settings UI:** Added a **Nightscout CGM API & Admin** card (readable token, live **Test** button, and **Nightscout Pro Admin** shortcut) and a **Nightscout CGM Telemetry & Alerts** card inside **Settings** with toggles for **Trend Arrow (`⇈ ↑ ↗ → ↘ ↓ ⇊`)**, **5-Min Delta**, **IOB**, and **COB**.
@@ -14,12 +21,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 - **Enhanced Nightscout CGM Telemetry (`/pebble` + IOB/COB):** Upgraded the Nightscout poller to query `/pebble` (with `/api/v1/entries/sgv.json` fallback) for accurate 5-minute deltas alongside live `mg/dL`, trend arrows, and **IOB / COB** hover tooltips.
 - **Nightscout Token UI & Pro Admin Shortcut:** Added a **Nightscout CGM** section to the Quick-Action Drawer (`Ctrl+Shift+Q` / `Cmd+Shift+Q`) to save your readable access token, force an immediate telemetry refresh, and jump back to `https://my.nightscoutpro.com/` in one click.
-
----
-## What's New in v1.11.5
-
-- **Two-Step Login Autofill (Tidepool & Email-First Portals):** Upgraded `autofill-active-tab` and `checkActiveTabForLoginForm()` in `src\main.js` to detect email-only login screens, click **Continue / Next**, and automatically fill and submit the password step across both SPA transitions and auth redirects.
-- **Health Portal Subdomain Autofill Support:** Extended the autofill host safety check to allow `*.tidepool.org` and `*.nightscoutpro.com` auth redirects seamlessly.
 
 ---
 ## Key Features
