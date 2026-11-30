@@ -1,5 +1,14 @@
-# Mace Command (v1.10.26)
+# Mace Command (v1.10.27)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.10.27
+
+- Polish v1.10.26 release notes and release bullet formatting
+- Update release notes generator, toasts, and documentation
+- Update v1.10.25 release notes, toast notifications, and publish script
+- Add macOS Gatekeeper first-install note to README.md
 
 ---
 
@@ -9,17 +18,10 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Toast & Notification Reliability + Release Workflow Docs:** Paired `sendDesktopNotification` in `src\main.js` with in-app bottom-right toasts (`bottom: 16px; right: 16px;`), documented first-install macOS Gatekeeper steps (`xattr -cr`), and added the `.\publish.ps1` workflow to `README.md`.
 
 ---
-
 ## What's New in v1.10.25
 
 - **Bottom-Right In-App Toasts & Desktop Notifications:** Anchored the in-app `.toast` element to the bottom-right corner (`bottom: 16px; right: 16px;`) and updated `sendDesktopNotification` in `src\main.js` to dispatch an in-app `'toast'` event alongside OS notifications so alerts stay visible even when Windows suppresses or queues desktop banners.
 - **3-Release Changelog Cap & Release Command Docs:** Updated `Update-ReadmeVersion` in `publish.ps1` to retain only the 3 most recent `What's New` release sections, collapsed duplicate `---` dividers, and documented the `.\publish.ps1` release workflow in `README.md`.
-
----
-## What's New in v1.10.24
-
-- **Startup & Modal Stability Fixes:** Removed the orphaned `cleanupLegacyProgramFilesInstall()` call from `src\main.js` and added null-checks and `try/catch` guards around `closeReadmeModal()` and `syncActiveState()` in `src\shell.html` to prevent startup and modal dismissal errors.
-- **macOS Gatekeeper & Quarantine Handling:** Configured `launchMacDmgSelfUpdater` in `src\main.js` to clear `com.apple.quarantine` attributes via `xattr -cr` on `/Applications/Mace Command.app` and added first-install Gatekeeper instructions to `README.md`.
 
 ---
 ## Key Features
