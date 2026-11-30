@@ -1,8 +1,14 @@
-# Mace Command (v1.11.5)
+# Mace Command (v1.11.6)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
+## What's New in v1.11.6
+
+- **Enhanced Nightscout CGM Telemetry (`/pebble` + IOB/COB):** Upgraded the Nightscout poller to query `/pebble` (with `/api/v1/entries/sgv.json` fallback) for accurate 5-minute deltas alongside live `mg/dL`, trend arrows, and **IOB / COB** hover tooltips.
+- **Nightscout Token UI & Pro Admin Shortcut:** Added a **Nightscout CGM** section to the Quick-Action Drawer (`Ctrl+Shift+Q` / `Cmd+Shift+Q`) to save your readable access token, force an immediate telemetry refresh, and jump back to `https://my.nightscoutpro.com/` in one click.
+
+---
 ## What's New in v1.11.5
 
 - **Two-Step Login Autofill (Tidepool & Email-First Portals):** Upgraded `autofill-active-tab` and `checkActiveTabForLoginForm()` in `src\main.js` to detect email-only login screens, click **Continue / Next**, and automatically fill and submit the password step across both SPA transitions and auth redirects.
@@ -14,15 +20,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **In-Tab Nightscout & Tidepool Links:** Updated `setWindowOpenHandler` in `src\main.js` so **Visit Site** and other `nightscoutpro.com` / `tidepool.org` links open directly inside the active tab instead of launching an external browser.
 - **README Modal Dynamic Side Logos:** Added the same 1080p–4K gutter-centered Mace Command side logos to the Release Notes modal whenever it opens after an update or manually.
 
----
-## What's New in v1.11.3
-
-- **Optional Nightscout & Tidepool Tabs (Off by Default):** Added isolated **Nightscout** (`https://my.nightscoutpro.com/`) and **Tidepool** (`https://app.tidepool.org/login`) tabs disabled by default so they stay hidden until toggled on in **Settings → Connections & APIs**.
-- **Live Nightscout CGM Telemetry & Alerts:** Polls `/api/v1/entries/sgv.json` every 60 seconds when Nightscout is enabled and pointed at a Nightscout site URL, displaying live `mg/dL`, trend arrow, and delta on the tab pill with high/low desktop & toast alerts.
-- **Dynamic 1080p–4K Settings Side Logos:** Automatically centers the left and right Mace Command logos in the gutters between the window edges and the Settings frame, scaling proportionally across 1080p, 1440p, and 4K displays.
-- **Live GitHub Release Notes Fetch:** Updated `readReadmeText()` in `src\main.js` to fetch the latest `README.md` directly from GitHub (3-second timeout) with automatic fallback to the bundled local copy when offline.
-
----
 ---
 ## Key Features
 

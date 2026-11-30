@@ -78,5 +78,7 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   saveWebhooks: (list) => ipcRenderer.invoke('save-webhooks', list),
   triggerWebhook: (webhook) => ipcRenderer.invoke('trigger-webhook', webhook),
   exportEncryptedBundle: (passphrase) => ipcRenderer.invoke('export-encrypted-bundle', passphrase),
-  importEncryptedBundle: (passphrase) => ipcRenderer.invoke('import-encrypted-bundle', passphrase)
+  importEncryptedBundle: (passphrase) => ipcRenderer.invoke('import-encrypted-bundle', passphrase),
+  pollNightscoutNow: () => ipcRenderer.invoke('poll-nightscout-now'),
+  openNightscoutAdmin: () => ipcRenderer.invoke('open-nightscout-admin')
 });

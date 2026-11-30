@@ -3773,6 +3773,14 @@
       </div>
     </div>
     <div class="v1110-qa-sec">
+      <h4>Nightscout CGM</h4>
+      <input id="v1116-ns-token" class="v1110-input" type="password" placeholder="Readable access token (e.g. nsfollow-...)" />
+      <div class="v1110-qa-row">
+        <button class="v1110-btn" id="v1116-ns-save">Save Token &amp; Refresh</button>
+        <button class="v1110-btn" id="v1116-ns-admin">Nightscout Pro Admin</button>
+      </div>
+    </div>
+    <div class="v1110-qa-sec">
       <h4>Local Webhooks</h4>
       <div id="v1110-wh-list" class="v1110-qa-row" style="margin-bottom:8px;"></div>
       <input id="v1110-wh-name" class="v1110-input" type="text" placeholder="Webhook name (e.g. Restart Plex)" />
@@ -4153,6 +4161,36 @@
     ro.observe(modalBox);
   }
   setTimeout(layoutReadmeLogos, 250);
+})();
+</script>
+<!-- v1116-ns-drawer-wire -->
+<script>
+(function initV1116NightscoutDrawerControls() {
+  const tokenInput = document.getElementById('v1116-ns-token');
+  const saveBtn = document.getElementById('v1116-ns-save');
+  const adminBtn = document.getElementById('v1116-ns-admin');
+  if (!saveBtn || !adminBtn || !window.unifiAPI) return;
+
+  saveBtn.addEventListener('click', async () => {
+    const token = (tokenInput?.value || '').trim();
+    const cfg = await window.unifiAPI.getConfig();
+    const nextKeys = { ...(cfg && cfg.apiKeys ? cfg.apiKeys : {}), nightscout: token };
+    await window.unifiAPI.saveConfig({ apiKeys: nextKeys });
+    if (typeof window.unifiAPI.pollNightscoutNow === 'function') {
+      await window.unifiAPI.pollNightscoutNow();
+    }
+    if (typeof showToast === 'function') showToast('Nightscout token saved & refreshed');
+  });
+
+  adminBtn.addEventListener('click', async () => {
+    const drawer = document.getElementById('v1110-qa-drawer');
+    if (drawer) drawer.classList.remove('open');
+    try { window.unifiAPI.setModalOpen(false); } catch (_) {}
+    if (typeof window.unifiAPI.openNightscoutAdmin === 'function') {
+      const res = await window.unifiAPI.openNightscoutAdmin();
+      if (res && !res.ok && typeof showToast === 'function') showToast(res.message || 'Enable Nightscout tab first');
+    }
+  });
 })();
 </script>
 </body>

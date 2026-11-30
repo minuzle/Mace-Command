@@ -3483,7 +3483,7 @@ setInterval(async () => {
   } catch (_) {}
 })();
 
-// Live Nightscout CGM Telemetry Poller (only runs when Nightscout tab is enabled)
+// Live Nightscout CGM Telemetry Poller (/pebble with sgv.json fallback)
 const V1113_NS_ARROWS = {
   DoubleUp: '⇈',
   SingleUp: '↑',
@@ -3505,28 +3505,58 @@ async function pollNightscoutTelemetryOnce() {
 
     const rawToken = (config.apiKeys && config.apiKeys.nightscout) || '';
     const token = rawToken && typeof decryptSecret === 'function' ? (decryptSecret(rawToken) || rawToken) : rawToken;
-    const tokenQuery = token ? `&token=${encodeURIComponent(token)}` : '';
-    const apiUrl = `${base}/api/v1/entries/sgv.json?count=2${tokenQuery}`;
+    const tokenParam = token ? `token=${encodeURIComponent(token)}` : '';
 
-    const entries = await httpGetJson(apiUrl, 4500);
-    if (!Array.isArray(entries) || entries.length === 0 || typeof entries[0].sgv !== 'number') return;
+    let sgv = null;
+    let direction = '';
+    let deltaVal = null;
+    let readingMs = null;
+    let iob = null;
+    let cob = null;
 
-    const latest = entries[0];
-    const prev = entries[1];
-    const sgv = Math.round(latest.sgv);
-    const arrow = V1113_NS_ARROWS[latest.direction] || '';
-    let deltaStr = '';
-    if (prev && typeof prev.sgv === 'number') {
-      const diff = sgv - Math.round(prev.sgv);
-      deltaStr = diff >= 0 ? ` +${diff}` : ` ${diff}`;
+    // 1. Prefer /pebble (includes 5-min bgdelta, IOB, COB)
+    try {
+      const pebbleUrl = `${base}/pebble${tokenParam ? '?' + tokenParam : ''}`;
+      const pebble = await httpGetJson(pebbleUrl, 4500);
+      if (pebble && Array.isArray(pebble.bgs) && pebble.bgs[0] && pebble.bgs[0].sgv !== undefined) {
+        const bg = pebble.bgs[0];
+        sgv = Math.round(Number(bg.sgv));
+        direction = bg.direction || '';
+        if (bg.bgdelta !== undefined && bg.bgdelta !== null && !Number.isNaN(Number(bg.bgdelta))) {
+          deltaVal = Math.round(Number(bg.bgdelta));
+        }
+        if (bg.datetime) readingMs = Number(bg.datetime);
+        if (bg.iob !== undefined && bg.iob !== null && bg.iob !== '') iob = bg.iob;
+        if (bg.cob !== undefined && bg.cob !== null && bg.cob !== '') cob = bg.cob;
+      }
+    } catch (_) {}
+
+    // 2. Fallback to /api/v1/entries/sgv.json
+    if (sgv === null || Number.isNaN(sgv)) {
+      const apiUrl = `${base}/api/v1/entries/sgv.json?count=2${tokenParam ? '&' + tokenParam : ''}`;
+      const entries = await httpGetJson(apiUrl, 4500);
+      if (!Array.isArray(entries) || entries.length === 0 || typeof entries[0].sgv !== 'number') return;
+      const latest = entries[0];
+      const prev = entries[1];
+      sgv = Math.round(latest.sgv);
+      direction = latest.direction || '';
+      if (prev && typeof prev.sgv === 'number') deltaVal = sgv - Math.round(prev.sgv);
+      if (latest.date) readingMs = Number(latest.date);
     }
 
+    const arrow = V1113_NS_ARROWS[direction] || '';
+    const deltaStr = deltaVal !== null ? (deltaVal >= 0 ? ` +${deltaVal}` : ` ${deltaVal}`) : '';
     const isLow = sgv <= 70;
     const isHigh = sgv >= 250;
     const isAlert = isLow || isHigh;
     const text = `${sgv}${arrow ? ' ' + arrow : ''}${deltaStr}`;
-    const ageMin = latest.date ? Math.max(0, Math.round((Date.now() - Number(latest.date)) / 60000)) : null;
-    const title = `Nightscout CGM: ${text} mg/dL${ageMin !== null ? ` (${ageMin}m ago)` : ''}`;
+    const ageMin = readingMs ? Math.max(0, Math.round((Date.now() - readingMs) / 60000)) : null;
+
+    const extras = [];
+    if (iob !== null) extras.push(`IOB ${iob}u`);
+    if (cob !== null) extras.push(`COB ${cob}g`);
+    if (ageMin !== null) extras.push(`${ageMin}m ago`);
+    const title = `Nightscout CGM: ${text} mg/dL${extras.length ? ' • ' + extras.join(' • ') : ''}`;
 
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('tab-telemetry', {
@@ -3539,15 +3569,35 @@ async function pollNightscoutTelemetryOnce() {
       if (typeof sendDesktopNotification === 'function') {
         sendDesktopNotification(
           isLow ? `Nightscout LOW: ${sgv} ${arrow}` : `Nightscout HIGH: ${sgv} ${arrow}`,
-          `Current reading: ${text} mg/dL`,
+          `Current reading: ${text} mg/dL${extras.length ? ' (' + extras.join(', ') + ')' : ''}`,
           'nightscout'
         );
       }
     }
-  } catch (_) {
-    // Ignore transient network or unconfigured login URLs
-  }
+  } catch (_) {}
 }
+
+ipcMain.handle('poll-nightscout-now', async () => {
+  await pollNightscoutTelemetryOnce();
+  return { ok: true };
+});
+
+ipcMain.handle('open-nightscout-admin', () => {
+  try {
+    if (typeof switchToTab === 'function') switchToTab('nightscout');
+    let nsView = null;
+    if (typeof tabViews !== 'undefined' && tabViews && tabViews.get) nsView = tabViews.get('nightscout');
+    else if (typeof views !== 'undefined' && views && views.get) nsView = views.get('nightscout');
+    else if (typeof viewsById !== 'undefined' && viewsById && viewsById.get) nsView = viewsById.get('nightscout');
+    if (nsView && nsView.webContents && !nsView.webContents.isDestroyed()) {
+      nsView.webContents.loadURL('https://my.nightscoutpro.com/');
+      return { ok: true };
+    }
+    return { ok: false, message: 'Nightscout tab is not enabled.' };
+  } catch (err) {
+    return { ok: false, message: err.message || 'Failed to open Nightscout Pro Admin.' };
+  }
+});
 
 setTimeout(pollNightscoutTelemetryOnce, 12000);
 setInterval(pollNightscoutTelemetryOnce, 60000);
