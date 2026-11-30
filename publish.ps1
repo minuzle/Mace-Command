@@ -125,7 +125,7 @@ function Get-ReleaseDetailBullets {
     }
 
     if ($bullets.Count -eq 0) {
-        $bullets.Add("- **Release v$Version:** Updated Mace Command build, release notes, and cross-platform packaging.")
+        $bullets.Add("- **Release v${Version}:** Updated Mace Command build, release notes, and cross-platform packaging.")
     }
 
     return @($bullets | Select-Object -First 6)
