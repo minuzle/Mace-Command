@@ -1,5 +1,11 @@
-# Mace Command (v1.11.3)
+# Mace Command (v1.11.4)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.11.4
+
+- **Release v1.11.4:** Updated Mace Command build, release notes, and cross-platform packaging.
 
 ---
 
@@ -15,12 +21,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 - **Direct `tryUnlock()` Modal Z-Order Fix:** Updated `tryUnlock()` in `src\shell.html` to check `anyOverlayOpen()` and the Quick-Action Drawer before calling `setModalOpen(false)`, preventing the active `WebContentsView` tab from covering an open automatic update dialog upon unlock.
 - **Verified Release Notes Preservation:** Packages the full `v1.11.2`, `v1.11.1`, and `v1.11.0` changelogs cleanly into both Windows `.exe` and macOS `.dmg` builds.
-
----
-## What's New in v1.11.1
-
-- **Unlock Modal Z-Order Fix:** Added a `MutationObserver` modal guard in `src\shell.html` so unlocking Mace Command no longer brings the active `WebContentsView` tab in front of an open automatic update dialog or other modal.
-- **Release Notes Preservation:** Fixed `Update-ReadmeVersion` in `publish.ps1` to preserve hand-written `What's New` blocks for the target version and fetch remote Git tags before falling back to `git log`.
 
 ---
 ## Key Features

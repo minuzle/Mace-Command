@@ -4024,5 +4024,136 @@
   setTimeout(layoutSideLogos, 250);
 })();
 </script>
+<!-- v1114-readme-side-logos -->
+<style>
+  #readme-modal .settings-side-logo {
+    position: fixed !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+    transition: opacity 0.18s ease;
+  }
+  #readme-modal .settings-side-mark {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+  #readme-modal .settings-side-label {
+    text-align: center !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+  }
+</style>
+<script>
+(function initV1114ReadmeSideLogos() {
+  function ensureReadmeLogos(readmeModal) {
+    const modalBox = readmeModal.querySelector('.modal') || readmeModal.firstElementChild;
+    if (!modalBox || readmeModal.querySelector('.settings-side-logo')) return;
+
+    const makeLogo = (side) => {
+      const el = document.createElement('div');
+      el.className = 'settings-side-logo settings-side-logo-' + side;
+      el.setAttribute('aria-hidden', 'true');
+      el.innerHTML =
+        '<div class="settings-side-mark">' +
+          '<svg width="44" height="44" viewBox="0 0 24 24" fill="none">' +
+            '<path d="M4.5 18.5V6.5l7.5 6.8 7.5-6.8v12" stroke="#F4F5F7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg>' +
+        '</div>' +
+        '<div class="settings-side-label">Mace<br>Command</div>';
+      return el;
+    };
+
+    readmeModal.insertBefore(makeLogo('left'), modalBox);
+    readmeModal.appendChild(makeLogo('right'));
+  }
+
+  function layoutReadmeLogos() {
+    const readmeModal = document.getElementById('readme-modal');
+    if (!readmeModal) return;
+    ensureReadmeLogos(readmeModal);
+
+    const modalBox = readmeModal.querySelector('.modal') || readmeModal.firstElementChild;
+    const leftLogo = readmeModal.querySelector('.settings-side-logo-left');
+    const rightLogo = readmeModal.querySelector('.settings-side-logo-right');
+    if (!modalBox || !leftLogo || !rightLogo) return;
+
+    const isOpen = readmeModal.classList.contains('open') || window.getComputedStyle(readmeModal).display !== 'none';
+    if (!isOpen) return;
+
+    const rect = modalBox.getBoundingClientRect();
+    if (!rect || rect.width <= 0) return;
+
+    const leftGutter = rect.left;
+    const rightGutter = window.innerWidth - rect.right;
+    const minGutter = Math.min(leftGutter, rightGutter);
+
+    if (minGutter < 110) {
+      leftLogo.style.opacity = '0';
+      rightLogo.style.opacity = '0';
+      return;
+    }
+
+    const markSize = Math.max(68, Math.min(420, Math.floor(minGutter * 0.58)));
+    const svgSize = Math.round(markSize * 0.56);
+    const radius = Math.round(markSize * 0.24);
+    const borderW = Math.max(2, Math.round(markSize * 0.025));
+    const fontSize = Math.max(12, Math.min(36, Math.round(markSize * 0.125)));
+
+    const applySizing = (el, centerX) => {
+      el.style.left = Math.round(centerX) + 'px';
+      el.style.right = 'auto';
+      el.style.opacity = '0.92';
+      const mark = el.querySelector('.settings-side-mark');
+      const svg = el.querySelector('svg');
+      const label = el.querySelector('.settings-side-label');
+      if (mark) {
+        mark.style.width = markSize + 'px';
+        mark.style.height = markSize + 'px';
+        mark.style.borderRadius = radius + 'px';
+        mark.style.borderWidth = borderW + 'px';
+      }
+      if (svg) {
+        svg.setAttribute('width', String(svgSize));
+        svg.setAttribute('height', String(svgSize));
+        svg.style.width = svgSize + 'px';
+        svg.style.height = svgSize + 'px';
+      }
+      if (label) {
+        label.style.fontSize = fontSize + 'px';
+      }
+    };
+
+    applySizing(leftLogo, leftGutter / 2);
+    applySizing(rightLogo, rect.right + (rightGutter / 2));
+  }
+
+  window.addEventListener('resize', () => requestAnimationFrame(layoutReadmeLogos));
+  const readmeModal = document.getElementById('readme-modal');
+  if (readmeModal && typeof MutationObserver !== 'undefined') {
+    const mo = new MutationObserver(() => {
+      requestAnimationFrame(layoutReadmeLogos);
+      setTimeout(layoutReadmeLogos, 60);
+    });
+    mo.observe(readmeModal, { attributes: true, attributeFilter: ['class', 'style'] });
+  }
+  const modalBox = readmeModal && (readmeModal.querySelector('.modal') || readmeModal.firstElementChild);
+  if (modalBox && typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => requestAnimationFrame(layoutReadmeLogos));
+    ro.observe(modalBox);
+  }
+  setTimeout(layoutReadmeLogos, 250);
+})();
+</script>
 </body>
 </html>

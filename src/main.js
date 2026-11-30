@@ -1008,6 +1008,11 @@ function createViewForTab(tab) {
   });
 
   view.webContents.setWindowOpenHandler(({ url }) => {
+    // v1114-in-tab-health-links
+    if (url && /^https?:\/\/([^/]+\.)?(nightscoutpro\.com|tidepool\.org)\b/i.test(url)) {
+      try { view.webContents.loadURL(url); } catch (_) {}
+      return { action: 'deny' };
+    }
     const isAuthOrLocalPopup =
       !url ||
       url === 'about:blank' ||

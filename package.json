@@ -1,6 +1,6 @@
 {
     "name":  "mace-command",
-    "version":  "1.11.3",
+    "version":  "1.11.4",
     "description":  "Mace Command - Native Windows desktop control center for UniFi Network, Protect, unRAID, and Docker web UIs",
     "author":  "Justin Mace",
     "main":  "src/main.js",
