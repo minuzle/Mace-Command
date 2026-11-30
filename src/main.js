@@ -2927,6 +2927,19 @@ ipcMain.handle('test-connection', async (_, payload) => {
   try {
     const base = rawUrl.replace(/\/+$/, '');
     const origin = new URL(rawUrl).origin;
+    if (serviceId === 'nightscout') {
+      const base = String(url || '').trim().replace(/\/+$/, '');
+      if (!base) return { ok: false, message: 'Nightscout site URL is required.' };
+      const tokenParam = apiKey ? `?token=${encodeURIComponent(apiKey)}` : '';
+      const pebble = await httpGetJson(`${base}/pebble${tokenParam}`, 4500);
+      if (pebble && Array.isArray(pebble.bgs) && pebble.bgs[0] && pebble.bgs[0].sgv !== undefined) {
+        const bg = pebble.bgs[0];
+        const arrows = { DoubleUp: '⇈', SingleUp: '↑', FortyFiveUp: '↗', Flat: '→', FortyFiveDown: '↘', SingleDown: '↓', DoubleDown: '⇊' };
+        const arrow = arrows[bg.direction] || '';
+        return { ok: true, message: `Nightscout OK: ${bg.sgv} ${arrow} (${Date.now() - start}ms)` };
+      }
+      return { ok: false, message: 'Connected, but no CGM readings returned from /pebble.' };
+    }
     if (serviceId === 'sabnzbd' && apiKey) {
       await httpGetJson(`${base}/api?mode=version&output=json&apikey=${encodeURIComponent(apiKey)}`, 4000);
       return { ok: true, message: `SABnzbd API OK (${Date.now() - start}ms)` };
@@ -3463,7 +3476,6 @@ setInterval(async () => {
 }, 45000);
 // === v1110-enhancements-end ===
 // === v1113-nightscout-start ===
-// Ensure existing user configs get optional Nightscout & Tidepool tabs (disabled by default)
 (function ensureV1113OptionalTabs() {
   try {
     if (!config || !Array.isArray(config.tabs)) return;
@@ -3483,7 +3495,6 @@ setInterval(async () => {
   } catch (_) {}
 })();
 
-// Live Nightscout CGM Telemetry Poller (/pebble with sgv.json fallback)
 const V1113_NS_ARROWS = {
   DoubleUp: '⇈',
   SingleUp: '↑',
@@ -3495,10 +3506,32 @@ const V1113_NS_ARROWS = {
 };
 let v1113LastNsAlertAt = 0;
 
+function getNightscoutTelemetryPrefs() {
+  const raw = (config && config.telemetryPrefs && config.telemetryPrefs.nightscout) || {};
+  return {
+    enabled: raw.enabled !== false,
+    arrow: raw.arrow !== false,
+    delta: raw.delta !== false,
+    iob: Boolean(raw.iob),
+    cob: Boolean(raw.cob),
+    low: Number.isFinite(Number(raw.low)) && Number(raw.low) > 0 ? Number(raw.low) : 70,
+    high: Number.isFinite(Number(raw.high)) && Number(raw.high) > 0 ? Number(raw.high) : 250,
+    staleMin: Number.isFinite(Number(raw.staleMin)) && Number(raw.staleMin) > 0 ? Number(raw.staleMin) : 15
+  };
+}
+
 async function pollNightscoutTelemetryOnce() {
   try {
     const nsTab = (config.tabs || []).find((t) => t && t.id === 'nightscout' && t.enabled && t.url);
     if (!nsTab) return;
+
+    const prefs = getNightscoutTelemetryPrefs();
+    if (!prefs.enabled) {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('tab-telemetry', { nightscout: null });
+      }
+      return;
+    }
 
     const base = String(nsTab.url).trim().replace(/\/+$/, '');
     if (!base || base === 'https://my.nightscoutpro.com') return;
@@ -3545,33 +3578,40 @@ async function pollNightscoutTelemetryOnce() {
     }
 
     const arrow = V1113_NS_ARROWS[direction] || '';
-    const deltaStr = deltaVal !== null ? (deltaVal >= 0 ? ` +${deltaVal}` : ` ${deltaVal}`) : '';
-    const isLow = sgv <= 70;
-    const isHigh = sgv >= 250;
+    const ageMin = readingMs ? Math.max(0, Math.round((Date.now() - readingMs) / 60000)) : 0;
+    const isLow = sgv <= prefs.low;
+    const isHigh = sgv >= prefs.high;
+    const isStale = ageMin >= prefs.staleMin;
     const isAlert = isLow || isHigh;
-    const text = `${sgv}${arrow ? ' ' + arrow : ''}${deltaStr}`;
-    const ageMin = readingMs ? Math.max(0, Math.round((Date.now() - readingMs) / 60000)) : null;
+    const zone = isAlert ? 'alert' : (isStale ? 'stale' : (sgv >= prefs.high - 30 || sgv <= prefs.low + 15 ? 'warn' : 'ok'));
+
+    const pillParts = [String(sgv)];
+    if (prefs.arrow && arrow) pillParts.push(arrow);
+    if (prefs.delta && deltaVal !== null) pillParts.push(deltaVal >= 0 ? `+${deltaVal}` : `${deltaVal}`);
+    if (prefs.iob && iob !== null) pillParts.push(`${iob}u`);
+    if (prefs.cob && cob !== null) pillParts.push(`${cob}g`);
+    if (isStale) pillParts.push(`(${ageMin}m)`);
+    const text = pillParts.join(' ');
 
     const extras = [];
     if (iob !== null) extras.push(`IOB ${iob}u`);
     if (cob !== null) extras.push(`COB ${cob}g`);
-    if (ageMin !== null) extras.push(`${ageMin}m ago`);
-    const title = `Nightscout CGM: ${text} mg/dL${extras.length ? ' • ' + extras.join(' • ') : ''}`;
+    extras.push(`${ageMin}m ago`);
+    const title = `Nightscout CGM: ${sgv}${arrow ? ' ' + arrow : ''} mg/dL • ${extras.join(' • ')}`;
 
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('tab-telemetry', {
-        nightscout: { text, alert: isAlert, title }
+        nightscout: { text, alert: isAlert, zone, title }
       });
     }
 
-    if (isAlert && (Date.now() - v1113LastNsAlertAt) > 15 * 60 * 1000) {
+    if ((isAlert || isStale) && (Date.now() - v1113LastNsAlertAt) > 15 * 60 * 1000) {
       v1113LastNsAlertAt = Date.now();
       if (typeof sendDesktopNotification === 'function') {
-        sendDesktopNotification(
-          isLow ? `Nightscout LOW: ${sgv} ${arrow}` : `Nightscout HIGH: ${sgv} ${arrow}`,
-          `Current reading: ${text} mg/dL${extras.length ? ' (' + extras.join(', ') + ')' : ''}`,
-          'nightscout'
-        );
+        const heading = isLow
+          ? `Nightscout LOW: ${sgv} ${arrow}`
+          : (isHigh ? `Nightscout HIGH: ${sgv} ${arrow}` : `Nightscout Stale Data (${ageMin}m ago)`);
+        sendDesktopNotification(heading, `Current reading: ${text} mg/dL (${extras.join(', ')})`, 'nightscout');
       }
     }
   } catch (_) {}

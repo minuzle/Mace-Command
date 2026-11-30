@@ -2567,6 +2567,7 @@
           sabnzbd: document.getElementById('key-sabnzbd').value,
           tautulli: document.getElementById('key-tautulli').value,
           pihole: document.getElementById('key-pihole').value,
+          nightscout: (document.getElementById('v1117-settings-ns-token')?.value ?? (currentConfig.apiKeys && currentConfig.apiKeys.nightscout) ?? ''),
           sonarr: document.getElementById('key-sonarr').value,
           radarr: document.getElementById('key-radarr').value,
           seerr: document.getElementById('key-seerr').value
@@ -2897,6 +2898,10 @@
         { id: 'pihole', label: 'Pi-hole', fields: [
           { k: 'enabled', l: 'Enable Badge' }, { k: 'pct', l: '% Blocked' },
           { k: 'blocked', l: 'Queries Blocked' }, { k: 'domains', l: 'Blocklist Domains' }
+        ]},
+        { id: 'nightscout', label: 'Nightscout', fields: [
+          { k: 'enabled', l: 'Enable Badge' }, { k: 'arrow', l: 'Trend Arrow' },
+          { k: 'delta', l: '5-Min Delta' }, { k: 'iob', l: 'IOB (u)' }, { k: 'cob', l: 'COB (g)' }
         ]}
       ];
 
@@ -3731,7 +3736,7 @@
 <button id="v1110-qa-fab" title="Quick Actions (Ctrl+Shift+Q / Cmd+Shift+Q)">&#9889; Quick Actions</button>
 <aside id="v1110-qa-drawer" aria-label="Quick Actions Drawer">
   <div class="v1110-qa-hdr">
-    <span>&#9889; Quick Actions (v1.11.0)</span>
+    <span id="v1110-qa-title">&#9889; Quick Actions</span>
     <button id="v1110-qa-close" class="v1110-btn">Close</button>
   </div>
   <div class="v1110-qa-body">
@@ -4191,6 +4196,182 @@
       if (res && !res.ok && typeof showToast === 'function') showToast(res.message || 'Enable Nightscout tab first');
     }
   });
+})();
+</script>
+<!-- v1117-nightscout-settings-ui -->
+<style>
+  .v1117-ns-card {
+    margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09);
+  }
+  .v1117-ns-card h4 { margin: 0 0 8px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.03em; }
+  .v1117-ns-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+  .v1117-ns-row label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; }
+  .v1117-ns-num {
+    width: 64px; background: rgba(0,0,0,0.28); color: inherit;
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 6px; padding: 4px 6px; font-size: 12px;
+  }
+  .v1117-ns-text {
+    flex: 1; min-width: 200px; background: rgba(0,0,0,0.28); color: inherit;
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 6px; padding: 6px 8px; font-size: 12px;
+  }
+  .ns-zone-ok { background: rgba(16, 185, 129, 0.22) !important; color: #6ee7b7 !important; border-color: rgba(16, 185, 129, 0.45) !important; }
+  .ns-zone-warn, .ns-zone-stale { background: rgba(245, 158, 11, 0.22) !important; color: #fcd34d !important; border-color: rgba(245, 158, 11, 0.45) !important; }
+  .ns-zone-alert { background: rgba(244, 63, 94, 0.26) !important; color: #fda4af !important; border-color: rgba(244, 63, 94, 0.55) !important; }
+</style>
+<script>
+(function initV1117Enhancements() {
+  if (!window.unifiAPI) return;
+
+  // 1. Dynamic Quick Actions Version
+  (async () => {
+    try {
+      const info = await window.unifiAPI.getAppInfo();
+      const titleEl = document.getElementById('v1110-qa-title');
+      if (titleEl && info && info.version) {
+        titleEl.innerHTML = `&#9889; Quick Actions (v${info.version})`;
+      }
+    } catch (_) {}
+  })();
+
+  // 2. Color-code Nightscout telemetry pill by glucose zone
+  if (typeof window.unifiAPI.onTabTelemetry === 'function') {
+    window.unifiAPI.onTabTelemetry((map) => {
+      if (!map || !Object.prototype.hasOwnProperty.call(map, 'nightscout')) return;
+      const ns = map.nightscout;
+      setTimeout(() => {
+        const pill = document.querySelector('[data-tab-id="nightscout"] .telemetry-badge, [data-id="nightscout"] .telemetry-badge, #tab-nightscout .telemetry-badge');
+        if (!pill) return;
+        pill.classList.remove('ns-zone-ok', 'ns-zone-warn', 'ns-zone-stale', 'ns-zone-alert');
+        if (ns && ns.zone) pill.classList.add('ns-zone-' + ns.zone);
+      }, 40);
+    });
+  }
+
+  // 3. Inject Nightscout API Key + Telemetry Cards into Settings Modal
+  async function injectNightscoutSettingsCards() {
+    const settingsModal = document.getElementById('settings-modal');
+    if (!settingsModal) return;
+    const body = settingsModal.querySelector('.modal-body') || settingsModal.querySelector('.modal');
+    if (!body) return;
+
+    const cfg = await window.unifiAPI.getConfig();
+    const nsKey = (cfg && cfg.apiKeys && cfg.apiKeys.nightscout) || '';
+    const nsTab = (cfg && Array.isArray(cfg.tabs) ? cfg.tabs : []).find((t) => t && t.id === 'nightscout');
+    const nsPrefs = (cfg && cfg.telemetryPrefs && cfg.telemetryPrefs.nightscout) || {
+      enabled: true, arrow: true, delta: true, iob: false, cob: false, low: 70, high: 250, staleMin: 15
+    };
+
+    // Connections & APIs Card
+    if (!document.getElementById('v1117-ns-api-card')) {
+      const apiCard = document.createElement('div');
+      apiCard.id = 'v1117-ns-api-card';
+      apiCard.className = 'v1117-ns-card';
+      apiCard.setAttribute('data-settings-group', 'connections');
+      apiCard.innerHTML = `
+        <h4>Nightscout CGM API &amp; Admin</h4>
+        <div class="v1117-ns-row">
+          <input id="v1117-settings-ns-token" class="v1117-ns-text" type="password" placeholder="Readable access token (e.g. nsfollow-...)" />
+          <button type="button" class="v1110-btn" id="v1117-ns-test-btn">Test</button>
+          <button type="button" class="v1110-btn" id="v1117-ns-save-key-btn">Save Token</button>
+          <button type="button" class="v1110-btn" id="v1117-ns-admin-btn">Nightscout Pro Admin</button>
+        </div>
+        <div id="v1117-ns-test-status" style="font-size:11px; opacity:0.8; margin-top:6px;"></div>
+      `;
+      body.appendChild(apiCard);
+
+      document.getElementById('v1117-ns-test-btn')?.addEventListener('click', async () => {
+        const statusEl = document.getElementById('v1117-ns-test-status');
+        const token = (document.getElementById('v1117-settings-ns-token')?.value || '').trim();
+        const latestCfg = await window.unifiAPI.getConfig();
+        const tab = (latestCfg && latestCfg.tabs || []).find((t) => t && t.id === 'nightscout');
+        if (statusEl) statusEl.textContent = 'Testing Nightscout /pebble...';
+        const res = await window.unifiAPI.testConnection({ serviceId: 'nightscout', url: tab && tab.url, apiKey: token });
+        if (statusEl) statusEl.textContent = (res && res.message) || (res && res.ok ? 'OK' : 'Failed');
+      });
+
+      document.getElementById('v1117-ns-save-key-btn')?.addEventListener('click', async () => {
+        const token = (document.getElementById('v1117-settings-ns-token')?.value || '').trim();
+        const latestCfg = await window.unifiAPI.getConfig();
+        await window.unifiAPI.saveConfig({ apiKeys: { ...(latestCfg.apiKeys || {}), nightscout: token } });
+        if (typeof window.unifiAPI.pollNightscoutNow === 'function') await window.unifiAPI.pollNightscoutNow();
+        const statusEl = document.getElementById('v1117-ns-test-status');
+        if (statusEl) statusEl.textContent = 'Nightscout token saved & telemetry refreshed.';
+        if (typeof showToast === 'function') showToast('Nightscout token saved');
+      });
+
+      document.getElementById('v1117-ns-admin-btn')?.addEventListener('click', async () => {
+        if (typeof openSettings === 'function') openSettings(false);
+        if (typeof window.unifiAPI.openNightscoutAdmin === 'function') await window.unifiAPI.openNightscoutAdmin();
+      });
+    }
+
+    // Telemetry & Alerts Card
+    if (!document.getElementById('v1117-ns-telemetry-card')) {
+      const telCard = document.createElement('div');
+      telCard.id = 'v1117-ns-telemetry-card';
+      telCard.className = 'v1117-ns-card';
+      telCard.setAttribute('data-settings-group', 'telemetry');
+      telCard.innerHTML = `
+        <h4>Nightscout CGM Telemetry &amp; Alerts</h4>
+        <div class="v1117-ns-row">
+          <label><input type="checkbox" id="v1117-ns-en" /> Enable Badge</label>
+          <label><input type="checkbox" id="v1117-ns-arrow" /> Trend Arrow</label>
+          <label><input type="checkbox" id="v1117-ns-delta" /> 5-Min Delta</label>
+          <label><input type="checkbox" id="v1117-ns-iob" /> IOB (u)</label>
+          <label><input type="checkbox" id="v1117-ns-cob" /> COB (g)</label>
+        </div>
+        <div class="v1117-ns-row" style="margin-top:8px;">
+          <label>Low &le; <input type="number" id="v1117-ns-low" class="v1117-ns-num" min="40" max="120" /></label>
+          <label>High &ge; <input type="number" id="v1117-ns-high" class="v1117-ns-num" min="140" max="400" /></label>
+          <label>Stale (min) <input type="number" id="v1117-ns-stale" class="v1117-ns-num" min="5" max="120" /></label>
+          <button type="button" class="v1110-btn" id="v1117-ns-save-tel-btn">Save Telemetry</button>
+        </div>
+      `;
+      body.appendChild(telCard);
+
+      document.getElementById('v1117-ns-save-tel-btn')?.addEventListener('click', async () => {
+        const latestCfg = await window.unifiAPI.getConfig();
+        const nextNs = {
+          enabled: Boolean(document.getElementById('v1117-ns-en')?.checked),
+          arrow: Boolean(document.getElementById('v1117-ns-arrow')?.checked),
+          delta: Boolean(document.getElementById('v1117-ns-delta')?.checked),
+          iob: Boolean(document.getElementById('v1117-ns-iob')?.checked),
+          cob: Boolean(document.getElementById('v1117-ns-cob')?.checked),
+          low: Number(document.getElementById('v1117-ns-low')?.value) || 70,
+          high: Number(document.getElementById('v1117-ns-high')?.value) || 250,
+          staleMin: Number(document.getElementById('v1117-ns-stale')?.value) || 15
+        };
+        await window.unifiAPI.saveConfig({
+          telemetryPrefs: { ...(latestCfg.telemetryPrefs || {}), nightscout: nextNs }
+        });
+        if (typeof window.unifiAPI.pollNightscoutNow === 'function') await window.unifiAPI.pollNightscoutNow();
+        if (typeof showToast === 'function') showToast('Nightscout telemetry settings saved');
+      });
+    }
+
+    // Hydrate current values every time Settings opens
+    const tokEl = document.getElementById('v1117-settings-ns-token');
+    if (tokEl && !tokEl.value) tokEl.value = nsKey;
+    const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = Boolean(val); };
+    const setNum = (id, val) => { const el = document.getElementById(id); if (el) el.value = String(val); };
+    setChk('v1117-ns-en', nsPrefs.enabled !== false);
+    setChk('v1117-ns-arrow', nsPrefs.arrow !== false);
+    setChk('v1117-ns-delta', nsPrefs.delta !== false);
+    setChk('v1117-ns-iob', nsPrefs.iob);
+    setChk('v1117-ns-cob', nsPrefs.cob);
+    setNum('v1117-ns-low', nsPrefs.low || 70);
+    setNum('v1117-ns-high', nsPrefs.high || 250);
+    setNum('v1117-ns-stale', nsPrefs.staleMin || 15);
+  }
+
+  const settingsModal = document.getElementById('settings-modal');
+  if (settingsModal && typeof MutationObserver !== 'undefined') {
+    const mo = new MutationObserver(() => {
+      if (settingsModal.classList.contains('open')) injectNightscoutSettingsCards();
+    });
+    mo.observe(settingsModal, { attributes: true, attributeFilter: ['class'] });
+  }
 })();
 </script>
 </body>

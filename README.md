@@ -1,8 +1,15 @@
-# Mace Command (v1.11.6)
+# Mace Command (v1.11.7)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
+## What's New in v1.11.7
+
+- **Nightscout API & Telemetry Settings UI:** Added a **Nightscout CGM API & Admin** card (readable token, live **Test** button, and **Nightscout Pro Admin** shortcut) and a **Nightscout CGM Telemetry & Alerts** card inside **Settings** with toggles for **Trend Arrow (`⇈ ↑ ↗ → ↘ ↓ ⇊`)**, **5-Min Delta**, **IOB**, and **COB**.
+- **Custom Glucose Thresholds & Color-Coded Pill Zones:** Added customizable **Low**, **High**, and **Stale Reading (min)** alert thresholds with automatic green/amber/red pill styling on the Nightscout tab.
+- **Dynamic Quick Actions Header Version:** Updated the Quick-Action Drawer title to pull the live app version from `getAppInfo()` instead of showing a static version number.
+
+---
 ## What's New in v1.11.6
 
 - **Enhanced Nightscout CGM Telemetry (`/pebble` + IOB/COB):** Upgraded the Nightscout poller to query `/pebble` (with `/api/v1/entries/sgv.json` fallback) for accurate 5-minute deltas alongside live `mg/dL`, trend arrows, and **IOB / COB** hover tooltips.
@@ -13,12 +20,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 - **Two-Step Login Autofill (Tidepool & Email-First Portals):** Upgraded `autofill-active-tab` and `checkActiveTabForLoginForm()` in `src\main.js` to detect email-only login screens, click **Continue / Next**, and automatically fill and submit the password step across both SPA transitions and auth redirects.
 - **Health Portal Subdomain Autofill Support:** Extended the autofill host safety check to allow `*.tidepool.org` and `*.nightscoutpro.com` auth redirects seamlessly.
-
----
-## What's New in v1.11.4
-
-- **In-Tab Nightscout & Tidepool Links:** Updated `setWindowOpenHandler` in `src\main.js` so **Visit Site** and other `nightscoutpro.com` / `tidepool.org` links open directly inside the active tab instead of launching an external browser.
-- **README Modal Dynamic Side Logos:** Added the same 1080p–4K gutter-centered Mace Command side logos to the Release Notes modal whenever it opens after an update or manually.
 
 ---
 ## Key Features
