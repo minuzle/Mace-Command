@@ -51,7 +51,8 @@
                                   "repo":  "Mace-Command"
                               },
                   "appId":  "com.mace.command",
-                  "productName":  "Mace Command"
+                  "productName":  "Mace Command",
+                  "afterSign":  "scripts/after-sign-mac.js"
               },
     "devDependencies":  {
                             "electron":  "^35.0.0",
