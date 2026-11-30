@@ -185,7 +185,7 @@ const crypto = require('crypto');
 const CHROME_USER_AGENT = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${process.versions.chrome} Safari/537.36`;
 app.userAgentFallback = CHROME_USER_AGENT;
 if (process.platform === 'win32') {
-  app.setAppUserModelId('com.mace.command');
+  app.setAppUserModelId('com.minuzle.macecommand');
 }
 
 const gotTheLock = app.requestSingleInstanceLock();
@@ -2633,7 +2633,6 @@ ipcMain.handle('save-auto-lock-minutes', (_, mins) => {
 });
 
 app.whenReady().then(async () => {
-  cleanupLegacyProgramFilesInstall();
   if (!gotTheLock) return;
 
   if (await checkAndApplyQueuedUpdateOnStartup()) {
