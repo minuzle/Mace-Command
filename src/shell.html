@@ -3915,5 +3915,114 @@
   });
 })();
 </script>
+<!-- v1113-dynamic-side-logos -->
+<style>
+  #settings-modal .settings-side-logo {
+    position: fixed !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+    transition: opacity 0.18s ease;
+  }
+  #settings-modal .settings-side-mark {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+  #settings-modal .settings-side-label {
+    text-align: center !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+  }
+</style>
+<script>
+(function initV1113DynamicSideLogos() {
+  function layoutSideLogos() {
+    const settingsModal = document.getElementById('settings-modal');
+    if (!settingsModal) return;
+    const modalBox = settingsModal.querySelector('.modal');
+    const leftLogo = settingsModal.querySelector('.settings-side-logo-left');
+    const rightLogo = settingsModal.querySelector('.settings-side-logo-right');
+    if (!modalBox || !leftLogo || !rightLogo) return;
+
+    const isOpen = settingsModal.classList.contains('open') || window.getComputedStyle(settingsModal).display !== 'none';
+    if (!isOpen) return;
+
+    const rect = modalBox.getBoundingClientRect();
+    if (!rect || rect.width <= 0) return;
+
+    const leftGutter = rect.left;
+    const rightGutter = window.innerWidth - rect.right;
+    const minGutter = Math.min(leftGutter, rightGutter);
+
+    // Hide gracefully on very narrow windows where gutters are too tight
+    if (minGutter < 110) {
+      leftLogo.style.opacity = '0';
+      rightLogo.style.opacity = '0';
+      return;
+    }
+
+    // Scale mark to ~58% of available gutter width, capped nicely between 1080p and 4K
+    const markSize = Math.max(68, Math.min(420, Math.floor(minGutter * 0.58)));
+    const svgSize = Math.round(markSize * 0.56);
+    const radius = Math.round(markSize * 0.24);
+    const borderW = Math.max(2, Math.round(markSize * 0.025));
+    const fontSize = Math.max(12, Math.min(36, Math.round(markSize * 0.125)));
+
+    const applySizing = (el, centerX) => {
+      el.style.left = Math.round(centerX) + 'px';
+      el.style.right = 'auto';
+      el.style.opacity = '0.92';
+      const mark = el.querySelector('.settings-side-mark');
+      const svg = el.querySelector('svg');
+      const label = el.querySelector('.settings-side-label');
+      if (mark) {
+        mark.style.width = markSize + 'px';
+        mark.style.height = markSize + 'px';
+        mark.style.borderRadius = radius + 'px';
+        mark.style.borderWidth = borderW + 'px';
+      }
+      if (svg) {
+        svg.setAttribute('width', String(svgSize));
+        svg.setAttribute('height', String(svgSize));
+        svg.style.width = svgSize + 'px';
+        svg.style.height = svgSize + 'px';
+      }
+      if (label) {
+        label.style.fontSize = fontSize + 'px';
+      }
+    };
+
+    applySizing(leftLogo, leftGutter / 2);
+    applySizing(rightLogo, rect.right + (rightGutter / 2));
+  }
+
+  window.addEventListener('resize', () => requestAnimationFrame(layoutSideLogos));
+  const settingsModal = document.getElementById('settings-modal');
+  if (settingsModal && typeof MutationObserver !== 'undefined') {
+    const mo = new MutationObserver(() => {
+      requestAnimationFrame(layoutSideLogos);
+      setTimeout(layoutSideLogos, 60);
+    });
+    mo.observe(settingsModal, { attributes: true, attributeFilter: ['class', 'style'] });
+  }
+  const modalBox = settingsModal && settingsModal.querySelector('.modal');
+  if (modalBox && typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => requestAnimationFrame(layoutSideLogos));
+    ro.observe(modalBox);
+  }
+  setTimeout(layoutSideLogos, 250);
+})();
+</script>
 </body>
 </html>

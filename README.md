@@ -1,8 +1,16 @@
-# Mace Command (v1.11.2)
+# Mace Command (v1.11.3)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
+## What's New in v1.11.3
+
+- **Optional Nightscout & Tidepool Tabs (Off by Default):** Added isolated **Nightscout** (`https://my.nightscoutpro.com/`) and **Tidepool** (`https://app.tidepool.org/login`) tabs disabled by default so they stay hidden until toggled on in **Settings → Connections & APIs**.
+- **Live Nightscout CGM Telemetry & Alerts:** Polls `/api/v1/entries/sgv.json` every 60 seconds when Nightscout is enabled and pointed at a Nightscout site URL, displaying live `mg/dL`, trend arrow, and delta on the tab pill with high/low desktop & toast alerts.
+- **Dynamic 1080p–4K Settings Side Logos:** Automatically centers the left and right Mace Command logos in the gutters between the window edges and the Settings frame, scaling proportionally across 1080p, 1440p, and 4K displays.
+- **Live GitHub Release Notes Fetch:** Updated `readReadmeText()` in `src\main.js` to fetch the latest `README.md` directly from GitHub (3-second timeout) with automatic fallback to the bundled local copy when offline.
+
+---
 ## What's New in v1.11.2
 
 - **Direct `tryUnlock()` Modal Z-Order Fix:** Updated `tryUnlock()` in `src\shell.html` to check `anyOverlayOpen()` and the Quick-Action Drawer before calling `setModalOpen(false)`, preventing the active `WebContentsView` tab from covering an open automatic update dialog upon unlock.
@@ -13,15 +21,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 - **Unlock Modal Z-Order Fix:** Added a `MutationObserver` modal guard in `src\shell.html` so unlocking Mace Command no longer brings the active `WebContentsView` tab in front of an open automatic update dialog or other modal.
 - **Release Notes Preservation:** Fixed `Update-ReadmeVersion` in `publish.ps1` to preserve hand-written `What's New` blocks for the target version and fetch remote Git tags before falling back to `git log`.
-
----
-## What's New in v1.11.0
-
-- **Quick-Action Drawer (`Ctrl+Shift+Q` / `Cmd+Shift+Q`):** Added a slide-out Quick-Action Drawer with one-click SABnzbd pause/resume and speed-limit presets (`Unlimited`, `50%`, `25%`, `10%`), Split-View controls, active tab auto-refresh/mute toggles, and custom local webhook triggers.
-- **Split-View Pane Swap & Ratio Presets:** Added `swap-split-panes` and persisted `set-split-ratio` (`35/65`, `50/50`, `65/35`) IPC handlers for faster side-by-side `WebContentsView` layouts.
-- **Passphrase-Encrypted Config + Vault Sync Bundles:** Added AES-256-GCM (`scrypt`) export and import of full app configuration and saved credential vault entries into a single `.macebundle.json` file for Windows ↔ macOS syncing.
-- **Live Service Downtime & Recovery Alerts:** Added background online/offline transition monitoring that fires bottom-right in-app toasts and desktop notifications whenever a configured service drops offline or recovers.
-- **Per-Service Auto-Refresh & Release Pipeline Order Fix:** Added live per-tab auto-refresh intervals (`Off`, `30s`, `60s`, `5m`) and updated `publish.ps1` to commit and push `README.md` before publishing so macOS `.dmg` builds always package the current version's release notes.
 
 ---
 ## Key Features

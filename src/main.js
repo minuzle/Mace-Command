@@ -235,7 +235,9 @@ const DEFAULT_TABS = [
   { id: 'sabnzbd', label: 'SABnzbd', url: 'http://192.168.0.82:8080', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
   { id: 'seerr', label: 'Seerr', url: 'http://192.168.0.82:5055', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
   { id: 'tautulli', label: 'Tautulli', url: 'http://192.168.0.82:8181', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
-  { id: 'pihole', label: 'Pi-hole', url: 'http://192.168.0.82/admin', group: 'docker', enabled: true, reloadSec: 0, customCss: '' }
+  { id: 'pihole', label: 'Pi-hole', url: 'http://192.168.0.82/admin', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'nightscout', label: 'Nightscout', url: 'https://my.nightscoutpro.com/', group: 'health', enabled: false, reloadSec: 0, customCss: '' },
+  { id: 'tidepool', label: 'Tidepool', url: 'https://app.tidepool.org/login', group: 'health', enabled: false, reloadSec: 0, customCss: '' }
 ];
 
 const DEFAULT_TELEMETRY_PREFS = {
@@ -3390,3 +3392,93 @@ setInterval(async () => {
   } catch (_) {}
 }, 45000);
 // === v1110-enhancements-end ===
+// === v1113-nightscout-start ===
+// Ensure existing user configs get optional Nightscout & Tidepool tabs (disabled by default)
+(function ensureV1113OptionalTabs() {
+  try {
+    if (!config || !Array.isArray(config.tabs)) return;
+    const existingIds = new Set(config.tabs.map((t) => t && t.id));
+    let changed = false;
+    const optionalTabs = [
+      { id: 'nightscout', label: 'Nightscout', url: 'https://my.nightscoutpro.com/', group: 'health', enabled: false, reloadSec: 0, customCss: '' },
+      { id: 'tidepool', label: 'Tidepool', url: 'https://app.tidepool.org/login', group: 'health', enabled: false, reloadSec: 0, customCss: '' }
+    ];
+    for (const tab of optionalTabs) {
+      if (!existingIds.has(tab.id)) {
+        config.tabs.push(tab);
+        changed = true;
+      }
+    }
+    if (changed && typeof saveConfig === 'function') saveConfig();
+  } catch (_) {}
+})();
+
+// Live Nightscout CGM Telemetry Poller (only runs when Nightscout tab is enabled)
+const V1113_NS_ARROWS = {
+  DoubleUp: '⇈',
+  SingleUp: '↑',
+  FortyFiveUp: '↗',
+  Flat: '→',
+  FortyFiveDown: '↘',
+  SingleDown: '↓',
+  DoubleDown: '⇊'
+};
+let v1113LastNsAlertAt = 0;
+
+async function pollNightscoutTelemetryOnce() {
+  try {
+    const nsTab = (config.tabs || []).find((t) => t && t.id === 'nightscout' && t.enabled && t.url);
+    if (!nsTab) return;
+
+    const base = String(nsTab.url).trim().replace(/\/+$/, '');
+    if (!base || base === 'https://my.nightscoutpro.com') return;
+
+    const rawToken = (config.apiKeys && config.apiKeys.nightscout) || '';
+    const token = rawToken && typeof decryptSecret === 'function' ? (decryptSecret(rawToken) || rawToken) : rawToken;
+    const tokenQuery = token ? `&token=${encodeURIComponent(token)}` : '';
+    const apiUrl = `${base}/api/v1/entries/sgv.json?count=2${tokenQuery}`;
+
+    const entries = await httpGetJson(apiUrl, 4500);
+    if (!Array.isArray(entries) || entries.length === 0 || typeof entries[0].sgv !== 'number') return;
+
+    const latest = entries[0];
+    const prev = entries[1];
+    const sgv = Math.round(latest.sgv);
+    const arrow = V1113_NS_ARROWS[latest.direction] || '';
+    let deltaStr = '';
+    if (prev && typeof prev.sgv === 'number') {
+      const diff = sgv - Math.round(prev.sgv);
+      deltaStr = diff >= 0 ? ` +${diff}` : ` ${diff}`;
+    }
+
+    const isLow = sgv <= 70;
+    const isHigh = sgv >= 250;
+    const isAlert = isLow || isHigh;
+    const text = `${sgv}${arrow ? ' ' + arrow : ''}${deltaStr}`;
+    const ageMin = latest.date ? Math.max(0, Math.round((Date.now() - Number(latest.date)) / 60000)) : null;
+    const title = `Nightscout CGM: ${text} mg/dL${ageMin !== null ? ` (${ageMin}m ago)` : ''}`;
+
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('tab-telemetry', {
+        nightscout: { text, alert: isAlert, title }
+      });
+    }
+
+    if (isAlert && (Date.now() - v1113LastNsAlertAt) > 15 * 60 * 1000) {
+      v1113LastNsAlertAt = Date.now();
+      if (typeof sendDesktopNotification === 'function') {
+        sendDesktopNotification(
+          isLow ? `Nightscout LOW: ${sgv} ${arrow}` : `Nightscout HIGH: ${sgv} ${arrow}`,
+          `Current reading: ${text} mg/dL`,
+          'nightscout'
+        );
+      }
+    }
+  } catch (_) {
+    // Ignore transient network or unconfigured login URLs
+  }
+}
+
+setTimeout(pollNightscoutTelemetryOnce, 12000);
+setInterval(pollNightscoutTelemetryOnce, 60000);
+// === v1113-nightscout-end ===
