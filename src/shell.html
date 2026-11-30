@@ -3325,6 +3325,7 @@
       const errMsg = document.getElementById('lock-error-msg');
       const unlockBtn = document.getElementById('btn-unlock-app');
       let lockEnabled = false;
+      let autoLockMinutes = 0;
 
       function lockNow() {
         if (!lockEnabled || !overlay) return;
@@ -3388,19 +3389,45 @@
             <button id="btn-save-lock" type="button" class="btn-primary" style="height:30px; padding:0 12px;">Save Lock</button>
             <span id="lock-save-status" style="font-size:11.5px;"></span>
           </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+            <label for="lock-auto-minutes" style="font-size:12.5px; color:var(--text-secondary);">Auto-lock after inactivity (minutes, 0 = Off):</label>
+            <input id="lock-auto-minutes" type="number" min="0" max="1440" step="1" value="0" style="width:78px; height:28px; padding:0 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface-2); color:var(--text-primary);" />
+            <div style="display:inline-flex; gap:4px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary lock-preset-btn" data-mins="0" style="height:26px; padding:0 8px; font-size:11px;">Off</button>
+              <button type="button" class="btn-secondary lock-preset-btn" data-mins="5" style="height:26px; padding:0 8px; font-size:11px;">5m</button>
+              <button type="button" class="btn-secondary lock-preset-btn" data-mins="15" style="height:26px; padding:0 8px; font-size:11px;">15m</button>
+              <button type="button" class="btn-secondary lock-preset-btn" data-mins="30" style="height:26px; padding:0 8px; font-size:11px;">30m</button>
+              <button type="button" class="btn-secondary lock-preset-btn" data-mins="60" style="height:26px; padding:0 8px; font-size:11px;">60m</button>
+            </div>
+          </div>
         `;
         modalBody.appendChild(card);
+
+        card.querySelectorAll('.lock-preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const inp = document.getElementById('lock-auto-minutes');
+            if (inp) inp.value = btn.dataset.mins || '0';
+          });
+        });
 
         document.getElementById('btn-save-lock').addEventListener('click', async () => {
           const enabled = document.getElementById('lock-enable-toggle').checked;
           const pin = document.getElementById('lock-new-pin').value;
+          const minsInput = document.getElementById('lock-auto-minutes');
+          const minsVal = Math.max(0, Math.min(1440, Math.floor(Number(minsInput && minsInput.value) || 0)));
           const st = document.getElementById('lock-save-status');
           const res = await window.unifiAPI.saveLockConfig({ enabled, pin });
           if (res && res.ok) {
             lockEnabled = res.enabled;
+            if (window.unifiAPI.saveAutoLockMinutes) {
+              const autoRes = await window.unifiAPI.saveAutoLockMinutes(minsVal);
+              autoLockMinutes = (autoRes && autoRes.autoLockMinutes) || 0;
+              if (minsInput) minsInput.value = String(autoLockMinutes);
+            }
             if (lockBtn) lockBtn.style.display = lockEnabled ? '' : 'none';
             document.getElementById('lock-new-pin').value = '';
-            st.textContent = lockEnabled ? 'Lock enabled' : 'Lock disabled';
+            const autoLabel = lockEnabled && autoLockMinutes > 0 ? ` (auto-lock: ${autoLockMinutes}m)` : '';
+            st.textContent = (lockEnabled ? 'Lock enabled' : 'Lock disabled') + autoLabel;
             st.style.color = '#4ade80';
           } else {
             st.textContent = (res && res.error) || 'Failed';
@@ -3419,6 +3446,25 @@
           if (lockEnabled) lockNow();
         });
       }
+
+      if (window.unifiAPI && typeof window.unifiAPI.getAutoLockMinutes === 'function') {
+        window.unifiAPI.getAutoLockMinutes().then((mins) => {
+          autoLockMinutes = Number(mins) || 0;
+          const minsInput = document.getElementById('lock-auto-minutes');
+          if (minsInput) minsInput.value = String(autoLockMinutes);
+        });
+      }
+
+      setInterval(async () => {
+        if (!lockEnabled || autoLockMinutes <= 0 || !overlay || overlay.style.display === 'flex') return;
+        if (!window.unifiAPI || typeof window.unifiAPI.getSystemIdleTime !== 'function') return;
+        try {
+          const idleSec = await window.unifiAPI.getSystemIdleTime();
+          if (idleSec >= autoLockMinutes * 60) {
+            lockNow();
+          }
+        } catch (_) {}
+      }, 5000);
     }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initV195LockScreen);

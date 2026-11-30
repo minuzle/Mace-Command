@@ -10,6 +10,9 @@ function onChannel(channel, callback) {
 contextBridge.exposeInMainWorld('unifiAPI', {
   getConfig: () => ipcRenderer.invoke('get-config'),
   getAppInfo: () => ipcRenderer.invoke('get-app-info'),
+  getSystemIdleTime: () => ipcRenderer.invoke('get-system-idle-time'),
+  getAutoLockMinutes: () => ipcRenderer.invoke('get-auto-lock-minutes'),
+  saveAutoLockMinutes: (mins) => ipcRenderer.invoke('save-auto-lock-minutes', mins),
   saveConfig: (partial) => ipcRenderer.invoke('save-config', partial),
   saveProfile: (name) => ipcRenderer.invoke('save-profile', name),
   applyProfile: (name) => ipcRenderer.invoke('apply-profile', name),

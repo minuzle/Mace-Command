@@ -201,7 +201,8 @@ const {
   session,
   Notification,
   dialog,
-  safeStorage
+  safeStorage,
+  powerMonitor,
 } = require('electron');
 const path = require('path');
 const fs = require('fs');
@@ -2641,6 +2642,19 @@ ipcMain.on('window-control', (_, cmd) => {
     if (mainWindow.isMaximized()) mainWindow.unmaximize();
     else mainWindow.maximize();
   } else if (cmd === 'close') mainWindow.close();
+});
+
+ipcMain.handle('get-system-idle-time', () => {
+  try { return powerMonitor.getSystemIdleTime(); } catch (_) { return 0; }
+});
+ipcMain.handle('get-auto-lock-minutes', () => {
+  return Number(config && config.autoLockMinutes) || 0;
+});
+ipcMain.handle('save-auto-lock-minutes', (_, mins) => {
+  const v = Math.max(0, Math.min(1440, Math.floor(Number(mins) || 0)));
+  if (config) config.autoLockMinutes = v;
+  try { if (typeof saveConfig === 'function') saveConfig(); } catch (_) {}
+  return { ok: true, autoLockMinutes: v };
 });
 
 app.whenReady().then(async () => {

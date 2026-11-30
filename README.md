@@ -1,11 +1,23 @@
-# Mace Command (v1.10.16)
+# Mace Command (v1.10.17)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -16,9 +28,21 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -29,9 +53,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -42,9 +78,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -54,9 +102,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -67,9 +127,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -80,9 +152,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -93,9 +177,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -106,9 +202,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -119,9 +227,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -132,9 +252,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -145,9 +277,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -157,9 +301,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -170,9 +326,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -183,9 +351,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -196,9 +376,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -207,9 +399,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -220,9 +424,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -233,9 +449,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -246,9 +474,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -258,9 +498,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -271,9 +523,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -284,9 +548,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -297,9 +573,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -310,9 +598,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -323,9 +623,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -336,9 +648,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -349,9 +673,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -361,9 +697,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -374,9 +722,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -387,9 +747,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -400,9 +772,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -417,9 +801,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -430,9 +826,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -443,9 +851,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -456,9 +876,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -468,9 +900,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -481,9 +925,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -494,9 +950,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -507,9 +975,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -520,9 +1000,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -533,9 +1025,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -546,9 +1050,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -559,9 +1075,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -571,9 +1099,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -584,9 +1124,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -597,9 +1149,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -610,9 +1174,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -621,9 +1197,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -634,9 +1222,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -647,9 +1247,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -660,9 +1272,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -672,9 +1296,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -685,9 +1321,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -698,9 +1346,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -711,9 +1371,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -724,9 +1396,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -737,9 +1421,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -750,9 +1446,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -763,9 +1471,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -775,9 +1495,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -788,9 +1520,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -801,9 +1545,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -814,9 +1570,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.6
@@ -825,9 +1593,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -838,9 +1618,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -851,9 +1643,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -864,9 +1668,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -876,9 +1692,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -889,9 +1717,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -902,9 +1742,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -915,9 +1767,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -928,9 +1792,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -941,9 +1817,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -954,9 +1842,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -967,9 +1867,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -979,9 +1891,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -992,9 +1916,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1005,9 +1941,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1018,9 +1966,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -1029,9 +1989,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1042,9 +2014,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1055,9 +2039,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1068,9 +2064,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1080,9 +2088,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1093,9 +2113,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1106,9 +2138,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1119,9 +2163,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1132,9 +2188,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1145,9 +2213,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1158,9 +2238,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1171,9 +2263,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1183,9 +2287,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1196,9 +2312,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1209,9 +2337,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1222,9 +2362,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -1239,9 +2391,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1252,9 +2416,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1265,9 +2441,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1278,9 +2466,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1290,9 +2490,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1303,9 +2515,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1316,9 +2540,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1329,9 +2565,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1342,9 +2590,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1355,9 +2615,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1368,9 +2640,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1381,9 +2665,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1393,9 +2689,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1406,9 +2714,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1419,9 +2739,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1432,9 +2764,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -1443,9 +2787,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1456,9 +2812,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1469,9 +2837,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1482,9 +2862,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1494,9 +2886,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1507,9 +2911,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1520,9 +2936,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1533,9 +2961,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1546,9 +2986,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1559,9 +3011,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1572,9 +3036,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1585,9 +3061,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1597,9 +3085,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1610,9 +3110,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1623,9 +3135,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1636,9 +3160,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.5
@@ -1648,9 +3184,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1661,9 +3209,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1674,9 +3234,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1687,9 +3259,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1699,9 +3283,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1712,9 +3308,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1725,9 +3333,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1738,9 +3358,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1751,9 +3383,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1764,9 +3408,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1777,9 +3433,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1790,9 +3458,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1802,9 +3482,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1815,9 +3507,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1828,9 +3532,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1841,9 +3557,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -1852,9 +3580,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1865,9 +3605,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1878,9 +3630,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1891,9 +3655,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1903,9 +3679,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1916,9 +3704,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1929,9 +3729,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1942,9 +3754,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1955,9 +3779,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1968,9 +3804,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1981,9 +3829,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -1994,9 +3854,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2006,9 +3878,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2019,9 +3903,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2032,9 +3928,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2045,9 +3953,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -2062,9 +3982,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2075,9 +4007,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2088,9 +4032,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2101,9 +4057,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2113,9 +4081,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2126,9 +4106,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2139,9 +4131,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2152,9 +4156,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2165,9 +4181,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2178,9 +4206,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2191,9 +4231,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2204,9 +4256,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2216,9 +4280,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2229,9 +4305,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2242,9 +4330,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2255,9 +4355,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -2266,9 +4378,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2279,9 +4403,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2292,9 +4428,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2305,9 +4453,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2317,9 +4477,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2330,9 +4502,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2343,9 +4527,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2356,9 +4552,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2369,9 +4577,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2382,9 +4602,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2395,9 +4627,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2408,9 +4652,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2420,9 +4676,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2433,9 +4701,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2446,9 +4726,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2459,9 +4751,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.6
@@ -2470,9 +4774,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2483,9 +4799,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2496,9 +4824,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2509,9 +4849,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2521,9 +4873,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2534,9 +4898,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2547,9 +4923,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2560,9 +4948,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2573,9 +4973,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2586,9 +4998,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2599,9 +5023,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2612,9 +5048,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2624,9 +5072,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2637,9 +5097,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2650,9 +5122,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2663,9 +5147,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -2674,9 +5170,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2687,9 +5195,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2700,9 +5220,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2713,9 +5245,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2725,9 +5269,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2738,9 +5294,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2751,9 +5319,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2764,9 +5344,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2777,9 +5369,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2790,9 +5394,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2803,9 +5419,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2816,9 +5444,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2828,9 +5468,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2841,9 +5493,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2854,9 +5518,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2867,9 +5543,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -2884,9 +5572,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2897,9 +5597,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2910,9 +5622,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2923,9 +5647,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2935,9 +5671,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2948,9 +5696,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2961,9 +5721,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2974,9 +5746,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -2987,9 +5771,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3000,9 +5796,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3013,9 +5821,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3026,9 +5846,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3038,9 +5870,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3051,9 +5895,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3064,9 +5920,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3077,9 +5945,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -3088,9 +5968,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3101,9 +5993,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3114,9 +6018,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3127,9 +6043,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3139,9 +6067,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3152,9 +6092,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3165,9 +6117,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3178,9 +6142,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3191,9 +6167,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3204,9 +6192,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3217,9 +6217,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3230,9 +6242,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3242,9 +6266,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3255,9 +6291,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3268,9 +6316,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3281,9 +6341,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.4
@@ -3294,9 +6366,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3307,9 +6391,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3320,9 +6416,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3333,9 +6441,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3345,9 +6465,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3358,9 +6490,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3371,9 +6515,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3384,9 +6540,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3397,9 +6565,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3410,9 +6590,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3423,9 +6615,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3436,9 +6640,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3448,9 +6664,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3461,9 +6689,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3474,9 +6714,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3487,9 +6739,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -3498,9 +6762,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3511,9 +6787,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3524,9 +6812,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3537,9 +6837,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3549,9 +6861,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3562,9 +6886,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3575,9 +6911,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3588,9 +6936,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3601,9 +6961,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3614,9 +6986,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3627,9 +7011,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3640,9 +7036,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3652,9 +7060,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3665,9 +7085,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3678,9 +7110,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3691,9 +7135,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -3708,9 +7164,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3721,9 +7189,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3734,9 +7214,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3747,9 +7239,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3759,9 +7263,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3772,9 +7288,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3785,9 +7313,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3798,9 +7338,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3811,9 +7363,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3824,9 +7388,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3837,9 +7413,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3850,9 +7438,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3862,9 +7462,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3875,9 +7487,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3888,9 +7512,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3901,9 +7537,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -3912,9 +7560,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3925,9 +7585,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3938,9 +7610,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3951,9 +7635,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3963,9 +7659,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3976,9 +7684,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -3989,9 +7709,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4002,9 +7734,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4015,9 +7759,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4028,9 +7784,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4041,9 +7809,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4054,9 +7834,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4066,9 +7858,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4079,9 +7883,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4092,9 +7908,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4105,9 +7933,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.6
@@ -4116,9 +7956,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4129,9 +7981,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4142,9 +8006,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4155,9 +8031,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4167,9 +8055,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4180,9 +8080,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4193,9 +8105,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4206,9 +8130,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4219,9 +8155,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4232,9 +8180,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4245,9 +8205,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4258,9 +8230,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4270,9 +8254,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4283,9 +8279,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4296,9 +8304,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4309,9 +8329,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -4320,9 +8352,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4333,9 +8377,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4346,9 +8402,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4359,9 +8427,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4371,9 +8451,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4384,9 +8476,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4397,9 +8501,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4410,9 +8526,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4423,9 +8551,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4436,9 +8576,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4449,9 +8601,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4462,9 +8626,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4474,9 +8650,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4487,9 +8675,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4500,9 +8700,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4513,9 +8725,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -4530,9 +8754,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4543,9 +8779,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4556,9 +8804,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4569,9 +8829,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4581,9 +8853,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4594,9 +8878,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4607,9 +8903,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4620,9 +8928,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4633,9 +8953,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4646,9 +8978,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4659,9 +9003,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4672,9 +9028,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4684,9 +9052,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4697,9 +9077,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4710,9 +9102,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4723,9 +9127,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -4734,9 +9150,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4747,9 +9175,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4760,9 +9200,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4773,9 +9225,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4785,9 +9249,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4798,9 +9274,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4811,9 +9299,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4824,9 +9324,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4837,9 +9349,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4850,9 +9374,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4863,9 +9399,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4876,9 +9424,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4888,9 +9448,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4901,9 +9473,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4914,9 +9498,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4927,9 +9523,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.5
@@ -4939,9 +9547,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4952,9 +9572,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4965,9 +9597,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4978,9 +9622,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -4990,9 +9646,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5003,9 +9671,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5016,9 +9696,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5029,9 +9721,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5042,9 +9746,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5055,9 +9771,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5068,9 +9796,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5081,9 +9821,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5093,9 +9845,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5106,9 +9870,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5119,9 +9895,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5132,9 +9920,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -5143,9 +9943,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5156,9 +9968,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5169,9 +9993,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5182,9 +10018,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5194,9 +10042,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5207,9 +10067,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5220,9 +10092,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5233,9 +10117,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5246,9 +10142,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5259,9 +10167,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5272,9 +10192,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5285,9 +10217,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5297,9 +10241,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5310,9 +10266,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5323,9 +10291,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5336,9 +10316,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -5353,9 +10345,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5366,9 +10370,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5379,9 +10395,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5392,9 +10420,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5404,9 +10444,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5417,9 +10469,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5430,9 +10494,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5443,9 +10519,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5456,9 +10544,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5469,9 +10569,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5482,9 +10594,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5495,9 +10619,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5507,9 +10643,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5520,9 +10668,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5533,9 +10693,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5546,9 +10718,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -5557,9 +10741,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5570,9 +10766,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5583,9 +10791,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5596,9 +10816,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5608,9 +10840,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5621,9 +10865,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5634,9 +10890,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5647,9 +10915,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5660,9 +10940,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5673,9 +10965,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5686,9 +10990,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5699,9 +11015,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5711,9 +11039,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5724,9 +11064,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5737,9 +11089,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5750,9 +11114,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.6
@@ -5761,9 +11137,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5774,9 +11162,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5787,9 +11187,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5800,9 +11212,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5812,9 +11236,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5825,9 +11261,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5838,9 +11286,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5851,9 +11311,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5864,9 +11336,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5877,9 +11361,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5890,9 +11386,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5903,9 +11411,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5915,9 +11435,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5928,9 +11460,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5941,9 +11485,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5954,9 +11510,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -5965,9 +11533,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5978,9 +11558,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -5991,9 +11583,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6004,9 +11608,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6016,9 +11632,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6029,9 +11657,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6042,9 +11682,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6055,9 +11707,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6068,9 +11732,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6081,9 +11757,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6094,9 +11782,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6107,9 +11807,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6119,9 +11831,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6132,9 +11856,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6145,9 +11881,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6158,9 +11906,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -6175,9 +11935,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6188,9 +11960,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6201,9 +11985,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6214,9 +12010,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6226,9 +12034,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6239,9 +12059,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6252,9 +12084,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6265,9 +12109,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6278,9 +12134,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6291,9 +12159,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6304,9 +12184,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6317,9 +12209,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6329,9 +12233,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6342,9 +12258,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6355,9 +12283,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6368,9 +12308,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -6379,9 +12331,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6392,9 +12356,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6405,9 +12381,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6418,9 +12406,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6430,9 +12430,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6443,9 +12455,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6456,9 +12480,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6469,9 +12505,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6482,9 +12530,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6495,9 +12555,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6508,9 +12580,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6521,9 +12605,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6533,9 +12629,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6546,9 +12654,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6559,9 +12679,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6572,9 +12704,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.3
@@ -6587,9 +12731,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6600,9 +12756,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6613,9 +12781,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6626,9 +12806,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6638,9 +12830,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6651,9 +12855,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6664,9 +12880,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6677,9 +12905,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6690,9 +12930,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6703,9 +12955,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6716,9 +12980,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6729,9 +13005,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6741,9 +13029,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6754,9 +13054,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6767,9 +13079,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6780,9 +13104,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -6791,9 +13127,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6804,9 +13152,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6817,9 +13177,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6830,9 +13202,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6842,9 +13226,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6855,9 +13251,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6868,9 +13276,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6881,9 +13301,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6894,9 +13326,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6907,9 +13351,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6920,9 +13376,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6933,9 +13401,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6945,9 +13425,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6958,9 +13450,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6971,9 +13475,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -6984,9 +13500,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -7001,9 +13529,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7014,9 +13554,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7027,9 +13579,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7040,9 +13604,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7052,9 +13628,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7065,9 +13653,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7078,9 +13678,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7091,9 +13703,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7104,9 +13728,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7117,9 +13753,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7130,9 +13778,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7143,9 +13803,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7155,9 +13827,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7168,9 +13852,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7181,9 +13877,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7194,9 +13902,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -7205,9 +13925,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7218,9 +13950,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7231,9 +13975,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7244,9 +14000,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7256,9 +14024,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7269,9 +14049,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7282,9 +14074,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7295,9 +14099,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7308,9 +14124,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7321,9 +14149,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7334,9 +14174,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7347,9 +14199,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7359,9 +14223,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7372,9 +14248,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7385,9 +14273,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7398,9 +14298,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.6
@@ -7409,9 +14321,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7422,9 +14346,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7435,9 +14371,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7448,9 +14396,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7460,9 +14420,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7473,9 +14445,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7486,9 +14470,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7499,9 +14495,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7512,9 +14520,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7525,9 +14545,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7538,9 +14570,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7551,9 +14595,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7563,9 +14619,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7576,9 +14644,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7589,9 +14669,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7602,9 +14694,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -7613,9 +14717,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7626,9 +14742,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7639,9 +14767,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7652,9 +14792,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7664,9 +14816,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7677,9 +14841,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7690,9 +14866,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7703,9 +14891,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7716,9 +14916,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7729,9 +14941,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7742,9 +14966,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7755,9 +14991,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7767,9 +15015,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7780,9 +15040,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7793,9 +15065,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7806,9 +15090,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -7823,9 +15119,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7836,9 +15144,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7849,9 +15169,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7862,9 +15194,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7874,9 +15218,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7887,9 +15243,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7900,9 +15268,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7913,9 +15293,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7926,9 +15318,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7939,9 +15343,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7952,9 +15368,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7965,9 +15393,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7977,9 +15417,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -7990,9 +15442,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8003,9 +15467,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8016,9 +15492,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -8027,9 +15515,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8040,9 +15540,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8053,9 +15565,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8066,9 +15590,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8078,9 +15614,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8091,9 +15639,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8104,9 +15664,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8117,9 +15689,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8130,9 +15714,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8143,9 +15739,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8156,9 +15764,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8169,9 +15789,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8181,9 +15813,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8194,9 +15838,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8207,9 +15863,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8220,9 +15888,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.5
@@ -8232,9 +15912,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8245,9 +15937,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8258,9 +15962,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8271,9 +15987,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8283,9 +16011,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8296,9 +16036,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8309,9 +16061,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8322,9 +16086,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8335,9 +16111,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8348,9 +16136,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8361,9 +16161,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8374,9 +16186,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8386,9 +16210,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8399,9 +16235,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8412,9 +16260,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8425,9 +16285,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -8436,9 +16308,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8449,9 +16333,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8462,9 +16358,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8475,9 +16383,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8487,9 +16407,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8500,9 +16432,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8513,9 +16457,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8526,9 +16482,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8539,9 +16507,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8552,9 +16532,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8565,9 +16557,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8578,9 +16582,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8590,9 +16606,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8603,9 +16631,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8616,9 +16656,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8629,9 +16681,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -8646,9 +16710,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8659,9 +16735,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8672,9 +16760,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8685,9 +16785,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8697,9 +16809,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8710,9 +16834,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8723,9 +16859,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8736,9 +16884,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8749,9 +16909,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8762,9 +16934,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8775,9 +16959,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8788,9 +16984,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8800,9 +17008,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8813,9 +17033,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8826,9 +17058,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8839,9 +17083,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -8850,9 +17106,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8863,9 +17131,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8876,9 +17156,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8889,9 +17181,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8901,9 +17205,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8914,9 +17230,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8927,9 +17255,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8940,9 +17280,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8953,9 +17305,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8966,9 +17330,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8979,9 +17355,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -8992,9 +17380,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9004,9 +17404,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9017,9 +17429,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9030,9 +17454,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9043,9 +17479,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.6
@@ -9054,9 +17502,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9067,9 +17527,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9080,9 +17552,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9093,9 +17577,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9105,9 +17601,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9118,9 +17626,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9131,9 +17651,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9144,9 +17676,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9157,9 +17701,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9170,9 +17726,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9183,9 +17751,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9196,9 +17776,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9208,9 +17800,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9221,9 +17825,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9234,9 +17850,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9247,9 +17875,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -9258,9 +17898,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9271,9 +17923,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9284,9 +17948,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9297,9 +17973,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9309,9 +17997,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9322,9 +18022,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9335,9 +18047,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9348,9 +18072,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9361,9 +18097,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9374,9 +18122,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9387,9 +18147,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9400,9 +18172,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9412,9 +18196,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9425,9 +18221,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9438,9 +18246,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9451,9 +18271,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.10
@@ -9468,9 +18300,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9481,9 +18325,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9494,9 +18350,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9507,9 +18375,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9519,9 +18399,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9532,9 +18424,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9545,9 +18449,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9558,9 +18474,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9571,9 +18499,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9584,9 +18524,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9597,9 +18549,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9610,9 +18574,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9622,9 +18598,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9635,9 +18623,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9648,9 +18648,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9661,9 +18673,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## What's New in v1.10.11
@@ -9672,9 +18696,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9685,9 +18721,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9698,9 +18746,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9711,9 +18771,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9723,9 +18795,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9736,9 +18820,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9749,9 +18845,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9762,9 +18870,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9775,9 +18895,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9788,9 +18920,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9801,9 +18945,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9814,9 +18970,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9826,9 +18994,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9839,9 +19019,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9852,9 +19044,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 
@@ -9865,9 +19069,21 @@ otifyUpdateToast reference in src/shell.html that threw an error inside onUpdate
 
 ---
 
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
+
+---
+
 ## What's New in v1.10.16
 
 - **Startup Auto-Update Check & Diagnostics:** Added a 15-second startup update check alongside the 5-minute background interval, hardened onUpdateAvailable in src/shell.html, and added update-check.log in userData for background check diagnostics.
+
+---
+
+## What's New in v1.10.17
+
+- **Customizable Inactivity Auto-Lock:** Added an optional idle timeout (in minutes, with quick presets for Off / 5m / 15m / 30m / 60m or any custom value) under **Settings → General & Updates → App Lock Screen** that automatically locks Mace Command after OS-level inactivity when a lock password/PIN is enabled.
 
 ---
 ## Key Features
