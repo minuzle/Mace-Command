@@ -87,6 +87,50 @@ function Invoke-PreFlightChecks {
     Write-Host "  [OK] src\shell.html - inline script syntax valid" -ForegroundColor Green
 }
 
+function Get-ReleaseDetailBullets {
+    param(
+        [string]$Version,
+        [string[]]$CustomNotes
+    )
+
+    if ($CustomNotes -and $CustomNotes.Count -gt 0) {
+        return @($CustomNotes | ForEach-Object {
+            $line = [string]$_ -replace '^\s*-\s*', ''
+            "- $line"
+        })
+    }
+
+    $bullets = [System.Collections.Generic.List[string]]::new()
+    try {
+        $lastTag = ""
+        $tagMatch = git tag --list "v*" --sort=-v:refname 2>$null | Select-Object -First 1
+        if ($tagMatch) {
+            $lastTag = [string]$tagMatch
+        }
+
+        $logLines = if ($lastTag) {
+            git log "$lastTag..HEAD" --no-merges --pretty=format:"%s" 2>$null
+        } else {
+            git log -n 8 --no-merges --pretty=format:"%s" 2>$null
+        }
+
+        foreach ($msg in @($logLines)) {
+            $clean = ([string]$msg).Trim()
+            if (-not $clean) { continue }
+            if ($clean -match '^Update build v' -or $clean -match '^Release v') { continue }
+            $bullets.Add("- **Change:** $clean")
+        }
+    } catch {
+        # Fall back below if git log is unavailable
+    }
+
+    if ($bullets.Count -eq 0) {
+        $bullets.Add("- **Release v$Version:** Updated Mace Command build, release notes, and cross-platform packaging.")
+    }
+
+    return @($bullets | Select-Object -First 6)
+}
+
 function Update-ReadmeVersion {
     param(
         [Parameter(Mandatory = $true)]
@@ -94,7 +138,8 @@ function Update-ReadmeVersion {
         [Parameter(Mandatory = $true)]
         [string]$Version,
         [Parameter(Mandatory = $true)]
-        [System.Text.Encoding]$Encoding
+        [System.Text.Encoding]$Encoding,
+        [string[]]$Notes
     )
 
     if (-not (Test-Path $FilePath)) {
@@ -126,8 +171,8 @@ function Update-ReadmeVersion {
     $entries = [System.Collections.Generic.List[hashtable]]::new()
     $seenVersions = @{}
 
-    # Add current release first if not already present
-    $currentBlock = "## What's New in v" + $Version + "`n`n- **Release v" + $Version + ":** Updated build and documentation for Mace Command v" + $Version + "."
+    $detailBullets = Get-ReleaseDetailBullets -Version $Version -CustomNotes $Notes
+    $currentBlock = "## What's New in v" + $Version + "`n`n" + ($detailBullets -join "`n")
     $entries.Add(@{ Version = $Version; Body = $currentBlock })
     $seenVersions[$Version] = $true
 
