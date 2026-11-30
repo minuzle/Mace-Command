@@ -683,30 +683,40 @@
     }
     .lock-input:focus { border-color: var(--accent); }
   </style>
+
   <style id="mace-wrap-tabs-style">
-    .mace-topbar-wrappable {
+    header.titlebar {
       height: auto !important;
       min-height: 44px !important;
       max-height: none !important;
       overflow: visible !important;
       align-items: center !important;
     }
-    .mace-tabs-wrappable {
+    header.titlebar .left-group {
+      height: auto !important;
+      min-height: 44px !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      overflow: visible !important;
+      align-items: center !important;
+    }
+    #app-switcher.app-switcher {
       display: flex !important;
       flex-wrap: wrap !important;
       align-items: center !important;
       align-content: center !important;
-      overflow-x: visible !important;
-      overflow-y: visible !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
       height: auto !important;
       max-height: none !important;
+      overflow: visible !important;
       row-gap: 4px !important;
-      padding-top: 4px !important;
-      padding-bottom: 4px !important;
+      margin: 4px 0 !important;
     }
-    .mace-topbar-wrappable .right-group {
+    header.titlebar .right-group {
       height: auto !important;
       align-self: center !important;
+      flex-shrink: 0 !important;
     }
   </style>
 </head>
@@ -3421,52 +3431,32 @@
       <button id="btn-unlock-app" type="button" class="btn-primary" style="width:100%; height:36px;">Unlock</button>
     </div>
   </div>
+
   <script id="mace-wrap-tabs-script">
     (function initResponsiveTabWrap() {
       let lastHeight = 0;
-      let observedBar = null;
-      let ro = null;
 
       function syncTopbarHeight() {
-        if (!observedBar || !window.unifiAPI || typeof window.unifiAPI.setTopbarHeight !== 'function') return;
-        const rect = observedBar.getBoundingClientRect();
-        const h = Math.max(44, Math.ceil(rect.height));
+        const titlebar = document.querySelector('header.titlebar');
+        if (!titlebar || !window.unifiAPI || typeof window.unifiAPI.setTopbarHeight !== 'function') return;
+        const h = Math.max(44, Math.ceil(titlebar.getBoundingClientRect().height));
+        const brandMenu = document.querySelector('.brand-menu');
+        if (brandMenu) brandMenu.style.top = h + 'px';
         if (h !== lastHeight) {
           lastHeight = h;
           window.unifiAPI.setTopbarHeight(h);
         }
       }
 
-      function attach() {
-        const tab = document.querySelector('.app-tab');
-        if (!tab || !tab.parentElement) return false;
-        const tabContainer = tab.parentElement;
-        const topBar = tabContainer.parentElement;
-        if (!topBar) return false;
-
-        tabContainer.classList.add('mace-tabs-wrappable');
-        topBar.classList.add('mace-topbar-wrappable');
-
-        if (observedBar !== topBar) {
-          observedBar = topBar;
-          if (ro) ro.disconnect();
-          if (typeof ResizeObserver !== 'undefined') {
-            ro = new ResizeObserver(() => syncTopbarHeight());
-            ro.observe(topBar);
-          }
-        }
-        syncTopbarHeight();
-        return true;
+      const titlebar = document.querySelector('header.titlebar');
+      if (titlebar && typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => syncTopbarHeight());
+        ro.observe(titlebar);
       }
-
-      const domObs = new MutationObserver(() => {
-        attach();
-        syncTopbarHeight();
-      });
-      domObs.observe(document.body, { childList: true, subtree: true });
       window.addEventListener('resize', syncTopbarHeight);
-      window.addEventListener('load', () => { attach(); syncTopbarHeight(); });
-      setTimeout(() => { attach(); syncTopbarHeight(); }, 150);
+      window.addEventListener('load', syncTopbarHeight);
+      setTimeout(syncTopbarHeight, 100);
+      setTimeout(syncTopbarHeight, 400);
     })();
   </script>
 </body>

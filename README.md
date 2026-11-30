@@ -1,18 +1,24 @@
-# Mace Command (v1.10.12)
+# Mace Command (v1.10.13)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
-
-
-
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -21,10 +27,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -39,11 +57,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -52,10 +81,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.6
@@ -64,12 +105,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -78,10 +129,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -96,11 +159,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -109,10 +183,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.5
@@ -122,13 +208,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -137,10 +232,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -155,11 +262,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -168,10 +286,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.6
@@ -180,12 +310,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -194,10 +334,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -212,11 +364,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -225,10 +388,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.4
@@ -239,14 +414,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
-
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -255,10 +438,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -273,11 +468,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -286,10 +492,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.6
@@ -298,12 +516,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -312,10 +540,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -330,11 +570,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -343,10 +594,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.5
@@ -356,13 +619,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -371,10 +643,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -389,11 +673,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -402,10 +697,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.6
@@ -414,12 +721,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -428,10 +745,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -446,11 +775,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -459,10 +799,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.3
@@ -475,16 +827,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
-
-
-
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -493,10 +851,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -511,11 +881,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -524,10 +905,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.6
@@ -536,12 +929,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -550,10 +953,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -568,11 +983,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -581,10 +1007,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.5
@@ -594,13 +1032,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -609,10 +1056,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -627,11 +1086,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -640,10 +1110,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.6
@@ -652,12 +1134,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
 
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -666,10 +1158,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.10
@@ -684,11 +1188,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
 
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## What's New in v1.10.11
@@ -697,10 +1212,22 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 ---
 
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
+
+---
+
 ## What's New in v1.10.12
 
 - **Responsive 2-Line Tab Wrapping:** Top bar tabs now automatically wrap onto a second row on smaller displays (such as 1080p and MacBook screens) instead of requiring horizontal scrolling, while staying on a single row on 4K displays.
 - **Dynamic Topbar Height Sync:** Added a live ResizeObserver and set-topbar-height IPC bridge so web views automatically shift down when tabs wrap to two lines without covering the second row.
+
+---
+
+## What's New in v1.10.13
+
+- **Fixed 2-Line Tab Wrapping:** Updated <header class="titlebar">, .left-group, and #app-switcher layout rules so tabs cleanly wrap onto a second line on 1080p and MacBook displays instead of clipping, and synced the ResizeObserver directly to header.titlebar.
 
 ---
 ## Key Features
