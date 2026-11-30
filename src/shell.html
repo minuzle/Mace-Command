@@ -685,7 +685,11 @@
   </style>
 
   <style id="mace-wrap-tabs-style">
+    :root { --topbar-h: 44px; }
     header.titlebar {
+      position: relative !important;
+      z-index: 60 !important;
+      background: var(--bg-bar) !important;
       height: auto !important;
       min-height: 44px !important;
       max-height: none !important;
@@ -717,6 +721,53 @@
       height: auto !important;
       align-self: center !important;
       flex-shrink: 0 !important;
+    }
+    .modal-backdrop {
+      inset: var(--topbar-h, 44px) 0 0 0 !important;
+    }
+    body.theater .modal-backdrop {
+      inset: 22px 0 0 0 !important;
+    }
+
+    /* Flanking Mace Command logos on Settings modal */
+    #settings-modal.modal-backdrop {
+      gap: 36px;
+      padding: 0 24px;
+    }
+    .settings-side-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.78;
+      flex-shrink: 0;
+    }
+    .settings-side-mark {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      background:
+        linear-gradient(var(--bg-bar), var(--bg-bar)) padding-box,
+        linear-gradient(135deg, var(--accent-hover) 0%, var(--accent) 55%, var(--online) 100%) border-box;
+      border: 2.5px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 32px var(--accent-soft), 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .settings-side-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    @media (max-width: 1180px) {
+      .settings-side-logo { display: none; }
     }
   </style>
 </head>
@@ -3439,19 +3490,43 @@
   </div>
 
   <script id="mace-wrap-tabs-script">
-    (function initResponsiveTabWrap() {
+    (function initResponsiveTabWrapAndLogos() {
       let lastHeight = 0;
 
       function syncTopbarHeight() {
         const titlebar = document.querySelector('header.titlebar');
-        if (!titlebar || !window.unifiAPI || typeof window.unifiAPI.setTopbarHeight !== 'function') return;
+        if (!titlebar) return;
         const h = Math.max(44, Math.ceil(titlebar.getBoundingClientRect().height));
+        document.documentElement.style.setProperty('--topbar-h', h + 'px');
         const brandMenu = document.querySelector('.brand-menu');
         if (brandMenu) brandMenu.style.top = h + 'px';
-        if (h !== lastHeight) {
+        if (h !== lastHeight && window.unifiAPI && typeof window.unifiAPI.setTopbarHeight === 'function') {
           lastHeight = h;
           window.unifiAPI.setTopbarHeight(h);
         }
+      }
+
+      function injectSettingsSideLogos() {
+        const settingsModal = document.getElementById('settings-modal');
+        const modalBox = settingsModal && settingsModal.querySelector('.modal');
+        if (!settingsModal || !modalBox || settingsModal.querySelector('.settings-side-logo')) return;
+
+        const makeLogo = (side) => {
+          const el = document.createElement('div');
+          el.className = 'settings-side-logo settings-side-logo-' + side;
+          el.setAttribute('aria-hidden', 'true');
+          el.innerHTML =
+            '<div class="settings-side-mark">' +
+              '<svg width="44" height="44" viewBox="0 0 24 24" fill="none">' +
+                '<path d="M4.5 18.5V6.5l7.5 6.8 7.5-6.8v12" stroke="#F4F5F7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '</svg>' +
+            '</div>' +
+            '<div class="settings-side-label">Mace<br>Command</div>';
+          return el;
+        };
+
+        settingsModal.insertBefore(makeLogo('left'), modalBox);
+        settingsModal.appendChild(makeLogo('right'));
       }
 
       const titlebar = document.querySelector('header.titlebar');
@@ -3459,10 +3534,22 @@
         const ro = new ResizeObserver(() => syncTopbarHeight());
         ro.observe(titlebar);
       }
+
+      const switcher = document.getElementById('app-switcher');
+      if (switcher && typeof MutationObserver !== 'undefined') {
+        const mo = new MutationObserver(() => requestAnimationFrame(syncTopbarHeight));
+        mo.observe(switcher, { childList: true, subtree: true, characterData: true, attributes: true });
+      }
+
       window.addEventListener('resize', syncTopbarHeight);
-      window.addEventListener('load', syncTopbarHeight);
+      window.addEventListener('load', () => {
+        injectSettingsSideLogos();
+        syncTopbarHeight();
+      });
+      injectSettingsSideLogos();
       setTimeout(syncTopbarHeight, 100);
-      setTimeout(syncTopbarHeight, 400);
+      setTimeout(syncTopbarHeight, 500);
+      setTimeout(syncTopbarHeight, 1500);
     })();
   </script>
 </body>
