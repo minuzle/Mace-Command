@@ -4,15 +4,6 @@
 
 ## What's New in v1.13.3
 
-- **Release v1.13.3:** Updated Mace Command build, release notes, and cross-platform packaging.
-
----
-
-## What's New in v1.13.2
-
-<!-- v1.13.3-notes-start -->
-### v1.13.3 (December 2026)
-
 #### Cross-Platform Config Migration (Windows ↔ macOS)
 - **Full Decrypted JSON Export & Import:** Added in-app **Export JSON** and **Import JSON** dialogs (`export-decrypted-config` / `import-decrypted-config`) to transfer full configurations—including API keys, passwords, and integrations—between Windows (DPAPI) and macOS (Keychain).
 - **Deep Secret Decryption:** Added recursive secret decryption (`v1133DeepDecryptSecrets`) across `export-config` and `export-encrypted-bundle` so nested integration credentials (Nest, Bosch, Bambu Lab, Govee, Ring) export cleanly without OS-locked blobs.
@@ -32,7 +23,11 @@
 
 #### Terminal & Stability
 - **Clean Console Output:** Added Chromium `ignore-certificate-errors` and `log-level=3` switches to silence local self-signed SSL handshake spam (`net_error -202`), and suppressed background Ring push-receiver ECDH noise.
-<!-- v1.13.3-notes-end -->
+
+---
+
+## What's New in v1.13.2
+
 
 ### Nest & Ring Cameras Popover & Doorbell/Motion Alerts
 
@@ -53,29 +48,6 @@
 ---
 ## What's New in v1.13.1
 
-<!-- v1.13.3-notes-start -->
-### v1.13.3 (December 2026)
-
-#### Cross-Platform Config Migration (Windows ↔ macOS)
-- **Full Decrypted JSON Export & Import:** Added in-app **Export JSON** and **Import JSON** dialogs (`export-decrypted-config` / `import-decrypted-config`) to transfer full configurations—including API keys, passwords, and integrations—between Windows (DPAPI) and macOS (Keychain).
-- **Deep Secret Decryption:** Added recursive secret decryption (`v1133DeepDecryptSecrets`) across `export-config` and `export-encrypted-bundle` so nested integration credentials (Nest, Bosch, Bambu Lab, Govee, Ring) export cleanly without OS-locked blobs.
-- **Immediate In-Memory Hydration:** Fixed `import-decrypted-config` to hydrate the live in-memory `config` object and refresh tab views immediately on import, ensuring Settings fields populate right away and persist across restarts.
-
-#### Automations & Integrations
-- **Multi-Room Tautulli → Govee Automations:** Fixed `mergeAutomations()` and `save-automations` to preserve, save, and persist multi-room `tautulliRules` with stable IDs, player-name matching, and snapshot/restore state (`restoreOnStop`).
-- **Nightscout Label Caching:** Cached resolved Nightscout profile labels per base URL so `treatments.json`, `profile.json`, and `status.json` are queried once on startup instead of on every telemetry poll.
-- **Ring Token Management:** Added a **Clear Token** button in Ring settings to cleanly disconnect and reset saved Ring refresh tokens.
-
-#### UI, Branding & Layout Polish
-- **Nightscout Telemetry Display Location:** Added a **Display Location** selector (`Top Bar Pill Only`, `Left Sidebar Only`, `Both`) inside **Settings → Telemetry & Alerts → Per-App Telemetry Metrics → Nightscout**, and removed the duplicate Nightscout telemetry card from **Connections & APIs**.
-- **Unified Centered Footer:** Removed the duplicate webview-injected watermark in `src/main.js` and standardized on a single opaque, centered bottom footer with the **MACE AUDIO** logo and all-caps `Copyright © 2026 Justin Mace / MACE AUDIO. All rights reserved.`
-- **Tab Viewport Clearance:** Reserved `24px` at the bottom of embedded tab bounds (`getViewBounds`) so web content (such as unRAID's bottom status bar) renders cleanly above the global footer.
-- **Quick Actions Button:** Replaced the lightning bolt icon on the Quick Actions button with the **MACE AUDIO** logo and lifted its position (`bottom: 36px`) to clear the footer.
-- **Lock Screen Branding:** Enlarged the **MACE AUDIO** emblem (`300px`) on the lock screen and updated the lock screen copyright text to all-caps `MACE AUDIO`.
-
-#### Terminal & Stability
-- **Clean Console Output:** Added Chromium `ignore-certificate-errors` and `log-level=3` switches to silence local self-signed SSL handshake spam (`net_error -202`), and suppressed background Ring push-receiver ECDH noise.
-<!-- v1.13.3-notes-end -->
 
 ### Govee Lights Integration (Cloud OpenAPI & Room Groups)
 
