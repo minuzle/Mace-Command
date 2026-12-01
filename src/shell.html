@@ -8022,7 +8022,6 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
 <!-- v1131-maceaudio-footer-end -->
 <!-- v1132-agenda-fix-start -->
 <style id="v1132-agenda-fix-style">
-  /* Make agenda auto-expand instead of fixed height/scroll */
   .sidebar-agenda, #sidebar-agenda, .agenda-container, [id*="agenda"] {
     max-height: none !important;
     overflow-y: visible !important;
@@ -8035,7 +8034,6 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
     background: rgba(255, 255, 255, 0.06);
     border-radius: 6px;
   }
-  /* Event Details Modal */
   #mace-event-modal {
     position: fixed; inset: 0; background: rgba(0,0,0,0.6);
     display: none; align-items: center; justify-content: center; z-index: 2147483647;
@@ -8049,18 +8047,13 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
   }
   .mace-event-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
   .mace-event-time { font-size: 12px; color: var(--text-secondary, #94a3b8); margin-bottom: 12px; }
-  .mace-event-loc { font-size: 13px; color: #38bdf8; margin-top: 10px; word-break: break-all; }
 </style>
 
 <div id="mace-event-modal">
   <div class="mace-event-card">
     <div id="mace-ev-title" class="mace-event-title">Event Title</div>
     <div id="mace-ev-time" class="mace-event-time">All Day</div>
-    <div id="mace-ev-desc" style="font-size:13px; color:var(--text-secondary); line-height:1.4;">No additional details.</div>
-    <div id="mace-ev-loc-wrap" style="display:none;">
-      <div style="font-size:11px; font-weight:600; text-transform:uppercase; color:var(--text-muted); margin-top:12px;">Location / Address</div>
-      <div id="mace-ev-loc" class="mace-event-loc"></div>
-    </div>
+    <div id="mace-ev-desc" style="font-size:13px; color:var(--text-secondary); line-height:1.4;">Synced calendar entry.</div>
     <div style="margin-top:18px; text-align:right;">
       <button id="mace-ev-close" type="button" class="btn btn-primary" style="height:28px; padding:0 14px; font-size:11.5px;">Close</button>
     </div>
@@ -8068,40 +8061,39 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
 </div>
 
 <script id="v1132-agenda-fix-script">
-(function initAgendaFixes() {
+(function initStrictAgendaDedup() {
   const modal = document.getElementById('mace-event-modal');
   document.getElementById('mace-ev-close')?.addEventListener('click', () => modal.classList.remove('open'));
   modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
-  // Hook into agenda render to deduplicate entries and make them clickable
   const observer = new MutationObserver(() => {
-    // Find agenda containers in sidebar
     const items = document.querySelectorAll('.sidebar-agenda div, .agenda-item, [class*="agenda"]');
-    
-    // Deduplicate DOM elements based on text content & date
-    const seen = new Set();
+    const seenTitles = new Set();
+
     items.forEach((el) => {
       if (el.children.length > 2 || el.tagName === 'SPAN') return;
-      const text = el.textContent.trim();
-      if (!text || text === "TODAY'S AGENDA") return;
-      
-      if (seen.has(text)) {
-        el.style.display = 'none'; // hide duplicate
+      const rawText = el.textContent.trim();
+      if (!rawText || rawText === "TODAY'S AGENDA") return;
+
+      // Normalize title by stripping time labels like "All Day" or timestamps to catch repeating variants
+      const cleanTitle = rawText
+        .replace(/All Day/gi, '')
+        .replace(/\d{1,2}:\d{2}\s*(am|pm)?/gi, '')
+        .trim();
+
+      if (!cleanTitle) return;
+
+      if (seenTitles.has(cleanTitle)) {
+        el.style.display = 'none'; // Completely hide duplicate instance
       } else {
-        seen.add(text);
+        seenTitles.add(cleanTitle);
+        el.style.display = ''; // Ensure unique instance is visible
         if (!el.dataset.clickWired) {
           el.dataset.clickWired = '1';
           el.style.cursor = 'pointer';
           el.addEventListener('click', () => {
-            document.getElementById('mace-ev-title').textContent = text.replace('All Day', '').trim() || text;
-            document.getElementById('mace-ev-time').textContent = text.includes('All Day') ? 'All Day Event' : 'Scheduled Event';
-            document.getElementById('mace-ev-desc').textContent = 'Calendar entry from synced feed.';
-            
-            // Check if address/location might be present
-            const locWrap = document.getElementById('mace-ev-loc-wrap');
-            const locEl = document.getElementById('mace-ev-loc');
-            locWrap.style.display = 'none';
-            
+            document.getElementById('mace-ev-title').textContent = cleanTitle;
+            document.getElementById('mace-ev-time').textContent = rawText.includes('All Day') ? 'All Day Recurring Event' : 'Scheduled Event';
             modal.classList.add('open');
           });
         }
