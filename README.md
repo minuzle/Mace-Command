@@ -1,5 +1,4 @@
 # Mace Command (v1.13.0)
-
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
