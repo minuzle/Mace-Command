@@ -8020,5 +8020,98 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
   <span>MACE AUDIO • Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.</span>
 </div>
 <!-- v1131-maceaudio-footer-end -->
+<!-- v1132-agenda-fix-start -->
+<style id="v1132-agenda-fix-style">
+  /* Make agenda auto-expand instead of fixed height/scroll */
+  .sidebar-agenda, #sidebar-agenda, .agenda-container, [id*="agenda"] {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+  .agenda-item, .agenda-row {
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .agenda-item:hover, .agenda-row:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+  }
+  /* Event Details Modal */
+  #mace-event-modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    display: none; align-items: center; justify-content: center; z-index: 2147483647;
+    backdrop-filter: blur(4px);
+  }
+  #mace-event-modal.open { display: flex; }
+  .mace-event-card {
+    background: var(--bg-surface, #1e293b); border: 1px solid var(--border, #334155);
+    border-radius: 12px; padding: 20px; width: 380px; max-width: 90vw;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5); color: var(--text-primary, #f8fafc);
+  }
+  .mace-event-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .mace-event-time { font-size: 12px; color: var(--text-secondary, #94a3b8); margin-bottom: 12px; }
+  .mace-event-loc { font-size: 13px; color: #38bdf8; margin-top: 10px; word-break: break-all; }
+</style>
+
+<div id="mace-event-modal">
+  <div class="mace-event-card">
+    <div id="mace-ev-title" class="mace-event-title">Event Title</div>
+    <div id="mace-ev-time" class="mace-event-time">All Day</div>
+    <div id="mace-ev-desc" style="font-size:13px; color:var(--text-secondary); line-height:1.4;">No additional details.</div>
+    <div id="mace-ev-loc-wrap" style="display:none;">
+      <div style="font-size:11px; font-weight:600; text-transform:uppercase; color:var(--text-muted); margin-top:12px;">Location / Address</div>
+      <div id="mace-ev-loc" class="mace-event-loc"></div>
+    </div>
+    <div style="margin-top:18px; text-align:right;">
+      <button id="mace-ev-close" type="button" class="btn btn-primary" style="height:28px; padding:0 14px; font-size:11.5px;">Close</button>
+    </div>
+  </div>
+</div>
+
+<script id="v1132-agenda-fix-script">
+(function initAgendaFixes() {
+  const modal = document.getElementById('mace-event-modal');
+  document.getElementById('mace-ev-close')?.addEventListener('click', () => modal.classList.remove('open'));
+  modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+  // Hook into agenda render to deduplicate entries and make them clickable
+  const observer = new MutationObserver(() => {
+    // Find agenda containers in sidebar
+    const items = document.querySelectorAll('.sidebar-agenda div, .agenda-item, [class*="agenda"]');
+    
+    // Deduplicate DOM elements based on text content & date
+    const seen = new Set();
+    items.forEach((el) => {
+      if (el.children.length > 2 || el.tagName === 'SPAN') return;
+      const text = el.textContent.trim();
+      if (!text || text === "TODAY'S AGENDA") return;
+      
+      if (seen.has(text)) {
+        el.style.display = 'none'; // hide duplicate
+      } else {
+        seen.add(text);
+        if (!el.dataset.clickWired) {
+          el.dataset.clickWired = '1';
+          el.style.cursor = 'pointer';
+          el.addEventListener('click', () => {
+            document.getElementById('mace-ev-title').textContent = text.replace('All Day', '').trim() || text;
+            document.getElementById('mace-ev-time').textContent = text.includes('All Day') ? 'All Day Event' : 'Scheduled Event';
+            document.getElementById('mace-ev-desc').textContent = 'Calendar entry from synced feed.';
+            
+            // Check if address/location might be present
+            const locWrap = document.getElementById('mace-ev-loc-wrap');
+            const locEl = document.getElementById('mace-ev-loc');
+            locWrap.style.display = 'none';
+            
+            modal.classList.add('open');
+          });
+        }
+      }
+    });
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<!-- v1132-agenda-fix-end -->
 </body>
 </html>
