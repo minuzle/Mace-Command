@@ -1,8 +1,8 @@
-# Mace Command (v1.13.3)
+# Mace Command (v1.13.4)
 
 ---
 
-## What's New in v1.13.3
+## What's New in v1.13.4
 
 #### Cross-Platform Config Migration (Windows ↔ macOS)
 - **Full Decrypted JSON Export & Import:** Added in-app **Export JSON** and **Import JSON** dialogs (`export-decrypted-config` / `import-decrypted-config`) to transfer full configurations—including API keys, passwords, and integrations—between Windows (DPAPI) and macOS (Keychain).
@@ -21,11 +21,14 @@
 - **Quick Actions Button:** Replaced the lightning bolt icon on the Quick Actions button with the **MACE AUDIO** logo and lifted its position (`bottom: 36px`) to clear the footer.
 - **Lock Screen Branding:** Enlarged the **MACE AUDIO** emblem (`300px`) on the lock screen and updated the lock screen copyright text to all-caps `MACE AUDIO`.
 
+
+- **macOS Local Network Prompt:** Added `NSLocalNetworkUsageDescription` to macOS `Info.plist` via `package.json` so macOS reliably prompts for local LAN access (unRAID, Pi-hole, UniFi, Bambu Lab) on fresh installs and updates.
+- **Settings Config Transfer Cleanup:** Moved **Full Config Transfer (Export/Import JSON)** into **General & Updates** and removed the duplicate **Copy Config JSON / Import JSON** buttons from the version card.
+
 #### Terminal & Stability
 - **Clean Console Output:** Added Chromium `ignore-certificate-errors` and `log-level=3` switches to silence local self-signed SSL handshake spam (`net_error -202`), and suppressed background Ring push-receiver ECDH noise.
 
 ---
-
 ## What's New in v1.13.2
 
 

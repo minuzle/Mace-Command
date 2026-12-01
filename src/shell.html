@@ -9254,5 +9254,55 @@ setTimeout(attachEyeButtons, 600);
 })();
 </script>
 <!-- v1133-footer-ns-ui-end -->
+
+
+<!-- v1134-settings-transfer-cleanup-start -->
+<script id="v1134-settings-transfer-cleanup-script">
+(function cleanupSettingsConfigTransfer() {
+  function applyCleanup() {
+    // 1. Locate the "View README.md" button on the Mace Command version card in General & Updates
+    const readmeBtn = Array.from(document.querySelectorAll('button')).find(
+      (b) => /View\s+README\.md/i.test((b.textContent || '').trim())
+    );
+    if (!readmeBtn) return;
+
+    // Hide the old duplicate "Copy Config JSON" and "Import JSON" buttons next to "View README.md"
+    const btnGroup = readmeBtn.parentElement;
+    if (btnGroup) {
+      Array.from(btnGroup.querySelectorAll('button')).forEach((btn) => {
+        if (btn === readmeBtn) return;
+        const txt = (btn.textContent || '').trim();
+        if (/^(Copy\s+Config\s+JSON|Import\s+JSON)$/i.test(txt)) {
+          btn.style.setProperty('display', 'none', 'important');
+        }
+      });
+    }
+
+    // 2. Locate the "Full Config Transfer" bar and move it inside General & Updates right under the version card
+    const transferBar = Array.from(document.querySelectorAll('div, section')).find((el) => {
+      if (el.dataset.v1134Moved === '1') return false;
+      const t = (el.textContent || '').trim();
+      if (!t.includes('Full Config Transfer')) return false;
+      if (t.length > 160) return false;
+      return Boolean(el.querySelector('button'));
+    });
+
+    const versionCard = readmeBtn.closest('.settings-card, .card, [class*="row"], [class*="box"]') ||
+      (btnGroup && btnGroup.parentElement);
+
+    if (transferBar && versionCard && versionCard.parentElement) {
+      transferBar.style.marginTop = '10px';
+      transferBar.style.marginBottom = '10px';
+      versionCard.insertAdjacentElement('afterend', transferBar);
+      transferBar.dataset.v1134Moved = '1';
+    }
+  }
+
+  const mo = new MutationObserver(() => applyCleanup());
+  mo.observe(document.body, { childList: true, subtree: true });
+  setTimeout(applyCleanup, 300);
+})();
+</script>
+<!-- v1134-settings-transfer-cleanup-end -->
 </body>
 </html>
