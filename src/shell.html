@@ -7979,52 +7979,46 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
 <!-- v1132-multitaut-ui-end -->
 <!-- v1131-maceaudio-footer-start -->
 <style id="v1131-maceaudio-footer-style">
-  .mace-audio-settings-badge {
-    position: absolute;
-    bottom: 12px;
-    right: 20px;
+  .mace-audio-global-watermark {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: rgba(15, 23, 42, 0.85);
+    border-top: 1px solid var(--border);
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    background: rgba(15, 23, 42, 0.75);
-    border: 1px solid var(--border-strong);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    justify-content: center;
+    gap: 6px;
+    z-index: 99999;
     pointer-events: none;
-    z-index: 10;
+    user-select: none;
+    backdrop-filter: blur(4px);
   }
-  .mace-audio-settings-badge img {
-    width: 22px;
-    height: 22px;
+  .mace-audio-global-watermark img {
+    width: 14px;
+    height: 14px;
     object-fit: contain;
-    border-radius: 4px;
+    border-radius: 2px;
+    opacity: 0.85;
   }
-  .mace-audio-settings-badge span {
-    font-size: 10.5px;
+  .mace-audio-global-watermark span {
+    font-size: 10px;
     font-weight: 600;
     color: var(--text-secondary);
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+  }
+  /* Give bottom padding to the main shell container so the footer never overlaps view contents */
+  body {
+    padding-bottom: 22px !important;
   }
 </style>
-<script id="v1131-maceaudio-footer-script">
-(function initMaceAudioSettingsBadge() {
-  const settingsModal = document.getElementById('settings-modal');
-  if (!settingsModal) return;
-
-  const content = settingsModal.querySelector('.modal-content');
-  if (content && !content.querySelector('.mace-audio-settings-badge')) {
-    content.style.position = 'relative';
-    const badge = document.createElement('div');
-    badge.className = 'mace-audio-settings-badge';
-    badge.innerHTML = `
-      <img src="../assets/logo.png" alt="MACE AUDIO" />
-      <span>MACE AUDIO • Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.</span>
-    `;
-    content.appendChild(badge);
-  }
-})();
-</script>
+<div class="mace-audio-global-watermark">
+  <img src="../assets/logo.png" alt="MACE AUDIO" />
+  <span>MACE AUDIO • Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.</span>
+</div>
 <!-- v1131-maceaudio-footer-end -->
 </body>
 </html>
