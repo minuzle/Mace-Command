@@ -1,9 +1,17 @@
+// === v1133-ssl-quiet-start ===
+(() => {
+  const { app: _v1133App } = require('electron');
+  if (_v1133App && _v1133App.commandLine) {
+    _v1133App.commandLine.appendSwitch('ignore-certificate-errors');
+    _v1133App.commandLine.appendSwitch('log-level', '3');
+  }
+})();
+// === v1133-ssl-quiet-end ===
 // --- macOS .dmg update helper (avoids Squirrel signature verification on unsigned builds) ---
 const _macHttps = require("https");
 const _macFs = require("fs");
 const _macPath = require("path");
 const { shell: _macShell, app: _macApp } = require("electron");
-
 function fetchLatestGithubRelease(owner = "minuzle", repo = "Mace-Command") {
   return new Promise((resolve, reject) => {
     const req = _macHttps.get(
@@ -172,7 +180,6 @@ const {
   safeStorage,
   powerMonitor,
 } = require('electron');
-
 if (process.platform === 'darwin') {
   app.commandLine.appendSwitch('use-mock-keychain');
 }
@@ -796,7 +803,7 @@ function getViewBounds() {
     x: leftOffset,
     y: topOffset,
     width: Math.max(0, width - leftOffset),
-    height: Math.max(0, height - topOffset)
+    height: Math.max(0, height - topOffset - (config.theaterMode ? 0 : 24) /* v1133FooterReserve */)
   };
 }
 
@@ -2755,8 +2762,25 @@ ipcMain.handle('delete-profile', (_, name) => {
   return { ok: true, config };
 });
 
+
+function v1133DeepDecryptSecrets(val) {
+  if (typeof val === 'string') {
+    return (typeof ENC_PREFIX !== 'undefined' && val.startsWith(ENC_PREFIX) && typeof decryptSecret === 'function')
+      ? (decryptSecret(val) || '')
+      : val;
+  }
+  if (Array.isArray(val)) return val.map(v1133DeepDecryptSecrets);
+  if (val && typeof val === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(val)) {
+      out[k] = v1133DeepDecryptSecrets(v);
+    }
+    return out;
+  }
+  return val;
+}
 ipcMain.handle('export-config', () => {
-  clipboard.writeText(JSON.stringify(config, null, 2));
+  clipboard.writeText(JSON.stringify(v1133DeepDecryptSecrets(config), null, 2));
   if (mainWindow && !mainWindow.isDestroyed()) {
     mainWindow.webContents.send('toast', 'Config JSON copied to clipboard');
   }
@@ -3787,7 +3811,7 @@ ipcMain.handle('export-encrypted-bundle', async (_, passphrase) => {
     const payload = JSON.stringify({
       version: '1.11.0',
       exportedAt: new Date().toISOString(),
-      config,
+      config: v1133DeepDecryptSecrets(config),
       vault: plainVault
     });
 
@@ -3973,38 +3997,47 @@ async function pollNightscoutTelemetryOnce() {
     const token = rawToken && typeof decryptSecret === 'function' ? (decryptSecret(rawToken) || rawToken) : rawToken;
     const tokenParam = token ? `token=${encodeURIComponent(token)}` : '';
 
-    // Resolve active Nightscout profile name (Profile Switch -> profile.json -> status.json customTitle)
-    try {
-      let resolvedLabel = '';
+    // Resolve active Nightscout profile name once per base URL (cached)
+    if (!global.__nsResolvedLabelCache) global.__nsResolvedLabelCache = new Map();
+    if (global.__nsResolvedLabelCache.has(base)) {
+      const cachedLabel = global.__nsResolvedLabelCache.get(base);
+      if (cachedLabel) v1130NsCustomTitle = cachedLabel;
+    } else {
       try {
-        const swRes = await httpGetJson(`${base}/api/v1/treatments.json?find[eventType]=Profile%20Switch&count=1${tokenParam ? '&' + tokenParam : ''}`, 3500);
-        const sw = Array.isArray(swRes) && swRes[0] ? swRes[0] : null;
-        if (sw && typeof sw.profile === 'string' && sw.profile.trim()) {
-          resolvedLabel = sw.profile.trim();
+        let resolvedLabel = '';
+        try {
+          const swRes = await httpGetJson(`${base}/api/v1/treatments.json?find[eventType]=Profile%20Switch&count=1${tokenParam ? '&' + tokenParam : ''}`, 3500);
+          const sw = Array.isArray(swRes) && swRes[0] ? swRes[0] : null;
+          if (sw && typeof sw.profile === 'string' && sw.profile.trim()) {
+            resolvedLabel = sw.profile.trim();
+          }
+        } catch (_) {}
+
+        if (!resolvedLabel) {
+          try {
+            const profRes = await httpGetJson(`${base}/api/v1/profile.json?count=1${tokenParam ? '&' + tokenParam : ''}`, 3500);
+            const p0 = Array.isArray(profRes) && profRes[0] ? profRes[0] : null;
+            const defProf = p0 && typeof p0.defaultProfile === 'string' ? p0.defaultProfile.trim() : '';
+            const firstStoreKey = p0 && p0.store && typeof p0.store === 'object' ? Object.keys(p0.store)[0] : '';
+            resolvedLabel = defProf || firstStoreKey || '';
+          } catch (_) {}
         }
+
+        if (!resolvedLabel) {
+          try {
+            const stRes = await httpGetJson(`${base}/api/v1/status.json${tokenParam ? '?' + tokenParam : ''}`, 3500);
+            const ct = String((stRes && stRes.settings && stRes.settings.customTitle) || (stRes && stRes.name) || '').trim();
+            if (ct && ct.toLowerCase() !== 'nightscout') resolvedLabel = ct;
+          } catch (_) {}
+        }
+
+        if (resolvedLabel) {
+          v1130NsCustomTitle = resolvedLabel;
+          global.__nsResolvedLabelCache.set(base, resolvedLabel);
+        }
+        console.log('[nightscout] base:', base, 'resolvedLabel:', resolvedLabel || '(none -> CGM)');
       } catch (_) {}
-
-      if (!resolvedLabel) {
-        try {
-          const profRes = await httpGetJson(`${base}/api/v1/profile.json?count=1${tokenParam ? '&' + tokenParam : ''}`, 3500);
-          const p0 = Array.isArray(profRes) && profRes[0] ? profRes[0] : null;
-          const defProf = p0 && typeof p0.defaultProfile === 'string' ? p0.defaultProfile.trim() : '';
-          const firstStoreKey = p0 && p0.store && typeof p0.store === 'object' ? Object.keys(p0.store)[0] : '';
-          resolvedLabel = defProf || firstStoreKey || '';
-        } catch (_) {}
-      }
-
-      if (!resolvedLabel) {
-        try {
-          const stRes = await httpGetJson(`${base}/api/v1/status.json${tokenParam ? '?' + tokenParam : ''}`, 3500);
-          const ct = String((stRes && stRes.settings && stRes.settings.customTitle) || (stRes && stRes.name) || '').trim();
-          if (ct && ct.toLowerCase() !== 'nightscout') resolvedLabel = ct;
-        } catch (_) {}
-      }
-
-      if (resolvedLabel) v1130NsCustomTitle = resolvedLabel;
-      console.log('[nightscout] base:', base, 'resolvedLabel:', resolvedLabel || '(none -> CGM)');
-    } catch (_) {}
+    }
 
     let sgv = null;
     let direction = '';
@@ -5793,6 +5826,7 @@ function getAutomationsConfig() {
     bambu: { ...DEFAULT_AUTOMATIONS.bambu, ...(raw.bambu || {}) },
     bosch: { ...DEFAULT_AUTOMATIONS.bosch, ...(raw.bosch || {}) },
     tautulli: { ...DEFAULT_AUTOMATIONS.tautulli, ...(raw.tautulli || {}) },
+    tautulliRules: Array.isArray(raw.tautulliRules) ? raw.tautulliRules : undefined,
     routines: { ...DEFAULT_AUTOMATIONS.routines, ...(raw.routines || {}) }
   };
 }
@@ -6089,6 +6123,7 @@ ipcMain.handle('save-automations', (_, partial) => {
     bambu: { ...cur.bambu, ...((partial && partial.bambu) || {}) },
     bosch: { ...cur.bosch, ...((partial && partial.bosch) || {}) },
     tautulli: { ...cur.tautulli, ...((partial && partial.tautulli) || {}) },
+    tautulliRules: Array.isArray(partial && partial.tautulliRules) ? partial.tautulliRules.map((r, i) => ({ id: (r && r.id) || ('rule-' + (i + 1)), ...r })) : cur.tautulliRules,
     routines: { ...cur.routines, ...((partial && partial.routines) || {}) }
   };
   saveConfig();
@@ -6277,13 +6312,7 @@ function injectWatermarkIntoView(view) {
       (function() {
         if (document.getElementById('mace-audio-global-watermark')) return;
         const wm = document.createElement('div');
-        wm.id = 'mace-audio-global-watermark';
-        wm.style.cssText = 'position:fixed; bottom:0; left:0; right:0; height:22px; background:rgba(15,23,42,0.92); border-top:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; gap:6px; z-index:2147483647; pointer-events:none; user-select:none;';
-        wm.innerHTML = \`
-          <span style="font-size:10px; font-weight:600; color:#94a3b8; letter-spacing:0.04em;">MACE AUDIO • Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.</span>
-        \`;
-        document.body.appendChild(wm);
-        document.body.style.paddingBottom = '22px';
+        /* v1133: disabled duplicate webview watermark; using shell.html footer */
       })();
     `).catch(() => {});
   });
@@ -6972,3 +7001,155 @@ app.on('before-quit', () => {
   }
 });
 // === v1132-ring-live-end ===
+
+// === v1133-config-export-start ===
+function v1133WalkDecrypt(val) {
+  if (Array.isArray(val)) return val.map(v1133WalkDecrypt);
+  if (val && typeof val === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(val)) {
+      out[k] = v1133WalkDecrypt(v);
+    }
+    return out;
+  }
+  if (typeof val === 'string' && typeof ENC_PREFIX === 'string' && val.startsWith(ENC_PREFIX)) {
+    try {
+      if (typeof decryptSecret === 'function') return decryptSecret(val);
+    } catch (_) {}
+  }
+  return val;
+}
+
+function v1133WalkEncryptSecrets(val, keyName = '') {
+  if (Array.isArray(val)) return val.map((item) => v1133WalkEncryptSecrets(item, keyName));
+  if (val && typeof val === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(val)) {
+      out[k] = v1133WalkEncryptSecrets(v, k);
+    }
+    return out;
+  }
+  if (typeof val === 'string' && val.length > 0) {
+    const isSecretKey = /(password|pass|secret|token|apikey|api_key|accesscode|access_code|pinhash|authkey)/i.test(keyName);
+    if (isSecretKey && typeof ENC_PREFIX === 'string' && !val.startsWith(ENC_PREFIX)) {
+      try {
+        if (typeof encryptSecret === 'function') return encryptSecret(val);
+      } catch (_) {}
+    }
+  }
+  return val;
+}
+
+ipcMain.handle('export-decrypted-config', async () => {
+  try {
+    const { dialog } = require('electron');
+    const cfgPath = path.join(app.getPath('userData'), 'unifi-config.json');
+    if (!fs.existsSync(cfgPath)) {
+      return { ok: false, error: 'Config file not found at ' + cfgPath };
+    }
+    const raw = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+    const decrypted = v1133WalkDecrypt(raw);
+
+    const saveRes = await dialog.showSaveDialog({
+      title: 'Export Full Mace Command Config (Decrypted)',
+      defaultPath: path.join(app.getPath('desktop'), 'mace-command-config-decrypted.json'),
+      filters: [{ name: 'JSON Files', extensions: ['json'] }]
+    });
+    if (saveRes.canceled || !saveRes.filePath) {
+      return { ok: false, canceled: true };
+    }
+
+    fs.writeFileSync(saveRes.filePath, JSON.stringify(decrypted, null, 2), 'utf8');
+    return { ok: true, filePath: saveRes.filePath };
+  } catch (err) {
+    return { ok: false, error: (err && err.message) || String(err) };
+  }
+});
+
+ipcMain.handle('import-decrypted-config', async () => {
+  try {
+    const { dialog } = require('electron');
+    const openRes = await dialog.showOpenDialog({
+      title: 'Import Mace Command Config (JSON)',
+      properties: ['openFile'],
+      filters: [{ name: 'JSON Files', extensions: ['json'] }]
+    });
+    if (openRes.canceled || !openRes.filePaths || !openRes.filePaths[0]) {
+      return { ok: false, canceled: true };
+    }
+
+    const imported = JSON.parse(fs.readFileSync(openRes.filePaths[0], 'utf8'));
+    const payload = (imported && typeof imported === 'object' && imported.data && typeof imported.data === 'object')
+      ? imported.data
+      : imported;
+
+    const cfgPath = path.join(app.getPath('userData'), 'unifi-config.json');
+    const reEncrypted = v1133WalkEncryptSecrets(payload);
+    fs.writeFileSync(cfgPath, JSON.stringify(reEncrypted, null, 2), 'utf8');
+
+    // Hydrate in-memory config immediately so Settings UI & saveConfig() stay in sync
+    if (typeof config !== 'undefined' && config && typeof config === 'object') {
+      config = {
+        ...((typeof DEFAULT_CONFIG !== 'undefined' && DEFAULT_CONFIG) ? DEFAULT_CONFIG : {}),
+        ...payload,
+        theme: {
+          ...((typeof DEFAULT_THEME !== 'undefined' && DEFAULT_THEME) ? DEFAULT_THEME : {}),
+          ...(payload.theme || {})
+        },
+        apiKeys: {
+          ...((typeof DEFAULT_CONFIG !== 'undefined' && DEFAULT_CONFIG && DEFAULT_CONFIG.apiKeys) ? DEFAULT_CONFIG.apiKeys : {}),
+          ...(payload.apiKeys || {})
+        }
+      };
+    }
+    try { if (typeof ensureAllConfiguredViews === 'function') ensureAllConfiguredViews(); } catch (_) {}
+
+    return { ok: true, filePath: openRes.filePaths[0], config };
+  } catch (err) {
+    return { ok: false, error: (err && err.message) || String(err) };
+  }
+});
+// === v1133-config-export-end ===
+
+// === v1133-clear-ring-token-start ===
+ipcMain.handle('clear-ring-token', async () => {
+  try {
+    // Disconnect active Ring client/push listener in memory if present
+    try {
+      if (typeof ringApiInstance !== 'undefined' && ringApiInstance) {
+        if (typeof ringApiInstance.disconnect === 'function') ringApiInstance.disconnect();
+        ringApiInstance = null;
+      }
+    } catch (_) {}
+
+    // Clear in-memory config
+    if (typeof config !== 'undefined' && config && typeof config === 'object') {
+      if (config.ringConfig && typeof config.ringConfig === 'object') {
+        config.ringConfig.refreshToken = '';
+        config.ringConfig.enabled = false;
+      }
+      if ('ringRefreshToken' in config) config.ringRefreshToken = '';
+    }
+
+    // Persist cleared state directly to unifi-config.json
+    const cfgPath = path.join(app.getPath('userData'), 'unifi-config.json');
+    if (fs.existsSync(cfgPath)) {
+      const diskCfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+      if (diskCfg.ringConfig && typeof diskCfg.ringConfig === 'object') {
+        diskCfg.ringConfig.refreshToken = '';
+        diskCfg.ringConfig.enabled = false;
+      }
+      if ('ringRefreshToken' in diskCfg) diskCfg.ringRefreshToken = '';
+      fs.writeFileSync(cfgPath, JSON.stringify(diskCfg, null, 2), 'utf8');
+    }
+
+    if (typeof lastCamerasState !== 'undefined' && lastCamerasState && Array.isArray(lastCamerasState.ring)) {
+      lastCamerasState.ring = [];
+    }
+
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: (err && err.message) || String(err) };
+  }
+});
+// === v1133-clear-ring-token-end ===

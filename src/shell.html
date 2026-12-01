@@ -3858,7 +3858,7 @@
     border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; padding: 6px 8px; font-size: 12px; margin-bottom: 6px;
   }
 </style>
-<button id="v1110-qa-fab" title="Quick Actions (Ctrl+Shift+Q / Cmd+Shift+Q)">&#9889; Quick Actions</button>
+<button id="v1110-qa-fab" title="Quick Actions (Ctrl+Shift+Q / Cmd+Shift+Q)"><img src="../assets/logo.png" alt="MACE AUDIO" style="height:16px; width:auto; vertical-align:middle; margin-right:6px; display:inline-block;" />Quick Actions</button>
 <aside id="v1110-qa-drawer" aria-label="Quick Actions Drawer">
   <div class="v1110-qa-hdr">
     <span id="v1110-qa-title">&#9889; Quick Actions</span>
@@ -8017,7 +8017,7 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
 </style>
 <div class="mace-audio-global-watermark">
   <img src="../assets/logo.png" alt="MACE AUDIO" />
-  <span>MACE AUDIO • Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.</span>
+  <span>Copyright © 2026 Justin Mace / MACE AUDIO. All rights reserved.</span>
 </div>
 <!-- v1131-maceaudio-footer-end -->
 
@@ -8194,7 +8194,7 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
     brandFooter.id = 'mace-lock-brand-footer';
     brandFooter.innerHTML = `
       <img src="../assets/logo.png" alt="MACE AUDIO" onerror="this.style.display='none'" />
-      <div class="mace-lock-copy">Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.</div>
+      <div class="mace-lock-copy">Copyright © 2026 Justin Mace / MACE AUDIO. All rights reserved.</div>
     `;
     lockOverlay.appendChild(brandFooter);
   }
@@ -8872,5 +8872,387 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
 
 
 
+
+<!-- v1132-eye-toggle-start -->
+<script id="v1132-eye-toggle-script">
+(function initSecretEyeToggles() {
+function attachEyeButtons() {
+const inputs = document.querySelectorAll('input[type="password"], input[id*="token" i], input[id*="secret" i], input[id*="apikey" i], input[id*="api_key" i]');
+inputs.forEach((inp) => {
+  if (inp.dataset.eyeWired) return;
+  if (!inp.parentElement) return;
+  inp.dataset.eyeWired = '1';
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn btn-secondary v1132-eye-btn';
+  btn.title = 'Show / Hide value';
+  btn.textContent = '👁';
+  btn.style.cssText = 'height:26px; padding:0 7px; font-size:12px; margin-left:4px; flex:0 0 auto;';
+
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isMasked = inp.type === 'password' || inp.dataset.masked === '1';
+    if (isMasked) {
+      inp.type = 'text';
+      inp.dataset.masked = '0';
+      btn.textContent = '🙈';
+    } else {
+      inp.type = 'password';
+      inp.dataset.masked = '1';
+      btn.textContent = '👁';
+    }
+  });
+
+  inp.insertAdjacentElement('afterend', btn);
+});
+}
+
+const mo = new MutationObserver(() => attachEyeButtons());
+mo.observe(document.body, { childList: true, subtree: true });
+setTimeout(attachEyeButtons, 600);
+})();
+</script>
+<!-- v1132-eye-toggle-end -->
+
+<!-- v1133-config-export-ui-start -->
+<script id="v1133-config-export-ui-script">
+(function initConfigExportImportUi() {
+  if (!window.unifiAPI || !window.unifiAPI.exportDecryptedConfig) return;
+
+  function injectButtons() {
+    if (document.getElementById('v1133-config-transfer-bar')) return;
+    const modal = document.querySelector('#settings-modal, .settings-modal, [id*="settings"][class*="modal"]');
+    if (!modal) return;
+    const footer = modal.querySelector('.modal-footer, .settings-footer') || modal;
+
+    const bar = document.createElement('div');
+    bar.id = 'v1133-config-transfer-bar';
+    bar.style.cssText = 'display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:8px 0; padding:8px 10px; border:1px solid rgba(255,255,255,0.12); border-radius:8px; background:rgba(255,255,255,0.03);';
+
+    bar.innerHTML = `
+      <span style="font-size:12px; font-weight:600; margin-right:auto;">Full Config Transfer (Includes API Keys &amp; Passwords)</span>
+      <button type="button" id="v1133-btn-export-cfg" class="btn btn-secondary" style="height:28px; padding:0 10px; font-size:11.5px;">Export JSON</button>
+      <button type="button" id="v1133-btn-import-cfg" class="btn btn-secondary" style="height:28px; padding:0 10px; font-size:11.5px;">Import JSON</button>
+      <span id="v1133-cfg-transfer-status" style="width:100%; font-size:11px; color:var(--text-secondary); display:none;"></span>
+    `;
+
+    footer.insertAdjacentElement('beforebegin', bar);
+
+    const statusEl = bar.querySelector('#v1133-cfg-transfer-status');
+    const showStatus = (msg, isErr) => {
+      statusEl.style.display = 'block';
+      statusEl.style.color = isErr ? '#fda4af' : '#86efac';
+      statusEl.textContent = msg;
+    };
+
+    bar.querySelector('#v1133-btn-export-cfg').addEventListener('click', async () => {
+      const res = await window.unifiAPI.exportDecryptedConfig();
+      if (res && res.canceled) return;
+      if (res && res.ok) {
+        showStatus('Exported decrypted config to: ' + res.filePath, false);
+      } else {
+        showStatus('Export failed: ' + ((res && res.error) || 'Unknown error'), true);
+      }
+    });
+
+    bar.querySelector('#v1133-btn-import-cfg').addEventListener('click', async () => {
+      const res = await window.unifiAPI.importDecryptedConfig();
+      if (res && res.canceled) return;
+      if (res && res.ok) {
+        showStatus('Imported & re-encrypted config! Restart Mace Command to apply all services.', false);
+      } else {
+        showStatus('Import failed: ' + ((res && res.error) || 'Unknown error'), true);
+      }
+    });
+  }
+
+  const mo = new MutationObserver(() => injectButtons());
+  mo.observe(document.body, { childList: true, subtree: true });
+  setTimeout(injectButtons, 800);
+})();
+</script>
+<!-- v1133-config-export-ui-end -->
+
+<!-- v1133-clear-ring-ui-start -->
+<script id="v1133-clear-ring-ui-script">
+(function initClearRingTokenButton() {
+  if (!window.unifiAPI || !window.unifiAPI.clearRingToken) return;
+
+  function injectClearButton() {
+    if (document.getElementById('v1133-btn-clear-ring-token')) return;
+
+    // Locate the Ring Refresh Token input
+    const tokenInput = document.querySelector(
+      'input[placeholder*="Ring refreshToken" i], input[id*="ring" i][id*="token" i]'
+    );
+    if (!tokenInput) return;
+
+    const section = tokenInput.closest('.settings-card, .accordion-body, .card, section, div');
+    const testBtn = section ? Array.from(section.querySelectorAll('button')).find((b) => /test\s*&\s*connect/i.test(b.textContent || '')) : null;
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.id = 'v1133-btn-clear-ring-token';
+    clearBtn.className = 'btn btn-secondary';
+    clearBtn.textContent = 'Clear Token';
+    clearBtn.style.cssText = 'margin-left:8px; border-color:rgba(248,113,113,0.45); color:#fca5a5;';
+
+    const statusSpan = document.createElement('span');
+    statusSpan.id = 'v1133-clear-ring-status';
+    statusSpan.style.cssText = 'margin-left:10px; font-size:11.5px; display:none;';
+
+    if (testBtn && testBtn.parentElement) {
+      testBtn.insertAdjacentElement('afterend', clearBtn);
+      clearBtn.insertAdjacentElement('afterend', statusSpan);
+    } else if (tokenInput.parentElement) {
+      tokenInput.insertAdjacentElement('afterend', clearBtn);
+      clearBtn.insertAdjacentElement('afterend', statusSpan);
+    } else {
+      return;
+    }
+
+    clearBtn.addEventListener('click', async () => {
+      clearBtn.disabled = true;
+      clearBtn.textContent = 'Clearing...';
+      try {
+        const res = await window.unifiAPI.clearRingToken();
+        if (res && res.ok) {
+          tokenInput.value = '';
+          statusSpan.style.display = 'inline';
+          statusSpan.style.color = '#86efac';
+          statusSpan.textContent = 'Ring token cleared. Restart app to stop any active push listener.';
+        } else {
+          throw new Error((res && res.error) || 'Failed to clear token');
+        }
+      } catch (err) {
+        statusSpan.style.display = 'inline';
+        statusSpan.style.color = '#fda4af';
+        statusSpan.textContent = (err && err.message) || 'Error clearing token';
+      } finally {
+        clearBtn.disabled = false;
+        clearBtn.textContent = 'Clear Token';
+      }
+    });
+  }
+
+  const mo = new MutationObserver(() => injectClearButton());
+  mo.observe(document.body, { childList: true, subtree: true });
+  setTimeout(injectClearButton, 800);
+})();
+</script>
+<!-- v1133-clear-ring-ui-end -->
+
+
+
+
+<!-- v1133-lock-polish-start -->
+<script id="v1133-lock-polish-script">
+(function polishLockScreenBrand() {
+  function applyLockPolish() {
+    // Find the Unlock button to anchor directly to the lock screen overlay
+    const unlockBtn = Array.from(document.querySelectorAll('button')).find(
+      (b) => (b.textContent || '').trim().toLowerCase() === 'unlock'
+    );
+    if (!unlockBtn) return;
+
+    // Walk up from the Unlock button to the full-screen lock overlay
+    let overlay = unlockBtn.parentElement;
+    while (overlay && overlay.parentElement && overlay.parentElement !== document.body) {
+      overlay = overlay.parentElement;
+    }
+    if (!overlay) return;
+
+    const card = unlockBtn.closest('form, .lock-card, .auth-card') || unlockBtn.parentElement;
+    const imgs = Array.from(overlay.querySelectorAll('img'));
+
+    imgs.forEach((img) => {
+      // Skip the circular "M" icon inside the unlock card
+      if (card && card.contains(img) && !/mace/i.test((img.src || '') + ' ' + (img.alt || ''))) return;
+      img.style.setProperty('width', '300px', 'important');
+      img.style.setProperty('max-width', '320px', 'important');
+      img.style.setProperty('height', 'auto', 'important');
+      img.style.setProperty('max-height', 'none', 'important');
+      if (img.parentElement && img.parentElement !== overlay) {
+        img.parentElement.style.setProperty('max-height', 'none', 'important');
+        img.parentElement.style.setProperty('height', 'auto', 'important');
+      }
+    });
+  }
+
+  const mo = new MutationObserver(() => applyLockPolish());
+  mo.observe(document.body, { childList: true, subtree: true });
+  setTimeout(applyLockPolish, 250);
+})();
+</script>
+<!-- v1133-lock-polish-end -->
+
+
+
+
+
+<!-- v1133-footer-ns-ui-start -->
+<style id="v1133-footer-ns-style">
+  .v1133-force-hide { display: none !important; }
+  body.ns-mode-topbar .v1133-ns-sidebar-telem { display: none !important; }
+  body.ns-mode-sidebar .v1133-ns-topbar-pill { display: none !important; }
+
+  /* Opaque centered footer bar with MACE AUDIO logo */
+  .mace-audio-global-watermark {
+    height: 24px !important;
+    background: #141724 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    z-index: 9000 !important;
+    width: 100% !important;
+  }
+  .mace-audio-global-watermark img {
+    height: 15px !important;
+    width: auto !important;
+    object-fit: contain !important;
+    display: inline-block !important;
+  }
+
+  /* Lift Quick Actions button cleanly above the 24px footer */
+  #v1110-qa-fab {
+    bottom: 36px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    z-index: 9500 !important;
+  }
+</style>
+<script id="v1133-footer-ns-script">
+(function initMaceUiPolish() {
+  const STORAGE_KEY = 'mace_ns_display_mode';
+
+  function getNsMode() {
+    const v = localStorage.getItem(STORAGE_KEY);
+    return (v === 'topbar' || v === 'sidebar' || v === 'both') ? v : 'topbar';
+  }
+
+  function applyNsMode(mode) {
+    document.body.classList.remove('ns-mode-topbar', 'ns-mode-sidebar', 'ns-mode-both');
+    document.body.classList.add('ns-mode-' + mode);
+  }
+
+  function fixFooter() {
+    const wm = document.querySelector('.mace-audio-global-watermark');
+    if (wm) {
+      let img = wm.querySelector('img');
+      if (!img) {
+        img = document.createElement('img');
+        img.src = '../assets/logo.png';
+        img.alt = 'MACE AUDIO';
+        wm.prepend(img);
+      }
+      const span = wm.querySelector('span');
+      if (span) {
+        span.textContent = 'Copyright © 2026 Justin Mace / MACE AUDIO. All rights reserved.';
+      }
+    }
+
+    // Hide the old duplicate copyright bar regardless of its tag/class (skip lock screen & new watermark)
+    document.querySelectorAll('div, footer, p, section').forEach((el) => {
+      if (el.classList.contains('v1133-force-hide')) return;
+      if (el.closest('.mace-audio-global-watermark, #lock-screen-overlay, .lock-screen')) return;
+      if (el.querySelector('.mace-audio-global-watermark, #lock-screen-overlay, input, button, form')) return;
+      const t = (el.textContent || '').trim();
+      if (t.length > 0 && t.length < 140 && t.includes('Copyright ©') && t.includes('Justin Mace')) {
+        el.classList.add('v1133-force-hide');
+      }
+    });
+  }
+
+  function hideDuplicateConnectionsNsTelemetry() {
+    // Permanently hide the duplicate "Nightscout CGM Telemetry & Alerts" card in Connections & APIs
+    document.querySelectorAll('h4').forEach((h4) => {
+      if (/Nightscout\s+CGM\s+Telemetry\s*&\s*Alerts/i.test((h4.textContent || '').trim())) {
+        const card = h4.closest('[data-settings-group], .settings-card, .card') || h4.parentElement;
+        if (card) card.classList.add('v1133-force-hide');
+      }
+    });
+  }
+
+  function tagNightscoutElements() {
+    const topPills = document.querySelectorAll('[id*="nightscout" i], [data-pill="nightscout"], .ns-pill, .nightscout-pill, .hud-pill');
+    topPills.forEach((el) => {
+      const inSidebar = Boolean(el.closest('aside, .sidebar, #sidebar, .nav-sidebar, .left-sidebar, .tab-list'));
+      if (!inSidebar && /nightscout|iob|mg\/dl|mmol/i.test((el.id || '') + ' ' + (el.className || '') + ' ' + (el.textContent || ''))) {
+        el.classList.add('v1133-ns-topbar-pill');
+      }
+    });
+
+    const sidebarTabs = document.querySelectorAll('[data-tab-id="nightscout"], [data-id="nightscout"], #tab-nightscout, .tab-item');
+    sidebarTabs.forEach((tab) => {
+      const isNsTab =
+        tab.getAttribute('data-tab-id') === 'nightscout' ||
+        tab.getAttribute('data-id') === 'nightscout' ||
+        tab.id === 'tab-nightscout' ||
+        /\bNightscout\b/i.test(tab.textContent || '');
+      if (!isNsTab) return;
+      const badges = tab.querySelectorAll('.telemetry-pill, .tab-telemetry, .telem-badge, [class*="telemetry"]');
+      badges.forEach((b) => b.classList.add('v1133-ns-sidebar-telem'));
+    });
+  }
+
+  function syncNsModeSetting() {
+    // Anchor strictly to "Basal Rate" inside Telemetry & Alerts -> Per-App Telemetry Metrics -> Nightscout
+    const basalLabel = Array.from(document.querySelectorAll('label, span')).find((el) =>
+      /\bBasal Rate\b/i.test((el.textContent || '').trim())
+    );
+    const existingWrap = document.getElementById('v1133-ns-display-wrap');
+
+    if (!basalLabel || basalLabel.offsetParent === null) {
+      if (existingWrap) existingWrap.remove();
+      return;
+    }
+
+    if (existingWrap) return;
+
+    const container =
+      basalLabel.closest('.telemetry-metrics-box, .per-app-metrics-body, .metrics-grid, .settings-subcard') ||
+      (basalLabel.parentElement && basalLabel.parentElement.parentElement);
+    if (!container) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'v1133-ns-display-wrap';
+    wrap.style.cssText = 'display:flex; align-items:center; gap:10px; margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); width:100%;';
+    wrap.innerHTML = `
+      <label for="v1133-ns-display-select" style="font-size:12px; font-weight:600; color:#e2e8f0; margin:0;">Display Location:</label>
+      <select id="v1133-ns-display-select" style="height:28px; font-size:12px; padding:0 10px; border-radius:6px; background:#181b28; color:#e2e8f0; border:1px solid rgba(168,85,247,0.45); cursor:pointer;">
+        <option value="topbar">Top Bar Pill Only</option>
+        <option value="sidebar">Left Sidebar Only</option>
+        <option value="both">Both (Top Bar &amp; Sidebar)</option>
+      </select>
+    `;
+
+    const select = wrap.querySelector('#v1133-ns-display-select');
+    select.value = getNsMode();
+    select.addEventListener('change', () => {
+      localStorage.setItem(STORAGE_KEY, select.value);
+      applyNsMode(select.value);
+    });
+
+    container.appendChild(wrap);
+  }
+
+  function runAll() {
+    applyNsMode(getNsMode());
+    fixFooter();
+    hideDuplicateConnectionsNsTelemetry();
+    tagNightscoutElements();
+    syncNsModeSetting();
+  }
+
+  const mo = new MutationObserver(() => runAll());
+  mo.observe(document.body, { childList: true, subtree: true });
+  setTimeout(runAll, 300);
+})();
+</script>
+<!-- v1133-footer-ns-ui-end -->
 </body>
 </html>
