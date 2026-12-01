@@ -1,14 +1,44 @@
-# Mace Command (v1.12.1)
+# Mace Command (v1.13.0)
+
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
-## What's New in v1.12.1
+## What's New in v1.13.0
 
-- **Nightscout Pill Layout & Fixed-Size `IOB` / `COB` Labels:** Grouped the blood glucose reading, trend arrow, and 5-minute delta cleanly together (`197 ↘ -11`), added `•` separators between remaining metrics, and appended fixed `10px` `IOB` and `COB` labels behind insulin/carb values so they stay compact even when scaling the pill font larger.
-- **Improved Nightscout Basal Rate Detection:** Upgraded basal lookup to check `devicestatus.json`, Nightscout's `/api/v2/properties/basal`, active `Temp Basal` treatments, and the scheduled profile so basal rates display reliably across pump/loop setups.
-- **Zero-Flicker Telemetry Pill Updates:** Added change-detection guards and synchronous 2-line pill formatting so background polling no longer causes the top bar to flash.
+### Command HUD & Collapsible Left Sidebar
+- **Dedicated Console Sidebar:** Moved all service tabs into a resolution-aware left sidebar (`240px` at 1080p, `270px` at 1440p, `300px` at 4K) with live status dots and telemetry badges.
+- **Pin, Auto-Hide & Icon Rail (`Ctrl+B`):** Pin the sidebar open or switch to **Auto-Hide** so it smoothly collapses into a compact `52px` icon rail when not hovered.
+- **44px Top Command HUD:** Locked the top bar into a clean, single-row HUD featuring pinned hero pills (Nightscout CGM, active SABnzbd downloads, and critical UniFi Protect / unRAID alerts), a clickable **Command Palette** (`Ctrl+K`) launcher, and a live clock & date readout.
 
+### Nightscout Pro Active Profile Label
+- **Live Profile Name on Top Bar:** Automatically resolves and displays your active Nightscout Pro profile name (checking active Profile Switch treatments, `profile.json`, and `status.json` custom title) directly on the top HUD CGM pill alongside glucose, trend arrow, delta, and optional IOB/COB/basal telemetry.
+
+### Bambu Lab 3D Printers (Local & Cloud MQTT)
+- **Dual-Mode MQTT Support:** Monitor multiple Bambu Lab printers (e.g., H2C, P1S) via **Local LAN TLS MQTT** (`port 8883` with Access Code) or **Bambu Cloud MQTT** (`us/eu/sg/cn.mqtt.bambulab.com`) using the built-in **Get Token** login helper—keeping Bambu Handy active without LAN-Only Mode.
+- **Flicker-Free Top HUD Pills:** Crisp vector printer icons with in-place DOM updates showing `Ready`, active print progress `%` & remaining time, `Paused`, or `Failed` states.
+- **Live Telemetry Popover & Alerts:** Click any printer pill to view current job name, layer progress (`Layer X / Y`), and Nozzle/Bed current vs. target temperatures. Sends native Windows notifications when a print finishes or fails.
+
+### Google Nest Thermostat (Direct SDM API)
+- **Top HUD Climate Pill:** Displays live ambient temperature (°F), humidity %, mode, and target setpoint with color-coded Heating/Cooling states.
+- **Interactive Popover Controls:** Click the Nest pill to nudge target temperature (`-` / `+`) or switch between **Heat**, **Cool**, **Auto**, **Eco**, and **Off**.
+- **Built-In Setup & Test:** Configure your Google Smart Device Management Project ID and OAuth credentials under **Settings -> Connections & APIs** with one-click **Test & Connect**.
+
+### Bosch Dishwasher (Home Connect API)
+- **Cycle & Rinse Aid Monitoring:** Connects directly to the Home Connect API with automatic OAuth refresh token rotation and a live Server-Sent Events (SSE) stream.
+- **Top HUD Pill & Latched Alerts:** Shows remaining cycle time, progress %, and `DW Done` state, plus a persistent **Rinse Aid Low** alert badge that stays latched until you click **Mark Rinse Aid Refilled** in the popover.
+- **Native Notifications:** Alerts you immediately when a wash cycle finishes or when Finish Rinse Aid runs low.
+
+### Multi-Calendar Sidebar Agenda & DAKboard Pop-Out
+- **Color-Coded Today's Agenda:** Pinned at the bottom of the left sidebar, merging today's events (including daily, weekly, and yearly recurring events) from multiple **iPhone / iCloud (`webcal://`)** and **Google Calendar (`.ics`)** feeds with custom colors per calendar.
+- **DAKboard / Calendar Pop-Out:** Dedicated calendar icon right next to the **Mace Command** menu opens your DAKboard Private Display URL in its own persistent window (configured under **Settings -> General & Updates**).
+
+### Stability & UI Improvements
+- Consolidated Bambu MQTT pill rendering to eliminate top bar reflow/flashing during high-frequency telemetry packets.
+- Widened the Settings modal layout for cleaner multi-printer and multi-calendar management rows.
+
+
+---
 ---
 ## What's New in v1.12.0
 

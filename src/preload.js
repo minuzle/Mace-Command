@@ -80,5 +80,21 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   exportEncryptedBundle: (passphrase) => ipcRenderer.invoke('export-encrypted-bundle', passphrase),
   importEncryptedBundle: (passphrase) => ipcRenderer.invoke('import-encrypted-bundle', passphrase),
   pollNightscoutNow: () => ipcRenderer.invoke('poll-nightscout-now'),
-  openNightscoutAdmin: () => ipcRenderer.invoke('open-nightscout-admin')
+  openNightscoutAdmin: () => ipcRenderer.invoke('open-nightscout-admin'),
+  setSidebarWidth: (width) => ipcRenderer.send('set-sidebar-width', width),
+  openDakboard: () => ipcRenderer.send('open-dakboard'),
+  getTodayAgenda: () => ipcRenderer.invoke('get-today-agenda'),
+  onAgendaUpdated: (cb) => onChannel('agenda-updated', cb),
+  getNestState: () => ipcRenderer.invoke('get-nest-state'),
+  nestCommand: (payload) => ipcRenderer.invoke('nest-command', payload),
+  testNestConnection: (payload) => ipcRenderer.invoke('test-nest-connection', payload),
+  onNestUpdated: (cb) => onChannel('nest-updated', cb),
+  getBoschState: () => ipcRenderer.invoke('get-bosch-state'),
+  testBoschConnection: (payload) => ipcRenderer.invoke('test-bosch-connection', payload),
+  clearBoschRinseAid: () => ipcRenderer.invoke('clear-bosch-rinse-aid'),
+  onBoschUpdated: (cb) => onChannel('bosch-updated', cb),
+  getBambuState: () => ipcRenderer.invoke('get-bambu-state'),
+  testBambuPrinter: (payload) => ipcRenderer.invoke('test-bambu-printer', payload),
+  onBambuUpdated: (cb) => onChannel('bambu-updated', cb),
+  bambuCloudLogin: (payload) => ipcRenderer.invoke('bambu-cloud-login', payload)
 });

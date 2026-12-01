@@ -1394,7 +1394,8 @@
       sabnzbd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
       seerr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>',
       tautulli: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>',
-      pihole: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>',
+      pihole: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 0-2.5 1.2-2.5 2.5C11 5.5 12 4.5 12 3zm0 0c1.5 0 2.5 1.2 2.5 2.5C13 5.5 12 4.5 12 3z"/><path d="M12 6.2L17.5 12 12 20.5 6.5 12 12 6.2z"/><circle cx="12" cy="12.5" r="2.2"/></svg>',
+      nightscout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5C7.3 2.5 4.2 6.1 4.2 10.6c0 4.8 4.9 9.1 7.8 11.1 2.9-2 7.8-6.3 7.8-11.1C19.8 6.1 16.7 2.5 12 2.5z"/><circle cx="9.2" cy="10.2" r="2.1"/><circle cx="14.8" cy="10.2" r="2.1"/><path d="M12 9.2v3.1"/><path d="M8.5 15.2l3.5 2.6 3.5-2.6"/></svg>',
       default: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>'
     };
 
@@ -4787,5 +4788,1781 @@
 })();
 </script>
 <!-- mace-per-tab-pill-end -->
+
+<!-- v1130-sidebar-hud-start -->
+<style id="v1130-sidebar-hud-style">
+  :root {
+    --sidebar-w: 240px;
+    --sidebar-collapsed-w: 52px;
+  }
+
+  /* Lock topbar to a clean 44px Command HUD */
+  header.titlebar {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding-left: 8px !important;
+  }
+  header.titlebar .left-group {
+    height: 44px !important;
+    min-height: 44px !important;
+    gap: 10px !important;
+    overflow: hidden !important;
+  }
+
+  /* Top Command HUD */
+  #v1130-top-hud {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    -webkit-app-region: drag;
+  }
+  #v1130-hero-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    -webkit-app-region: no-drag;
+  }
+  .v1130-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.14s ease, filter 0.14s ease;
+  }
+  .v1130-hero-pill:hover { filter: brightness(1.1); border-color: var(--accent); }
+  .v1130-hero-pill.tone-danger {
+    background: var(--offline);
+    border-color: var(--offline);
+    color: #ffffff;
+  }
+  .v1130-hero-label {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.78;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  #v1130-hud-cmd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: 26px;
+    min-width: 170px;
+    max-width: 260px;
+    flex: 0 1 220px;
+    padding: 0 10px;
+    margin: 0 auto;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: var(--font);
+    font-size: 11.5px;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+  }
+  #v1130-hud-cmd:hover { border-color: var(--accent); color: var(--text-primary); }
+  #v1130-hud-cmd kbd {
+    font-family: var(--font);
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+  }
+
+  #v1130-hud-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    line-height: 1.1;
+    padding-right: 6px;
+    flex-shrink: 0;
+    -webkit-app-region: no-drag;
+  }
+  #v1130-clock-time {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  #v1130-clock-date {
+    font-size: 10px;
+    color: var(--text-secondary);
+  }
+
+  /* Left Collapsible Sidebar */
+  #v1130-sidebar {
+    position: fixed;
+    top: 44px;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--bg-bar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 40;
+    transition: width 0.16s ease;
+    overflow: hidden;
+  }
+  body.theater #v1130-sidebar { display: none !important; }
+  #v1130-sidebar.collapsed {
+    width: var(--sidebar-collapsed-w);
+  }
+
+  .v1130-sb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    min-height: 34px;
+    gap: 6px;
+  }
+  .v1130-sb-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  #v1130-sidebar.collapsed .v1130-sb-title { display: none; }
+  #v1130-sidebar.collapsed .v1130-sb-head { justify-content: center; padding: 6px 4px; }
+
+  .v1130-sb-pin {
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .v1130-sb-pin:hover { color: var(--text-primary); border-color: var(--accent); }
+  .v1130-sb-pin.pinned {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--text-primary);
+  }
+  #v1130-sidebar.collapsed .v1130-sb-pin { padding: 0 5px; font-size: 11px; }
+
+  /* Vertical App Switcher inside Sidebar */
+  #v1130-sidebar #app-switcher.app-switcher {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 8px 6px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  #v1130-sidebar .app-tab {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    padding: 7px 9px !important;
+    min-height: 36px !important;
+    gap: 7px !important;
+    border-radius: 7px !important;
+    text-align: left !important;
+  }
+  #v1130-sidebar .app-tab .telemetry-pill {
+    margin-left: auto !important;
+    max-width: 100%;
+  }
+
+  /* Collapsed icon-only rail */
+  #v1130-sidebar.collapsed .app-tab {
+    justify-content: center !important;
+    padding: 8px 4px !important;
+    gap: 0 !important;
+  }
+  #v1130-sidebar.collapsed .app-tab > span:nth-child(3),
+  #v1130-sidebar.collapsed .app-tab .telemetry-pill,
+  #v1130-sidebar.collapsed .app-tab .audio-btn,
+  #v1130-sidebar.collapsed .app-tab .tab-spinner {
+    display: none !important;
+  }
+  #v1130-sidebar.collapsed .app-tab .status-dot {
+    position: absolute;
+    top: 5px;
+    right: 6px;
+  }
+
+  /* Keep Quick Actions FAB clear of sidebar */
+  #v1110-qa-fab {
+    left: auto !important;
+    right: 16px !important;
+    bottom: 16px !important;
+  }
+  .toast {
+    bottom: 56px !important;
+  }
+
+  @media (max-width: 1120px) {
+    #v1130-hud-cmd { display: none; }
+  }
+</style>
+
+<script id="v1130-sidebar-hud-script">
+(function initV1130SidebarAndHud() {
+  const titlebar = document.querySelector('header.titlebar');
+  const leftGroup = titlebar && titlebar.querySelector('.left-group');
+  const switcher = document.getElementById('app-switcher');
+  if (!titlebar || !leftGroup || !switcher) return;
+
+  // 1. Create Left Sidebar and move #app-switcher into it
+  const sidebar = document.createElement('aside');
+  sidebar.id = 'v1130-sidebar';
+  sidebar.setAttribute('aria-label', 'Homelab Sidebar');
+  sidebar.innerHTML = `
+    <div class="v1130-sb-head">
+      <span class="v1130-sb-title">Consoles</span>
+      <button id="v1130-sb-pin" type="button" class="v1130-sb-pin pinned" title="Pin or Auto-Hide Sidebar (Ctrl+B)">Pinned</button>
+    </div>
+  `;
+  sidebar.appendChild(switcher);
+  titlebar.insertAdjacentElement('afterend', sidebar);
+
+  // 2. Create Top Command HUD in the freed-up header space
+  const hud = document.createElement('div');
+  hud.id = 'v1130-top-hud';
+  hud.innerHTML = `
+    <div id="v1130-hero-pills"></div>
+    <button id="v1130-hud-cmd" type="button" title="Open Command Palette (Ctrl+K)">
+      <span>Jump to tab or action...</span>
+      <kbd>Ctrl+K</kbd>
+    </button>
+    <div id="v1130-hud-clock">
+      <span id="v1130-clock-time">--:--</span>
+      <span id="v1130-clock-date">---</span>
+    </div>
+  `;
+  leftGroup.appendChild(hud);
+
+  // Wire Command Palette pill
+  document.getElementById('v1130-hud-cmd')?.addEventListener('click', () => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+  });
+
+  // Live Clock & Date
+  function tickClock() {
+    const now = new Date();
+    const tEl = document.getElementById('v1130-clock-time');
+    const dEl = document.getElementById('v1130-clock-date');
+    if (tEl) tEl.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    if (dEl) dEl.textContent = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+  tickClock();
+  setInterval(tickClock, 15000);
+
+  // 3. Add DAKboard / Calendar button to top-right toolbar
+  const btnPip = document.getElementById('btn-pip');
+  if (btnPip && !document.getElementById('btn-dakboard')) {
+    const dakBtn = document.createElement('button');
+    dakBtn.id = 'btn-dakboard';
+    dakBtn.type = 'button';
+    dakBtn.className = 'icon-btn';
+    dakBtn.title = 'Open DAKboard / Calendar Pop-Out';
+    dakBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+    dakBtn.addEventListener('click', () => {
+      if (window.unifiAPI && typeof window.unifiAPI.openDakboard === 'function') {
+        window.unifiAPI.openDakboard();
+      }
+    });
+    btnPip.insertAdjacentElement('afterend', dakBtn);
+  }
+
+  // 4. Resolution-Aware Sidebar Width + Smart Auto-Hide
+  let sidebarPinned = true;
+  let sidebarAutoHide = true;
+  let isCollapsed = false;
+  let autoHideTimer = null;
+
+  function calcExpandedWidth() {
+    const w = window.innerWidth;
+    if (w >= 3000) return 300;
+    if (w >= 2200) return 270;
+    return 240;
+  }
+
+  function syncSidebarLayout() {
+    const expandedW = calcExpandedWidth();
+    const collapsedW = 52;
+    document.documentElement.style.setProperty('--sidebar-w', expandedW + 'px');
+    sidebar.classList.toggle('collapsed', isCollapsed);
+
+    const pinBtn = document.getElementById('v1130-sb-pin');
+    if (pinBtn) {
+      pinBtn.classList.toggle('pinned', sidebarPinned);
+      pinBtn.textContent = isCollapsed ? (sidebarPinned ? '📌' : '»') : (sidebarPinned ? 'Pinned' : 'Auto-Hide');
+    }
+
+    const activeWidth = document.body.classList.contains('theater')
+      ? 0
+      : (isCollapsed ? collapsedW : expandedW);
+
+    if (window.unifiAPI && typeof window.unifiAPI.setSidebarWidth === 'function') {
+      window.unifiAPI.setSidebarWidth(activeWidth);
+    }
+    if (window.unifiAPI && typeof window.unifiAPI.setTopbarHeight === 'function') {
+      window.unifiAPI.setTopbarHeight(44);
+    }
+  }
+
+  function scheduleAutoHide() {
+    if (autoHideTimer) clearTimeout(autoHideTimer);
+    if (sidebarPinned || !sidebarAutoHide) return;
+    autoHideTimer = setTimeout(() => {
+      if (!sidebarPinned && sidebarAutoHide && !sidebar.matches(':hover')) {
+        isCollapsed = true;
+        syncSidebarLayout();
+      }
+    }, 2800);
+  }
+
+  sidebar.addEventListener('mouseenter', () => {
+    if (autoHideTimer) clearTimeout(autoHideTimer);
+    if (isCollapsed) {
+      isCollapsed = false;
+      syncSidebarLayout();
+    }
+  });
+
+  sidebar.addEventListener('mouseleave', () => {
+    scheduleAutoHide();
+  });
+
+  document.getElementById('v1130-sb-pin')?.addEventListener('click', async () => {
+    sidebarPinned = !sidebarPinned;
+    if (sidebarPinned) {
+      if (autoHideTimer) clearTimeout(autoHideTimer);
+      isCollapsed = false;
+    } else {
+      scheduleAutoHide();
+    }
+    syncSidebarLayout();
+    if (window.unifiAPI && typeof window.unifiAPI.saveConfig === 'function') {
+      await window.unifiAPI.saveConfig({ sidebarPinned });
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'b') {
+      e.preventDefault();
+      if (isCollapsed) {
+        isCollapsed = false;
+      } else {
+        isCollapsed = true;
+      }
+      syncSidebarLayout();
+    }
+  });
+
+  window.addEventListener('resize', () => requestAnimationFrame(syncSidebarLayout));
+
+  // 5. Pinned Top HUD Hero Pills (Nightscout + Critical Alerts)
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderHeroPills() {
+    const wrap = document.getElementById('v1130-hero-pills');
+    if (!wrap || typeof tabTelemetry === 'undefined' || !tabTelemetry) return;
+
+    const pills = [];
+
+    // Always pin Nightscout if telemetry is present
+    const ns = tabTelemetry.nightscout;
+    if (ns && ns.text) {
+      const zoneCls = ns.zone ? (' ns-zone-' + ns.zone) : '';
+      const formatted = esc(ns.text).replace(/\b(IOB|COB)\b/g, '<span class="ns-unit-tag">$1</span>');
+      pills.push({
+        id: 'nightscout',
+        cls: 'v1130-hero-pill' + zoneCls,
+        title: ns.tooltip || ns.title || 'Nightscout CGM',
+        html: `<span class="v1130-hero-label">${esc(ns.label || 'CGM')}</span><span>${formatted}</span>`
+      });
+    }
+
+    // Surface critical alerts or active SABnzbd speed in the HUD
+    const protect = tabTelemetry.protect;
+    if (protect && protect.tone === 'danger' && protect.text) {
+      pills.push({
+        id: 'protect',
+        cls: 'v1130-hero-pill tone-danger',
+        title: protect.tooltip || 'UniFi Protect Alert',
+        html: `<span class="v1130-hero-label">Protect</span><span>${esc(protect.text)}</span>`
+      });
+    }
+
+    const sab = tabTelemetry.sabnzbd;
+    if (sab && sab.text && sab.tone !== 'muted') {
+      pills.push({
+        id: 'sabnzbd',
+        cls: 'v1130-hero-pill',
+        title: sab.tooltip || 'SABnzbd Active Download',
+        html: `<span class="v1130-hero-label">SAB</span><span>${esc(sab.text)}</span>`
+      });
+    }
+
+    const unraid = tabTelemetry.unraid;
+    if (unraid && unraid.tone === 'danger' && unraid.text) {
+      pills.push({
+        id: 'unraid',
+        cls: 'v1130-hero-pill tone-danger',
+        title: unraid.tooltip || 'unRAID Storage Warning',
+        html: `<span class="v1130-hero-label">unRAID</span><span>${esc(unraid.text)}</span>`
+      });
+    }
+
+    const sig = pills.map((p) => p.id + '|' + p.cls + '|' + p.html).join(';;');
+    if (wrap.dataset.heroSig === sig) return;
+    wrap.dataset.heroSig = sig;
+    wrap.innerHTML = '';
+
+    pills.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = p.cls;
+      btn.title = p.title;
+      btn.innerHTML = p.html;
+      btn.addEventListener('click', () => window.unifiAPI.switchTab(p.id));
+      wrap.appendChild(btn);
+    });
+  }
+
+  if (window.unifiAPI && typeof window.unifiAPI.onTabTelemetry === 'function') {
+    window.unifiAPI.onTabTelemetry(() => setTimeout(renderHeroPills, 30));
+  }
+  if (window.unifiAPI && typeof window.unifiAPI.onTheaterModeChanged === 'function') {
+    window.unifiAPI.onTheaterModeChanged(() => setTimeout(syncSidebarLayout, 30));
+  }
+
+  // 6. Add DAKboard URL & Sidebar Auto-Hide card under Settings > General & Updates
+  function injectV1130SettingsCard() {
+    const modalBody = document.querySelector('#settings-modal .modal-body');
+    if (!modalBody || document.getElementById('v1130-settings-card')) return;
+
+    const card = document.createElement('div');
+    card.id = 'v1130-settings-card';
+    card.className = 'section-card';
+    card.dataset.settingsTab = 'general';
+    card.innerHTML = `
+      <div class="section-head">
+        <div>
+          <span class="section-title">DAKboard Calendar &amp; Left Sidebar</span>
+          <span class="section-sub">Configure your DAKboard Private Display URL and sidebar auto-hide behavior</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input id="v1130-dakboard-url" class="field-input" type="text" placeholder="https://dakboard.com/app/screenPredefined?p=..." />
+        <button id="v1130-dakboard-open" type="button" class="btn btn-secondary" style="white-space:nowrap;">Open Now</button>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-title">Auto-Hide Left Sidebar When Unpinned (Ctrl + B to Toggle)</span>
+        <input id="v1130-sidebar-autohide" type="checkbox" checked />
+      </div>
+    `;
+    modalBody.appendChild(card);
+
+    document.getElementById('v1130-dakboard-open')?.addEventListener('click', async () => {
+      const url = (document.getElementById('v1130-dakboard-url')?.value || '').trim();
+      if (url) await window.unifiAPI.saveConfig({ dakboardUrl: url });
+      window.unifiAPI.openDakboard();
+    });
+
+    document.getElementById('btn-save')?.addEventListener('click', async () => {
+      const dakUrl = (document.getElementById('v1130-dakboard-url')?.value || '').trim();
+      const autoHide = Boolean(document.getElementById('v1130-sidebar-autohide')?.checked);
+      sidebarAutoHide = autoHide;
+      if (!autoHide) isCollapsed = false;
+      syncSidebarLayout();
+      await window.unifiAPI.saveConfig({ dakboardUrl: dakUrl, sidebarAutoHide: autoHide });
+    });
+  }
+
+  // Hydrate initial config
+  if (window.unifiAPI && typeof window.unifiAPI.getConfig === 'function') {
+    window.unifiAPI.getConfig().then((cfg) => {
+      sidebarPinned = cfg && typeof cfg.sidebarPinned === 'boolean' ? cfg.sidebarPinned : true;
+      sidebarAutoHide = cfg && typeof cfg.sidebarAutoHide === 'boolean' ? cfg.sidebarAutoHide : true;
+      injectV1130SettingsCard();
+      const dakInp = document.getElementById('v1130-dakboard-url');
+      if (dakInp && cfg && cfg.dakboardUrl) dakInp.value = cfg.dakboardUrl;
+      const ahChk = document.getElementById('v1130-sidebar-autohide');
+      if (ahChk) ahChk.checked = sidebarAutoHide;
+      syncSidebarLayout();
+      setTimeout(renderHeroPills, 600);
+    });
+  } else {
+    syncSidebarLayout();
+  }
+})();
+</script>
+<!-- v1130-sidebar-hud-end -->
+
+<!-- v1130-extras-start -->
+<style id="v1130-extras-style">
+  #v1130-sidebar-agenda {
+    border-top: 1px solid var(--border);
+    padding: 8px 8px 10px;
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 210px;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+  #v1130-sidebar.collapsed #v1130-sidebar-agenda { display: none !important; }
+  .v1130-ag-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-secondary);
+  }
+  .v1130-ag-item {
+    display: flex; align-items: baseline; gap: 6px;
+    font-size: 11px; line-height: 1.3; color: var(--text-primary);
+    padding: 3px 5px; border-radius: 5px; background: var(--bg-bar);
+    border-left: 2px solid var(--accent);
+  }
+  .v1130-ag-time {
+    font-size: 10px; font-weight: 700; color: var(--accent-hover);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .v1130-ag-empty { font-size: 11px; color: var(--text-secondary); opacity: 0.8; }
+
+  #v1130-nest-pill {
+    display: none; align-items: center; gap: 5px;
+    height: 26px; padding: 0 9px; border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface); color: var(--text-primary);
+    font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    -webkit-app-region: no-drag;
+  }
+  #v1130-nest-pill.visible { display: inline-flex; }
+  #v1130-nest-pill:hover { border-color: var(--accent); }
+  #v1130-nest-pill.hvac-heat { border-color: #f97316; background: rgba(249,115,22,0.16); color: #fdba74; }
+  #v1130-nest-pill.hvac-cool { border-color: #38bdf8; background: rgba(56,189,248,0.16); color: #7dd3fc; }
+
+  #v1130-nest-popover {
+    position: fixed; top: 48px; left: 260px; z-index: 9800;
+    width: 270px; padding: 14px; border-radius: 11px;
+    background: var(--bg-surface); border: 1px solid var(--accent-border);
+    box-shadow: 0 16px 38px rgba(0,0,0,0.55);
+    display: none; flex-direction: column; gap: 10px;
+  }
+  #v1130-nest-popover.open { display: flex; }
+  .v1130-nest-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .v1130-nest-big { font-size: 24px; font-weight: 800; color: var(--text-primary); }
+  .v1130-nest-sub { font-size: 11.5px; color: var(--text-secondary); }
+  .v1130-nest-modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .v1130-nest-mbtn {
+    height: 26px; border-radius: 6px; border: 1px solid var(--border-strong);
+    background: var(--bg-elevated); color: var(--text-secondary);
+    font-size: 10.5px; font-weight: 600; cursor: pointer;
+  }
+  .v1130-nest-mbtn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+</style>
+
+<div id="v1130-nest-popover" role="dialog" aria-label="Nest Thermostat Controls">
+  <div class="v1130-nest-row">
+    <div>
+      <div id="v1130-nest-pop-temp" class="v1130-nest-big">--°F</div>
+      <div id="v1130-nest-pop-meta" class="v1130-nest-sub">Humidity --% • --</div>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button id="v1130-nest-down" type="button" class="btn btn-secondary" style="width:34px; padding:0;">−</button>
+      <button id="v1130-nest-up" type="button" class="btn btn-primary" style="width:34px; padding:0;">+</button>
+    </div>
+  </div>
+  <div class="v1130-nest-modes">
+    <button type="button" class="v1130-nest-mbtn" data-mode="HEAT">Heat</button>
+    <button type="button" class="v1130-nest-mbtn" data-mode="COOL">Cool</button>
+    <button type="button" class="v1130-nest-mbtn" data-mode="HEATCOOL">Auto</button>
+    <button type="button" class="v1130-nest-mbtn" data-mode="ECO">Eco</button>
+    <button type="button" class="v1130-nest-mbtn" data-mode="OFF">Off</button>
+  </div>
+</div>
+
+<script id="v1130-extras-script">
+(function initV1130Extras() {
+  // 1. Move Calendar / DAKboard button to right of Mace Command menu on top-left
+  const brandBtn = document.getElementById('btn-brand-menu');
+  const existingDak = document.getElementById('btn-dakboard');
+  if (brandBtn && existingDak) {
+    existingDak.style.webkitAppRegion = 'no-drag';
+    brandBtn.insertAdjacentElement('afterend', existingDak);
+  }
+
+  // 2. Sidebar Today's Agenda widget underneath tabs
+  const sidebar = document.getElementById('v1130-sidebar');
+  if (sidebar && !document.getElementById('v1130-sidebar-agenda')) {
+    const ag = document.createElement('div');
+    ag.id = 'v1130-sidebar-agenda';
+    ag.innerHTML = `
+      <div class="v1130-ag-head">
+        <span>Today's Agenda</span>
+        <button id="v1130-ag-refresh" type="button" class="icon-btn" style="width:20px;height:20px;" title="Refresh Calendar">↻</button>
+      </div>
+      <div id="v1130-ag-list" style="display:flex; flex-direction:column; gap:4px;"></div>
+    `;
+    sidebar.appendChild(ag);
+
+    function renderAgenda(data) {
+      const list = document.getElementById('v1130-ag-list');
+      if (!list) return;
+      if (!data || !data.configured) {
+        list.innerHTML = '<div class="v1130-ag-empty">Add iCloud .ics URL in Settings</div>';
+        return;
+      }
+      if (data.error) {
+        list.innerHTML = `<div class="v1130-ag-empty" style="color:#fda4af;">${data.error}</div>`;
+        return;
+      }
+      if (!data.events || !data.events.length) {
+        list.innerHTML = '<div class="v1130-ag-empty">No events left today</div>';
+        return;
+      }
+      list.innerHTML = data.events.map((ev) =>
+        `<div class="v1130-ag-item"><span class="v1130-ag-time">${ev.timeLabel}</span><span>${String(ev.summary).replace(/</g, '&lt;')}</span></div>`
+      ).join('');
+    }
+
+    document.getElementById('v1130-ag-refresh')?.addEventListener('click', async () => {
+      if (window.unifiAPI.getTodayAgenda) renderAgenda(await window.unifiAPI.getTodayAgenda());
+    });
+    if (window.unifiAPI.onAgendaUpdated) window.unifiAPI.onAgendaUpdated(renderAgenda);
+    if (window.unifiAPI.getTodayAgenda) window.unifiAPI.getTodayAgenda().then(renderAgenda);
+  }
+
+  // 3. Add iCloud .ics URL input to the v1130 Settings card
+  function injectIcalAndNestSettings() {
+    const v1130Card = document.getElementById('v1130-settings-card');
+    if (v1130Card && !document.getElementById('v1130-ical-url')) {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex; flex-direction:column; gap:4px; margin-top:4px;';
+      row.innerHTML = `
+        <label style="font-size:11px; color:var(--text-secondary);">iPhone / iCloud Public Calendar (.ics / webcal:// URL for Sidebar Agenda)</label>
+        <input id="v1130-ical-url" class="field-input" type="text" placeholder="webcal://p00-caldav.icloud.com/published/2/..." />
+      `;
+      v1130Card.appendChild(row);
+    }
+
+    const modalBody = document.querySelector('#settings-modal .modal-body');
+    if (modalBody && !document.getElementById('v1130-nest-settings-card')) {
+      const nCard = document.createElement('div');
+      nCard.id = 'v1130-nest-settings-card';
+      nCard.className = 'section-card';
+      nCard.dataset.settingsTab = 'connections';
+      nCard.innerHTML = `
+        <div class="section-head">
+          <div>
+            <span class="section-title">Google Nest Thermostat (Direct SDM API)</span>
+            <span class="section-sub">Displays live temp, humidity %, and controls on the Top Command HUD</span>
+          </div>
+          <button id="v1130-nest-test" type="button" class="btn btn-secondary" style="height:26px; font-size:11px;">Test &amp; Connect</button>
+        </div>
+        <div class="api-grid">
+          <div class="api-field"><label>Device Access Project ID</label><input id="nest-project-id" class="field-input" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" /></div>
+          <div class="api-field"><label>OAuth Client ID</label><input id="nest-client-id" class="field-input" type="text" placeholder="...apps.googleusercontent.com" /></div>
+          <div class="api-field"><label>OAuth Client Secret</label><input id="nest-client-secret" class="field-input" type="password" placeholder="GOCSPX-..." /></div>
+          <div class="api-field"><label>OAuth Refresh Token</label><input id="nest-refresh-token" class="field-input" type="password" placeholder="1//0..." /></div>
+        </div>
+        <div id="v1130-nest-test-msg" style="font-size:11px; color:var(--text-secondary);"></div>
+      `;
+      modalBody.appendChild(nCard);
+
+      document.getElementById('v1130-nest-test')?.addEventListener('click', async () => {
+        const msg = document.getElementById('v1130-nest-test-msg');
+        if (msg) msg.textContent = 'Connecting to Google SDM API...';
+        const payload = {
+          projectId: document.getElementById('nest-project-id')?.value.trim() || '',
+          clientId: document.getElementById('nest-client-id')?.value.trim() || '',
+          clientSecret: document.getElementById('nest-client-secret')?.value.trim() || '',
+          refreshToken: document.getElementById('nest-refresh-token')?.value.trim() || ''
+        };
+        const res = await window.unifiAPI.testNestConnection(payload);
+        if (msg) {
+          msg.textContent = res && res.ok ? `Connected: ${res.ambientF}°F, ${res.humidity}% (${res.mode})` : ((res && res.error) || 'Connection failed');
+          msg.style.color = res && res.ok ? '#4ade80' : '#f87171';
+        }
+      });
+    }
+  }
+
+  // 4. Nest Top HUD Pill & Control Popover
+  const heroWrap = document.getElementById('v1130-hero-pills');
+  const nestPop = document.getElementById('v1130-nest-popover');
+  let nestPill = document.getElementById('v1130-nest-pill');
+  if (heroWrap && !nestPill) {
+    nestPill = document.createElement('button');
+    nestPill.id = 'v1130-nest-pill';
+    nestPill.type = 'button';
+    nestPill.title = 'Click to control Nest Thermostat';
+    heroWrap.insertAdjacentElement('afterend', nestPill);
+  }
+
+  function renderNestUi(st) {
+    if (!nestPill || !nestPop) return;
+    if (!st || !st.configured || !st.ok) {
+      nestPill.classList.remove('visible');
+      return;
+    }
+    const target = st.mode === 'COOL' ? st.coolF : (st.heatF ?? st.coolF);
+    const modeLabel = st.eco === 'MANUAL_ECO' ? 'ECO' : st.mode;
+    nestPill.textContent = `🌡 ${st.ambientF ?? '--'}°F • ${st.humidity ?? '--'}% • ${modeLabel}${target ? ' ' + target + '°' : ''}`;
+    nestPill.classList.add('visible');
+    nestPill.classList.toggle('hvac-heat', st.hvac === 'HEATING');
+    nestPill.classList.toggle('hvac-cool', st.hvac === 'COOLING');
+
+    const tEl = document.getElementById('v1130-nest-pop-temp');
+    const mEl = document.getElementById('v1130-nest-pop-meta');
+    if (tEl) tEl.textContent = `${st.ambientF ?? '--'}°F → ${target ?? '--'}°F`;
+    if (mEl) mEl.textContent = `Humidity ${st.humidity ?? '--'}% • HVAC ${st.hvac}`;
+    nestPop.querySelectorAll('.v1130-nest-mbtn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.mode === modeLabel);
+    });
+  }
+
+  nestPill?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = !nestPop.classList.contains('open');
+    const r = nestPill.getBoundingClientRect();
+    nestPop.style.left = Math.max(12, Math.min(window.innerWidth - 285, r.left)) + 'px';
+    nestPop.classList.toggle('open', open);
+    window.unifiAPI.setModalOpen(open);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (nestPop && nestPop.classList.contains('open') && !nestPop.contains(e.target) && e.target !== nestPill) {
+      nestPop.classList.remove('open');
+      if (typeof syncActiveState === 'function') syncActiveState();
+    }
+  });
+
+  document.getElementById('v1130-nest-up')?.addEventListener('click', async () => {
+    const r = await window.unifiAPI.nestCommand({ action: 'nudgeTemp', deltaF: 1 });
+    if (r && r.state) renderNestUi(r.state);
+  });
+  document.getElementById('v1130-nest-down')?.addEventListener('click', async () => {
+    const r = await window.unifiAPI.nestCommand({ action: 'nudgeTemp', deltaF: -1 });
+    if (r && r.state) renderNestUi(r.state);
+  });
+  nestPop?.querySelectorAll('.v1130-nest-mbtn').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const r = await window.unifiAPI.nestCommand({ action: 'setMode', mode: b.dataset.mode });
+      if (r && r.state) renderNestUi(r.state);
+    });
+  });
+
+  if (window.unifiAPI.onNestUpdated) window.unifiAPI.onNestUpdated(renderNestUi);
+  if (window.unifiAPI.getNestState) window.unifiAPI.getNestState().then(renderNestUi);
+
+  // Hydrate & Save hooks
+  setTimeout(async () => {
+    injectIcalAndNestSettings();
+    const cfg = await window.unifiAPI.getConfig();
+    if (cfg && cfg.icalUrl) {
+      const el = document.getElementById('v1130-ical-url');
+      if (el) el.value = cfg.icalUrl;
+    }
+    const nc = (cfg && cfg.nestConfig) || {};
+    const setV = (id, v) => { const e = document.getElementById(id); if (e && v) e.value = v; };
+    setV('nest-project-id', nc.projectId);
+    setV('nest-client-id', nc.clientId);
+    setV('nest-client-secret', nc.clientSecret);
+    setV('nest-refresh-token', nc.refreshToken);
+  }, 450);
+
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    const icalUrl = (document.getElementById('v1130-ical-url')?.value || '').trim();
+    const nestConfig = {
+      projectId: (document.getElementById('nest-project-id')?.value || '').trim(),
+      clientId: (document.getElementById('nest-client-id')?.value || '').trim(),
+      clientSecret: (document.getElementById('nest-client-secret')?.value || '').trim(),
+      refreshToken: (document.getElementById('nest-refresh-token')?.value || '').trim()
+    };
+    await window.unifiAPI.saveConfig({ icalUrl, nestConfig });
+    if (window.unifiAPI.getTodayAgenda) window.unifiAPI.getTodayAgenda();
+    if (window.unifiAPI.getNestState) window.unifiAPI.getNestState();
+  });
+})();
+</script>
+<!-- v1130-extras-end -->
+
+<!-- v1130-multical-bosch-ui-start -->
+<style id="v1130-multical-bosch-style">
+  .v1130-cal-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 34px 28px;
+    gap: 6px;
+    align-items: center;
+  }
+  .v1130-ag-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 3px;
+  }
+  #v1130-bosch-pill {
+    display: none; align-items: center; gap: 5px;
+    height: 26px; padding: 0 9px; border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface); color: var(--text-primary);
+    font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    -webkit-app-region: no-drag;
+  }
+  #v1130-bosch-pill.visible { display: inline-flex; }
+  #v1130-bosch-pill.rinse-alert {
+    background: rgba(244, 63, 94, 0.22);
+    border-color: rgba(244, 63, 94, 0.65);
+    color: #fda4af;
+  }
+  #v1130-bosch-popover {
+    position: fixed; top: 48px; left: 320px; z-index: 9800;
+    width: 260px; padding: 14px; border-radius: 11px;
+    background: var(--bg-surface); border: 1px solid var(--accent-border);
+    box-shadow: 0 16px 38px rgba(0,0,0,0.55);
+    display: none; flex-direction: column; gap: 9px;
+  }
+  #v1130-bosch-popover.open { display: flex; }
+</style>
+
+<div id="v1130-bosch-popover" role="dialog" aria-label="Bosch Dishwasher Status">
+  <div style="font-size:13px; font-weight:700; color:var(--text-primary);">Bosch Dishwasher</div>
+  <div id="v1130-bosch-pop-status" style="font-size:12px; color:var(--text-secondary);">Status: --</div>
+  <div id="v1130-bosch-pop-rinse" style="font-size:12px; color:#fda4af; display:none;">Finish Rinse Aid is low!</div>
+  <button id="v1130-bosch-refilled" type="button" class="btn btn-primary" style="display:none; height:28px; font-size:11.5px;">Mark Rinse Aid Refilled</button>
+</div>
+
+<script id="v1130-multical-bosch-script">
+(function initV1130MultiCalAndBosch() {
+  let draftCalendars = [];
+
+  // 1. Color-coded agenda renderer (overrides single-color list)
+  function renderColoredAgenda(data) {
+    const list = document.getElementById('v1130-ag-list');
+    if (!list) return;
+    if (!data || !data.configured) {
+      list.innerHTML = '<div class="v1130-ag-empty">Add iCloud or Google .ics calendars in Settings</div>';
+      return;
+    }
+    if (data.error) {
+      list.innerHTML = `<div class="v1130-ag-empty" style="color:#fda4af;">${String(data.error).replace(/</g, '&lt;')}</div>`;
+      return;
+    }
+    if (!data.events || !data.events.length) {
+      list.innerHTML = '<div class="v1130-ag-empty">No events left today</div>';
+      return;
+    }
+    list.innerHTML = data.events.map((ev) => {
+      const col = ev.color || '#8b5cf6';
+      const title = String(ev.summary || '').replace(/</g, '&lt;');
+      const calTitle = String(ev.calendarName || 'Calendar').replace(/"/g, '&quot;');
+      return `<div class="v1130-ag-item" style="border-left-color:${col};" title="${calTitle}">
+        <span class="v1130-ag-dot" style="background:${col};"></span>
+        <span class="v1130-ag-time" style="color:${col};">${ev.timeLabel}</span>
+        <span>${title}</span>
+      </div>`;
+    }).join('');
+  }
+
+  if (window.unifiAPI.onAgendaUpdated) window.unifiAPI.onAgendaUpdated(renderColoredAgenda);
+
+  // 2. Multi-Calendar Settings Manager (iCloud + Google Calendar)
+  function renderCalendarEditor() {
+    const wrap = document.getElementById('v1130-cal-list');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    draftCalendars.forEach((cal, idx) => {
+      const row = document.createElement('div');
+      row.className = 'v1130-cal-row';
+      row.innerHTML = `
+        <input type="text" class="field-input cal-name" value="${String(cal.name || '').replace(/"/g, '&quot;')}" placeholder="Name (e.g. Family)" />
+        <input type="text" class="field-input cal-url" value="${String(cal.url || '').replace(/"/g, '&quot;')}" placeholder="iCloud webcal:// or Google .ics URL" />
+        <input type="color" class="color-picker cal-color" value="${cal.color || '#8b5cf6'}" title="Calendar color" />
+        <button type="button" class="icon-btn cal-del" title="Remove">×</button>
+      `;
+      row.querySelector('.cal-name').addEventListener('input', (e) => { draftCalendars[idx].name = e.target.value; });
+      row.querySelector('.cal-url').addEventListener('input', (e) => { draftCalendars[idx].url = e.target.value; });
+      row.querySelector('.cal-color').addEventListener('input', (e) => { draftCalendars[idx].color = e.target.value; });
+      row.querySelector('.cal-del').addEventListener('click', () => {
+        draftCalendars.splice(idx, 1);
+        renderCalendarEditor();
+      });
+      wrap.appendChild(row);
+    });
+  }
+
+  function injectMultiCalAndBoschSettings() {
+    const singleIcal = document.getElementById('v1130-ical-url');
+    if (singleIcal && singleIcal.parentElement) singleIcal.parentElement.style.display = 'none';
+
+    const v1130Card = document.getElementById('v1130-settings-card');
+    if (v1130Card && !document.getElementById('v1130-cal-list')) {
+      const box = document.createElement('div');
+      box.style.cssText = 'display:flex; flex-direction:column; gap:6px; margin-top:6px; padding-top:8px; border-top:1px solid var(--border);';
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:11.5px; font-weight:600; color:var(--text-primary);">Sidebar Calendars (iPhone iCloud &amp; Google Calendar .ics)</span>
+          <button id="v1130-cal-add" type="button" class="btn btn-secondary" style="height:24px; padding:0 8px; font-size:11px;">+ Add Calendar</button>
+        </div>
+        <div id="v1130-cal-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+      `;
+      v1130Card.appendChild(box);
+      document.getElementById('v1130-cal-add')?.addEventListener('click', () => {
+        const palette = ['#8b5cf6', '#38bdf8', '#22c55e', '#f59e0b', '#f43f5e', '#ec4899'];
+        draftCalendars.push({
+          id: 'cal-' + Date.now().toString(36),
+          name: '',
+          url: '',
+          color: palette[draftCalendars.length % palette.length]
+        });
+        renderCalendarEditor();
+      });
+    }
+
+    const modalBody = document.querySelector('#settings-modal .modal-body');
+    if (modalBody && !document.getElementById('v1130-bosch-settings-card')) {
+      const bCard = document.createElement('div');
+      bCard.id = 'v1130-bosch-settings-card';
+      bCard.className = 'section-card';
+      bCard.dataset.settingsTab = 'connections';
+      bCard.innerHTML = `
+        <div class="section-head">
+          <div>
+            <span class="section-title">Bosch Dishwasher (Home Connect API)</span>
+            <span class="section-sub">Cycle completion alerts, remaining time on Top HUD, and latched Finish Rinse Aid Low badge</span>
+          </div>
+          <button id="v1130-bosch-test" type="button" class="btn btn-secondary" style="height:26px; font-size:11px;">Test &amp; Connect</button>
+        </div>
+        <div class="api-grid">
+          <div class="api-field"><label>Home Connect Client ID</label><input id="bosch-client-id" class="field-input" type="text" placeholder="Client ID from developer.home-connect.com" /></div>
+          <div class="api-field"><label>Home Connect Client Secret</label><input id="bosch-client-secret" class="field-input" type="password" placeholder="Client Secret" /></div>
+          <div class="api-field" style="grid-column: 1 / -1;"><label>OAuth Refresh Token</label><input id="bosch-refresh-token" class="field-input" type="password" placeholder="Refresh Token (auto-rotated and saved)" /></div>
+        </div>
+        <div id="v1130-bosch-test-msg" style="font-size:11px; color:var(--text-secondary);"></div>
+      `;
+      modalBody.appendChild(bCard);
+
+      document.getElementById('v1130-bosch-test')?.addEventListener('click', async () => {
+        const msg = document.getElementById('v1130-bosch-test-msg');
+        if (msg) msg.textContent = 'Connecting to Bosch Home Connect...';
+        const res = await window.unifiAPI.testBoschConnection({
+          clientId: document.getElementById('bosch-client-id')?.value.trim() || '',
+          clientSecret: document.getElementById('bosch-client-secret')?.value.trim() || '',
+          refreshToken: document.getElementById('bosch-refresh-token')?.value.trim() || ''
+        });
+        if (msg) {
+          msg.textContent = res && res.ok ? `Connected: ${res.name} (${res.opState})` : ((res && res.error) || 'Connection failed');
+          msg.style.color = res && res.ok ? '#4ade80' : '#f87171';
+        }
+      });
+    }
+  }
+
+  // 3. Bosch Dishwasher Top HUD Pill & Popover
+  const nestPill = document.getElementById('v1130-nest-pill') || document.getElementById('v1130-hero-pills');
+  const boschPop = document.getElementById('v1130-bosch-popover');
+  let boschPill = document.getElementById('v1130-bosch-pill');
+  if (nestPill && !boschPill) {
+    boschPill = document.createElement('button');
+    boschPill.id = 'v1130-bosch-pill';
+    boschPill.type = 'button';
+    boschPill.title = 'Bosch Dishwasher Status';
+    nestPill.insertAdjacentElement('afterend', boschPill);
+  }
+
+  function renderBoschUi(st) {
+    if (!boschPill || !boschPop) return;
+    if (!st || !st.configured || !st.ok) {
+      boschPill.classList.remove('visible');
+      return;
+    }
+    const isRunning = st.opState === 'Run' || st.opState === 'DelayedStart';
+    const showPill = isRunning || st.opState === 'Finished' || st.rinseAidLow;
+    boschPill.classList.toggle('visible', Boolean(showPill));
+    boschPill.classList.toggle('rinse-alert', Boolean(st.rinseAidLow));
+
+    if (st.rinseAidLow && isRunning) {
+      boschPill.textContent = `🍽 DW ${st.remainingText || 'Running'} • Rinse Aid Low`;
+    } else if (st.rinseAidLow) {
+      boschPill.textContent = '🍽 Rinse Aid Low';
+    } else if (isRunning) {
+      boschPill.textContent = `🍽 DW ${st.remainingText || 'Running'}${st.progressPct ? ' • ' + st.progressPct + '%' : ''}`;
+    } else if (st.opState === 'Finished') {
+      boschPill.textContent = '🍽 DW Done';
+    }
+
+    const stEl = document.getElementById('v1130-bosch-pop-status');
+    const rEl = document.getElementById('v1130-bosch-pop-rinse');
+    const btnRefill = document.getElementById('v1130-bosch-refilled');
+    if (stEl) stEl.textContent = `State: ${st.opState} • Door: ${st.doorState}${st.remainingText ? ' • ' + st.remainingText + ' left' : ''}`;
+    if (rEl) rEl.style.display = st.rinseAidLow ? 'block' : 'none';
+    if (btnRefill) btnRefill.style.display = st.rinseAidLow ? 'inline-flex' : 'none';
+  }
+
+  boschPill?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = !boschPop.classList.contains('open');
+    const r = boschPill.getBoundingClientRect();
+    boschPop.style.left = Math.max(12, Math.min(window.innerWidth - 275, r.left)) + 'px';
+    boschPop.classList.toggle('open', open);
+    window.unifiAPI.setModalOpen(open);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (boschPop && boschPop.classList.contains('open') && !boschPop.contains(e.target) && e.target !== boschPill) {
+      boschPop.classList.remove('open');
+      if (typeof syncActiveState === 'function') syncActiveState();
+    }
+  });
+
+  document.getElementById('v1130-bosch-refilled')?.addEventListener('click', async () => {
+    const st = await window.unifiAPI.clearBoschRinseAid();
+    renderBoschUi(st);
+    boschPop.classList.remove('open');
+    if (typeof syncActiveState === 'function') syncActiveState();
+    if (typeof showToast === 'function') showToast('Marked Finish Rinse Aid as refilled');
+  });
+
+  if (window.unifiAPI.onBoschUpdated) window.unifiAPI.onBoschUpdated(renderBoschUi);
+
+  setTimeout(async () => {
+    injectMultiCalAndBoschSettings();
+    const cfg = await window.unifiAPI.getConfig();
+    draftCalendars = Array.isArray(cfg && cfg.calendars) && cfg.calendars.length
+      ? JSON.parse(JSON.stringify(cfg.calendars))
+      : (cfg && cfg.icalUrl ? [{ id: 'default', name: 'iCloud', url: cfg.icalUrl, color: '#8b5cf6' }] : []);
+    renderCalendarEditor();
+
+    const bc = (cfg && cfg.boschConfig) || {};
+    const setV = (id, v) => { const e = document.getElementById(id); if (e && v) e.value = v; };
+    setV('bosch-client-id', bc.clientId);
+    setV('bosch-client-secret', bc.clientSecret);
+    setV('bosch-refresh-token', bc.refreshToken);
+
+    if (window.unifiAPI.getTodayAgenda) window.unifiAPI.getTodayAgenda().then(renderColoredAgenda);
+    if (window.unifiAPI.getBoschState) window.unifiAPI.getBoschState().then(renderBoschUi);
+  }, 600);
+
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    const cleanCals = draftCalendars.filter((c) => c && String(c.url || '').trim());
+    const cfg = await window.unifiAPI.getConfig();
+    const prevBosch = (cfg && cfg.boschConfig) || {};
+    const boschConfig = {
+      ...prevBosch,
+      clientId: (document.getElementById('bosch-client-id')?.value || '').trim(),
+      clientSecret: (document.getElementById('bosch-client-secret')?.value || '').trim(),
+      refreshToken: (document.getElementById('bosch-refresh-token')?.value || '').trim()
+    };
+    await window.unifiAPI.saveConfig({ calendars: cleanCals, boschConfig });
+    if (window.unifiAPI.getTodayAgenda) window.unifiAPI.getTodayAgenda().then(renderColoredAgenda);
+    if (window.unifiAPI.getBoschState) window.unifiAPI.getBoschState().then(renderBoschUi);
+  });
+})();
+</script>
+<!-- v1130-multical-bosch-ui-end -->
+
+<!-- v1130-bambu-ui-start -->
+<style id="v1130-bambu-style">
+  #v1130-bambu-pills {
+    display: inline-flex; align-items: center; gap: 6px;
+    flex-shrink: 0; -webkit-app-region: no-drag;
+  }
+  .v1130-bambu-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 26px; padding: 0 9px; border-radius: 7px;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    background: rgba(34, 197, 94, 0.14); color: #86efac;
+    font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .v1130-bambu-pill:hover { filter: brightness(1.12); }
+  .v1130-bambu-pill.state-pause {
+    border-color: rgba(245, 158, 11, 0.5);
+    background: rgba(245, 158, 11, 0.16); color: #fcd34d;
+  }
+  .v1130-bambu-pill.state-fail {
+    border-color: rgba(244, 63, 94, 0.65);
+    background: rgba(244, 63, 94, 0.22); color: #fda4af;
+  }
+  #v1130-bambu-popover {
+    position: fixed; top: 48px; left: 360px; z-index: 9800;
+    width: 280px; padding: 14px; border-radius: 11px;
+    background: var(--bg-surface); border: 1px solid var(--accent-border);
+    box-shadow: 0 16px 38px rgba(0,0,0,0.55);
+    display: none; flex-direction: column; gap: 7px;
+  }
+  #v1130-bambu-popover.open { display: flex; }
+  .v1130-bambu-row {
+    display: grid;
+    grid-template-columns: 90px 115px 1fr 110px auto 28px;
+    gap: 6px; align-items: center;
+  }
+</style>
+
+<div id="v1130-bambu-popover" role="dialog" aria-label="Bambu Lab Printer Status">
+  <div id="v1130-bambu-pop-title" style="font-size:13.5px; font-weight:700; color:var(--text-primary);">Bambu Printer</div>
+  <div id="v1130-bambu-pop-job" style="font-size:11.5px; color:var(--accent-hover); word-break:break-word;"></div>
+  <div id="v1130-bambu-pop-stats" style="font-size:12px; color:var(--text-secondary); line-height:1.5;"></div>
+</div>
+
+<script id="v1130-bambu-script">
+(function initV1130BambuUi() {
+  let draftPrinters = [];
+  let latestBambuMap = {};
+  let activePopId = null;
+
+  const anchor = document.getElementById('v1130-bosch-pill') || document.getElementById('v1130-nest-pill') || document.getElementById('v1130-hero-pills');
+  let pillsWrap = document.getElementById('v1130-bambu-pills');
+  if (anchor && !pillsWrap) {
+    pillsWrap = document.createElement('div');
+    pillsWrap.id = 'v1130-bambu-pills';
+    anchor.insertAdjacentElement('afterend', pillsWrap);
+  }
+
+  const pop = document.getElementById('v1130-bambu-popover');
+
+  function updatePopoverContent(st) {
+    if (!pop || !st) return;
+    document.getElementById('v1130-bambu-pop-title').textContent = `${st.name} (${st.gcodeState})`;
+    document.getElementById('v1130-bambu-pop-job').textContent = st.jobName || 'Active Print';
+    const layerStr = st.totalLayers > 0 ? `Layer ${st.layerNum} / ${st.totalLayers}` : '';
+    document.getElementById('v1130-bambu-pop-stats').innerHTML =
+      `Progress: <strong>${st.percent}%</strong>${st.remainingText ? ` (${st.remainingText} left)` : ''}<br>` +
+      `${layerStr ? layerStr + '<br>' : ''}` +
+      `Nozzle: ${st.nozzleTemp}°C / ${st.nozzleTarget}°C • Bed: ${st.bedTemp}°C / ${st.bedTarget}°C`;
+  }
+
+  function renderBambuPills(map) {
+    latestBambuMap = map || {};
+    if (!pillsWrap) return;
+    pillsWrap.innerHTML = '';
+
+    Object.values(latestBambuMap).forEach((st) => {
+      if (!st || !st.connected) return;
+      const isActive = ['RUNNING', 'PREPARE', 'PAUSE', 'FAILED'].includes(st.gcodeState);
+      if (!isActive) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'v1130-bambu-pill'
+        + (st.gcodeState === 'PAUSE' ? ' state-pause' : '')
+        + (st.gcodeState === 'FAILED' ? ' state-fail' : '');
+      btn.title = `${st.name}: ${st.jobName || st.gcodeState}`;
+
+      if (st.gcodeState === 'FAILED') {
+        btn.textContent = `🖨 ${st.name} Failed`;
+      } else if (st.gcodeState === 'PAUSE') {
+        btn.textContent = `🖨 ${st.name} Paused • ${st.percent}%`;
+      } else {
+        btn.textContent = `🖨 ${st.name} ${st.percent}%${st.remainingText ? ' • ' + st.remainingText : ''}`;
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const opening = !(pop.classList.contains('open') && activePopId === st.id);
+        activePopId = opening ? st.id : null;
+        if (opening) {
+          updatePopoverContent(st);
+          const r = btn.getBoundingClientRect();
+          pop.style.left = Math.max(12, Math.min(window.innerWidth - 295, r.left)) + 'px';
+        }
+        pop.classList.toggle('open', opening);
+        window.unifiAPI.setModalOpen(opening);
+      });
+
+      pillsWrap.appendChild(btn);
+    });
+
+    if (activePopId && pop && pop.classList.contains('open') && latestBambuMap[activePopId]) {
+      updatePopoverContent(latestBambuMap[activePopId]);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    if (pop && pop.classList.contains('open') && !pop.contains(e.target) && !e.target.closest('.v1130-bambu-pill')) {
+      pop.classList.remove('open');
+      activePopId = null;
+      if (typeof syncActiveState === 'function') syncActiveState();
+    }
+  });
+
+  // Disabled: v1130-bambu-clean-script exclusively owns #v1130-bambu-pills
+
+  function renderPrinterEditor() {
+    const wrap = document.getElementById('v1130-bambu-list');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    draftPrinters.forEach((p, idx) => {
+      const row = document.createElement('div');
+      row.className = 'v1130-bambu-row';
+      row.innerHTML = `
+        <input type="text" class="field-input bp-name" value="${String(p.name || '').replace(/"/g, '&quot;')}" placeholder="H2C / P1S" />
+        <input type="text" class="field-input bp-ip" value="${String(p.ip || '').replace(/"/g, '&quot;')}" placeholder="192.168.0.x" />
+        <input type="text" class="field-input bp-serial" value="${String(p.serial || '').replace(/"/g, '&quot;')}" placeholder="Serial Number" />
+        <input type="password" class="field-input bp-code" value="${String(p.accessCode || '').replace(/"/g, '&quot;')}" placeholder="Access Code" />
+        <button type="button" class="btn btn-secondary bp-test" style="height:28px; padding:0 8px; font-size:11px;">Test</button>
+        <button type="button" class="icon-btn bp-del" title="Remove">×</button>
+      `;
+      row.querySelector('.bp-name').addEventListener('input', (e) => { draftPrinters[idx].name = e.target.value; });
+      row.querySelector('.bp-ip').addEventListener('input', (e) => { draftPrinters[idx].ip = e.target.value; });
+      row.querySelector('.bp-serial').addEventListener('input', (e) => { draftPrinters[idx].serial = e.target.value; });
+      row.querySelector('.bp-code').addEventListener('input', (e) => { draftPrinters[idx].accessCode = e.target.value; });
+      row.querySelector('.bp-test').addEventListener('click', async () => {
+        const msg = document.getElementById('v1130-bambu-test-msg');
+        if (msg) msg.textContent = `Testing ${draftPrinters[idx].name || draftPrinters[idx].ip}...`;
+        const res = await window.unifiAPI.testBambuPrinter(draftPrinters[idx]);
+        if (msg) {
+          msg.textContent = res && res.ok ? res.message : ((res && res.error) || 'Connection failed');
+          msg.style.color = res && res.ok ? '#4ade80' : '#f87171';
+        }
+      });
+      row.querySelector('.bp-del').addEventListener('click', () => {
+        draftPrinters.splice(idx, 1);
+        renderPrinterEditor();
+      });
+      wrap.appendChild(row);
+    });
+  }
+
+  function injectBambuSettingsCard() {
+    const modalBody = document.querySelector('#settings-modal .modal-body');
+    if (!modalBody || document.getElementById('v1130-bambu-settings-card')) return;
+    const card = document.createElement('div');
+    card.id = 'v1130-bambu-settings-card';
+    card.className = 'section-card';
+    card.dataset.settingsTab = 'connections';
+    card.innerHTML = `
+      <div class="section-head">
+        <div>
+          <span class="section-title">Bambu Lab Printers (Local Read-Only MQTT)</span>
+          <span class="section-sub">Works with Bambu Handy active (no LAN-Only Mode needed) • Auto-hides on Top HUD when idle</span>
+        </div>
+        <button id="v1130-bambu-add" type="button" class="btn btn-secondary" style="height:26px; font-size:11px;">+ Add Printer</button>
+      </div>
+      <div id="v1130-bambu-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+      <div id="v1130-bambu-test-msg" style="font-size:11px; color:var(--text-secondary);"></div>
+    `;
+    modalBody.appendChild(card);
+
+    document.getElementById('v1130-bambu-add')?.addEventListener('click', () => {
+      draftPrinters.push({ id: 'bambu-' + Date.now().toString(36), name: '', ip: '', serial: '', accessCode: '' });
+      renderPrinterEditor();
+    });
+  }
+
+  setTimeout(async () => {
+    injectBambuSettingsCard();
+    const cfg = await window.unifiAPI.getConfig();
+    draftPrinters = Array.isArray(cfg && cfg.bambuPrinters) ? JSON.parse(JSON.stringify(cfg.bambuPrinters)) : [];
+    renderPrinterEditor();
+    // Disabled: v1130-bambu-clean-script exclusively owns #v1130-bambu-pills
+  }, 700);
+
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    const clean = draftPrinters.filter((p) => p && String(p.ip || '').trim() && String(p.serial || '').trim());
+    await window.unifiAPI.saveConfig({ bambuPrinters: clean });
+  });
+})();
+</script>
+<!-- v1130-bambu-ui-end -->
+
+<!-- v1130-bambu-cloud-ui-start -->
+<script id="v1130-bambu-cloud-ui-script">
+(function initV1130BambuCloudUi() {
+  const origRender = window.renderPrinterEditor;
+  const origInject = window.injectBambuSettingsCard;
+
+  function patchBambuCard() {
+    const card = document.getElementById('v1130-bambu-settings-card');
+    if (!card || document.getElementById('v1130-bambu-cloud-login-box')) return;
+
+    const loginBox = document.createElement('div');
+    loginBox.id = 'v1130-bambu-cloud-login-box';
+    loginBox.style.cssText = 'display:none; flex-direction:column; gap:6px; padding:8px 10px; border-radius:7px; background:var(--bg-surface); border:1px solid var(--border);';
+    loginBox.innerHTML = `
+      <div style="font-size:11px; font-weight:600; color:var(--text-primary);">Optional: Fetch Bambu Cloud MQTT Token (keeps Bambu Handy active)</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 110px auto; gap:6px;">
+        <input id="bc-email" class="field-input" type="text" placeholder="Bambu Email" />
+        <input id="bc-pass" class="field-input" type="password" placeholder="Bambu Password" />
+        <input id="bc-code" class="field-input" type="text" placeholder="Email Code" />
+        <button id="bc-login-btn" type="button" class="btn btn-secondary" style="height:30px; font-size:11px;">Get Token</button>
+      </div>
+      <div id="bc-login-out" style="font-size:11px; color:var(--text-secondary); word-break:break-all;"></div>
+    `;
+    card.insertBefore(loginBox, document.getElementById('v1130-bambu-test-msg'));
+
+    document.getElementById('bc-login-btn')?.addEventListener('click', async () => {
+      const out = document.getElementById('bc-login-out');
+      if (out) out.textContent = 'Signing in to Bambu Cloud...';
+      const r = await window.unifiAPI.bambuCloudLogin({
+        account: document.getElementById('bc-email')?.value.trim() || '',
+        password: document.getElementById('bc-pass')?.value || '',
+        code: document.getElementById('bc-code')?.value.trim() || ''
+      });
+      if (out) {
+        if (r && r.ok) {
+          out.style.color = '#4ade80';
+          out.textContent = `User: ${r.cloudUser || '(check profile uid -> u_<uid>)'} | Token: ${r.accessToken}`;
+        } else {
+          out.style.color = '#f87171';
+          out.textContent = (r && r.error) || 'Login failed.';
+        }
+      }
+    });
+  }
+
+  // Enhance printer rows with Local / Cloud mode toggle & Cloud fields
+  function enhanceRows() {
+    patchBambuCard();
+    const list = document.getElementById('v1130-bambu-list');
+    if (!list) return;
+    const rows = list.querySelectorAll('.v1130-bambu-row');
+    let anyCloud = false;
+
+    rows.forEach((row) => {
+      if (row.dataset.cloudEnhanced) return;
+      row.dataset.cloudEnhanced = '1';
+
+      const modeSel = document.createElement('select');
+      modeSel.className = 'reload-select bp-mode';
+      modeSel.style.width = '76px';
+      modeSel.innerHTML = '<option value="local">Local</option><option value="cloud">Cloud</option>';
+
+      const regSel = document.createElement('select');
+      regSel.className = 'reload-select bp-region';
+      regSel.style.width = '64px';
+      regSel.innerHTML = '<option value="us">US</option><option value="eu">EU</option><option value="sg">SG</option><option value="cn">CN</option>';
+
+      const uInp = document.createElement('input');
+      uInp.type = 'text';
+      uInp.className = 'field-input bp-cuser';
+      uInp.placeholder = 'u_1234567890';
+      uInp.style.height = '28px';
+
+      const tInp = document.createElement('input');
+      tInp.type = 'password';
+      tInp.className = 'field-input bp-ctoken';
+      tInp.placeholder = 'Cloud Token';
+      tInp.style.height = '28px';
+
+      const ipInp = row.querySelector('.bp-ip');
+      const codeInp = row.querySelector('.bp-code');
+
+      const applyModeUi = () => {
+        const isCloud = modeSel.value === 'cloud';
+        if (ipInp) ipInp.style.display = isCloud ? 'none' : '';
+        if (codeInp) codeInp.style.display = isCloud ? 'none' : '';
+        regSel.style.display = isCloud ? '' : 'none';
+        uInp.style.display = isCloud ? '' : 'none';
+        tInp.style.display = isCloud ? '' : 'none';
+        const lb = document.getElementById('v1130-bambu-cloud-login-box');
+        if (lb) lb.style.display = Array.from(list.querySelectorAll('.bp-mode')).some((s) => s.value === 'cloud') ? 'flex' : 'none';
+      };
+
+      modeSel.addEventListener('change', applyModeUi);
+      row.insertBefore(modeSel, row.querySelector('.bp-ip'));
+      row.insertBefore(regSel, row.querySelector('.bp-test'));
+      row.insertBefore(uInp, row.querySelector('.bp-test'));
+      row.insertBefore(tInp, row.querySelector('.bp-test'));
+      applyModeUi();
+    });
+
+    // Hydrate saved values if present
+    window.unifiAPI.getConfig().then((cfg) => {
+      const saved = (cfg && cfg.bambuPrinters) || [];
+      rows.forEach((row, i) => {
+        const p = saved[i];
+        if (!p) return;
+        const m = row.querySelector('.bp-mode');
+        const r = row.querySelector('.bp-region');
+        const u = row.querySelector('.bp-cuser');
+        const t = row.querySelector('.bp-ctoken');
+        const ip = row.querySelector('.bp-ip');
+        const code = row.querySelector('.bp-code');
+        if (m && p.mode) m.value = p.mode;
+        if (r && p.cloudRegion) r.value = p.cloudRegion;
+        if (u && p.cloudUser) u.value = p.cloudUser;
+        if (t && p.cloudToken) t.value = p.cloudToken;
+        if (m) m.dispatchEvent(new Event('change'));
+      });
+    });
+  }
+
+  const mo = new MutationObserver(() => enhanceRows());
+  const listEl = document.getElementById('v1130-bambu-list') || document.body;
+  mo.observe(listEl, { childList: true, subtree: true });
+  setTimeout(enhanceRows, 900);
+
+  // Override save payload to include mode, cloudRegion, cloudUser, cloudToken
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    const rows = document.querySelectorAll('#v1130-bambu-list .v1130-bambu-row');
+    if (!rows.length) return;
+    const printers = [];
+    rows.forEach((row, idx) => {
+      const name = row.querySelector('.bp-name')?.value.trim() || `Printer ${idx + 1}`;
+      const mode = row.querySelector('.bp-mode')?.value || 'local';
+      const ip = row.querySelector('.bp-ip')?.value.trim() || '';
+      const serial = row.querySelector('.bp-serial')?.value.trim() || '';
+      const accessCode = row.querySelector('.bp-code')?.value.trim() || '';
+      const cloudRegion = row.querySelector('.bp-region')?.value || 'us';
+      const cloudUser = row.querySelector('.bp-cuser')?.value.trim() || '';
+      const cloudToken = row.querySelector('.bp-ctoken')?.value.trim() || '';
+      if (serial && (mode === 'cloud' ? (cloudUser && cloudToken) : ip)) {
+        printers.push({
+          id: 'bambu-' + serial,
+          name,
+          mode,
+          ip,
+          serial,
+          accessCode,
+          cloudRegion,
+          cloudUser,
+          cloudToken
+        });
+      }
+    });
+    if (printers.length > 0) {
+      await window.unifiAPI.saveConfig({ bambuPrinters: printers });
+    }
+  });
+})();
+</script>
+<!-- v1130-bambu-cloud-ui-end -->
+
+<!-- v1130-bambu-copy-start -->
+<script id="v1130-bambu-copy-script">
+(function initV1130BambuCopyHelper() {
+  let lastFetchedToken = '';
+  let lastFetchedUser = '';
+
+  function attachCopyBtn() {
+    const out = document.getElementById('bc-login-out');
+    const loginBox = document.getElementById('v1130-bambu-cloud-login-box');
+    if (!out || !loginBox || document.getElementById('bc-copy-token-btn')) return;
+
+    out.style.userSelect = 'text';
+    out.style.webkitUserSelect = 'text';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.id = 'bc-copy-token-btn';
+    copyBtn.type = 'button';
+    copyBtn.className = 'btn btn-secondary';
+    copyBtn.style.cssText = 'height:24px; padding:0 9px; font-size:11px; display:none; align-self:flex-start;';
+    copyBtn.textContent = 'Copy & Fill Token';
+
+    copyBtn.addEventListener('click', () => {
+      if (!lastFetchedToken) return;
+      try { navigator.clipboard.writeText(lastFetchedToken); } catch (_) {}
+      const tokenInp = document.querySelector('#v1130-bambu-list .bp-ctoken');
+      const userInp = document.querySelector('#v1130-bambu-list .bp-cuser');
+      if (tokenInp) {
+        tokenInp.value = lastFetchedToken;
+        tokenInp.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (userInp && lastFetchedUser && !userInp.value.trim()) {
+        userInp.value = lastFetchedUser;
+        userInp.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (typeof showToast === 'function') showToast('Copied Bambu Cloud token & filled H2C field');
+    });
+
+    out.insertAdjacentElement('afterend', copyBtn);
+
+    const loginBtn = document.getElementById('bc-login-btn');
+    if (loginBtn && !loginBtn.dataset.copyHooked) {
+      loginBtn.dataset.copyHooked = '1';
+      loginBtn.addEventListener('click', async () => {
+        const r = await window.unifiAPI.bambuCloudLogin({
+          account: document.getElementById('bc-email')?.value.trim() || '',
+          password: document.getElementById('bc-pass')?.value || '',
+          code: document.getElementById('bc-code')?.value.trim() || ''
+        });
+        if (r && r.ok && r.accessToken) {
+          lastFetchedToken = r.accessToken;
+          lastFetchedUser = r.cloudUser || '';
+          copyBtn.style.display = 'inline-flex';
+        } else {
+          lastFetchedToken = '';
+          copyBtn.style.display = 'none';
+        }
+      });
+    }
+  }
+
+  setTimeout(attachCopyBtn, 950);
+})();
+</script>
+<!-- v1130-bambu-copy-end -->
+
+<!-- v1130-bambu-layout-start -->
+<style id="v1130-bambu-layout-style">
+  #settings-modal .modal-dialog,
+  #settings-modal .modal-card,
+  #settings-modal .modal-content {
+    max-width: min(1160px, 95vw) !important;
+    width: min(1160px, 95vw) !important;
+  }
+  #v1130-bambu-list .v1130-bambu-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    align-items: center !important;
+    padding: 8px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+  }
+  #v1130-bambu-list .v1130-bambu-row .bp-name {
+    width: 96px !important;
+    flex: 0 0 96px !important;
+  }
+  #v1130-bambu-list .v1130-bambu-row .bp-mode {
+    width: 82px !important;
+    flex: 0 0 82px !important;
+  }
+  #v1130-bambu-list .v1130-bambu-row .bp-serial {
+    width: 175px !important;
+    flex: 0 0 175px !important;
+  }
+  #v1130-bambu-list .v1130-bambu-row .bp-ip {
+    width: 130px !important;
+    flex: 0 0 130px !important;
+  }
+  #v1130-bambu-list .v1130-bambu-row .bp-code {
+    width: 120px !important;
+    flex: 0 0 120px !important;
+  }
+  #v1130-bambu-list .v1130-bambu-row .bp-region {
+    width: 68px !important;
+    flex: 0 0 68px !important;
+  }
+  #v1130-bambu-list .v1130-bambu-row .bp-cuser {
+    width: 155px !important;
+    flex: 0 0 155px !important;
+  }
+  #v1130-bambu-list .v1130-bambu-row .bp-ctoken {
+    flex: 1 1 280px !important;
+    min-width: 220px !important;
+  }
+  #v1130-bambu-list .v1130-bambu-row .bp-test {
+    flex: 0 0 auto !important;
+  }
+  #v1130-bambu-list .v1130-bambu-row .bp-del {
+    flex: 0 0 28px !important;
+  }
+</style>
+<!-- v1130-bambu-layout-end -->
+
+
+
+<!-- v1130-bambu-clean-start -->
+<style id="v1130-bambu-clean-style">
+#v1130-bambu-pills {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+flex-shrink: 0;
+-webkit-app-region: no-drag;
+}
+.v1130-bambu-pill {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+height: 26px;
+padding: 0 9px;
+border-radius: 7px;
+border: 1px solid rgba(34, 197, 94, 0.45);
+background: rgba(34, 197, 94, 0.14);
+color: #86efac;
+font-size: 11.5px;
+font-weight: 700;
+cursor: pointer;
+white-space: nowrap;
+transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.v1130-bambu-pill svg {
+width: 13px;
+height: 13px;
+flex: 0 0 13px;
+display: block;
+}
+.v1130-bambu-pill.state-idle {
+border-color: rgba(148, 163, 184, 0.35);
+background: rgba(148, 163, 184, 0.12);
+color: var(--text-secondary);
+font-weight: 600;
+}
+.v1130-bambu-pill.state-pause {
+border-color: rgba(245, 158, 11, 0.5);
+background: rgba(245, 158, 11, 0.16);
+color: #fcd34d;
+}
+.v1130-bambu-pill.state-fail {
+border-color: rgba(244, 63, 94, 0.65);
+background: rgba(244, 63, 94, 0.22);
+color: #fda4af;
+}
+</style>
+<script id="v1130-bambu-clean-script">
+(function initV1130BambuClean() {
+const pillsWrap = document.getElementById('v1130-bambu-pills');
+const pop = document.getElementById('v1130-bambu-popover');
+if (!pillsWrap || !window.unifiAPI) return;
+
+const PRINTER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+
+let latestMap = {};
+let flushTimer = null;
+const lastSig = new Map();
+
+function formatStatusText(st) {
+const state = String(st.gcodeState || 'IDLE').toUpperCase();
+const pct = typeof st.percent === 'number' ? st.percent : 0;
+if (state === 'FAILED') return `${st.name} Failed`;
+if (state === 'PAUSE') return `${st.name} Paused • ${pct}%`;
+if (state === 'RUNNING' || state === 'PREPARE') {
+  return `${st.name} ${pct}%${st.remainingText ? ' • ' + st.remainingText : ''}`;
+}
+return `${st.name} Ready`;
+}
+
+function formatPopStats(st) {
+const layerStr = st.totalLayers > 0 ? `Layer ${st.layerNum} / ${st.totalLayers}<br>` : '';
+const remStr = st.remainingText ? ` (${st.remainingText} left)` : '';
+return `Progress: <strong>${st.percent ?? 0}%</strong>${remStr}<br>` +
+  layerStr +
+  `Nozzle: ${st.nozzleTemp ?? 0}°C / ${st.nozzleTarget ?? 0}°C • Bed: ${st.bedTemp ?? 0}°C / ${st.bedTarget ?? 0}°C`;
+}
+
+function syncPillButton(btn, st) {
+const pid = String(st.id);
+const state = String(st.gcodeState || 'IDLE').toUpperCase();
+const isIdle = !['RUNNING', 'PREPARE', 'PAUSE', 'FAILED'].includes(state);
+const labelText = formatStatusText(st);
+const cls = 'v1130-bambu-pill'
+  + (isIdle ? ' state-idle' : '')
+  + (state === 'PAUSE' ? ' state-pause' : '')
+  + (state === 'FAILED' ? ' state-fail' : '');
+const title = `${st.name}: ${state}${st.jobName ? ' — ' + st.jobName : ''}`;
+const sig = `${labelText}|${cls}|${title}`;
+
+if (lastSig.get(pid) === sig) return;
+lastSig.set(pid, sig);
+
+btn.className = cls;
+btn.title = title;
+
+let iconEl = btn.querySelector('svg');
+if (!iconEl) {
+  btn.innerHTML = PRINTER_SVG + '<span class="bp-label"></span>';
+}
+const labelSpan = btn.querySelector('.bp-label');
+if (labelSpan && labelSpan.textContent !== labelText) {
+  labelSpan.textContent = labelText;
+}
+}
+
+function renderSteady() {
+const entries = Object.values(latestMap || {}).filter((st) => st && st.id && st.connected);
+const activeIds = new Set(entries.map((st) => String(st.id)));
+
+Array.from(pillsWrap.querySelectorAll('.v1130-bambu-pill')).forEach((btn) => {
+  const pid = btn.dataset.bambuId || '';
+  if (!activeIds.has(pid)) {
+    lastSig.delete(pid);
+    btn.remove();
+  }
+});
+
+entries.forEach((st) => {
+  const pid = String(st.id);
+  let btn = pillsWrap.querySelector(`.v1130-bambu-pill[data-bambu-id="${CSS.escape(pid)}"]`);
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.bambuId = pid;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!pop) return;
+      const cur = latestMap[pid] || st;
+      const curState = String(cur.gcodeState || 'IDLE').toUpperCase();
+      const curIdle = !['RUNNING', 'PREPARE', 'PAUSE', 'FAILED'].includes(curState);
+      const opening = !(pop.classList.contains('open') && pop.dataset.bambuId === pid);
+      pop.dataset.bambuId = opening ? pid : '';
+      if (opening) {
+        const titleEl = document.getElementById('v1130-bambu-pop-title');
+        const jobEl = document.getElementById('v1130-bambu-pop-job');
+        const statsEl = document.getElementById('v1130-bambu-pop-stats');
+        if (titleEl) titleEl.textContent = `${cur.name} (${curState})`;
+        if (jobEl) jobEl.textContent = cur.jobName || (curIdle ? 'Printer Idle / Ready' : 'Active Print');
+        if (statsEl) statsEl.innerHTML = formatPopStats(cur);
+        const r = btn.getBoundingClientRect();
+        pop.style.left = Math.max(12, Math.min(window.innerWidth - 295, r.left)) + 'px';
+      }
+      pop.classList.toggle('open', opening);
+      if (window.unifiAPI.setModalOpen) window.unifiAPI.setModalOpen(opening);
+    });
+    pillsWrap.appendChild(btn);
+  }
+
+  syncPillButton(btn, st);
+
+  if (pop && pop.classList.contains('open') && pop.dataset.bambuId === pid) {
+    const statsEl = document.getElementById('v1130-bambu-pop-stats');
+    if (statsEl) statsEl.innerHTML = formatPopStats(st);
+  }
+});
+}
+
+function queueRender(map) {
+latestMap = map || {};
+if (flushTimer) return;
+flushTimer = setTimeout(() => {
+  flushTimer = null;
+  renderSteady();
+}, 300);
+}
+
+if (window.unifiAPI.onBambuUpdated) {
+window.unifiAPI.onBambuUpdated((map) => queueRender(map));
+}
+if (window.unifiAPI.getBambuState) {
+window.unifiAPI.getBambuState().then((map) => queueRender(map));
+}
+})();
+</script>
+<!-- v1130-bambu-clean-end -->
 </body>
 </html>

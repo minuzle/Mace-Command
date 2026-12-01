@@ -198,6 +198,8 @@ const PENDING_UPDATE_FILE = path.join(app.getPath('userData'), 'pending-update.j
 const DEFAULT_UPDATE_URL = 'https://github.com/minuzle/Mace-Command/releases/latest/download/latest.json';
 const TOPBAR_HEIGHT = 44;
 let currentTopbarHeight = TOPBAR_HEIGHT;
+let currentSidebarWidth = 0;
+let dakboardWindow = null;
 const THEATER_STRIP_HEIGHT = 22;
 const UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000;
 const ENC_PREFIX = 'enc:';
@@ -274,6 +276,14 @@ const DEFAULT_CONFIG = {
   lastSeenReadmeVersion: '',
   updateUrl: DEFAULT_UPDATE_URL,
   nightscoutSiteUrl: 'https://mace.nightscoutpro.com',
+  dakboardUrl: '',
+  icalUrl: '',
+  calendars: [],
+  boschConfig: { clientId: '', clientSecret: '', refreshToken: '', haId: '', rinseAidLow: false },
+  bambuPrinters: [],
+  nestConfig: { projectId: '', clientId: '', clientSecret: '', refreshToken: '', deviceId: '' },
+  sidebarPinned: true,
+  sidebarAutoHide: true,
   autoCheckUpdates: true,
   autoInstallUpdates: true,
   minimizeToTray: true,
@@ -780,10 +790,11 @@ function getViewBounds() {
   }
   const { width, height } = mainWindow.getContentBounds();
   const topOffset = config.theaterMode ? THEATER_STRIP_HEIGHT : currentTopbarHeight;
+  const leftOffset = config.theaterMode ? 0 : currentSidebarWidth;
   return {
-    x: 0,
+    x: leftOffset,
     y: topOffset,
-    width: Math.max(0, width),
+    width: Math.max(0, width - leftOffset),
     height: Math.max(0, height - topOffset)
   };
 }
@@ -2703,6 +2714,7 @@ ipcMain.handle('save-config', (_, partial) => {
   ensureAllConfiguredViews();
   pollStatusesAndTelemetry();
   if (typeof pollNightscoutTelemetryOnce === 'function') pollNightscoutTelemetryOnce();
+  if (partial && Object.prototype.hasOwnProperty.call(partial, 'bambuPrinters') && typeof restartBambuClients === 'function') restartBambuClients();
   return config;
 });
 
@@ -2887,6 +2899,52 @@ ipcMain.on('set-split-tab', (_, id) => {
 });
 
 ipcMain.on('open-pip', () => openProtectPip());
+
+ipcMain.on('set-sidebar-width', (_, width) => {
+  const w = Math.max(0, Math.min(420, Math.round(Number(width) || 0)));
+  if (w !== currentSidebarWidth) {
+    currentSidebarWidth = w;
+    layoutViews();
+  }
+});
+
+function openDakboardPopout() {
+  const url = String((config && config.dakboardUrl) || '').trim();
+  if (!url || !/^https?:\/\//i.test(url)) {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('toast', 'Set your DAKboard Private URL in Settings > General & Updates');
+      mainWindow.webContents.send('toggle-settings', true);
+    }
+    return;
+  }
+  if (dakboardWindow && !dakboardWindow.isDestroyed()) {
+    dakboardWindow.focus();
+    return;
+  }
+  dakboardWindow = new BrowserWindow({
+    width: 1920,
+    height: 1080,
+    useContentSize: true,
+    autoHideMenuBar: true,
+    frame: true,
+    backgroundColor: (config.theme && config.theme.bgBar) || '#141322',
+    icon: getAppIcon(),
+    title: 'Mace Command — DAKboard & Calendar',
+    webPreferences: {
+      partition: 'persist:dakboard',
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true
+    }
+  });
+  dakboardWindow.webContents.setUserAgent(CHROME_USER_AGENT);
+  dakboardWindow.loadURL(url, { userAgent: CHROME_USER_AGENT }).catch(() => {});
+  dakboardWindow.on('closed', () => {
+    dakboardWindow = null;
+  });
+}
+
+ipcMain.on('open-dakboard', () => openDakboardPopout());
 ipcMain.on('refresh-statuses', () => { pollStatusesAndTelemetry(); if (typeof pollNightscoutTelemetryOnce === 'function') pollNightscoutTelemetryOnce(); });
 ipcMain.on('pihole-pause', (_, seconds) => togglePiholeBlocking(seconds));
 
@@ -3557,6 +3615,9 @@ app.on('web-contents-created', (_, wc) => {
     } else if (!input.shift && k === 'k') {
       event.preventDefault();
       mainWindow.webContents.executeJavaScript("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))", true).catch(() => {});
+    } else if (!input.shift && k === 'b') {
+      event.preventDefault();
+      mainWindow.webContents.executeJavaScript("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'b', ctrlKey: true, bubbles: true }))", true).catch(() => {});
     } else if (input.shift && k === 'd') {
       event.preventDefault();
       mainWindow.webContents.executeJavaScript("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'd', ctrlKey: true, shiftKey: true, bubbles: true }))", true).catch(() => {});
@@ -3868,6 +3929,7 @@ const V1113_NS_ARROWS = {
   DoubleDown: '⇊'
 };
 let v1113LastNsAlertAt = 0;
+let v1130NsCustomTitle = '';
 
 function getNightscoutTelemetryPrefs() {
   const raw = (config && config.telemetryPrefs && config.telemetryPrefs.nightscout) || {};
@@ -3893,7 +3955,8 @@ async function pollNightscoutTelemetryOnce() {
 
     const prefs = getNightscoutTelemetryPrefs();
     if (!prefs.enabled) {
-      if (mainWindow && !mainWindow.isDestroyed()) {
+
+    if (mainWindow && !mainWindow.isDestroyed()) {
         mainWindow.webContents.send('tab-telemetry', { nightscout: null });
       }
       return;
@@ -3906,6 +3969,39 @@ async function pollNightscoutTelemetryOnce() {
     const rawToken = (config.apiKeys && config.apiKeys.nightscout) || '';
     const token = rawToken && typeof decryptSecret === 'function' ? (decryptSecret(rawToken) || rawToken) : rawToken;
     const tokenParam = token ? `token=${encodeURIComponent(token)}` : '';
+
+    // Resolve active Nightscout profile name (Profile Switch -> profile.json -> status.json customTitle)
+    try {
+      let resolvedLabel = '';
+      try {
+        const swRes = await httpGetJson(`${base}/api/v1/treatments.json?find[eventType]=Profile%20Switch&count=1${tokenParam ? '&' + tokenParam : ''}`, 3500);
+        const sw = Array.isArray(swRes) && swRes[0] ? swRes[0] : null;
+        if (sw && typeof sw.profile === 'string' && sw.profile.trim()) {
+          resolvedLabel = sw.profile.trim();
+        }
+      } catch (_) {}
+
+      if (!resolvedLabel) {
+        try {
+          const profRes = await httpGetJson(`${base}/api/v1/profile.json?count=1${tokenParam ? '&' + tokenParam : ''}`, 3500);
+          const p0 = Array.isArray(profRes) && profRes[0] ? profRes[0] : null;
+          const defProf = p0 && typeof p0.defaultProfile === 'string' ? p0.defaultProfile.trim() : '';
+          const firstStoreKey = p0 && p0.store && typeof p0.store === 'object' ? Object.keys(p0.store)[0] : '';
+          resolvedLabel = defProf || firstStoreKey || '';
+        } catch (_) {}
+      }
+
+      if (!resolvedLabel) {
+        try {
+          const stRes = await httpGetJson(`${base}/api/v1/status.json${tokenParam ? '?' + tokenParam : ''}`, 3500);
+          const ct = String((stRes && stRes.settings && stRes.settings.customTitle) || (stRes && stRes.name) || '').trim();
+          if (ct && ct.toLowerCase() !== 'nightscout') resolvedLabel = ct;
+        } catch (_) {}
+      }
+
+      if (resolvedLabel) v1130NsCustomTitle = resolvedLabel;
+      console.log('[nightscout] base:', base, 'resolvedLabel:', resolvedLabel || '(none -> CGM)');
+    } catch (_) {}
 
     let sgv = null;
     let direction = '';
@@ -4047,10 +4143,10 @@ async function pollNightscoutTelemetryOnce() {
 
     if (mainWindow && !mainWindow.isDestroyed()) {
       if (typeof lastTelemetry === 'object' && lastTelemetry !== null) {
-        lastTelemetry.nightscout = { text, alert: isAlert, zone, title, tooltip: title };
+        lastTelemetry.nightscout = { text, alert: isAlert, zone, title, tooltip: title, label: v1130NsCustomTitle || 'CGM' };
       }
       mainWindow.webContents.send('tab-telemetry', {
-        nightscout: { text, alert: isAlert, zone, title, tooltip: title }
+        nightscout: { text, alert: isAlert, zone, title, tooltip: title, label: v1130NsCustomTitle || 'CGM' }
       });
     }
 
@@ -4091,3 +4187,1077 @@ ipcMain.handle('open-nightscout-admin', () => {
 setTimeout(pollNightscoutTelemetryOnce, 12000);
 setInterval(pollNightscoutTelemetryOnce, 60000);
 // === v1113-nightscout-end ===
+
+// === v1130-ical-nest-start ===
+function fetchTextUrl(rawUrl, timeoutMs = 8000, redirects = 0) {
+  return new Promise((resolve, reject) => {
+    if (redirects > 5) return reject(new Error('Too many redirects'));
+    let normalized = String(rawUrl || '').trim();
+    if (/^webcal:\/\//i.test(normalized)) normalized = normalized.replace(/^webcal:\/\//i, 'https://');
+    let parsed;
+    try { parsed = new URL(normalized); } catch (e) { return reject(e); }
+    const client = parsed.protocol === 'https:' ? https : http;
+    const req = client.get({
+      hostname: parsed.hostname,
+      port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+      path: `${parsed.pathname}${parsed.search}`,
+      headers: { 'User-Agent': 'Mace-Command-Calendar' },
+      family: 4,
+      rejectUnauthorized: false,
+      timeout: timeoutMs
+    }, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        res.resume();
+        return resolve(fetchTextUrl(new URL(res.headers.location, normalized).toString(), timeoutMs, redirects + 1));
+      }
+      if (res.statusCode && res.statusCode >= 400) {
+        res.resume();
+        return reject(new Error(`HTTP ${res.statusCode}`));
+      }
+      let data = '';
+      res.on('data', (c) => { data += c.toString('utf8'); });
+      res.on('end', () => resolve(data));
+    });
+    req.on('timeout', () => { req.destroy(); reject(new Error('Timed out')); });
+    req.on('error', reject);
+  });
+}
+
+function parseIcsDate(rawVal) {
+  const clean = String(rawVal || '').trim();
+  const mDate = clean.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (mDate) {
+    return { date: new Date(Number(mDate[1]), Number(mDate[2]) - 1, Number(mDate[3])), allDay: true };
+  }
+  const mDt = clean.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/);
+  if (mDt) {
+    const isUtc = mDt[7] === 'Z';
+    const d = isUtc
+      ? new Date(Date.UTC(Number(mDt[1]), Number(mDt[2]) - 1, Number(mDt[3]), Number(mDt[4]), Number(mDt[5]), Number(mDt[6])))
+      : new Date(Number(mDt[1]), Number(mDt[2]) - 1, Number(mDt[3]), Number(mDt[4]), Number(mDt[5]), Number(mDt[6]));
+    return { date: d, allDay: false };
+  }
+  return null;
+}
+
+function parseTodayEventsFromIcs(icsText) {
+  const unfolded = String(icsText || '').replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '');
+  const lines = unfolded.split(/\r?\n/);
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+  const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+  const events = [];
+  let cur = null;
+
+  for (const line of lines) {
+    if (line === 'BEGIN:VEVENT') { cur = {}; continue; }
+    if (line === 'END:VEVENT') {
+      if (cur && cur.dtstart && cur.summary) {
+        const parsed = parseIcsDate(cur.dtstart);
+        if (parsed) {
+          const d = parsed.date;
+          let matchesToday = d >= startOfToday && d <= endOfToday;
+          if (!matchesToday && cur.rrule) {
+            if (/FREQ=DAILY/i.test(cur.rrule) && d <= endOfToday) matchesToday = true;
+            if (/FREQ=WEEKLY/i.test(cur.rrule) && d <= endOfToday && d.getDay() === now.getDay()) matchesToday = true;
+            if (/FREQ=YEARLY/i.test(cur.rrule) && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) matchesToday = true;
+          }
+          if (matchesToday) {
+            events.push({
+              summary: cur.summary.replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\n/g, ' '),
+              allDay: parsed.allDay,
+              sortKey: parsed.allDay ? -1 : (d.getHours() * 60 + d.getMinutes()),
+              timeLabel: parsed.allDay ? 'All Day' : d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+            });
+          }
+        }
+      }
+      cur = null;
+      continue;
+    }
+    if (!cur) continue;
+    const colonIdx = line.indexOf(':');
+    if (colonIdx === -1) continue;
+    const key = line.slice(0, colonIdx).split(';')[0].toUpperCase();
+    const val = line.slice(colonIdx + 1);
+    if (key === 'SUMMARY') cur.summary = val;
+    else if (key === 'DTSTART') cur.dtstart = val;
+    else if (key === 'RRULE') cur.rrule = val;
+  }
+
+  return events.sort((a, b) => a.sortKey - b.sortKey).slice(0, 8);
+}
+
+async function pollIcalAgendaOnce() {
+  const url = String((config && config.icalUrl) || '').trim();
+  if (!url) {
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agenda-updated', { configured: false, events: [] });
+    return { configured: false, events: [] };
+  }
+  try {
+    const ics = await fetchTextUrl(url, 8000);
+    const events = parseTodayEventsFromIcs(ics);
+    const payload = { configured: true, events, updatedAt: Date.now() };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agenda-updated', payload);
+    return payload;
+  } catch (err) {
+    const payload = { configured: true, events: [], error: err && err.message ? err.message : 'Calendar fetch failed' };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agenda-updated', payload);
+    return payload;
+  }
+}
+
+ipcMain.handle('get-today-agenda', async () => pollIcalAgendaOnce());
+
+// --- Direct Google Nest SDM API ---
+let nestAccessToken = '';
+let nestTokenExpiresAt = 0;
+let lastNestState = null;
+
+function getDecryptedNestConfig(override) {
+  const raw = { ...((config && config.nestConfig) || {}), ...(override || {}) };
+  return {
+    projectId: String(raw.projectId || '').trim(),
+    clientId: String(raw.clientId || '').trim(),
+    clientSecret: raw.clientSecret ? (decryptSecret(raw.clientSecret) || raw.clientSecret) : '',
+    refreshToken: raw.refreshToken ? (decryptSecret(raw.refreshToken) || raw.refreshToken) : '',
+    deviceId: String(raw.deviceId || '').trim()
+  };
+}
+
+function httpPostFormJson(rawUrl, formObj, timeoutMs = 6000) {
+  return new Promise((resolve, reject) => {
+    const parsed = new URL(rawUrl);
+    const bodyStr = new URLSearchParams(formObj).toString();
+    const req = https.request({
+      hostname: parsed.hostname,
+      port: parsed.port || 443,
+      path: `${parsed.pathname}${parsed.search}`,
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'Content-Length': Buffer.byteLength(bodyStr)
+      },
+      family: 4,
+      timeout: timeoutMs
+    }, (res) => {
+      let body = '';
+      res.on('data', (c) => { body += c.toString('utf8'); });
+      res.on('end', () => {
+        try {
+          const json = JSON.parse(body);
+          if (res.statusCode >= 400) return reject(new Error(json.error_description || json.error || `HTTP ${res.statusCode}`));
+          resolve(json);
+        } catch (e) { reject(e); }
+      });
+    });
+    req.on('timeout', () => { req.destroy(); reject(new Error('OAuth request timed out')); });
+    req.on('error', reject);
+    req.write(bodyStr);
+    req.end();
+  });
+}
+
+async function ensureNestToken(nc, forceRefresh = false) {
+  if (!forceRefresh && nestAccessToken && Date.now() < nestTokenExpiresAt - 60000) {
+    return nestAccessToken;
+  }
+  if (!nc.clientId || !nc.clientSecret || !nc.refreshToken) {
+    throw new Error('Missing Nest OAuth credentials.');
+  }
+  const tok = await httpPostFormJson('https://www.googleapis.com/oauth2/v4/token', {
+    client_id: nc.clientId,
+    client_secret: nc.clientSecret,
+    refresh_token: nc.refreshToken,
+    grant_type: 'refresh_token'
+  });
+  if (!tok || !tok.access_token) throw new Error('Failed to refresh Google OAuth token.');
+  nestAccessToken = tok.access_token;
+  nestTokenExpiresAt = Date.now() + ((Number(tok.expires_in) || 3500) * 1000);
+  return nestAccessToken;
+}
+
+function cToF(c) { return Math.round((Number(c) * 9 / 5) + 32); }
+function fToC(f) { return Number((((Number(f) - 32) * 5) / 9).toFixed(2)); }
+
+async function pollNestStateOnce(override) {
+  const nc = getDecryptedNestConfig(override);
+  if (!nc.projectId || !nc.clientId || !nc.clientSecret || !nc.refreshToken) {
+    lastNestState = { configured: false };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('nest-updated', lastNestState);
+    return lastNestState;
+  }
+  try {
+    const token = await ensureNestToken(nc, Boolean(override));
+    const listRes = await httpGetJson(
+      `https://smartdevicemanagement.googleapis.com/v1/enterprises/${encodeURIComponent(nc.projectId)}/devices`,
+      6000,
+      { Authorization: `Bearer ${token}` }
+    );
+    const devices = Array.isArray(listRes && listRes.devices) ? listRes.devices : [];
+    const therm = devices.find((d) =>
+      (nc.deviceId && d.name && d.name.endsWith(nc.deviceId)) ||
+      (d && d.type === 'sdm.devices.types.THERMOSTAT')
+    );
+    if (!therm) throw new Error('No Nest Thermostat found in this SDM project.');
+
+    const tr = therm.traits || {};
+    const tempC = tr['sdm.devices.traits.Temperature']?.ambientTemperatureCelsius;
+    const hum = tr['sdm.devices.traits.Humidity']?.ambientHumidityPercent;
+    const mode = tr['sdm.devices.traits.ThermostatMode']?.mode || 'OFF';
+    const eco = tr['sdm.devices.traits.ThermostatEco']?.mode || 'OFF';
+    const hvac = tr['sdm.devices.traits.ThermostatHvac']?.status || 'OFF';
+    const sp = tr['sdm.devices.traits.ThermostatTemperatureSetpoint'] || {};
+    const heatF = typeof sp.heatCelsius === 'number' ? cToF(sp.heatCelsius) : null;
+    const coolF = typeof sp.coolCelsius === 'number' ? cToF(sp.coolCelsius) : null;
+
+    lastNestState = {
+      configured: true,
+      ok: true,
+      deviceName: therm.name,
+      ambientF: typeof tempC === 'number' ? cToF(tempC) : null,
+      humidity: typeof hum === 'number' ? Math.round(hum) : null,
+      mode,
+      eco,
+      hvac,
+      heatF,
+      coolF
+    };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('nest-updated', lastNestState);
+    return lastNestState;
+  } catch (err) {
+    const errState = { configured: true, ok: false, error: err && err.message ? err.message : 'Nest SDM error' };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('nest-updated', errState);
+    return errState;
+  }
+}
+
+ipcMain.handle('get-nest-state', async () => pollNestStateOnce());
+ipcMain.handle('test-nest-connection', async (_, payload) => pollNestStateOnce(payload));
+
+ipcMain.handle('nest-command', async (_, payload) => {
+  try {
+    const nc = getDecryptedNestConfig();
+    const token = await ensureNestToken(nc);
+    const state = (lastNestState && lastNestState.deviceName) ? lastNestState : await pollNestStateOnce();
+    if (!state || !state.deviceName) return { ok: false, error: 'Thermostat not connected.' };
+
+    const action = String(payload && payload.action || '');
+    let command = '';
+    let params = {};
+
+    if (action === 'setMode') {
+      const m = String(payload.mode || 'HEAT').toUpperCase();
+      if (m === 'ECO') {
+        command = 'sdm.devices.commands.ThermostatEco.SetMode';
+        params = { mode: 'MANUAL_ECO' };
+      } else {
+        // Exit Eco first if active
+        if (state.eco === 'MANUAL_ECO') {
+          await httpPostJson(`https://smartdevicemanagement.googleapis.com/v1/${state.deviceName}:executeCommand`, {
+            command: 'sdm.devices.commands.ThermostatEco.SetMode',
+            params: { mode: 'OFF' }
+          }, 5000, { Authorization: `Bearer ${token}` }).catch(() => {});
+        }
+        command = 'sdm.devices.commands.ThermostatMode.SetMode';
+        params = { mode: m };
+      }
+    } else if (action === 'nudgeTemp') {
+      const deltaF = Number(payload.deltaF) || 0;
+      if (state.mode === 'COOL' && state.coolF !== null) {
+        command = 'sdm.devices.commands.ThermostatTemperatureSetpoint.SetCool';
+        params = { coolCelsius: fToC(state.coolF + deltaF) };
+      } else if (state.mode === 'HEATCOOL' && state.heatF !== null && state.coolF !== null) {
+        command = 'sdm.devices.commands.ThermostatTemperatureSetpoint.SetRange';
+        params = { heatCelsius: fToC(state.heatF + deltaF), coolCelsius: fToC(state.coolF + deltaF) };
+      } else {
+        const baseF = state.heatF !== null ? state.heatF : (state.ambientF || 68);
+        command = 'sdm.devices.commands.ThermostatTemperatureSetpoint.SetHeat';
+        params = { heatCelsius: fToC(baseF + deltaF) };
+      }
+    } else {
+      return { ok: false, error: 'Unknown Nest command.' };
+    }
+
+    await httpPostJson(
+      `https://smartdevicemanagement.googleapis.com/v1/${state.deviceName}:executeCommand`,
+      { command, params },
+      6000,
+      { Authorization: `Bearer ${token}` }
+    );
+    const refreshed = await pollNestStateOnce();
+    return { ok: true, state: refreshed };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Nest command failed.' };
+  }
+});
+
+setTimeout(() => { pollIcalAgendaOnce(); pollNestStateOnce(); }, 8000);
+setInterval(pollIcalAgendaOnce, 10 * 60 * 1000);
+setInterval(() => pollNestStateOnce(), 60 * 1000);
+// === v1130-ical-nest-end ===
+
+// === v1130-multical-bosch-start ===
+function getConfiguredCalendars() {
+  const list = Array.isArray(config && config.calendars) ? config.calendars.filter((c) => c && c.url) : [];
+  if (list.length > 0) return list;
+  if (config && config.icalUrl && String(config.icalUrl).trim()) {
+    return [{ id: 'default', name: 'Calendar', url: String(config.icalUrl).trim(), color: '#8b5cf6' }];
+  }
+  return [];
+}
+
+async function pollAllCalendarsOnce() {
+  const cals = getConfiguredCalendars();
+  if (!cals.length) {
+    const empty = { configured: false, events: [] };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agenda-updated', empty);
+    return empty;
+  }
+  const allEvents = [];
+  const errors = [];
+  await Promise.all(cals.map(async (cal) => {
+    try {
+      const ics = await fetchTextUrl(cal.url, 8000);
+      const evs = parseTodayEventsFromIcs(ics);
+      evs.forEach((ev) => {
+        allEvents.push({
+          ...ev,
+          calendarName: cal.name || 'Calendar',
+          color: cal.color || '#8b5cf6'
+        });
+      });
+    } catch (err) {
+      errors.push(`${cal.name || 'Calendar'}: ${(err && err.message) || 'fetch failed'}`);
+    }
+  }));
+  allEvents.sort((a, b) => a.sortKey - b.sortKey);
+  const payload = {
+    configured: true,
+    events: allEvents.slice(0, 12),
+    error: allEvents.length === 0 && errors.length ? errors[0] : '',
+    updatedAt: Date.now()
+  };
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agenda-updated', payload);
+  return payload;
+}
+
+ipcMain.removeHandler('get-today-agenda');
+ipcMain.handle('get-today-agenda', async () => pollAllCalendarsOnce());
+
+// --- Bosch Home Connect Direct API ---
+let boschAccessToken = '';
+let boschTokenExpiresAt = 0;
+let lastBoschState = null;
+let lastBoschOpState = '';
+let boschSseReq = null;
+
+function getDecryptedBoschConfig(override) {
+  const raw = { ...((config && config.boschConfig) || {}), ...(override || {}) };
+  return {
+    clientId: String(raw.clientId || '').trim(),
+    clientSecret: raw.clientSecret ? (decryptSecret(raw.clientSecret) || raw.clientSecret) : '',
+    refreshToken: raw.refreshToken ? (decryptSecret(raw.refreshToken) || raw.refreshToken) : '',
+    haId: String(raw.haId || '').trim(),
+    rinseAidLow: Boolean(raw.rinseAidLow)
+  };
+}
+
+async function ensureBoschToken(bc, forceRefresh = false) {
+  if (!forceRefresh && boschAccessToken && Date.now() < boschTokenExpiresAt - 60000) {
+    return boschAccessToken;
+  }
+  if (!bc.clientId || !bc.clientSecret || !bc.refreshToken) {
+    throw new Error('Missing Bosch Home Connect OAuth credentials.');
+  }
+  const tok = await httpPostFormJson('https://api.home-connect.com/security/oauth/token', {
+    grant_type: 'refresh_token',
+    refresh_token: bc.refreshToken,
+    client_id: bc.clientId,
+    client_secret: bc.clientSecret
+  });
+  if (!tok || !tok.access_token) throw new Error('Failed to refresh Home Connect token.');
+  boschAccessToken = tok.access_token;
+  boschTokenExpiresAt = Date.now() + ((Number(tok.expires_in) || 86400) * 1000);
+  // Home Connect rotates refresh tokens on use — persist immediately
+  if (tok.refresh_token && tok.refresh_token !== bc.refreshToken && config && config.boschConfig) {
+    config.boschConfig.refreshToken = encryptSecret(tok.refresh_token);
+    saveConfig();
+  }
+  return boschAccessToken;
+}
+
+function formatSecondsShort(sec) {
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  return h > 0 ? `${h}h ${m}m` : `${m}m`;
+}
+
+function startBoschEventStream(haId, token) {
+  if (boschSseReq) {
+    try { boschSseReq.destroy(); } catch (_) {}
+    boschSseReq = null;
+  }
+  try {
+    const req = https.get({
+      hostname: 'api.home-connect.com',
+      path: `/api/homeappliances/${encodeURIComponent(haId)}/events`,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'text/event-stream'
+      },
+      family: 4
+    }, (res) => {
+      if (res.statusCode !== 200) { res.resume(); return; }
+      let buf = '';
+      res.on('data', (chunk) => {
+        buf += chunk.toString('utf8');
+        const parts = buf.split('\n\n');
+        buf = parts.pop() || '';
+        for (const block of parts) {
+          const dataLine = block.split('\n').find((l) => l.startsWith('data:'));
+          if (!dataLine) continue;
+          try {
+            const payload = JSON.parse(dataLine.slice(5).trim());
+            const items = Array.isArray(payload && payload.items) ? payload.items : [];
+            for (const it of items) {
+              if (!it || !it.key) continue;
+              if (it.key === 'Dishcare.Dishwasher.Event.RinseAidNearlyEmpty') {
+                const val = String(it.value || '').toLowerCase();
+                if (val.includes('present')) {
+                  if (config && config.boschConfig && !config.boschConfig.rinseAidLow) {
+                    config.boschConfig.rinseAidLow = true;
+                    saveConfig();
+                    sendDesktopNotification('Bosch Dishwasher', 'Finish Rinse Aid is low — refill needed.', null);
+                    pollBoschStateOnce();
+                  }
+                }
+              } else if (it.key === 'BSH.Common.Event.ProgramFinished') {
+                const val = String(it.value || '').toLowerCase();
+                if (val.includes('present')) {
+                  sendDesktopNotification('Bosch Dishwasher Finished', 'Your dishwasher cycle is complete!', null);
+                  pollBoschStateOnce();
+                }
+              }
+            }
+          } catch (_) {}
+        }
+      });
+      res.on('end', () => { boschSseReq = null; });
+    });
+    req.on('error', () => { boschSseReq = null; });
+    boschSseReq = req;
+  } catch (_) {}
+}
+
+async function pollBoschStateOnce(override) {
+  const bc = getDecryptedBoschConfig(override);
+  if (!bc.clientId || !bc.clientSecret || !bc.refreshToken) {
+    lastBoschState = { configured: false };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('bosch-updated', lastBoschState);
+    return lastBoschState;
+  }
+  try {
+    const token = await ensureBoschToken(bc, Boolean(override));
+    const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.bsh.sdk.v1+json' };
+
+    let haId = bc.haId;
+    let name = 'Bosch Dishwasher';
+    if (!haId) {
+      const appRes = await httpGetJson('https://api.home-connect.com/api/homeappliances', 6000, headers);
+      const list = (appRes && appRes.data && appRes.data.homeappliances) || [];
+      const dw = list.find((a) => String(a && a.type || '').toLowerCase() === 'dishwasher') || list[0];
+      if (!dw || !dw.haId) throw new Error('No Dishwasher found on this Home Connect account.');
+      haId = dw.haId;
+      name = dw.name || name;
+      if (config && config.boschConfig && !override) {
+        config.boschConfig.haId = haId;
+        saveConfig();
+      }
+    }
+
+    const stRes = await httpGetJson(`https://api.home-connect.com/api/homeappliances/${encodeURIComponent(haId)}/status`, 6000, headers);
+    const statuses = (stRes && stRes.data && stRes.data.status) || [];
+    const opObj = statuses.find((s) => s.key === 'BSH.Common.Status.OperationState');
+    const doorObj = statuses.find((s) => s.key === 'BSH.Common.Status.DoorState');
+    const opState = opObj ? String(opObj.value || '').split('.').pop() : 'Ready';
+    const doorState = doorObj ? String(doorObj.value || '').split('.').pop() : 'Closed';
+
+    let remainingSec = null;
+    let progressPct = null;
+    if (opState === 'Run' || opState === 'DelayedStart' || opState === 'Pause') {
+      try {
+        const progRes = await httpGetJson(`https://api.home-connect.com/api/homeappliances/${encodeURIComponent(haId)}/programs/active`, 5000, headers);
+        const opts = (progRes && progRes.data && progRes.data.options) || [];
+        const rem = opts.find((o) => o.key === 'BSH.Common.Option.RemainingProgramTime');
+        const pct = opts.find((o) => o.key === 'BSH.Common.Option.ProgramProgress');
+        if (rem && typeof rem.value === 'number') remainingSec = rem.value;
+        if (pct && typeof pct.value === 'number') progressPct = pct.value;
+      } catch (_) {}
+    }
+
+    if (lastBoschOpState === 'Run' && opState === 'Finished') {
+      sendDesktopNotification('Bosch Dishwasher Finished', 'Your dishwasher cycle is complete!', null);
+    }
+    lastBoschOpState = opState;
+
+    if (!boschSseReq && !override) {
+      startBoschEventStream(haId, token);
+    }
+
+    lastBoschState = {
+      configured: true,
+      ok: true,
+      haId,
+      name,
+      opState,
+      doorState,
+      remainingText: remainingSec !== null ? formatSecondsShort(remainingSec) : '',
+      progressPct,
+      rinseAidLow: Boolean(config && config.boschConfig && config.boschConfig.rinseAidLow)
+    };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('bosch-updated', lastBoschState);
+    return lastBoschState;
+  } catch (err) {
+    const errState = { configured: true, ok: false, error: err && err.message ? err.message : 'Home Connect error' };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('bosch-updated', errState);
+    return errState;
+  }
+}
+
+ipcMain.handle('get-bosch-state', async () => pollBoschStateOnce());
+ipcMain.handle('test-bosch-connection', async (_, payload) => pollBoschStateOnce(payload));
+ipcMain.handle('clear-bosch-rinse-aid', async () => {
+  if (config && config.boschConfig) {
+    config.boschConfig.rinseAidLow = false;
+    saveConfig();
+  }
+  return pollBoschStateOnce();
+});
+
+setTimeout(() => { pollAllCalendarsOnce(); pollBoschStateOnce(); }, 9500);
+setInterval(pollAllCalendarsOnce, 10 * 60 * 1000);
+setInterval(() => pollBoschStateOnce(), 90 * 1000);
+// === v1130-multical-bosch-end ===
+
+// === v1130-bambu-mqtt-start ===
+const bambuTls = require('tls');
+const bambuClients = new Map();
+const bambuStates = {};
+
+function mqttEncodeString(str) {
+  const buf = Buffer.from(String(str || ''), 'utf8');
+  const len = Buffer.alloc(2);
+  len.writeUInt16BE(buf.length, 0);
+  return Buffer.concat([len, buf]);
+}
+
+function mqttEncodeRemainingLength(len) {
+  const bytes = [];
+  let x = len;
+  do {
+    let encoded = x % 128;
+    x = Math.floor(x / 128);
+    if (x > 0) encoded |= 0x80;
+    bytes.push(encoded);
+  } while (x > 0);
+  return Buffer.from(bytes);
+}
+
+function mqttBuildConnect(clientId, username, password) {
+  const vh = Buffer.concat([
+    mqttEncodeString('MQTT'),
+    Buffer.from([0x04, 0xC2, 0x00, 0x3C]) // MQTT 3.1.1, CleanSession + User + Pass, 60s keepalive
+  ]);
+  const pl = Buffer.concat([
+    mqttEncodeString(clientId),
+    mqttEncodeString(username),
+    mqttEncodeString(password)
+  ]);
+  const body = Buffer.concat([vh, pl]);
+  return Buffer.concat([Buffer.from([0x10]), mqttEncodeRemainingLength(body.length), body]);
+}
+
+function mqttBuildSubscribe(packetId, topic) {
+  const pid = Buffer.alloc(2);
+  pid.writeUInt16BE(packetId & 0xFFFF, 0);
+  const body = Buffer.concat([pid, mqttEncodeString(topic), Buffer.from([0x00])]);
+  return Buffer.concat([Buffer.from([0x82]), mqttEncodeRemainingLength(body.length), body]);
+}
+
+function mqttBuildPublish(topic, payloadStr) {
+  const body = Buffer.concat([mqttEncodeString(topic), Buffer.from(String(payloadStr || ''), 'utf8')]);
+  return Buffer.concat([Buffer.from([0x30]), mqttEncodeRemainingLength(body.length), body]);
+}
+
+function formatBambuMinutes(mins) {
+  const m = Math.max(0, Math.round(Number(mins) || 0));
+  const h = Math.floor(m / 60);
+  const rem = m % 60;
+  return h > 0 ? `${h}h ${rem}m` : `${rem}m`;
+}
+
+function broadcastBambuStates() {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('bambu-updated', { ...bambuStates });
+  }
+}
+
+function stopAllBambuClients() {
+  for (const [, entry] of bambuClients.entries()) {
+    try { if (entry.pingTimer) clearInterval(entry.pingTimer); } catch (_) {}
+    try { if (entry.reconnectTimer) clearTimeout(entry.reconnectTimer); } catch (_) {}
+    try { if (entry.socket) entry.socket.destroy(); } catch (_) {}
+  }
+  bambuClients.clear();
+}
+
+function connectBambuPrinter(printer) {
+  const id = String(printer.id || printer.serial || '').trim();
+  const name = String(printer.name || 'Bambu').trim();
+  const ip = String(printer.ip || '').trim();
+  const serial = String(printer.serial || '').trim();
+  const rawCode = String(printer.accessCode || '').trim();
+  const accessCode = rawCode ? (decryptSecret(rawCode) || rawCode) : '';
+  if (!id || !ip || !serial || !accessCode) return;
+
+  const entry = { socket: null, pingTimer: null, reconnectTimer: null, lastGcodeState: '' };
+  bambuClients.set(id, entry);
+
+  let rxBuf = Buffer.alloc(0);
+
+  const socket = bambuTls.connect({
+    host: ip,
+    port: 8883,
+    rejectUnauthorized: false
+  }, () => {
+    socket.write(mqttBuildConnect(`mace-cmd-${id.slice(-6)}-${Date.now().toString(36)}`, 'bblp', accessCode));
+  });
+  entry.socket = socket;
+
+  socket.on('data', (chunk) => {
+    rxBuf = Buffer.concat([rxBuf, chunk]);
+    while (rxBuf.length >= 2) {
+      const headerByte = rxBuf[0];
+      const pktType = headerByte >> 4;
+      let mult = 1;
+      let remLen = 0;
+      let idx = 1;
+      let complete = false;
+      while (idx < rxBuf.length) {
+        const b = rxBuf[idx++];
+        remLen += (b & 0x7F) * mult;
+        if ((b & 0x80) === 0) { complete = true; break; }
+        mult *= 128;
+        if (idx > 5) { rxBuf = Buffer.alloc(0); return; }
+      }
+      if (!complete || rxBuf.length < idx + remLen) break;
+
+      const payload = rxBuf.subarray(idx, idx + remLen);
+      rxBuf = rxBuf.subarray(idx + remLen);
+
+      if (pktType === 2) {
+        // CONNACK
+        if (payload.length >= 2 && payload[1] === 0) {
+          socket.write(mqttBuildSubscribe(1, `device/${serial}/report`));
+          socket.write(mqttBuildPublish(`device/${serial}/request`, JSON.stringify({ pushing: { sequence_id: '0', command: 'pushall' } })));
+          if (!entry.pingTimer) {
+            entry.pingTimer = setInterval(() => {
+              if (!socket.destroyed) socket.write(Buffer.from([0xC0, 0x00]));
+            }, 30000);
+          }
+        }
+      } else if (pktType === 3) {
+        // PUBLISH
+        if (payload.length < 2) continue;
+        const topicLen = payload.readUInt16BE(0);
+        const qos = (headerByte >> 1) & 0x03;
+        const dataOffset = 2 + topicLen + (qos > 0 ? 2 : 0);
+        if (dataOffset >= payload.length) continue;
+        try {
+          const msg = JSON.parse(payload.subarray(dataOffset).toString('utf8'));
+          const p = msg && msg.print;
+          if (!p) continue;
+
+          const prev = bambuStates[id] || { id, name, serial, ip, connected: true };
+          const nextState = {
+            ...prev,
+            id,
+            name,
+            serial,
+            ip,
+            connected: true,
+            gcodeState: p.gcode_state !== undefined ? String(p.gcode_state).toUpperCase() : (prev.gcodeState || 'IDLE'),
+            percent: typeof p.mc_percent === 'number' ? p.mc_percent : (prev.percent ?? 0),
+            remainingMin: typeof p.mc_remaining_time === 'number' ? p.mc_remaining_time : (prev.remainingMin ?? 0),
+            remainingText: typeof p.mc_remaining_time === 'number' ? formatBambuMinutes(p.mc_remaining_time) : (prev.remainingText || ''),
+            layerNum: typeof p.layer_num === 'number' ? p.layer_num : (prev.layerNum ?? 0),
+            totalLayers: typeof p.total_layer_num === 'number' ? p.total_layer_num : (prev.totalLayers ?? 0),
+            nozzleTemp: typeof p.nozzle_temper === 'number' ? Math.round(p.nozzle_temper) : (prev.nozzleTemp ?? 0),
+            nozzleTarget: typeof p.nozzle_target_temper === 'number' ? Math.round(p.nozzle_target_temper) : (prev.nozzleTarget ?? 0),
+            bedTemp: typeof p.bed_temper === 'number' ? Math.round(p.bed_temper) : (prev.bedTemp ?? 0),
+            bedTarget: typeof p.bed_target_temper === 'number' ? Math.round(p.bed_target_temper) : (prev.bedTarget ?? 0),
+            jobName: (p.subtask_name || p.gcode_file) ? String(p.subtask_name || p.gcode_file).replace(/^\/data\/Metadata\//i, '').replace(/\.gcode(\.3mf)?$/i, '') : (prev.jobName || ''),
+            printError: typeof p.print_error === 'number' ? p.print_error : (prev.printError ?? 0),
+            updatedAt: Date.now()
+          };
+
+          if (entry.lastGcodeState === 'RUNNING' && nextState.gcodeState === 'FINISH') {
+            sendDesktopNotification(`${name} Print Finished`, nextState.jobName || 'Your 3D print is complete!', null);
+          } else if (entry.lastGcodeState === 'RUNNING' && nextState.gcodeState === 'FAILED') {
+            sendDesktopNotification(`${name} Print Failed`, nextState.jobName || 'Check your printer.', null);
+          }
+          entry.lastGcodeState = nextState.gcodeState;
+          bambuStates[id] = nextState;
+          broadcastBambuStates();
+        } catch (_) {}
+      }
+    }
+  });
+
+  const scheduleReconnect = () => {
+    if (entry.pingTimer) { clearInterval(entry.pingTimer); entry.pingTimer = null; }
+    if (bambuClients.get(id) !== entry) return;
+    if (bambuStates[id]) {
+      bambuStates[id].connected = false;
+      broadcastBambuStates();
+    }
+    if (!entry.reconnectTimer) {
+      entry.reconnectTimer = setTimeout(() => {
+        entry.reconnectTimer = null;
+        if (bambuClients.get(id) === entry) connectBambuPrinter(printer);
+      }, 20000);
+    }
+  };
+
+  socket.on('error', scheduleReconnect);
+  socket.on('close', scheduleReconnect);
+}
+
+function restartBambuClients() {
+  stopAllBambuClients();
+  Object.keys(bambuStates).forEach((k) => delete bambuStates[k]);
+  const list = Array.isArray(config && config.bambuPrinters) ? config.bambuPrinters : [];
+  list.forEach((p) => connectBambuPrinter(p));
+  broadcastBambuStates();
+}
+
+ipcMain.handle('get-bambu-state', () => ({ ...bambuStates }));
+
+ipcMain.handle('test-bambu-printer', (_, payload) => {
+  const mode = String((payload && payload.mode) || 'local').toLowerCase();
+  if (mode === 'cloud') {
+    return new Promise((resolve) => {
+      const serial = String(payload && payload.serial || '').trim();
+      const rawUser = String(payload && payload.cloudUser || '').trim();
+      const cloudUser = rawUser ? (decryptSecret(rawUser) || rawUser) : '';
+      const rawToken = String(payload && payload.cloudToken || '').trim();
+      const cloudToken = rawToken ? (decryptSecret(rawToken) || rawToken) : '';
+      const host = typeof getBambuCloudHost === 'function' ? getBambuCloudHost(payload && payload.cloudRegion) : 'us.mqtt.bambulab.com';
+      if (!serial || !cloudUser || !cloudToken) {
+        return resolve({ ok: false, error: 'Enter Serial Number, Cloud User (u_...), and Cloud Token.' });
+      }
+      let settled = false;
+      const finish = (res) => {
+        if (settled) return;
+        settled = true;
+        try { sock.destroy(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => finish({ ok: false, error: `Timed out connecting to ${host}:8883.` }), 6000);
+      const sock = bambuTls.connect({ host, port: 8883, servername: host, rejectUnauthorized: false }, () => {
+        sock.write(mqttBuildConnect(`mace-cloud-test-${Date.now().toString(36)}`, cloudUser, cloudToken));
+      });
+      sock.on('data', (chunk) => {
+        if (chunk.length >= 4 && (chunk[0] >> 4) === 2) {
+          clearTimeout(timer);
+          if (chunk[3] === 0) finish({ ok: true, message: `Connected to ${host}:8883 (Cloud MQTT OK)` });
+          else finish({ ok: false, error: `Cloud auth rejected (CONNACK code ${chunk[3]}) — check u_... ID and Cloud Token.` });
+        }
+      });
+      sock.on('error', (err) => {
+        clearTimeout(timer);
+        finish({ ok: false, error: err && err.message ? err.message : 'Cloud TLS connection failed.' });
+      });
+    });
+  }
+  return new Promise((resolve) => {
+    const ip = String(payload && payload.ip || '').trim();
+    const serial = String(payload && payload.serial || '').trim();
+    const rawCode = String(payload && payload.accessCode || '').trim();
+    const accessCode = rawCode ? (decryptSecret(rawCode) || rawCode) : '';
+    if (!ip || !serial || !accessCode) {
+      return resolve({ ok: false, error: 'Enter IP, Serial Number, and Access Code.' });
+    }
+    let settled = false;
+    const finish = (res) => {
+      if (settled) return;
+      settled = true;
+      try { sock.destroy(); } catch (_) {}
+      resolve(res);
+    };
+    const timer = setTimeout(() => finish({ ok: false, error: 'Timed out connecting to port 8883.' }), 5000);
+    const sock = bambuTls.connect({ host: ip, port: 8883, rejectUnauthorized: false }, () => {
+      sock.write(mqttBuildConnect(`mace-test-${Date.now().toString(36)}`, 'bblp', accessCode));
+    });
+    sock.on('data', (chunk) => {
+      if (chunk.length >= 4 && (chunk[0] >> 4) === 2) {
+        clearTimeout(timer);
+        if (chunk[3] === 0) finish({ ok: true, message: `Connected to ${ip}:8883 (MQTT OK)` });
+        else finish({ ok: false, error: `Auth rejected (CONNACK code ${chunk[3]}) — check Access Code.` });
+      }
+    });
+    sock.on('error', (err) => {
+      clearTimeout(timer);
+      finish({ ok: false, error: err && err.message ? err.message : 'TLS connection failed.' });
+    });
+  });
+});
+
+ipcMain.on('refresh-statuses', () => {
+  if (bambuClients.size === 0 && Array.isArray(config && config.bambuPrinters) && config.bambuPrinters.length > 0) {
+    restartBambuClients();
+  }
+});
+
+app.on('before-quit', () => stopAllBambuClients());
+setTimeout(() => restartBambuClients(), 7000);
+// === v1130-bambu-mqtt-end ===
+
+// === v1130-bambu-cloud-start ===
+function getBambuCloudHost(region) {
+  const r = String(region || 'us').trim().toLowerCase();
+  if (r === 'eu') return 'eu.mqtt.bambulab.com';
+  if (r === 'cn') return 'cn.mqtt.bambulab.com';
+  if (r === 'sg') return 'sg.mqtt.bambulab.com';
+  return 'us.mqtt.bambulab.com';
+}
+
+const _origConnectBambuPrinter = connectBambuPrinter;
+connectBambuPrinter = function(printer) {
+  const mode = String((printer && printer.mode) || 'local').toLowerCase();
+  if (mode !== 'cloud') {
+    return _origConnectBambuPrinter(printer);
+  }
+
+  const id = String(printer.id || printer.serial || '').trim();
+  const name = String(printer.name || 'Bambu').trim();
+  const serial = String(printer.serial || '').trim();
+  const rawUser = String(printer.cloudUser || '').trim();
+  const cloudUser = rawUser ? (decryptSecret(rawUser) || rawUser) : '';
+  const rawToken = String(printer.cloudToken || '').trim();
+  const cloudToken = rawToken ? (decryptSecret(rawToken) || rawToken) : '';
+  const host = getBambuCloudHost(printer.cloudRegion || 'us');
+  if (!id || !serial || !cloudUser || !cloudToken) return;
+
+  const entry = { socket: null, pingTimer: null, reconnectTimer: null, lastGcodeState: '' };
+  bambuClients.set(id, entry);
+  let rxBuf = Buffer.alloc(0);
+
+  const socket = bambuTls.connect({
+    host,
+    port: 8883,
+    servername: host,
+    rejectUnauthorized: false
+  }, () => {
+    socket.write(mqttBuildConnect(`mace-cloud-${id.slice(-6)}-${Date.now().toString(36)}`, cloudUser, cloudToken));
+  });
+  entry.socket = socket;
+
+  socket.on('data', (chunk) => {
+    rxBuf = Buffer.concat([rxBuf, chunk]);
+    while (rxBuf.length >= 2) {
+      const headerByte = rxBuf[0];
+      const pktType = headerByte >> 4;
+      let mult = 1;
+      let remLen = 0;
+      let idx = 1;
+      let complete = false;
+      while (idx < rxBuf.length) {
+        const b = rxBuf[idx++];
+        remLen += (b & 0x7F) * mult;
+        if ((b & 0x80) === 0) { complete = true; break; }
+        mult *= 128;
+        if (idx > 5) { rxBuf = Buffer.alloc(0); return; }
+      }
+      if (!complete || rxBuf.length < idx + remLen) break;
+
+      const payload = rxBuf.subarray(idx, idx + remLen);
+      rxBuf = rxBuf.subarray(idx + remLen);
+
+      if (pktType === 2) {
+        if (payload.length >= 2 && payload[1] === 0) {
+          socket.write(mqttBuildSubscribe(1, `device/${serial}/report`));
+          socket.write(mqttBuildPublish(`device/${serial}/request`, JSON.stringify({ pushing: { sequence_id: '0', command: 'pushall' } })));
+          if (!entry.pingTimer) {
+            entry.pingTimer = setInterval(() => {
+              if (!socket.destroyed) socket.write(Buffer.from([0xC0, 0x00]));
+            }, 30000);
+          }
+        }
+      } else if (pktType === 3) {
+        if (payload.length < 2) continue;
+        const topicLen = payload.readUInt16BE(0);
+        const qos = (headerByte >> 1) & 0x03;
+        const dataOffset = 2 + topicLen + (qos > 0 ? 2 : 0);
+        if (dataOffset >= payload.length) continue;
+        try {
+          const msg = JSON.parse(payload.subarray(dataOffset).toString('utf8'));
+          const p = msg && msg.print;
+          if (!p) continue;
+
+          const prev = bambuStates[id] || { id, name, serial, ip: host, connected: true };
+          const nextState = {
+            ...prev,
+            id,
+            name,
+            serial,
+            ip: host,
+            connected: true,
+            gcodeState: p.gcode_state !== undefined ? String(p.gcode_state).toUpperCase() : (prev.gcodeState || 'IDLE'),
+            percent: typeof p.mc_percent === 'number' ? p.mc_percent : (prev.percent ?? 0),
+            remainingMin: typeof p.mc_remaining_time === 'number' ? p.mc_remaining_time : (prev.remainingMin ?? 0),
+            remainingText: typeof p.mc_remaining_time === 'number' ? formatBambuMinutes(p.mc_remaining_time) : (prev.remainingText || ''),
+            layerNum: typeof p.layer_num === 'number' ? p.layer_num : (prev.layerNum ?? 0),
+            totalLayers: typeof p.total_layer_num === 'number' ? p.total_layer_num : (prev.totalLayers ?? 0),
+            nozzleTemp: typeof p.nozzle_temper === 'number' ? Math.round(p.nozzle_temper) : (prev.nozzleTemp ?? 0),
+            nozzleTarget: typeof p.nozzle_target_temper === 'number' ? Math.round(p.nozzle_target_temper) : (prev.nozzleTarget ?? 0),
+            bedTemp: typeof p.bed_temper === 'number' ? Math.round(p.bed_temper) : (prev.bedTemp ?? 0),
+            bedTarget: typeof p.bed_target_temper === 'number' ? Math.round(p.bed_target_temper) : (prev.bedTarget ?? 0),
+            jobName: (p.subtask_name || p.gcode_file) ? String(p.subtask_name || p.gcode_file).replace(/^\/data\/Metadata\//i, '').replace(/\.gcode(\.3mf)?$/i, '') : (prev.jobName || ''),
+            printError: typeof p.print_error === 'number' ? p.print_error : (prev.printError ?? 0),
+            updatedAt: Date.now()
+          };
+
+          if (entry.lastGcodeState === 'RUNNING' && nextState.gcodeState === 'FINISH') {
+            sendDesktopNotification(`${name} Print Finished`, nextState.jobName || 'Your 3D print is complete!', null);
+          } else if (entry.lastGcodeState === 'RUNNING' && nextState.gcodeState === 'FAILED') {
+            sendDesktopNotification(`${name} Print Failed`, nextState.jobName || 'Check your printer.', null);
+          }
+          entry.lastGcodeState = nextState.gcodeState;
+          bambuStates[id] = nextState;
+          broadcastBambuStates();
+        } catch (_) {}
+      }
+    }
+  });
+
+  const scheduleReconnect = () => {
+    if (entry.pingTimer) { clearInterval(entry.pingTimer); entry.pingTimer = null; }
+    if (bambuClients.get(id) !== entry) return;
+    if (bambuStates[id]) {
+      bambuStates[id].connected = false;
+      broadcastBambuStates();
+    }
+    if (!entry.reconnectTimer) {
+      entry.reconnectTimer = setTimeout(() => {
+        entry.reconnectTimer = null;
+        if (bambuClients.get(id) === entry) connectBambuPrinter(printer);
+      }, 20000);
+    }
+  };
+
+  socket.on('error', scheduleReconnect);
+  socket.on('close', scheduleReconnect);
+};
+
+const _origTestBambuHandler = ipcMain.rawListeners('test-bambu-printer');
+
+ipcMain.removeHandler('test-bambu-printer');
+ipcMain.handle('test-bambu-printer', (_, payload) => {
+  const mode = String((payload && payload.mode) || 'local').toLowerCase();
+  if (mode !== 'cloud') {
+    return new Promise((resolve) => {
+      const ip = String(payload && payload.ip || '').trim();
+      const serial = String(payload && payload.serial || '').trim();
+      const accessCode = String(payload && payload.accessCode || '').trim();
+      if (!ip || !serial || !accessCode) {
+        return resolve({ ok: false, error: 'Enter IP, Serial Number, and Access Code.' });
+      }
+      let settled = false;
+      const finish = (res) => {
+        if (settled) return;
+        settled = true;
+        try { sock.destroy(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => finish({ ok: false, error: 'Timed out connecting to port 8883.' }), 5000);
+      const sock = bambuTls.connect({ host: ip, port: 8883, rejectUnauthorized: false }, () => {
+        sock.write(mqttBuildConnect(`mace-test-${Date.now().toString(36)}`, 'bblp', accessCode));
+      });
+      sock.on('data', (chunk) => {
+        if (chunk.length >= 4 && (chunk[0] >> 4) === 2) {
+          clearTimeout(timer);
+          if (chunk[3] === 0) finish({ ok: true, message: `Connected to ${ip}:8883 (MQTT OK)` });
+          else finish({ ok: false, error: `Auth rejected (CONNACK code ${chunk[3]}) — check Access Code.` });
+        }
+      });
+      sock.on('error', (err) => {
+        clearTimeout(timer);
+        finish({ ok: false, error: err && err.message ? err.message : 'TLS connection failed.' });
+      });
+    });
+  }
+
+  return new Promise((resolve) => {
+    const serial = String(payload && payload.serial || '').trim();
+    const cloudUser = String(payload && payload.cloudUser || '').trim();
+    const cloudToken = String(payload && payload.cloudToken || '').trim();
+    const host = getBambuCloudHost(payload && payload.cloudRegion);
+    if (!serial || !cloudUser || !cloudToken) {
+      return resolve({ ok: false, error: 'Enter Serial Number, Cloud User (u_...), and Cloud Access Token.' });
+    }
+    let settled = false;
+    const finish = (res) => {
+      if (settled) return;
+      settled = true;
+      try { sock.destroy(); } catch (_) {}
+      resolve(res);
+    };
+    const timer = setTimeout(() => finish({ ok: false, error: `Timed out connecting to ${host}:8883.` }), 6000);
+    const sock = bambuTls.connect({ host, port: 8883, servername: host, rejectUnauthorized: false }, () => {
+      sock.write(mqttBuildConnect(`mace-cloud-test-${Date.now().toString(36)}`, cloudUser, cloudToken));
+    });
+    sock.on('data', (chunk) => {
+      if (chunk.length >= 4 && (chunk[0] >> 4) === 2) {
+        clearTimeout(timer);
+        if (chunk[3] === 0) finish({ ok: true, message: `Connected to ${host}:8883 (Cloud MQTT OK)` });
+        else finish({ ok: false, error: `Cloud auth rejected (CONNACK code ${chunk[3]}) — check u_... ID and Access Token.` });
+      }
+    });
+    sock.on('error', (err) => {
+      clearTimeout(timer);
+      finish({ ok: false, error: err && err.message ? err.message : 'Cloud TLS connection failed.' });
+    });
+  });
+});
+
+ipcMain.handle('bambu-cloud-login', async (_, payload) => {
+  try {
+    const account = String(payload && payload.account || '').trim();
+    const password = String(payload && payload.password || '');
+    const code = String(payload && payload.code || '').trim();
+    if (!account || !password) return { ok: false, error: 'Enter your Bambu account email and password.' };
+
+    const first = await httpPostJson('https://api.bambulab.com/v1/user-service/user/login', { account, password }, 8000);
+    if (first && first.accessToken) {
+      const prof = await httpGetJson('https://api.bambulab.com/v1/user-service/my/profile', 6000, { Authorization: `Bearer ${first.accessToken}` }).catch(() => null);
+      const uid = prof && prof.uid ? `u_${prof.uid}` : '';
+      return { ok: true, accessToken: first.accessToken, cloudUser: uid };
+    }
+    if (first && (first.loginType === 'verifyCode' || /verify/i.test(String(first.message || '')))) {
+      if (!code) return { ok: false, needsCode: true, error: 'Bambu emailed a verification code — enter it and click Login again.' };
+      const second = await httpPostJson('https://api.bambulab.com/v1/user-service/user/login', { account, code }, 8000);
+      if (second && second.accessToken) {
+        const prof = await httpGetJson('https://api.bambulab.com/v1/user-service/my/profile', 6000, { Authorization: `Bearer ${second.accessToken}` }).catch(() => null);
+        const uid = prof && prof.uid ? `u_${prof.uid}` : '';
+        return { ok: true, accessToken: second.accessToken, cloudUser: uid };
+      }
+    }
+    return { ok: false, error: (first && first.message) || 'Bambu login did not return an access token.' };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Bambu login failed.' };
+  }
+});
+// === v1130-bambu-cloud-end ===
