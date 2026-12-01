@@ -7998,26 +7998,26 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
 </style>
 <script id="v1131-maceaudio-brand-script">
 (function initMaceAudioBranding() {
-  // 1. Swap Settings Modal side marks to logo.jpg if available
+  // 1. Swap Settings Modal side marks to logo.png if available
   const sideMarks = document.querySelectorAll('.settings-side-mark');
   sideMarks.forEach((m) => {
     if (!m.querySelector('img')) {
-      m.innerHTML = '<img src="../assets/logo.jpg" alt="Mace Audio" style="width:100%; height:100%; border-radius:inherit; object-fit:contain;" />';
+      m.innerHTML = '<img src="../assets/logo.png" alt="Mace Audio" style="width:100%; height:100%; border-radius:inherit; object-fit:contain;" />';
     }
   });
 
-  // 2. Swap main brand mark SVG with logo.jpg image if available
+  // 2. Swap main brand mark SVG with logo.png image if available
   const brandMarks = document.querySelectorAll('.brand-mark');
   brandMarks.forEach((bm) => {
     if (!bm.querySelector('img')) {
-      bm.innerHTML = '<img src="../assets/logo.jpg" alt="Mace Audio" class="mace-audio-brand-logo" />';
+      bm.innerHTML = '<img src="../assets/logo.png" alt="Mace Audio" class="mace-audio-brand-logo" />';
     }
   });
 
-  // 3. Ensure lock screen uses logo.jpg
+  // 3. Ensure lock screen uses logo.png
   const lockLogo = document.querySelector('.lock-card img');
   if (lockLogo) {
-    lockLogo.src = '../assets/logo.jpg';
+    lockLogo.src = '../assets/logo.png';
     lockLogo.className = 'mace-audio-lock-logo';
     lockLogo.style.display = 'block';
   }
