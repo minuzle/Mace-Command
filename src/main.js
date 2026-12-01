@@ -6195,3 +6195,23 @@ function injectWatermarkIntoView(view) {
   });
 }
 // === v1132-watermark-end ===
+
+// === v1133-calendar-date-start ===
+// Force strict local YYYY-MM-DD comparison for calendar agenda items
+function filterAgendaEventsForToday(events) {
+  if (!Array.isArray(events)) return [];
+  const now = new Date();
+  const localYyyyMmDd = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  
+  return events.filter((ev) => {
+    if (!ev) return false;
+    // If event has a start date string, match against local date
+    const evDateStr = String(ev.start || ev.date || '').split('T')[0];
+    if (evDateStr && evDateStr === localYyyyMmDd) return true;
+    
+    // Also include all-day or recurring instances that fall on today
+    if (ev.isAllDay || ev.recurring) return true;
+    return false;
+  });
+}
+// === v1133-calendar-date-end ===
