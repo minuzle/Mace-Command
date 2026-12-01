@@ -1,4 +1,10 @@
-# Mace Command (v1.13.2)
+# Mace Command (v1.13.3)
+
+---
+
+## What's New in v1.13.3
+
+- **Release v1.13.3:** Updated Mace Command build, release notes, and cross-platform packaging.
 
 ---
 
@@ -45,7 +51,6 @@
 * **Windows Toast Branding (`MaceCommand.Desktop`):** Configures the Windows AppUserModelId with synchronous `IconUri` registration and toast XML logo overrides so notifications display the Mace Command icon reliably.
 
 ---
-
 ## What's New in v1.13.1
 
 <!-- v1.13.3-notes-start -->
@@ -103,77 +108,6 @@
 * **Collapsible Settings Accordion Dropdowns:** Streamlined Settings modal where all section cards collapse into clean dropdown headers to eliminate scrolling fatigue on standard 1080p/1440p monitors.
 
 ---
-
-## What's New in v1.13.0
-
-<!-- v1.13.3-notes-start -->
-### v1.13.3 (December 2026)
-
-#### Cross-Platform Config Migration (Windows ↔ macOS)
-- **Full Decrypted JSON Export & Import:** Added in-app **Export JSON** and **Import JSON** dialogs (`export-decrypted-config` / `import-decrypted-config`) to transfer full configurations—including API keys, passwords, and integrations—between Windows (DPAPI) and macOS (Keychain).
-- **Deep Secret Decryption:** Added recursive secret decryption (`v1133DeepDecryptSecrets`) across `export-config` and `export-encrypted-bundle` so nested integration credentials (Nest, Bosch, Bambu Lab, Govee, Ring) export cleanly without OS-locked blobs.
-- **Immediate In-Memory Hydration:** Fixed `import-decrypted-config` to hydrate the live in-memory `config` object and refresh tab views immediately on import, ensuring Settings fields populate right away and persist across restarts.
-
-#### Automations & Integrations
-- **Multi-Room Tautulli → Govee Automations:** Fixed `mergeAutomations()` and `save-automations` to preserve, save, and persist multi-room `tautulliRules` with stable IDs, player-name matching, and snapshot/restore state (`restoreOnStop`).
-- **Nightscout Label Caching:** Cached resolved Nightscout profile labels per base URL so `treatments.json`, `profile.json`, and `status.json` are queried once on startup instead of on every telemetry poll.
-- **Ring Token Management:** Added a **Clear Token** button in Ring settings to cleanly disconnect and reset saved Ring refresh tokens.
-
-#### UI, Branding & Layout Polish
-- **Nightscout Telemetry Display Location:** Added a **Display Location** selector (`Top Bar Pill Only`, `Left Sidebar Only`, `Both`) inside **Settings → Telemetry & Alerts → Per-App Telemetry Metrics → Nightscout**, and removed the duplicate Nightscout telemetry card from **Connections & APIs**.
-- **Unified Centered Footer:** Removed the duplicate webview-injected watermark in `src/main.js` and standardized on a single opaque, centered bottom footer with the **MACE AUDIO** logo and all-caps `Copyright © 2026 Justin Mace / MACE AUDIO. All rights reserved.`
-- **Tab Viewport Clearance:** Reserved `24px` at the bottom of embedded tab bounds (`getViewBounds`) so web content (such as unRAID's bottom status bar) renders cleanly above the global footer.
-- **Quick Actions Button:** Replaced the lightning bolt icon on the Quick Actions button with the **MACE AUDIO** logo and lifted its position (`bottom: 36px`) to clear the footer.
-- **Lock Screen Branding:** Enlarged the **MACE AUDIO** emblem (`300px`) on the lock screen and updated the lock screen copyright text to all-caps `MACE AUDIO`.
-
-#### Terminal & Stability
-- **Clean Console Output:** Added Chromium `ignore-certificate-errors` and `log-level=3` switches to silence local self-signed SSL handshake spam (`net_error -202`), and suppressed background Ring push-receiver ECDH noise.
-<!-- v1.13.3-notes-end -->
-
-### Command HUD & Collapsible Left Sidebar
-
-* **Dedicated Console Sidebar:** Moved all service tabs into a resolution-aware left sidebar (`240px` at 1080p, `270px` at 1440p, `300px` at 4K) with live status dots and telemetry badges.
-
-* **Pin, Auto-Hide & Icon Rail (`Ctrl+B`):** Pin the sidebar open or switch to **Auto-Hide** so it smoothly collapses into a compact `52px` icon rail when not hovered.
-
-* **44px Top Command HUD:** Locked the top bar into a clean, single-row HUD featuring pinned hero pills (Nightscout CGM, active SABnzbd downloads, and critical UniFi Protect / unRAID alerts), a clickable **Command Palette** (`Ctrl+K`) launcher, and a live clock & date readout.
-
-### Nightscout Pro Active Profile Label
-
-* **Live Profile Name on Top Bar:** Automatically resolves and displays your active Nightscout Pro profile name (checking active Profile Switch treatments, `profile.json`, and `status.json` custom title) directly on the top HUD CGM pill alongside glucose, trend arrow, delta, and optional IOB/COB/basal telemetry.
-
-### Bambu Lab 3D Printers (Local & Cloud MQTT)
-
-* **Dual-Mode MQTT Support:** Monitor multiple Bambu Lab printers (e.g., H2C, P1S) via **Local LAN TLS MQTT** (`port 8883` with Access Code) or **Bambu Cloud MQTT** (`us/eu/sg/cn.mqtt.bambulab.com`) using the built-in **Get Token** login helper—keeping Bambu Handy active without LAN-Only Mode.
-
-* **Flicker-Free Top HUD Pills:** Crisp vector printer icons with in-place DOM updates showing `Ready`, active print progress `%` & remaining time, `Paused`, or `Failed` states.
-
-* **Live Telemetry Popover & Alerts:** Click any printer pill to view current job name, layer progress (`Layer X / Y`), and Nozzle/Bed current vs. target temperatures. Sends native Windows notifications when a print finishes or fails.
-
-### Google Nest Thermostat (Direct SDM API)
-
-* **Top HUD Climate Pill:** Displays live ambient temperature (°F), humidity %, mode, and target setpoint with color-coded Heating/Cooling states.
-
-* **Interactive Popover Controls:** Click the Nest pill to nudge target temperature (`-` / `+`) or switch between **Heat**, **Cool**, **Auto**, **Eco**, and **Off**.
-
-* **Built-In Setup & Test:** Configure your Google Smart Device Management Project ID and OAuth credentials under **Settings -> Connections & APIs** with one-click **Test & Connect**.
-
-### Bosch Dishwasher (Home Connect API)
-
-* **Cycle & Rinse Aid Monitoring:** Connects directly to the Home Connect API with automatic OAuth refresh token rotation and a live Server-Sent Events (SSE) stream.
-
-* **Top HUD Pill & Latched Alerts:** Shows remaining cycle time, progress %, and `DW Done` state, plus a persistent **Rinse Aid Low** alert badge that stays latched until you click **Mark Rinse Aid Refilled** in the popover.
-
-* **Native Notifications:** Alerts you immediately when a wash cycle finishes or when Finish Rinse Aid runs low.
-
-### Multi-Calendar Sidebar Agenda & DAKboard Pop-Out
-
-* **Color-Coded Today's Agenda:** Pinned at the bottom of the left sidebar, merging today's events (including daily, weekly, and yearly recurring events) from multiple **iPhone / iCloud (`webcal://`)** and **Google Calendar (`.ics`)** feeds with custom colors per calendar.
-
-* **DAKboard / Calendar Pop-Out:** Dedicated calendar icon right next to the **Mace Command** menu opens your DAKboard Private Display URL in its own persistent window (configured under **Settings -> General & Updates**).
-
----
-
 ## Key Features
 
 * **Bottom-Right In-App Toasts & Desktop Notifications:** Anchors the in-app toast badge to the bottom-right corner (`bottom: 16px; right: 16px;`) and dispatches an in-app toast alongside desktop notifications from `sendDesktopNotification` so updates stay visible even when Windows suppresses or queues OS banners.
