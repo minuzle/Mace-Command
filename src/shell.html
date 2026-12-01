@@ -8022,9 +8022,14 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
 <!-- v1131-maceaudio-footer-end -->
 <!-- v1132-agenda-fix-start -->
 <style id="v1132-agenda-fix-style">
+  /* Ensure sidebar leaves room for the global watermark footer and auto-expands agenda */
+  .sidebar, aside, .left-sidebar {
+    padding-bottom: 36px !important;
+  }
   .sidebar-agenda, #sidebar-agenda, .agenda-container, [id*="agenda"] {
     max-height: none !important;
     overflow-y: visible !important;
+    height: auto !important;
   }
   .agenda-item, .agenda-row {
     cursor: pointer;
@@ -8061,39 +8066,41 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
 </div>
 
 <script id="v1132-agenda-fix-script">
-(function initStrictAgendaDedup() {
+(function initPerfectAgendaDedup() {
   const modal = document.getElementById('mace-event-modal');
   document.getElementById('mace-ev-close')?.addEventListener('click', () => modal.classList.remove('open'));
   modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
   const observer = new MutationObserver(() => {
     const items = document.querySelectorAll('.sidebar-agenda div, .agenda-item, [class*="agenda"]');
-    const seenTitles = new Set();
+    const seenSignatures = new Set();
 
     items.forEach((el) => {
       if (el.children.length > 2 || el.tagName === 'SPAN') return;
       const rawText = el.textContent.trim();
       if (!rawText || rawText === "TODAY'S AGENDA") return;
 
-      // Normalize title by stripping time labels like "All Day" or timestamps to catch repeating variants
+      // Create a strict signature combining the title text + time slot (e.g. "Change Maggie's Site" + "All Day")
+      const isAllDay = /all day/i.test(rawText);
       const cleanTitle = rawText
         .replace(/All Day/gi, '')
         .replace(/\d{1,2}:\d{2}\s*(am|pm)?/gi, '')
         .trim();
 
       if (!cleanTitle) return;
+      const signature = cleanTitle.toLowerCase() + (isAllDay ? '-allday' : '-timed');
 
-      if (seenTitles.has(cleanTitle)) {
-        el.style.display = 'none'; // Completely hide duplicate instance
+      if (seenSignatures.has(signature)) {
+        el.style.display = 'none'; // Hide exact duplicates across multi-calendars
       } else {
-        seenTitles.add(cleanTitle);
-        el.style.display = ''; // Ensure unique instance is visible
+        seenSignatures.add(signature);
+        el.style.display = '';
         if (!el.dataset.clickWired) {
           el.dataset.clickWired = '1';
           el.style.cursor = 'pointer';
           el.addEventListener('click', () => {
             document.getElementById('mace-ev-title').textContent = cleanTitle;
-            document.getElementById('mace-ev-time').textContent = rawText.includes('All Day') ? 'All Day Recurring Event' : 'Scheduled Event';
+            document.getElementById('mace-ev-time').textContent = isAllDay ? 'All Day Event' : 'Scheduled Event';
             modal.classList.add('open');
           });
         }
