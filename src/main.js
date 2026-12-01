@@ -1071,6 +1071,7 @@ function createViewForTab(tab) {
   });
 
   views.set(tab.id, view);
+  injectWatermarkIntoView(view);
   mainWindow.contentView.addChildView(view);
   setupReloadTimer(tab);
 
@@ -6172,3 +6173,25 @@ async function handleMultiTautulliGoveeAutomation(data) {
   } catch (_) {}
 }
 // === v1132-multitaut-end ===
+
+// === v1132-watermark-start ===
+// Inject MACE AUDIO watermark into every loaded service WebContentsView
+function injectWatermarkIntoView(view) {
+  if (!view || !view.webContents || view.webContents.isDestroyed()) return;
+  view.webContents.on('did-finish-load', () => {
+    view.webContents.executeJavaScript(`
+      (function() {
+        if (document.getElementById('mace-audio-global-watermark')) return;
+        const wm = document.createElement('div');
+        wm.id = 'mace-audio-global-watermark';
+        wm.style.cssText = 'position:fixed; bottom:0; left:0; right:0; height:22px; background:rgba(15,23,42,0.92); border-top:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; gap:6px; z-index:2147483647; pointer-events:none; user-select:none;';
+        wm.innerHTML = \`
+          <span style="font-size:10px; font-weight:600; color:#94a3b8; letter-spacing:0.04em;">MACE AUDIO • Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.</span>
+        \`;
+        document.body.appendChild(wm);
+        document.body.style.paddingBottom = '22px';
+      })();
+    `).catch(() => {});
+  });
+}
+// === v1132-watermark-end ===
