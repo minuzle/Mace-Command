@@ -1,8 +1,15 @@
-# Mace Command (v1.12.0)
+# Mace Command (v1.12.1)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
+## What's New in v1.12.1
+
+- **Nightscout Pill Layout & Fixed-Size `IOB` / `COB` Labels:** Grouped the blood glucose reading, trend arrow, and 5-minute delta cleanly together (`197 ↘ -11`), added `•` separators between remaining metrics, and appended fixed `10px` `IOB` and `COB` labels behind insulin/carb values so they stay compact even when scaling the pill font larger.
+- **Improved Nightscout Basal Rate Detection:** Upgraded basal lookup to check `devicestatus.json`, Nightscout's `/api/v2/properties/basal`, active `Temp Basal` treatments, and the scheduled profile so basal rates display reliably across pump/loop setups.
+- **Zero-Flicker Telemetry Pill Updates:** Added change-detection guards and synchronous 2-line pill formatting so background polling no longer causes the top bar to flash.
+
+---
 ## What's New in v1.12.0
 
 - **Dedicated Nightscout Site URL & Instant Telemetry:** Added a separate **Nightscout Site URL (Telemetry)** setting (pre-configured for personal Nightscout Pro sites) so the **Nightscout** tab can remain pointed at `https://my.nightscoutpro.com/` for site administration. Fixed the inline **Test** button (`/pebble` with `/api/v1/entries/sgv.json` fallback), wired immediate polling on launch and on **Refresh Status & Telemetry**, and added **Reading Age**, **Uploader Battery %**, and **Basal Rate** metrics.
@@ -25,13 +32,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 
 - **macOS Build Runner Migration (`macos-15`):** Updated `.github\workflows\build-mac.yml` to build Apple Silicon (`.dmg`) releases on GitHub's `macos-15` runner pool, resolving retired `macos-14` failures and `macos-latest` queue timeouts.
 - **Full Nightscout Settings & Telemetry Release:** Packages the native `key-nightscout` access token field, **Save & Apply** persistence, and **Per-App Telemetry** toggles into a synced Windows + macOS release.
-
----
-## What's New in v1.11.8
-
-- **Native Nightscout Access Token Field:** Added a dedicated **Nightscout Access Token** input (`key-nightscout`) directly under **Settings → Connections & APIs → Live Tab Telemetry Keys / Passwords** right below Pi-hole.
-- **Settings Save & Apply Persistence:** Wired `key-nightscout` hydration on Settings open and ensured clicking **Save & Apply** preserves and saves the Nightscout token alongside all other API keys.
-- **Per-App Telemetry Integration:** Added **Nightscout** natively into the **Per-App Telemetry Metrics** tab bar next to Pi-hole for quick toggling of **Enable Badge**, **Trend Arrow**, **5-Min Delta**, **IOB**, and **COB**.
 
 ---
 ## Key Features

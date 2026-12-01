@@ -3952,36 +3952,92 @@ async function pollNightscoutTelemetryOnce() {
     const isAlert = isLow || isHigh;
     const zone = isAlert ? 'alert' : (isStale ? 'stale' : (sgv >= prefs.high - 30 || sgv <= prefs.low + 15 ? 'warn' : 'ok'));
 
-    const pillParts = [String(sgv)];
-    if (prefs.arrow && arrow) pillParts.push(arrow);
-    if (prefs.delta && deltaVal !== null) pillParts.push(deltaVal >= 0 ? `+${deltaVal}` : `${deltaVal}`);
-    if (prefs.iob && iob !== null) pillParts.push(`${iob}u`);
-    if (prefs.cob && cob !== null) pillParts.push(`${cob}g`);
+    const leadParts = [String(sgv)];
+    if (prefs.arrow && arrow) leadParts.push(arrow);
+    if (prefs.delta && deltaVal !== null) leadParts.push(deltaVal >= 0 ? `+${deltaVal}` : `${deltaVal}`);
+    const pillParts = [leadParts.join(' ')];
+    if (prefs.iob && iob !== null) pillParts.push(`${iob}u IOB`);
+    if (prefs.cob && cob !== null) pillParts.push(`${cob}g COB`);
     if (prefs.age || isStale) pillParts.push(`${ageMin}m`);
     if (prefs.battery || prefs.basal) {
       try {
-        const ds = await httpGetJson(`${base}/api/v1/devicestatus.json?count=3${tokenParam ? '&' + tokenParam : ''}`, 3500).catch(() => null);
-        const list = Array.isArray(ds) ? ds : [];
         let batt = null;
         let rate = null;
+
+        // 1. Check devicestatus.json for uploader battery & loop/pump basal
+        const ds = await httpGetJson(`${base}/api/v1/devicestatus.json?count=3${tokenParam ? '&' + tokenParam : ''}`, 3500).catch(() => null);
+        const list = Array.isArray(ds) ? ds : [];
         for (const st of list) {
           if (!st) continue;
           if (batt === null) {
             const b = st.uploaderBattery ?? (st.uploader && st.uploader.battery) ?? (st.pump && st.pump.battery && st.pump.battery.percent);
             if (typeof b === 'number' && !Number.isNaN(b)) batt = b;
           }
-          if (rate === null) {
+          if (prefs.basal && rate === null) {
             const r = (st.loop && st.loop.enacted && st.loop.enacted.rate)
               ?? (st.openaps && st.openaps.enacted && st.openaps.enacted.rate)
-              ?? (st.pump && st.pump.status && st.pump.status.basal);
-            if (typeof r === 'number' && !Number.isNaN(r)) rate = r;
+              ?? (st.pump && st.pump.extended && (st.pump.extended.TempBasalAbsoluteRate ?? st.pump.extended.BaseBasalRate))
+              ?? (st.pump && st.pump.status && st.pump.status.basal)
+              ?? (st.pump && st.pump.basal);
+            if (r !== undefined && r !== null && !Number.isNaN(Number(r))) rate = Number(r);
           }
         }
+
+        // 2. Fallback to Nightscout's server-computed /api/v2/properties/basal
+        if (prefs.basal && rate === null) {
+          const prop = await httpGetJson(`${base}/api/v2/properties/basal${tokenParam ? '?' + tokenParam : ''}`, 3500).catch(() => null);
+          const pb = prop && prop.basal;
+          const pr = (pb && pb.current && (pb.current.basal ?? pb.current.rate))
+            ?? (pb && pb.basal)
+            ?? (pb && typeof pb.display === 'string' ? parseFloat(pb.display) : null);
+          if (pr !== undefined && pr !== null && !Number.isNaN(Number(pr))) rate = Number(pr);
+        }
+
+        // 3. Fallback to active Temp Basal treatment
+        if (prefs.basal && rate === null) {
+          const tr = await httpGetJson(`${base}/api/v1/treatments.json?find[eventType]=Temp%20Basal&count=1${tokenParam ? '&' + tokenParam : ''}`, 3500).catch(() => null);
+          const tb = Array.isArray(tr) && tr[0] ? tr[0] : null;
+          if (tb) {
+            const createdMs = tb.mills ? Number(tb.mills) : Date.parse(tb.created_at || '');
+            const durMin = Number(tb.duration) || 0;
+            const isActive = Number.isFinite(createdMs) && durMin > 0 && (Date.now() - createdMs) <= durMin * 60000;
+            const trRate = tb.absolute ?? tb.rate;
+            if (isActive && trRate !== undefined && trRate !== null && !Number.isNaN(Number(trRate))) {
+              rate = Number(trRate);
+            }
+          }
+        }
+
+        // 4. Fallback to scheduled basal rate from active profile
+        if (prefs.basal && rate === null) {
+          const profRes = await httpGetJson(`${base}/api/v1/profile.json?count=1${tokenParam ? '&' + tokenParam : ''}`, 3500).catch(() => null);
+          const latestProf = Array.isArray(profRes) && profRes[0] ? profRes[0] : null;
+          const defName = latestProf && latestProf.defaultProfile;
+          const activeProf = defName && latestProf.store ? latestProf.store[defName] : null;
+          const basalSched = activeProf && Array.isArray(activeProf.basal) ? activeProf.basal : null;
+          if (basalSched && basalSched.length) {
+            const now = new Date();
+            const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            let matched = basalSched[0];
+            for (const entry of basalSched) {
+              let sec = Number(entry.timeAsSeconds);
+              if (!Number.isFinite(sec) && typeof entry.time === 'string') {
+                const parts = entry.time.split(':').map(Number);
+                sec = ((parts[0] || 0) * 3600) + ((parts[1] || 0) * 60);
+              }
+              if (Number.isFinite(sec) && sec <= nowSec) matched = entry;
+            }
+            if (matched && matched.value !== undefined && !Number.isNaN(Number(matched.value))) {
+              rate = Number(matched.value);
+            }
+          }
+        }
+
         if (prefs.battery && batt !== null) pillParts.push(`${Math.round(batt)}%`);
-        if (prefs.basal && rate !== null) pillParts.push(`${rate.toFixed(2).replace(/0$/, '')}u/h`);
+        if (prefs.basal && rate !== null) pillParts.push(`${rate.toFixed(2).replace(/\.?0+$/, '')}u/h`);
       } catch (_) {}
     }
-    const text = pillParts.join(' ');
+    const text = pillParts.join(' \u2022 ');
 
     const extras = [];
     if (iob !== null) extras.push(`IOB ${iob}u`);

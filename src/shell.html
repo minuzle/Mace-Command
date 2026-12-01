@@ -4363,12 +4363,13 @@
     window.unifiAPI.onTabTelemetry((map) => {
       if (!map || !Object.prototype.hasOwnProperty.call(map, 'nightscout')) return;
       const ns = map.nightscout;
-      setTimeout(() => {
-        const pill = document.querySelector('[data-id="nightscout"] .telemetry-pill, [data-tab-id="nightscout"] .telemetry-pill, #tab-nightscout .telemetry-pill');
+      const pill = document.querySelector('[data-id="nightscout"] .telemetry-pill, [data-tab-id="nightscout"] .telemetry-pill, #tab-nightscout .telemetry-pill');
         if (!pill) return;
-        pill.classList.remove('ns-zone-ok', 'ns-zone-warn', 'ns-zone-stale', 'ns-zone-alert');
-        if (ns && ns.zone) pill.classList.add('ns-zone-' + ns.zone);
-      }, 40);
+        const targetZone = (ns && ns.zone) ? ('ns-zone-' + ns.zone) : '';
+        ['ns-zone-ok', 'ns-zone-warn', 'ns-zone-stale', 'ns-zone-alert'].forEach((cls) => {
+          if (cls !== targetZone) pill.classList.remove(cls);
+        });
+        if (targetZone && !pill.classList.contains(targetZone)) pill.classList.add(targetZone);
     });
   }
 
@@ -4565,6 +4566,13 @@
     white-space: normal !important;
     text-align: center !important;
   }
+  .ns-unit-tag {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    opacity: 0.82;
+    margin-left: 2px;
+    vertical-align: baseline;
+  }
   .telemetry-pill.pill-multiline {
     display: inline-flex !important;
     flex-direction: column !important;
@@ -4640,34 +4648,36 @@
     return live || saved || {};
   }
 
+  function formatTagHtml(str) {
+    return escHtml(str).replace(/\b(IOB|COB)\b/g, '<span class="ns-unit-tag">$1</span>');
+  }
+
   function formatTwoLinePill(pill, rawText) {
     const txt = String(rawText || '').trim();
     if (!txt) {
       pill.classList.remove('pill-multiline');
       return;
     }
+    let nextHtml = null;
+    let isMulti = false;
     if (txt.includes(' \u2022 ')) {
       const parts = txt.split(' \u2022 ').filter(Boolean);
       if (parts.length >= 3 || (parts.length === 2 && txt.length > 24)) {
         const mid = Math.ceil(parts.length / 2);
         const line1 = parts.slice(0, mid).join(' \u2022 ');
         const line2 = parts.slice(mid).join(' \u2022 ');
-        pill.innerHTML = '<span>' + escHtml(line1) + '</span><span>' + escHtml(line2) + '</span>';
-        pill.classList.add('pill-multiline');
-        return;
+        nextHtml = '<span>' + formatTagHtml(line1) + '</span><span>' + formatTagHtml(line2) + '</span>';
+        isMulti = true;
+      } else {
+        nextHtml = formatTagHtml(txt);
       }
-    } else if (txt.length > 18 && txt.includes(' ')) {
-      const words = txt.split(/\s+/).filter(Boolean);
-      if (words.length >= 4) {
-        const mid = Math.ceil(words.length / 2);
-        const line1 = words.slice(0, mid).join(' ');
-        const line2 = words.slice(mid).join(' ');
-        pill.innerHTML = '<span>' + escHtml(line1) + '</span><span>' + escHtml(line2) + '</span>';
-        pill.classList.add('pill-multiline');
-        return;
-      }
+    } else if (/\b(IOB|COB)\b/.test(txt)) {
+      nextHtml = formatTagHtml(txt);
     }
-    pill.classList.remove('pill-multiline');
+    if (nextHtml !== null) {
+      if (pill.innerHTML !== nextHtml) pill.innerHTML = nextHtml;
+    }
+    pill.classList.toggle('pill-multiline', isMulti);
   }
 
   function applyPerTabPillStyles() {
@@ -4677,11 +4687,8 @@
       if (!pill) return;
       const prefs = getPrefsForTab(id);
       const sz = Number(prefs.fontSize);
-      if (Number.isFinite(sz) && sz >= 8 && sz <= 24) {
-        pill.style.fontSize = sz + 'px';
-      } else {
-        pill.style.fontSize = '';
-      }
+      const targetSz = (Number.isFinite(sz) && sz >= 8 && sz <= 24) ? (sz + 'px') : '';
+      if (pill.style.fontSize !== targetSz) pill.style.fontSize = targetSz;
       const item = (typeof tabTelemetry !== 'undefined' && tabTelemetry) ? tabTelemetry[id] : null;
       const rawText = (item && item.text) ? item.text : pill.textContent;
       if (pill.classList.contains('visible') && rawText) {
@@ -4690,7 +4697,16 @@
         pill.classList.remove('pill-multiline');
       }
     });
-    window.dispatchEvent(new Event('resize'));
+  }
+
+  // Wrap applyTelemetryBadges synchronously so pills never flash 1-line -> 2-line
+  if (typeof window.applyTelemetryBadges === 'function' && !window.applyTelemetryBadges.__maceWrapped) {
+    const origApply = window.applyTelemetryBadges;
+    window.applyTelemetryBadges = function() {
+      origApply.apply(this, arguments);
+      applyPerTabPillStyles();
+    };
+    window.applyTelemetryBadges.__maceWrapped = true;
   }
 
   function injectPerTabSizeControl() {
@@ -4763,16 +4779,11 @@
     injectPerTabSizeControl();
   }
 
-  if (window.unifiAPI && typeof window.unifiAPI.onTabTelemetry === 'function') {
-    window.unifiAPI.onTabTelemetry(() => setTimeout(applyPerTabPillStyles, 60));
-  }
-
   document.getElementById('btn-save')?.addEventListener('click', () => {
     setTimeout(applyPerTabPillStyles, 150);
   });
 
   setTimeout(applyPerTabPillStyles, 500);
-  setTimeout(applyPerTabPillStyles, 1800);
 })();
 </script>
 <!-- mace-per-tab-pill-end -->
