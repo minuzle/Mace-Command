@@ -81,6 +81,10 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   importEncryptedBundle: (passphrase) => ipcRenderer.invoke('import-encrypted-bundle', passphrase),
   pollNightscoutNow: () => ipcRenderer.invoke('poll-nightscout-now'),
   openNightscoutAdmin: () => ipcRenderer.invoke('open-nightscout-admin'),
+  getNightscoutHistory: (hours) => ipcRenderer.invoke('get-nightscout-history', hours),
+  openNightscoutSite: () => ipcRenderer.invoke('open-nightscout-site'),
+  snoozeNightscout: (minutes) => ipcRenderer.invoke('snooze-nightscout', minutes),
+  getNightscoutSnooze: () => ipcRenderer.invoke('get-nightscout-snooze'),
   setSidebarWidth: (width) => ipcRenderer.send('set-sidebar-width', width),
   openDakboard: () => ipcRenderer.send('open-dakboard'),
   getTodayAgenda: () => ipcRenderer.invoke('get-today-agenda'),
@@ -96,5 +100,15 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   getBambuState: () => ipcRenderer.invoke('get-bambu-state'),
   testBambuPrinter: (payload) => ipcRenderer.invoke('test-bambu-printer', payload),
   onBambuUpdated: (cb) => onChannel('bambu-updated', cb),
-  bambuCloudLogin: (payload) => ipcRenderer.invoke('bambu-cloud-login', payload)
+  bambuCloudLogin: (payload) => ipcRenderer.invoke('bambu-cloud-login', payload),
+  getGoveeState: () => ipcRenderer.invoke('get-govee-state'),
+  goveeCommand: (payload) => ipcRenderer.invoke('govee-command', payload),
+  getGoveeScenes: (payload) => ipcRenderer.invoke('get-govee-scenes', payload),
+  setGoveeRoom: (payload) => ipcRenderer.invoke('set-govee-room', payload),
+  testGoveeConnection: (apiKey) => ipcRenderer.invoke('test-govee-connection', apiKey),
+  onGoveeUpdated: (cb) => onChannel('govee-updated', cb),
+  getAutomations: () => ipcRenderer.invoke('get-automations'),
+  saveAutomations: (partial) => ipcRenderer.invoke('save-automations', partial),
+  runRoutine: (payload) => ipcRenderer.invoke('run-routine', payload),
+  testAutomation: (kind) => ipcRenderer.invoke('test-automation', kind)
 });

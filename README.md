@@ -1,8 +1,31 @@
-# Mace Command (v1.13.0)
+# Mace Command (v1.13.1)
 A cross-platform Electron desktop management hub and live telemetry dashboard for self-hosted homelabs - built for **Windows (x64)** and **macOS (Apple Silicon `arm64`)**.
 
 ---
 
+## What's New in v1.13.1
+
+### Govee Lights Integration (Cloud OpenAPI & Room Groups)
+- **Auto-Discovery & Room Grouping:** Automatically discovers all Wi-Fi bulbs and smart plugs on your Govee account and organizes them into clean, collapsible room groups (**Dining Room Lights**, **Kitchen Lights**, **Living Room Lights**, and **Other Lights**).
+- **Custom Group Overrides & Scrolling Lists:** Assign individual bulbs to custom room groups right from the popover with live smooth-scrolling containers and sticky headers.
+- **Full API Control Suite:** Control **Power (On/Off)**, **Brightness sliders**, **White Color Temperature (Kelvin)**, **RGB Color picker**, and fetch/apply **Dynamic Scenes** on both a room-wide level and per individual bulb.
+
+### Nightscout CGM Graph Popover & Alarm Snooze
+- **Interactive History Chart:** Click Maggie's Nightscout pill on the top bar to open an interactive SVG glucose graph popover with range selectors (**1h**, **3h**, **6h**, **12h**, **24h**), target-zone shading, and live stats (**Avg**, **Min–Max**, **Time-in-Range %**).
+- **Direct Site Link:** Click **Open Site ↗** in the popover header to jump straight to your personal Nightscout site.
+- **Alarm Snooze Timer:** Silence Nightscout web audio and suppress native alerts for **30m**, **60m**, **120m**, or a **Custom** number of minutes with a one-click **Unsnooze** button.
+
+### Cross-Device Automations & State Restoration
+- **Nightscout CGM Alerts:** Automatically flashes or sets designated Govee bulbs to Low/High alert colors when BG goes out of range, holding until readings return to normal or a max duration expires—automatically restoring bulbs to their exact prior state.
+- **Bambu Lab & Bosch Dishwasher Flashes:** Flash selected Govee bulbs when a 3D print finishes/fails or when a dishwasher cycle completes, then seamlessly restore previous lighting states.
+- **Multi-Room Tautulli / Plex Playback Scenes:** Configure multiple independent room rules (e.g., Living Room TV, Bedroom TV) so that when playback starts on a specified player, room-specific fan lights turn off while backlight/uplighter accent lamps turn on—restoring previous lighting states when playback stops.
+
+### One-Click Routines & UI Polish
+- **Goodnight & Movie Mode Routines:** Quick actions available in the Govee popover and Quick Actions drawer (`Ctrl+Shift+Q`) to turn off all lights (and optionally set Nest to Eco mode) or dim lights to a custom percentage and throttle SABnzbd downloads.
+- **Collapsible Settings Accordion Dropdowns:** Streamlined Settings modal where all section cards collapse into clean dropdown headers to eliminate scrolling fatigue on standard 1080p/1440p monitors.
+
+---
+---
 ## What's New in v1.13.0
 
 ### Command HUD & Collapsible Left Sidebar
@@ -32,11 +55,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
 - **Color-Coded Today's Agenda:** Pinned at the bottom of the left sidebar, merging today's events (including daily, weekly, and yearly recurring events) from multiple **iPhone / iCloud (`webcal://`)** and **Google Calendar (`.ics`)** feeds with custom colors per calendar.
 - **DAKboard / Calendar Pop-Out:** Dedicated calendar icon right next to the **Mace Command** menu opens your DAKboard Private Display URL in its own persistent window (configured under **Settings -> General & Updates**).
 
-### Stability & UI Improvements
-- Consolidated Bambu MQTT pill rendering to eliminate top bar reflow/flashing during high-frequency telemetry packets.
-- Widened the Settings modal layout for cleaner multi-printer and multi-calendar management rows.
-
-
 ---
 ---
 ## What's New in v1.12.0
@@ -55,12 +73,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
   - **Nightscout & Tidepool:** Full CGM metric toggles (arrow, 5-min delta, IOB, COB, reading age, uploader battery, basal rate).
 - **2-Line Telemetry Pill Wrapping & Per-Tab Font Sizing:** Telemetry pills automatically wrap onto two lines when 3+ metrics are enabled, and each tab now includes its own **Pill Font (default 10px)** size control with a one-click **Reset** button so priority tabs like Nightscout can be sized larger than others.
 - **App Lock Screen & Settings UI Polish:** Removed conflicting `!important` lock-overlay guards that caused a blank screen on startup, added `#lock-screen-overlay` to `anyOverlayOpen()` so active tabs never cover the lock screen, aliased `--surface` and `--surface-2` theme variables for the lock card, and standardized the Nightscout API key label styling (`api-field`) to match all other settings fields.
-
----
-## What's New in v1.11.9
-
-- **macOS Build Runner Migration (`macos-15`):** Updated `.github\workflows\build-mac.yml` to build Apple Silicon (`.dmg`) releases on GitHub's `macos-15` runner pool, resolving retired `macos-14` failures and `macos-latest` queue timeouts.
-- **Full Nightscout Settings & Telemetry Release:** Packages the native `key-nightscout` access token field, **Save & Apply** persistence, and **Per-App Telemetry** toggles into a synced Windows + macOS release.
 
 ---
 ## Key Features
@@ -85,3 +97,6 @@ A cross-platform Electron desktop management hub and live telemetry dashboard fo
     Set-Location "C:\Users\Justin\Projects\Mace-Command"
     .\publish.ps1
     ```
+
+---
+Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.

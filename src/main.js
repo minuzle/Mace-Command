@@ -2000,6 +2000,7 @@ async function pollStatusesAndTelemetry() {
           const base = tautTab.url.replace(/\/+$/, '');
           const res = await httpGetJson(`${base}/api/v2?apikey=${encodeURIComponent(keys.tautulli)}&cmd=get_activity`, 3500);
           const data = res && res.response && res.response.data;
+          if (typeof handleTautulliGoveeAutomation === 'function') handleMultiTautulliGoveeAutomation(data);
           const count = Number(data && data.stream_count) || 0;
           if (count > 0) {
             const bwKbps = Number(data && data.total_bandwidth) || 0;
@@ -4150,7 +4151,8 @@ async function pollNightscoutTelemetryOnce() {
       });
     }
 
-    if ((isAlert || isStale) && (Date.now() - v1113LastNsAlertAt) > 15 * 60 * 1000) {
+    if (typeof handleNightscoutGoveeAutomation === 'function') handleNightscoutGoveeAutomation({ sgv, isLow, isHigh, isStale, zone });
+    if ((isAlert || isStale) && Date.now() >= (typeof nsSnoozeUntil === "number" ? nsSnoozeUntil : 0) && (Date.now() - v1113LastNsAlertAt) > 15 * 60 * 1000) {
       v1113LastNsAlertAt = Date.now();
       if (typeof sendDesktopNotification === 'function') {
         const heading = isLow
@@ -4637,6 +4639,7 @@ function startBoschEventStream(haId, token) {
                 const val = String(it.value || '').toLowerCase();
                 if (val.includes('present')) {
                   sendDesktopNotification('Bosch Dishwasher Finished', 'Your dishwasher cycle is complete!', null);
+      if (typeof handleBoschGoveeAutomation === 'function') handleBoschGoveeAutomation();
                   pollBoschStateOnce();
                 }
               }
@@ -4699,6 +4702,7 @@ async function pollBoschStateOnce(override) {
 
     if (lastBoschOpState === 'Run' && opState === 'Finished') {
       sendDesktopNotification('Bosch Dishwasher Finished', 'Your dishwasher cycle is complete!', null);
+      if (typeof handleBoschGoveeAutomation === 'function') handleBoschGoveeAutomation();
     }
     lastBoschOpState = opState;
 
@@ -4905,8 +4909,10 @@ function connectBambuPrinter(printer) {
 
           if (entry.lastGcodeState === 'RUNNING' && nextState.gcodeState === 'FINISH') {
             sendDesktopNotification(`${name} Print Finished`, nextState.jobName || 'Your 3D print is complete!', null);
+            if (typeof handleBambuGoveeAutomation === 'function') handleBambuGoveeAutomation('finish', name);
           } else if (entry.lastGcodeState === 'RUNNING' && nextState.gcodeState === 'FAILED') {
             sendDesktopNotification(`${name} Print Failed`, nextState.jobName || 'Check your printer.', null);
+            if (typeof handleBambuGoveeAutomation === 'function') handleBambuGoveeAutomation('fail', name);
           }
           entry.lastGcodeState = nextState.gcodeState;
           bambuStates[id] = nextState;
@@ -5132,8 +5138,10 @@ connectBambuPrinter = function(printer) {
 
           if (entry.lastGcodeState === 'RUNNING' && nextState.gcodeState === 'FINISH') {
             sendDesktopNotification(`${name} Print Finished`, nextState.jobName || 'Your 3D print is complete!', null);
+            if (typeof handleBambuGoveeAutomation === 'function') handleBambuGoveeAutomation('finish', name);
           } else if (entry.lastGcodeState === 'RUNNING' && nextState.gcodeState === 'FAILED') {
             sendDesktopNotification(`${name} Print Failed`, nextState.jobName || 'Check your printer.', null);
+            if (typeof handleBambuGoveeAutomation === 'function') handleBambuGoveeAutomation('fail', name);
           }
           entry.lastGcodeState = nextState.gcodeState;
           bambuStates[id] = nextState;
@@ -5261,3 +5269,906 @@ ipcMain.handle('bambu-cloud-login', async (_, payload) => {
   }
 });
 // === v1130-bambu-cloud-end ===
+
+// === v1131-ns-graph-start ===
+ipcMain.handle('get-nightscout-history', async (_, hoursArg) => {
+  try {
+    const hours = Math.max(1, Math.min(48, Number(hoursArg) || 3));
+    const nsTab = (config.tabs || []).find((t) => t && t.id === 'nightscout');
+    const siteUrl = String((config && config.nightscoutSiteUrl) || (nsTab && nsTab.url) || '').trim();
+    if (!siteUrl) return { ok: false, error: 'Nightscout Site URL is not configured.' };
+    const base = new URL(siteUrl).origin;
+    if (!base || base === 'https://my.nightscoutpro.com') {
+      return { ok: false, error: 'Set your personal Nightscout Site URL in Settings.' };
+    }
+
+    const rawToken = (config.apiKeys && config.apiKeys.nightscout) || '';
+    const token = rawToken && typeof decryptSecret === 'function' ? (decryptSecret(rawToken) || rawToken) : rawToken;
+    const tokenParam = token ? `&token=${encodeURIComponent(token)}` : '';
+    const sinceMs = Date.now() - (hours * 3600 * 1000);
+    const count = Math.min(1000, Math.max(40, Math.ceil(hours * 16)));
+    const url = `${base}/api/v1/entries/sgv.json?find[date][$gte]=${sinceMs}&count=${count}${tokenParam}`;
+
+    const raw = await httpGetJson(url, 6000);
+    const points = (Array.isArray(raw) ? raw : [])
+      .filter((e) => e && typeof e.sgv === 'number' && Number.isFinite(Number(e.date)))
+      .map((e) => ({
+        date: Number(e.date),
+        sgv: Math.round(e.sgv),
+        direction: e.direction || ''
+      }))
+      .sort((a, b) => a.date - b.date);
+
+    const prefs = typeof getNightscoutTelemetryPrefs === 'function'
+      ? getNightscoutTelemetryPrefs()
+      : { low: 70, high: 250 };
+
+    return {
+      ok: true,
+      hours,
+      siteUrl: base,
+      label: (typeof v1130NsCustomTitle === 'string' && v1130NsCustomTitle) ? v1130NsCustomTitle : 'Nightscout',
+      low: prefs.low || 70,
+      high: prefs.high || 250,
+      points
+    };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Failed to load Nightscout history.' };
+  }
+});
+
+ipcMain.handle('open-nightscout-site', () => {
+  try {
+    const nsTab = (config.tabs || []).find((t) => t && t.id === 'nightscout');
+    const siteUrl = String((config && config.nightscoutSiteUrl) || (nsTab && nsTab.url) || '').trim();
+    if (!siteUrl || !/^https?:\/\//i.test(siteUrl)) {
+      return { ok: false, error: 'Nightscout Site URL is not configured.' };
+    }
+    if (nsTab && nsTab.enabled && typeof switchToTab === 'function') {
+      switchToTab('nightscout');
+      const nsView = typeof views !== 'undefined' && views && views.get ? views.get('nightscout') : null;
+      if (nsView && nsView.webContents && !nsView.webContents.isDestroyed()) {
+        nsView.webContents.loadURL(siteUrl, { userAgent: CHROME_USER_AGENT }).catch(() => {});
+        return { ok: true, mode: 'tab' };
+      }
+    }
+    shell.openExternal(siteUrl);
+    return { ok: true, mode: 'external' };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Failed to open Nightscout site.' };
+  }
+});
+// === v1131-ns-graph-end ===
+
+// === v1131-ns-snooze-start ===
+let nsSnoozeUntil = 0;
+let nsSnoozeTimer = null;
+
+function setNightscoutTabMuted(muted) {
+  try {
+    const nsView = typeof views !== 'undefined' && views && views.get ? views.get('nightscout') : null;
+    if (nsView && nsView.webContents && !nsView.webContents.isDestroyed()) {
+      nsView.webContents.setAudioMuted(Boolean(muted));
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('audio-state', {
+          key: 'nightscout',
+          playing: nsView.webContents.isCurrentlyAudible(),
+          muted: Boolean(muted)
+        });
+      }
+    }
+  } catch (_) {}
+}
+
+ipcMain.handle('get-nightscout-snooze', () => ({
+  snoozeUntil: nsSnoozeUntil > Date.now() ? nsSnoozeUntil : 0
+}));
+
+ipcMain.handle('snooze-nightscout', (_, minutesArg) => {
+  const mins = Math.max(0, Math.min(1440, Math.round(Number(minutesArg) || 0)));
+  if (nsSnoozeTimer) {
+    clearTimeout(nsSnoozeTimer);
+    nsSnoozeTimer = null;
+  }
+
+  if (mins <= 0) {
+    nsSnoozeUntil = 0;
+    setNightscoutTabMuted(false);
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('toast', 'Nightscout alarms unsnoozed');
+    }
+    return { ok: true, snoozeUntil: 0 };
+  }
+
+  nsSnoozeUntil = Date.now() + (mins * 60 * 1000);
+  setNightscoutTabMuted(true);
+
+  nsSnoozeTimer = setTimeout(() => {
+    nsSnoozeTimer = null;
+    nsSnoozeUntil = 0;
+    setNightscoutTabMuted(false);
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('toast', 'Nightscout alarm snooze ended');
+    }
+  }, mins * 60 * 1000);
+
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    const untilStr = new Date(nsSnoozeUntil).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    mainWindow.webContents.send('toast', `Nightscout alarms silenced for ${mins}m (until ${untilStr})`);
+  }
+  return { ok: true, snoozeUntil: nsSnoozeUntil };
+});
+// === v1131-ns-snooze-end ===
+
+// === v1131-govee-start ===
+let lastGoveeState = { configured: false, ok: false, devices: [] };
+const goveeScenesCache = new Map();
+
+function getDecryptedGoveeKey(overrideKey) {
+  const raw = overrideKey !== undefined
+    ? String(overrideKey || '').trim()
+    : String((config && config.goveeConfig && config.goveeConfig.apiKey) || '').trim();
+  if (!raw) return '';
+  return raw.startsWith(ENC_PREFIX) ? (decryptSecret(raw) || '') : raw;
+}
+
+function goveeRequestId() {
+  return (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)));
+}
+
+function goveeIntToHex(rgbInt) {
+  const n = Math.max(0, Math.min(0xFFFFFF, Number(rgbInt) || 0));
+  return '#' + n.toString(16).padStart(6, '0');
+}
+
+function goveeHexToInt(hex) {
+  const clean = String(hex || '').replace(/^#/, '').trim();
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return 0xFFFFFF;
+  return parseInt(clean, 16);
+}
+
+function classifyGoveeRoom(name) {
+  const n = String(name || '').toLowerCase();
+  if (n.includes('dining')) return 'Dining Room Lights';
+  if (n.includes('kitchen')) return 'Kitchen Lights';
+  if (n.includes('living')) return 'Living Room Lights';
+  return 'Other Lights';
+}
+
+async function pollGoveeStateOnce(overrideKey) {
+  const apiKey = getDecryptedGoveeKey(overrideKey);
+  if (!apiKey) {
+    lastGoveeState = { configured: false, ok: false, devices: [] };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', lastGoveeState);
+    return lastGoveeState;
+  }
+
+  try {
+    const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+    const devRes = await httpGetJson('https://openapi.api.govee.com/router/api/v1/user/devices', 7000, headers);
+    const rawList = Array.isArray(devRes && devRes.data) ? devRes.data : [];
+
+    const controllable = rawList.filter((d) => {
+      if (!d || !d.sku || !d.device) return false;
+      if (String(d.sku).toLowerCase().includes('group')) return false;
+      const caps = Array.isArray(d.capabilities) ? d.capabilities : [];
+      return caps.some((c) => c && c.type === 'devices.capabilities.on_off' && c.instance === 'powerSwitch');
+    });
+
+    const devices = [];
+    for (const d of controllable) {
+      const caps = Array.isArray(d.capabilities) ? d.capabilities : [];
+      const hasBrightness = caps.some((c) => c && c.type === 'devices.capabilities.range' && c.instance === 'brightness');
+      const hasColorRgb = caps.some((c) => c && c.type === 'devices.capabilities.color_setting' && c.instance === 'colorRgb');
+      const ctCap = caps.find((c) => c && c.type === 'devices.capabilities.color_setting' && c.instance === 'colorTemperatureK');
+      const hasColorTemp = Boolean(ctCap);
+      const colorTempMin = (ctCap && ctCap.parameters && ctCap.parameters.range && Number(ctCap.parameters.range.min)) || 2000;
+      const colorTempMax = (ctCap && ctCap.parameters && ctCap.parameters.range && Number(ctCap.parameters.range.max)) || 9000;
+      const hasScenes = caps.some((c) => c && c.type === 'devices.capabilities.dynamic_scene' && c.instance === 'lightScene');
+
+      let online = true;
+      let on = false;
+      let brightness = 100;
+      let colorHex = '#ffffff';
+      let colorTempK = 3500;
+
+      try {
+        const stRes = await httpPostJson(
+          'https://openapi.api.govee.com/router/api/v1/device/state',
+          { requestId: goveeRequestId(), payload: { sku: d.sku, device: d.device } },
+          5000,
+          headers
+        );
+        const stCaps = (stRes && stRes.payload && Array.isArray(stRes.payload.capabilities))
+          ? stRes.payload.capabilities
+          : [];
+        for (const sc of stCaps) {
+          if (!sc || !sc.state) continue;
+          if (sc.instance === 'online' && typeof sc.state.value === 'boolean') online = sc.state.value;
+          if (sc.instance === 'powerSwitch') on = Number(sc.state.value) === 1;
+          if (sc.instance === 'brightness' && typeof sc.state.value === 'number') brightness = sc.state.value;
+          if (sc.instance === 'colorRgb' && typeof sc.state.value === 'number' && sc.state.value > 0) colorHex = goveeIntToHex(sc.state.value);
+          if (sc.instance === 'colorTemperatureK' && typeof sc.state.value === 'number' && sc.state.value > 0) colorTempK = sc.state.value;
+        }
+      } catch (_) {}
+
+      const name = d.deviceName || d.sku;
+      devices.push({
+        id: d.device,
+        sku: d.sku,
+        name,
+        room: (config && config.goveeConfig && config.goveeConfig.roomOverrides && config.goveeConfig.roomOverrides[d.device]) || classifyGoveeRoom(name),
+        type: d.type || '',
+        online,
+        on,
+        hasBrightness,
+        brightness,
+        hasColorRgb,
+        colorHex,
+        hasColorTemp,
+        colorTempMin,
+        colorTempMax,
+        colorTempK,
+        hasScenes
+      });
+    }
+
+    devices.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    lastGoveeState = { configured: true, ok: true, devices, updatedAt: Date.now() };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', lastGoveeState);
+    return lastGoveeState;
+  } catch (err) {
+    const errState = {
+      configured: true,
+      ok: false,
+      devices: lastGoveeState.devices || [],
+      error: err && err.message ? err.message : 'Govee OpenAPI error'
+    };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', errState);
+    return errState;
+  }
+}
+
+async function sendGoveeCapability(headers, sku, device, capability) {
+  return httpPostJson(
+    'https://openapi.api.govee.com/router/api/v1/device/control',
+    { requestId: goveeRequestId(), payload: { sku, device, capability } },
+    5000,
+    headers
+  );
+}
+
+ipcMain.handle('get-govee-state', async () => pollGoveeStateOnce());
+
+ipcMain.handle('set-govee-room', (_, payload) => {
+  const device = String((payload && payload.device) || '').trim();
+  const room = String((payload && payload.room) || '').trim();
+  if (!device || !room) return { ok: false, error: 'Missing device or group name.' };
+
+  config.goveeConfig = { ...(config.goveeConfig || {}) };
+  config.goveeConfig.roomOverrides = { ...(config.goveeConfig.roomOverrides || {}), [device]: room };
+  saveConfig();
+
+  const target = (lastGoveeState.devices || []).find((d) => d && d.id === device);
+  if (target) target.room = room;
+
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
+  }
+  return { ok: true, state: lastGoveeState };
+});
+ipcMain.handle('test-govee-connection', async (_, apiKey) => pollGoveeStateOnce(apiKey));
+
+ipcMain.handle('get-govee-scenes', async (_, payload) => {
+  try {
+    const apiKey = getDecryptedGoveeKey();
+    const sku = String((payload && payload.sku) || '').trim();
+    const device = String((payload && payload.device) || '').trim();
+    if (!apiKey || !sku || !device) return { ok: false, scenes: [] };
+
+    const cacheKey = `${sku}::${device}`;
+    if (goveeScenesCache.has(cacheKey)) {
+      return { ok: true, scenes: goveeScenesCache.get(cacheKey) };
+    }
+
+    const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+    const res = await httpPostJson(
+      'https://openapi.api.govee.com/router/api/v1/device/scenes',
+      { requestId: goveeRequestId(), payload: { sku, device } },
+      6000,
+      headers
+    );
+    const caps = (res && res.payload && Array.isArray(res.payload.capabilities)) ? res.payload.capabilities : [];
+    const sceneCap = caps.find((c) => c && c.type === 'devices.capabilities.dynamic_scene' && c.instance === 'lightScene');
+    const opts = (sceneCap && sceneCap.parameters && Array.isArray(sceneCap.parameters.options)) ? sceneCap.parameters.options : [];
+    const scenes = opts
+      .filter((o) => o && o.name && o.value !== undefined)
+      .map((o) => ({ name: String(o.name), value: o.value }));
+
+    goveeScenesCache.set(cacheKey, scenes);
+    return { ok: true, scenes };
+  } catch (err) {
+    return { ok: false, scenes: [], error: err && err.message ? err.message : 'Failed to load scenes.' };
+  }
+});
+
+ipcMain.handle('govee-command', async (_, payload) => {
+  try {
+    const apiKey = getDecryptedGoveeKey();
+    if (!apiKey) return { ok: false, error: 'Govee API key not configured.' };
+    const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+    const action = String((payload && payload.action) || '');
+
+    // Build target list: either all devices, a room group, or a single device
+    let targets = [];
+    if (action === 'allOff') {
+      targets = (lastGoveeState.devices || []).filter((d) => d && d.on);
+    } else if (payload && payload.room) {
+      targets = (lastGoveeState.devices || []).filter((d) => d && d.room === payload.room);
+    } else if (payload && payload.sku && payload.device) {
+      const found = (lastGoveeState.devices || []).find((d) => d && d.id === payload.device);
+      targets = found ? [found] : [{ id: payload.device, sku: payload.sku, hasBrightness: true, hasColorRgb: true, hasColorTemp: true, hasScenes: true }];
+    }
+
+    if (!targets.length) return { ok: true, state: lastGoveeState };
+
+    const effectiveAction = action === 'allOff' ? 'power' : action;
+    const effectiveValue = action === 'allOff' ? false : payload.value;
+
+    for (const d of targets) {
+      let capability = null;
+      if (effectiveAction === 'power') {
+        capability = { type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: effectiveValue ? 1 : 0 };
+      } else if (effectiveAction === 'brightness' && d.hasBrightness !== false) {
+        const val = Math.max(1, Math.min(100, Math.round(Number(effectiveValue) || 50)));
+        capability = { type: 'devices.capabilities.range', instance: 'brightness', value: val };
+      } else if (effectiveAction === 'colorRgb' && d.hasColorRgb !== false) {
+        const rgbInt = typeof effectiveValue === 'number' ? effectiveValue : goveeHexToInt(effectiveValue);
+        capability = { type: 'devices.capabilities.color_setting', instance: 'colorRgb', value: rgbInt };
+      } else if (effectiveAction === 'colorTemp' && d.hasColorTemp !== false) {
+        const minK = d.colorTempMin || 2000;
+        const maxK = d.colorTempMax || 9000;
+        const kVal = Math.max(minK, Math.min(maxK, Math.round(Number(effectiveValue) || 3500)));
+        capability = { type: 'devices.capabilities.color_setting', instance: 'colorTemperatureK', value: kVal };
+      } else if (effectiveAction === 'scene' && d.hasScenes !== false) {
+        capability = { type: 'devices.capabilities.dynamic_scene', instance: 'lightScene', value: effectiveValue };
+      }
+
+      if (!capability) continue;
+      await sendGoveeCapability(headers, d.sku, d.id, capability).catch(() => {});
+
+      if (effectiveAction === 'power') d.on = Boolean(effectiveValue);
+      else if (effectiveAction === 'brightness') { d.brightness = capability.value; d.on = true; }
+      else if (effectiveAction === 'colorRgb') { d.colorHex = goveeIntToHex(capability.value); d.on = true; }
+      else if (effectiveAction === 'colorTemp') { d.colorTempK = capability.value; d.on = true; }
+      else if (effectiveAction === 'scene') { d.on = true; }
+    }
+
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
+    return { ok: true, state: lastGoveeState };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Govee control failed.' };
+  }
+});
+
+setTimeout(() => pollGoveeStateOnce(), 11000);
+setInterval(() => pollGoveeStateOnce(), 90 * 1000);
+// === v1131-govee-end ===
+
+// === v1131-automations-start ===
+const DEFAULT_AUTOMATIONS = {
+  nightscout: {
+    enabled: false,
+    deviceIds: [],
+    lowColor: '#ef4444',
+    highColor: '#3b82f6',
+    durationMin: 0 // 0 = hold until BG returns to normal
+  },
+  bambu: {
+    enabled: false,
+    deviceIds: [],
+    finishColor: '#22c55e',
+    failColor: '#ef4444',
+    flashCount: 3
+  },
+  bosch: {
+    enabled: false,
+    deviceIds: [],
+    finishColor: '#38bdf8',
+    flashCount: 3
+  },
+  tautulli: {
+    enabled: false,
+    playerName: 'Living Room Shield',
+    turnOffIds: [],
+    turnOnIds: [],
+    restoreOnStop: true
+  },
+  routines: {
+    goodnightNestEco: true,
+    movieBrightness: 15,
+    movieThrottleSab: true
+  }
+};
+
+function getAutomationsConfig() {
+  const raw = (config && config.automations) || {};
+  return {
+    nightscout: { ...DEFAULT_AUTOMATIONS.nightscout, ...(raw.nightscout || {}) },
+    bambu: { ...DEFAULT_AUTOMATIONS.bambu, ...(raw.bambu || {}) },
+    bosch: { ...DEFAULT_AUTOMATIONS.bosch, ...(raw.bosch || {}) },
+    tautulli: { ...DEFAULT_AUTOMATIONS.tautulli, ...(raw.tautulli || {}) },
+    routines: { ...DEFAULT_AUTOMATIONS.routines, ...(raw.routines || {}) }
+  };
+}
+
+function sleepMs(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+function getGoveeDevicesByIds(ids) {
+  const idSet = new Set((ids || []).map(String));
+  return (lastGoveeState && Array.isArray(lastGoveeState.devices) ? lastGoveeState.devices : [])
+    .filter((d) => d && idSet.has(String(d.id)));
+}
+
+function snapshotGoveeDevices(devs) {
+  return (devs || []).map((d) => ({
+    id: d.id,
+    sku: d.sku,
+    on: Boolean(d.on),
+    hasBrightness: Boolean(d.hasBrightness),
+    brightness: Number(d.brightness) || 100,
+    hasColorRgb: Boolean(d.hasColorRgb),
+    colorHex: d.colorHex || '#ffffff',
+    hasColorTemp: Boolean(d.hasColorTemp),
+    colorTempK: Number(d.colorTempK) || 3500
+  }));
+}
+
+async function fetchLiveGoveeSnapshots(devs) {
+  const apiKey = getDecryptedGoveeKey();
+  const baseSnaps = snapshotGoveeDevices(devs);
+  if (!apiKey || !baseSnaps.length) return baseSnaps;
+  const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+
+  await Promise.all(baseSnaps.map(async (s) => {
+    try {
+      const stRes = await httpPostJson(
+        'https://openapi.api.govee.com/router/api/v1/device/state',
+        { requestId: goveeRequestId(), payload: { sku: s.sku, device: s.id } },
+        4500,
+        headers
+      );
+      const stCaps = (stRes && stRes.payload && Array.isArray(stRes.payload.capabilities))
+        ? stRes.payload.capabilities
+        : [];
+      for (const sc of stCaps) {
+        if (!sc || !sc.state) continue;
+        if (sc.instance === 'powerSwitch') s.on = Number(sc.state.value) === 1;
+        if (sc.instance === 'brightness' && typeof sc.state.value === 'number') s.brightness = sc.state.value;
+        if (sc.instance === 'colorRgb' && typeof sc.state.value === 'number' && sc.state.value > 0) s.colorHex = goveeIntToHex(sc.state.value);
+        if (sc.instance === 'colorTemperatureK' && typeof sc.state.value === 'number' && sc.state.value > 0) s.colorTempK = sc.state.value;
+      }
+      const live = (lastGoveeState.devices || []).find((d) => d && d.id === s.id);
+      if (live) {
+        live.on = s.on;
+        live.brightness = s.brightness;
+        live.colorHex = s.colorHex;
+        live.colorTempK = s.colorTempK;
+      }
+    } catch (_) {}
+  }));
+  return baseSnaps;
+}
+
+async function restoreGoveeSnapshots(snaps, powerOnly = false) {
+  const apiKey = getDecryptedGoveeKey();
+  if (!apiKey || !Array.isArray(snaps) || !snaps.length) return;
+  const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+
+  for (const s of snaps) {
+    if (!s.on) {
+      await sendGoveeCapability(headers, s.sku, s.id, {
+        type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
+      }).catch(() => {});
+    } else {
+      await sendGoveeCapability(headers, s.sku, s.id, {
+        type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
+      }).catch(() => {});
+      if (!powerOnly && s.hasBrightness) {
+        await sendGoveeCapability(headers, s.sku, s.id, {
+          type: 'devices.capabilities.range', instance: 'brightness', value: Math.max(1, Math.min(100, s.brightness))
+        }).catch(() => {});
+      }
+      if (!powerOnly && s.hasColorTemp && (!s.colorHex || s.colorHex.toLowerCase() === '#ffffff')) {
+        await sendGoveeCapability(headers, s.sku, s.id, {
+          type: 'devices.capabilities.color_setting', instance: 'colorTemperatureK', value: s.colorTempK
+        }).catch(() => {});
+      } else if (!powerOnly && s.hasColorRgb && s.colorHex) {
+        await sendGoveeCapability(headers, s.sku, s.id, {
+          type: 'devices.capabilities.color_setting', instance: 'colorRgb', value: goveeHexToInt(s.colorHex)
+        }).catch(() => {});
+      }
+    }
+    const live = (lastGoveeState.devices || []).find((d) => d && d.id === s.id);
+    if (live) {
+      live.on = s.on;
+      live.brightness = s.brightness;
+      live.colorHex = s.colorHex;
+      live.colorTempK = s.colorTempK;
+    }
+  }
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
+}
+
+async function flashGoveeDevices(deviceIds, colorHex, flashCount = 3) {
+  const apiKey = getDecryptedGoveeKey();
+  if (!apiKey) return;
+  const devs = getGoveeDevicesByIds(deviceIds);
+  if (!devs.length) return;
+
+  const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+  const snaps = await fetchLiveGoveeSnapshots(devs);
+  const rgbInt = goveeHexToInt(colorHex || '#22c55e');
+  const count = Math.max(1, Math.min(5, Number(flashCount) || 3));
+
+  for (let i = 0; i < count; i++) {
+    for (const d of devs) {
+      await sendGoveeCapability(headers, d.sku, d.id, {
+        type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
+      }).catch(() => {});
+      if (d.hasColorRgb) {
+        await sendGoveeCapability(headers, d.sku, d.id, {
+          type: 'devices.capabilities.color_setting', instance: 'colorRgb', value: rgbInt
+        }).catch(() => {});
+      }
+    }
+    await sleepMs(1200);
+    for (const d of devs) {
+      await sendGoveeCapability(headers, d.sku, d.id, {
+        type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
+      }).catch(() => {});
+    }
+    if (i < count - 1) await sleepMs(900);
+  }
+
+  await sleepMs(600);
+  await restoreGoveeSnapshots(snaps, false);
+}
+
+// --- 1. Nightscout -> Govee Visual Alert ---
+let nsAutoActive = false;
+let nsAutoState = '';
+let nsAutoSnapshots = null;
+let nsAutoTimer = null;
+
+async function clearNightscoutGoveeAlert() {
+  if (nsAutoTimer) { clearTimeout(nsAutoTimer); nsAutoTimer = null; }
+  if (!nsAutoActive) return;
+  nsAutoActive = false;
+  nsAutoState = '';
+  const snaps = nsAutoSnapshots;
+  nsAutoSnapshots = null;
+  if (snaps) await restoreGoveeSnapshots(snaps, false);
+}
+
+async function handleNightscoutGoveeAutomation({ isLow, isHigh }) {
+  try {
+    const cfg = getAutomationsConfig().nightscout;
+    if (!cfg.enabled || !cfg.deviceIds.length) return;
+
+    const snoozed = typeof nsSnoozeUntil === 'number' && Date.now() < nsSnoozeUntil;
+    if (snoozed || (!isLow && !isHigh)) {
+      if (nsAutoActive) await clearNightscoutGoveeAlert();
+      return;
+    }
+
+    const nextType = isLow ? 'low' : 'high';
+    if (nsAutoActive && nsAutoState === nextType) return;
+
+    const apiKey = getDecryptedGoveeKey();
+    if (!apiKey) return;
+    const devs = getGoveeDevicesByIds(cfg.deviceIds);
+    if (!devs.length) return;
+
+    if (!nsAutoActive) {
+      nsAutoSnapshots = await fetchLiveGoveeSnapshots(devs);
+    }
+    nsAutoActive = true;
+    nsAutoState = nextType;
+
+    const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+    const colorHex = nextType === 'low' ? cfg.lowColor : cfg.highColor;
+    const rgbInt = goveeHexToInt(colorHex);
+
+    for (const d of devs) {
+      await sendGoveeCapability(headers, d.sku, d.id, {
+        type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
+      }).catch(() => {});
+      if (d.hasColorRgb) {
+        await sendGoveeCapability(headers, d.sku, d.id, {
+          type: 'devices.capabilities.color_setting', instance: 'colorRgb', value: rgbInt
+        }).catch(() => {});
+      }
+      d.on = true;
+      d.colorHex = colorHex;
+    }
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
+
+    if (nsAutoTimer) { clearTimeout(nsAutoTimer); nsAutoTimer = null; }
+    const durMin = Number(cfg.durationMin) || 0;
+    if (durMin > 0) {
+      nsAutoTimer = setTimeout(() => { clearNightscoutGoveeAlert(); }, durMin * 60 * 1000);
+    }
+  } catch (_) {}
+}
+
+// --- 2. Bambu Lab -> Govee Flash ---
+async function handleBambuGoveeAutomation(kind) {
+  try {
+    const cfg = getAutomationsConfig().bambu;
+    if (!cfg.enabled || !cfg.deviceIds.length) return;
+    const color = kind === 'fail' ? cfg.failColor : cfg.finishColor;
+    await flashGoveeDevices(cfg.deviceIds, color, cfg.flashCount || 3);
+  } catch (_) {}
+}
+
+// --- 3. Bosch Dishwasher -> Govee Flash ---
+let lastBoschFlashAt = 0;
+async function handleBoschGoveeAutomation() {
+  try {
+    if (Date.now() - lastBoschFlashAt < 60000) return;
+    const cfg = getAutomationsConfig().bosch;
+    if (!cfg.enabled || !cfg.deviceIds.length) return;
+    lastBoschFlashAt = Date.now();
+    await flashGoveeDevices(cfg.deviceIds, cfg.finishColor, cfg.flashCount || 3);
+  } catch (_) {}
+}
+
+// --- 4. Tautulli / Plex -> Govee Playback Scene ---
+let tautulliSceneActive = false;
+let tautulliSnapshots = null;
+
+async function handleTautulliGoveeAutomation(data) {
+  try {
+    const cfg = getAutomationsConfig().tautulli;
+    if (!cfg.enabled || !cfg.playerName || (!cfg.turnOffIds.length && !cfg.turnOnIds.length)) return;
+
+    const needle = String(cfg.playerName).trim().toLowerCase();
+    const sessions = Array.isArray(data && data.sessions) ? data.sessions : [];
+    const isPlaying = sessions.some((s) => {
+      if (!s) return false;
+      const st = String(s.state || '').toLowerCase();
+      if (st !== 'playing' && st !== 'buffering') return false;
+      const hay = `${s.player || ''} ${s.device || ''} ${s.product || ''} ${s.friendly_name || ''}`.toLowerCase();
+      return hay.includes(needle);
+    });
+
+    if (isPlaying && !tautulliSceneActive) {
+      const apiKey = getDecryptedGoveeKey();
+      if (!apiKey) return;
+      const offDevs = getGoveeDevicesByIds(cfg.turnOffIds);
+      const onDevs = getGoveeDevicesByIds(cfg.turnOnIds);
+      const allInvolved = [...new Map([...offDevs, ...onDevs].map((d) => [d.id, d])).values()];
+      if (!allInvolved.length) return;
+
+      tautulliSnapshots = await fetchLiveGoveeSnapshots(allInvolved);
+      tautulliSceneActive = true;
+
+      const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+      for (const d of offDevs) {
+        await sendGoveeCapability(headers, d.sku, d.id, {
+          type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
+        }).catch(() => {});
+        d.on = false;
+      }
+      for (const d of onDevs) {
+        await sendGoveeCapability(headers, d.sku, d.id, {
+          type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
+        }).catch(() => {});
+        d.on = true;
+      }
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
+        mainWindow.webContents.send('toast', `Playback started on ${cfg.playerName}: Lights adjusted`);
+      }
+    } else if (!isPlaying && tautulliSceneActive) {
+      tautulliSceneActive = false;
+      const snaps = tautulliSnapshots;
+      tautulliSnapshots = null;
+      if (cfg.restoreOnStop && snaps) {
+        await restoreGoveeSnapshots(snaps, true);
+      }
+    }
+  } catch (_) {}
+}
+
+// --- 5. IPC Handlers & One-Click Routines ---
+ipcMain.handle('get-automations', () => getAutomationsConfig());
+
+ipcMain.handle('save-automations', (_, partial) => {
+  const cur = getAutomationsConfig();
+  config.automations = {
+    nightscout: { ...cur.nightscout, ...((partial && partial.nightscout) || {}) },
+    bambu: { ...cur.bambu, ...((partial && partial.bambu) || {}) },
+    bosch: { ...cur.bosch, ...((partial && partial.bosch) || {}) },
+    tautulli: { ...cur.tautulli, ...((partial && partial.tautulli) || {}) },
+    routines: { ...cur.routines, ...((partial && partial.routines) || {}) }
+  };
+  saveConfig();
+  return { ok: true, automations: config.automations };
+});
+
+ipcMain.handle('test-automation', async (_, kind) => {
+  const cfg = getAutomationsConfig();
+  if (kind === 'nightscout') {
+    await flashGoveeDevices(cfg.nightscout.deviceIds, cfg.nightscout.lowColor, 2);
+  } else if (kind === 'bambu') {
+    await flashGoveeDevices(cfg.bambu.deviceIds, cfg.bambu.finishColor, cfg.bambu.flashCount || 3);
+  } else if (kind === 'bosch') {
+    await flashGoveeDevices(cfg.bosch.deviceIds, cfg.bosch.finishColor, cfg.bosch.flashCount || 3);
+  }
+  return { ok: true };
+});
+
+ipcMain.handle('run-routine', async (_, payload) => {
+  try {
+    const name = String((payload && payload.name) || '');
+    const room = String((payload && payload.room) || '').trim();
+    const apiKey = getDecryptedGoveeKey();
+    const rCfg = getAutomationsConfig().routines;
+
+    if (name === 'goodnight') {
+      if (apiKey) {
+        const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+        for (const d of (lastGoveeState.devices || [])) {
+          if (d && d.on) {
+            await sendGoveeCapability(headers, d.sku, d.id, {
+              type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
+            }).catch(() => {});
+            d.on = false;
+          }
+        }
+        if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
+      }
+      if (rCfg.goodnightNestEco && lastNestState && lastNestState.ok && lastNestState.deviceName) {
+        try {
+          const nc = getDecryptedNestConfig();
+          const token = await ensureNestToken(nc);
+          await httpPostJson(`https://smartdevicemanagement.googleapis.com/v1/${lastNestState.deviceName}:executeCommand`, {
+            command: 'sdm.devices.commands.ThermostatEco.SetMode',
+            params: { mode: 'MANUAL_ECO' }
+          }, 5000, { Authorization: `Bearer ${token}` }).catch(() => {});
+          pollNestStateOnce();
+        } catch (_) {}
+      }
+      if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('toast', 'Goodnight routine ran: Lights off' + (rCfg.goodnightNestEco ? ' & Nest Eco' : ''));
+      return { ok: true };
+    }
+
+    if (name === 'movie') {
+      if (!apiKey) return { ok: false, error: 'Govee API key not configured.' };
+      const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+      const targets = (lastGoveeState.devices || []).filter((d) => d && (!room || d.room === room));
+      const bri = Math.max(1, Math.min(100, Number(rCfg.movieBrightness) || 15));
+      for (const d of targets) {
+        await sendGoveeCapability(headers, d.sku, d.id, {
+          type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
+        }).catch(() => {});
+        if (d.hasBrightness) {
+          await sendGoveeCapability(headers, d.sku, d.id, {
+            type: 'devices.capabilities.range', instance: 'brightness', value: bri
+          }).catch(() => {});
+        }
+        if (d.hasColorTemp) {
+          await sendGoveeCapability(headers, d.sku, d.id, {
+            type: 'devices.capabilities.color_setting', instance: 'colorTemperatureK', value: Math.max(d.colorTempMin || 2000, 2700)
+          }).catch(() => {});
+        }
+        d.on = true;
+        d.brightness = bri;
+      }
+      if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
+
+      if (rCfg.movieThrottleSab) {
+        const sabTab = (config.tabs || []).find((t) => t.id === 'sabnzbd');
+        const rawKey = (config.apiKeys && config.apiKeys.sabnzbd) || '';
+        const sabKey = typeof decryptSecret === 'function' ? (decryptSecret(rawKey) || rawKey) : rawKey;
+        if (sabTab && sabKey) {
+          const base = String(sabTab.url || '').replace(/\/+$/, '');
+          await httpGetJson(`${base}/api?mode=config&name=speedlimit&value=25&output=json&apikey=${encodeURIComponent(sabKey)}`, 3500).catch(() => {});
+        }
+      }
+      if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('toast', `Movie Mode (${room || 'All'}): Dimmed to ${bri}%`);
+      return { ok: true };
+    }
+
+    return { ok: false, error: 'Unknown routine.' };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Routine failed.' };
+  }
+});
+// === v1131-automations-end ===
+
+// === v1132-multitaut-start ===
+function getTautulliRulesConfig() {
+  const raw = (config && config.automations) || {};
+  if (Array.isArray(raw.tautulliRules)) return raw.tautulliRules;
+  // Migrate legacy single rule if present
+  if (raw.tautulli && raw.tautulli.playerName) {
+    return [{
+      id: 'rule-legacy',
+      enabled: Boolean(raw.tautulli.enabled),
+      playerName: String(raw.tautulli.playerName || '').trim(),
+      restoreOnStop: Boolean(raw.tautulli.restoreOnStop),
+      turnOffIds: Array.isArray(raw.tautulli.turnOffIds) ? raw.tautulli.turnOffIds : [],
+      turnOnIds: Array.isArray(raw.tautulli.turnOnIds) ? raw.tautulli.turnOnIds : []
+    }];
+  }
+  return [];
+}
+
+const activeTautulliSessions = new Map(); // ruleId -> { active: bool, snaps: [...] }
+
+async function handleMultiTautulliGoveeAutomation(data) {
+  try {
+    const rules = getTautulliRulesConfig().filter((r) => r && r.enabled && r.playerName);
+    if (!rules.length) return;
+
+    const sessions = Array.isArray(data && data.sessions) ? data.sessions : [];
+
+    for (const rule of rules) {
+      const needle = String(rule.playerName).trim().toLowerCase();
+      const isPlaying = sessions.some((s) => {
+        if (!s) return false;
+        const st = String(s.state || '').toLowerCase();
+        if (st !== 'playing' && st !== 'buffering') return false;
+        const hay = `${s.player || ''} ${s.device || ''} ${s.product || ''} ${s.friendly_name || ''}`.toLowerCase();
+        return hay.includes(needle);
+      });
+
+      const stObj = activeTautulliSessions.get(rule.id) || { active: false, snaps: null };
+
+      if (isPlaying && !stObj.active) {
+        const apiKey = getDecryptedGoveeKey();
+        if (!apiKey) continue;
+        const offDevs = getGoveeDevicesByIds(rule.turnOffIds);
+        const onDevs = getGoveeDevicesByIds(rule.turnOnIds);
+        const allInvolved = [...new Map([...offDevs, ...onDevs].map((d) => [d.id, d])).values()];
+        if (!allInvolved.length) continue;
+
+        stObj.snaps = await fetchLiveGoveeSnapshots(allInvolved);
+        stObj.active = true;
+        activeTautulliSessions.set(rule.id, stObj);
+
+        const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+        for (const d of offDevs) {
+          await sendGoveeCapability(headers, d.sku, d.id, {
+            type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
+          }).catch(() => {});
+          d.on = false;
+        }
+        for (const d of onDevs) {
+          await sendGoveeCapability(headers, d.sku, d.id, {
+            type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
+          }).catch(() => {});
+          d.on = true;
+        }
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
+          mainWindow.webContents.send('toast', `Playback started on ${rule.playerName}: Lights adjusted`);
+        }
+      } else if (!isPlaying && stObj.active) {
+        stObj.active = false;
+        const snaps = stObj.snaps;
+        stObj.snaps = null;
+        activeTautulliSessions.set(rule.id, stObj);
+        if (rule.restoreOnStop && snaps) {
+          await restoreGoveeSnapshots(snaps, true);
+        }
+      }
+    }
+  } catch (_) {}
+}
+// === v1132-multitaut-end ===

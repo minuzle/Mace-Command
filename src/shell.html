@@ -5258,7 +5258,15 @@
       btn.className = p.cls;
       btn.title = p.title;
       btn.innerHTML = p.html;
-      btn.addEventListener('click', () => window.unifiAPI.switchTab(p.id));
+      btn.dataset.heroId = p.id;
+      btn.addEventListener('click', (e) => {
+        if (p.id === 'nightscout' && typeof window.__maceToggleNsGraph === 'function') {
+          e.stopPropagation();
+          window.__maceToggleNsGraph(btn);
+          return;
+        }
+        window.unifiAPI.switchTab(p.id);
+      });
       wrap.appendChild(btn);
     });
   }
@@ -6495,7 +6503,19 @@ if (labelSpan && labelSpan.textContent !== labelText) {
 }
 
 function renderSteady() {
-const entries = Object.values(latestMap || {}).filter((st) => st && st.id && st.connected);
+const cfgList = (typeof currentConfig !== 'undefined' && currentConfig && Array.isArray(currentConfig.bambuPrinters))
+  ? currentConfig.bambuPrinters
+  : [];
+const orderOf = (st) => {
+  const idx = cfgList.findIndex((p) => p && (
+    (p.id && String(p.id) === String(st.id)) ||
+    (p.serial && String(p.serial) === String(st.serial))
+  ));
+  return idx === -1 ? 999 : idx;
+};
+const entries = Object.values(latestMap || {})
+  .filter((st) => st && st.id && st.connected)
+  .sort((a, b) => orderOf(a) - orderOf(b) || String(a.name || '').localeCompare(String(b.name || '')));
 const activeIds = new Set(entries.map((st) => String(st.id)));
 
 Array.from(pillsWrap.querySelectorAll('.v1130-bambu-pill')).forEach((btn) => {
@@ -6506,7 +6526,7 @@ Array.from(pillsWrap.querySelectorAll('.v1130-bambu-pill')).forEach((btn) => {
   }
 });
 
-entries.forEach((st) => {
+entries.forEach((st, idx) => {
   const pid = String(st.id);
   let btn = pillsWrap.querySelector(`.v1130-bambu-pill[data-bambu-id="${CSS.escape(pid)}"]`);
   if (!btn) {
@@ -6537,6 +6557,10 @@ entries.forEach((st) => {
     pillsWrap.appendChild(btn);
   }
 
+  if (pillsWrap.children[idx] !== btn) {
+    pillsWrap.insertBefore(btn, pillsWrap.children[idx] || null);
+  }
+
   syncPillButton(btn, st);
 
   if (pop && pop.classList.contains('open') && pop.dataset.bambuId === pid) {
@@ -6564,5 +6588,1441 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
 })();
 </script>
 <!-- v1130-bambu-clean-end -->
+<!-- v1131-ns-graph-start -->
+<style id="v1131-ns-graph-style">
+  #v1131-ns-popover {
+    position: fixed; top: 48px; left: 220px; z-index: 9820;
+    width: 440px; max-width: calc(100vw - 24px);
+    padding: 14px; border-radius: 12px;
+    background: var(--bg-surface); border: 1px solid var(--accent-border);
+    box-shadow: 0 18px 42px rgba(0,0,0,0.6);
+    display: none; flex-direction: column; gap: 10px;
+  }
+  #v1131-ns-popover.open { display: flex; }
+  .v1131-ns-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .v1131-ns-title {
+    font-size: 13.5px; font-weight: 700; color: var(--text-primary);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .v1131-ns-ranges {
+    display: flex; align-items: center; gap: 4px;
+  }
+  .v1131-ns-rbtn {
+    height: 24px; padding: 0 9px; border-radius: 6px;
+    border: 1px solid var(--border-strong); background: var(--bg-elevated);
+    color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .v1131-ns-rbtn:hover { color: var(--text-primary); border-color: var(--accent); }
+  .v1131-ns-rbtn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .v1131-ns-chart-wrap {
+    width: 100%; height: 185px; border-radius: 8px;
+    background: var(--bg-bar); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .v1131-ns-stats {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 11.5px; color: var(--text-secondary);
+  }
+  .v1131-ns-stats strong { color: var(--text-primary); }
+</style>
+
+<div id="v1131-ns-popover" role="dialog" aria-label="Nightscout Glucose Graph">
+  <div class="v1131-ns-hdr">
+    <div id="v1131-ns-pop-title" class="v1131-ns-title">Nightscout CGM</div>
+    <button id="v1131-ns-open-site" type="button" class="btn btn-primary" style="height:26px; padding:0 10px; font-size:11px;">Open Site ↗</button>
+  </div>
+  <div class="v1131-ns-ranges" role="group" aria-label="Graph Time Range">
+    <button type="button" class="v1131-ns-rbtn" data-hours="1">1h</button>
+    <button type="button" class="v1131-ns-rbtn" data-hours="3">3h</button>
+    <button type="button" class="v1131-ns-rbtn" data-hours="6">6h</button>
+    <button type="button" class="v1131-ns-rbtn" data-hours="12">12h</button>
+    <button type="button" class="v1131-ns-rbtn" data-hours="24">24h</button>
+  </div>
+  <div id="v1131-ns-chart" class="v1131-ns-chart-wrap">
+    <span style="font-size:12px; color:var(--text-secondary);">Loading glucose data...</span>
+  </div>
+  <div id="v1131-ns-stats" class="v1131-ns-stats"></div>
+</div>
+
+<script id="v1131-ns-graph-script">
+(function initV1131NightscoutGraph() {
+  const pop = document.getElementById('v1131-ns-popover');
+  const chartEl = document.getElementById('v1131-ns-chart');
+  const statsEl = document.getElementById('v1131-ns-stats');
+  const titleEl = document.getElementById('v1131-ns-pop-title');
+  const openBtn = document.getElementById('v1131-ns-open-site');
+  if (!pop || !chartEl || !window.unifiAPI) return;
+
+  let activeHours = Number(localStorage.getItem('mace.nsGraphHours')) || 3;
+  if (![1, 3, 6, 12, 24].includes(activeHours)) activeHours = 3;
+
+  function syncRangeButtons() {
+    pop.querySelectorAll('.v1131-ns-rbtn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.hours) === activeHours);
+    });
+  }
+
+  function renderSvgChart(res) {
+    const pts = res.points || [];
+    const low = res.low || 70;
+    const high = res.high || 250;
+    if (!pts.length) {
+      chartEl.innerHTML = '<span style="font-size:12px; color:var(--text-secondary);">No CGM readings in this window.</span>';
+      statsEl.innerHTML = '';
+      return;
+    }
+
+    const W = 410, H = 180;
+    const padL = 34, padR = 12, padT = 12, padB = 24;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const nowMs = Date.now();
+    const minT = nowMs - (res.hours * 3600 * 1000);
+    const maxT = Math.max(nowMs, pts[pts.length - 1].date);
+
+    const sgvs = pts.map((p) => p.sgv);
+    const yMin = Math.max(40, Math.min(low - 20, Math.min(...sgvs) - 15));
+    const yMax = Math.max(high + 20, Math.max(...sgvs) + 15);
+
+    const xOf = (t) => padL + ((t - minT) / Math.max(1, maxT - minT)) * plotW;
+    const yOf = (v) => padT + (1 - (v - yMin) / Math.max(1, yMax - yMin)) * plotH;
+
+    const yHigh = yOf(high);
+    const yLow = yOf(low);
+    const yTicks = [Math.round(yMin), low, Math.round((low + high) / 2), high, Math.round(yMax)];
+
+    const polyPoints = pts.map((p) => `${xOf(p.date).toFixed(1)},${yOf(p.sgv).toFixed(1)}`).join(' ');
+    const dots = pts.map((p) => {
+      const cx = xOf(p.date).toFixed(1);
+      const cy = yOf(p.sgv).toFixed(1);
+      const col = (p.sgv <= low || p.sgv >= high) ? '#f43f5e' : ((p.sgv <= low + 15 || p.sgv >= high - 30) ? '#f59e0b' : '#22c55e');
+      const tStr = new Date(p.date).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      return `<circle cx="${cx}" cy="${cy}" r="${pts.length > 90 ? 1.8 : 2.6}" fill="${col}"><title>${p.sgv} mg/dL at ${tStr}</title></circle>`;
+    }).join('');
+
+    // X-axis time labels (4 evenly spaced ticks)
+    const xLabels = [0, 0.33, 0.66, 1].map((f) => {
+      const t = minT + f * (maxT - minT);
+      const x = xOf(t).toFixed(1);
+      const lbl = new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      return `<text x="${x}" y="${H - 6}" text-anchor="${f === 0 ? 'start' : (f === 1 ? 'end' : 'middle')}" fill="var(--text-secondary)" font-size="9.5">${lbl}</text>`;
+    }).join('');
+
+    const yGrid = yTicks.map((val) => {
+      const y = yOf(val).toFixed(1);
+      const isBound = val === low || val === high;
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isBound ? 'rgba(148,163,184,0.38)' : 'rgba(148,163,184,0.12)'}" stroke-dasharray="${isBound ? '3,3' : '0'}" />` +
+        `<text x="${padL - 5}" y="${(Number(y) + 3).toFixed(1)}" text-anchor="end" fill="var(--text-secondary)" font-size="9.5">${val}</text>`;
+    }).join('');
+
+    chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" style="display:block;">
+      <rect x="${padL}" y="${yHigh.toFixed(1)}" width="${plotW}" height="${Math.max(1, yLow - yHigh).toFixed(1)}" fill="rgba(34,197,94,0.08)" />
+      ${yGrid}
+      <polyline fill="none" stroke="rgba(167,139,250,0.55)" stroke-width="1.5" points="${polyPoints}" />
+      ${dots}
+      ${xLabels}
+    </svg>`;
+
+    const avg = Math.round(sgvs.reduce((a, b) => a + b, 0) / sgvs.length);
+    const minV = Math.min(...sgvs);
+    const maxV = Math.max(...sgvs);
+    const inRange = Math.round((sgvs.filter((v) => v >= low && v <= high).length / sgvs.length) * 100);
+    statsEl.innerHTML =
+      `<span>Avg: <strong>${avg}</strong></span>` +
+      `<span>Range: <strong>${minV}–${maxV}</strong></span>` +
+      `<span>In Range (${low}–${high}): <strong>${inRange}%</strong></span>`;
+  }
+
+  async function loadGraph(hours) {
+    activeHours = hours;
+    localStorage.setItem('mace.nsGraphHours', String(hours));
+    syncRangeButtons();
+    chartEl.innerHTML = '<span style="font-size:12px; color:var(--text-secondary);">Loading glucose data...</span>';
+    if (!window.unifiAPI.getNightscoutHistory) {
+      chartEl.innerHTML = '<span style="font-size:12px; color:#fda4af;">Graph API unavailable.</span>';
+      return;
+    }
+    const res = await window.unifiAPI.getNightscoutHistory(hours);
+    if (!res || !res.ok) {
+      chartEl.innerHTML = `<span style="font-size:12px; color:#fda4af;">${(res && res.error) || 'Failed to load graph.'}</span>`;
+      statsEl.innerHTML = '';
+      return;
+    }
+    const latest = res.points && res.points.length ? res.points[res.points.length - 1] : null;
+    if (titleEl) {
+      titleEl.textContent = `${res.label || 'Nightscout'}${latest ? ' • ' + latest.sgv + ' mg/dL' : ''}`;
+    }
+    renderSvgChart(res);
+  }
+
+  window.__maceToggleNsGraph = function(anchorBtn) {
+    const opening = !pop.classList.contains('open');
+    if (opening && anchorBtn) {
+      const r = anchorBtn.getBoundingClientRect();
+      pop.style.left = Math.max(12, Math.min(window.innerWidth - 455, r.left)) + 'px';
+      loadGraph(activeHours);
+    }
+    pop.classList.toggle('open', opening);
+    if (window.unifiAPI.setModalOpen) window.unifiAPI.setModalOpen(opening);
+  };
+
+  pop.querySelectorAll('.v1131-ns-rbtn').forEach((btn) => {
+    btn.addEventListener('click', () => loadGraph(Number(btn.dataset.hours) || 3));
+  });
+
+  openBtn?.addEventListener('click', async () => {
+    pop.classList.remove('open');
+    if (typeof syncActiveState === 'function') syncActiveState();
+    if (window.unifiAPI.openNightscoutSite) {
+      await window.unifiAPI.openNightscoutSite();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (pop.classList.contains('open') && !pop.contains(e.target) && !e.target.closest('[data-hero-id="nightscout"]')) {
+      pop.classList.remove('open');
+      if (typeof syncActiveState === 'function') syncActiveState();
+    }
+  });
+
+  syncRangeButtons();
+})();
+</script>
+<!-- v1131-ns-graph-end -->
+<!-- v1131-ns-snooze-start -->
+<style id="v1131-ns-snooze-style">
+  .v1131-ns-snooze-bar {
+    display: flex; flex-direction: column; gap: 6px;
+    padding-top: 8px; border-top: 1px solid var(--border);
+  }
+  .v1131-ns-snooze-row {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  }
+  .v1131-ns-sbtn {
+    height: 24px; padding: 0 8px; border-radius: 6px;
+    border: 1px solid var(--border-strong); background: var(--bg-elevated);
+    color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .v1131-ns-sbtn:hover { color: var(--text-primary); border-color: var(--accent); }
+  .v1131-ns-sbtn.unsnooze {
+    border-color: rgba(245, 158, 11, 0.55);
+    background: rgba(245, 158, 11, 0.16);
+    color: #fcd34d;
+  }
+  .v1131-ns-custom-inp {
+    width: 56px; height: 24px; padding: 0 6px; border-radius: 6px;
+    border: 1px solid var(--border-strong); background: var(--bg-bar);
+    color: var(--text-primary); font-size: 11px; outline: none;
+  }
+  .v1131-ns-custom-inp:focus { border-color: var(--accent); }
+  #v1131-ns-snooze-status {
+    font-size: 11px; color: #fcd34d; display: none;
+  }
+</style>
+<script id="v1131-ns-snooze-script">
+(function initV1131NightscoutSnooze() {
+  const pop = document.getElementById('v1131-ns-popover');
+  if (!pop || !window.unifiAPI || !window.unifiAPI.snoozeNightscout) return;
+
+  if (!document.getElementById('v1131-ns-snooze-bar')) {
+    const bar = document.createElement('div');
+    bar.id = 'v1131-ns-snooze-bar';
+    bar.className = 'v1131-ns-snooze-bar';
+    bar.innerHTML = `
+      <div class="v1131-ns-snooze-row">
+        <span style="font-size:11px; color:var(--text-secondary); margin-right:2px;">Silence Alarms:</span>
+        <button type="button" class="v1131-ns-sbtn" data-mins="30">30m</button>
+        <button type="button" class="v1131-ns-sbtn" data-mins="60">60m</button>
+        <button type="button" class="v1131-ns-sbtn" data-mins="120">120m</button>
+        <input id="v1131-ns-custom-mins" class="v1131-ns-custom-inp" type="number" min="1" max="1440" placeholder="min" title="Custom minutes" />
+        <button id="v1131-ns-custom-set" type="button" class="v1131-ns-sbtn">Custom</button>
+        <button id="v1131-ns-unsnooze" type="button" class="v1131-ns-sbtn unsnooze" style="display:none;">Unsnooze</button>
+      </div>
+      <div id="v1131-ns-snooze-status"></div>
+    `;
+    pop.appendChild(bar);
+  }
+
+  const statusEl = document.getElementById('v1131-ns-snooze-status');
+  const unsnoozeBtn = document.getElementById('v1131-ns-unsnooze');
+  const customInp = document.getElementById('v1131-ns-custom-mins');
+
+  function renderSnoozeState(snoozeUntil) {
+    const active = Number(snoozeUntil) > Date.now();
+    if (statusEl) {
+      if (active) {
+        const untilStr = new Date(snoozeUntil).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        statusEl.textContent = `Alarms silenced until ${untilStr}`;
+        statusEl.style.display = 'block';
+      } else {
+        statusEl.textContent = '';
+        statusEl.style.display = 'none';
+      }
+    }
+    if (unsnoozeBtn) unsnoozeBtn.style.display = active ? 'inline-flex' : 'none';
+  }
+
+  async function refreshSnoozeState() {
+    if (!window.unifiAPI.getNightscoutSnooze) return;
+    const res = await window.unifiAPI.getNightscoutSnooze();
+    renderSnoozeState(res && res.snoozeUntil);
+  }
+
+  pop.querySelectorAll('.v1131-ns-sbtn[data-mins]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const res = await window.unifiAPI.snoozeNightscout(Number(btn.dataset.mins));
+      renderSnoozeState(res && res.snoozeUntil);
+    });
+  });
+
+  document.getElementById('v1131-ns-custom-set')?.addEventListener('click', async () => {
+    const mins = Number(customInp && customInp.value);
+    if (!Number.isFinite(mins) || mins < 1) {
+      customInp?.focus();
+      return;
+    }
+    const res = await window.unifiAPI.snoozeNightscout(mins);
+    if (customInp) customInp.value = '';
+    renderSnoozeState(res && res.snoozeUntil);
+  });
+
+  customInp?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('v1131-ns-custom-set')?.click();
+  });
+
+  unsnoozeBtn?.addEventListener('click', async () => {
+    const res = await window.unifiAPI.snoozeNightscout(0);
+    renderSnoozeState(res && res.snoozeUntil);
+  });
+
+  const mo = new MutationObserver(() => {
+    if (pop.classList.contains('open')) refreshSnoozeState();
+  });
+  mo.observe(pop, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<!-- v1131-ns-snooze-end -->
+<!-- v1131-govee-ui-start -->
+<style id="v1131-govee-style">
+  #v1131-govee-pill {
+    display: none; align-items: center; gap: 5px;
+    height: 26px; padding: 0 9px; border-radius: 7px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-secondary);
+    font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    flex-shrink: 0; -webkit-app-region: no-drag;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+  #v1131-govee-pill.visible { display: inline-flex; }
+  #v1131-govee-pill.lights-on {
+    border-color: rgba(250, 204, 21, 0.52);
+    background: rgba(250, 204, 21, 0.15);
+    color: #fde047;
+    font-weight: 700;
+  }
+  #v1131-govee-pill svg { width: 13px; height: 13px; flex: 0 0 13px; display: block; }
+  #v1131-govee-popover {
+    position: fixed; top: 48px; left: 420px; z-index: 9810;
+    width: 350px; max-width: calc(100vw - 24px); max-height: min(600px, calc(100vh - 64px));
+    padding: 13px; border-radius: 11px;
+    background: var(--bg-surface); border: 1px solid var(--accent-border);
+    box-shadow: 0 16px 38px rgba(0,0,0,0.55);
+    display: none; flex-direction: column; gap: 9px;
+  }
+  #v1131-govee-popover.open { display: flex; }
+  .v1131-gv-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .v1131-gv-list {
+    display: flex; flex-direction: column; gap: 7px;
+    overflow-y: auto; flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; padding-right: 4px;
+  }
+  .v1131-gv-group {
+    border-radius: 8px; background: var(--bg-bar); border: 1px solid var(--border);
+    overflow: hidden; flex-shrink: 0;
+  }
+  .v1131-gv-group-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; cursor: pointer; user-select: none;
+  }
+  .v1131-gv-group-hdr:hover { background: rgba(255,255,255,0.03); }
+  .v1131-gv-group-title {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 700; color: var(--text-primary);
+  }
+  .v1131-gv-group-meta {
+    font-size: 10.5px; font-weight: 600; color: var(--text-secondary);
+  }
+  .v1131-gv-group-body {
+    display: none; flex-direction: column; gap: 7px;
+    padding: 0 9px 9px 9px; border-top: 1px solid var(--border);
+  }
+  .v1131-gv-group.expanded .v1131-gv-group-body { display: flex; }
+  .v1131-gv-room-ctrl {
+    display: flex; flex-direction: column; gap: 5px;
+    padding: 7px 8px; margin-top: 7px; border-radius: 7px;
+    background: rgba(124, 58, 237, 0.08); border: 1px solid rgba(139, 92, 246, 0.25);
+  }
+  .v1131-gv-row {
+    display: flex; flex-direction: column; gap: 5px;
+    padding: 7px 8px; border-radius: 7px;
+    background: var(--bg-surface); border: 1px solid var(--border);
+  }
+  .v1131-gv-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .v1131-gv-name {
+    font-size: 11.5px; font-weight: 600; color: var(--text-primary);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .v1131-gv-toggle {
+    height: 22px; min-width: 44px; padding: 0 8px; border-radius: 5px;
+    border: 1px solid var(--border-strong); background: var(--bg-elevated);
+    color: var(--text-secondary); font-size: 10.5px; font-weight: 700; cursor: pointer;
+    flex-shrink: 0;
+  }
+  .v1131-gv-toggle.on {
+    background: rgba(250, 204, 21, 0.22);
+    border-color: rgba(250, 204, 21, 0.55);
+    color: #fde047;
+  }
+  .v1131-gv-ctrl-row {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 10.5px; color: var(--text-secondary);
+  }
+  .v1131-gv-ctrl-row input[type="range"] {
+    flex: 1; accent-color: var(--accent); cursor: pointer;
+  }
+  .v1131-gv-color {
+    width: 24px; height: 22px; padding: 0; border-radius: 4px;
+    border: 1px solid var(--border-strong); background: transparent; cursor: pointer;
+  }
+  .v1131-gv-select {
+    flex: 1; height: 23px; padding: 0 6px; border-radius: 5px;
+    border: 1px solid var(--border-strong); background: var(--bg-elevated);
+    color: var(--text-primary); font-size: 10.5px; outline: none;
+  }
+</style>
+
+<div id="v1131-govee-popover" role="dialog" aria-label="Govee Lights Control">
+  <div class="v1131-gv-hdr">
+    <span style="font-size:13px; font-weight:700; color:var(--text-primary);">Govee Lights</span>
+    <div style="display:flex; gap:5px;">
+      <button id="v1131-gv-alloff" type="button" class="btn btn-secondary" style="height:24px; padding:0 8px; font-size:10.5px;">All Off</button>
+      <button id="v1131-gv-refresh" type="button" class="icon-btn" style="width:24px; height:24px;" title="Refresh Govee State">↻</button>
+    </div>
+  </div>
+  <div id="v1131-gv-list" class="v1131-gv-list"></div>
+</div>
+
+<script id="v1131-govee-script">
+(function initV1131GoveeUi() {
+  if (!window.unifiAPI) return;
+
+  const BULB_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
+  const ROOM_ORDER = ['Dining Room Lights', 'Kitchen Lights', 'Living Room Lights', 'Other Lights'];
+
+  const anchor = document.getElementById('v1130-bambu-pills') || document.getElementById('v1130-bosch-pill') || document.getElementById('v1130-nest-pill') || document.getElementById('v1130-hero-pills');
+  const pop = document.getElementById('v1131-govee-popover');
+  const listEl = document.getElementById('v1131-gv-list');
+
+  let pill = document.getElementById('v1131-govee-pill');
+  if (anchor && !pill) {
+    pill = document.createElement('button');
+    pill.id = 'v1131-govee-pill';
+    pill.type = 'button';
+    pill.title = 'Click to control Govee Lights';
+    pill.innerHTML = BULB_SVG + '<span class="gv-label">Lights</span>';
+    anchor.insertAdjacentElement('afterend', pill);
+  }
+
+  let latestState = { configured: false, ok: false, devices: [] };
+  const expandedRooms = new Set();
+
+  function buildControlsBlock({ isRoom, roomName, dev, minK, maxK, hasBri, hasTemp, hasRgb, hasScenes }) {
+    const frag = document.createDocumentFragment();
+
+    if (hasBri) {
+      const r = document.createElement('div');
+      r.className = 'v1131-gv-ctrl-row';
+      const curBri = dev ? (dev.brightness ?? 100) : 100;
+      const lbl = document.createElement('span');
+      lbl.style.minWidth = '36px';
+      lbl.textContent = 'Bright';
+      const slider = document.createElement('input');
+      slider.type = 'range'; slider.min = '1'; slider.max = '100'; slider.value = String(curBri);
+      const val = document.createElement('span');
+      val.style.minWidth = '32px'; val.style.textAlign = 'right';
+      val.textContent = `${curBri}%`;
+      slider.addEventListener('input', () => { val.textContent = `${slider.value}%`; });
+      slider.addEventListener('change', async () => {
+        const payload = isRoom
+          ? { action: 'brightness', room: roomName, value: Number(slider.value) }
+          : { action: 'brightness', sku: dev.sku, device: dev.id, value: Number(slider.value) };
+        const res = await window.unifiAPI.goveeCommand(payload);
+        if (res && res.state) renderGoveeUi(res.state);
+      });
+      r.append(lbl, slider, val);
+      frag.appendChild(r);
+    }
+
+    if (hasTemp) {
+      const r = document.createElement('div');
+      r.className = 'v1131-gv-ctrl-row';
+      const curK = dev ? (dev.colorTempK || 3500) : 3500;
+      const lbl = document.createElement('span');
+      lbl.style.minWidth = '36px';
+      lbl.textContent = 'White';
+      const slider = document.createElement('input');
+      slider.type = 'range'; slider.min = String(minK || 2000); slider.max = String(maxK || 9000); slider.step = '100'; slider.value = String(curK);
+      const val = document.createElement('span');
+      val.style.minWidth = '36px'; val.style.textAlign = 'right';
+      val.textContent = `${curK}K`;
+      slider.addEventListener('input', () => { val.textContent = `${slider.value}K`; });
+      slider.addEventListener('change', async () => {
+        const payload = isRoom
+          ? { action: 'colorTemp', room: roomName, value: Number(slider.value) }
+          : { action: 'colorTemp', sku: dev.sku, device: dev.id, value: Number(slider.value) };
+        const res = await window.unifiAPI.goveeCommand(payload);
+        if (res && res.state) renderGoveeUi(res.state);
+      });
+      r.append(lbl, slider, val);
+      frag.appendChild(r);
+    }
+
+    if (hasRgb || (!isRoom && hasScenes)) {
+      const r = document.createElement('div');
+      r.className = 'v1131-gv-ctrl-row';
+
+      if (hasRgb) {
+        const cLbl = document.createElement('span');
+        cLbl.textContent = 'Color';
+        const picker = document.createElement('input');
+        picker.type = 'color';
+        picker.className = 'v1131-gv-color';
+        picker.value = (dev && dev.colorHex) || '#ffffff';
+        picker.addEventListener('change', async () => {
+          const payload = isRoom
+            ? { action: 'colorRgb', room: roomName, value: picker.value }
+            : { action: 'colorRgb', sku: dev.sku, device: dev.id, value: picker.value };
+          const res = await window.unifiAPI.goveeCommand(payload);
+          if (res && res.state) renderGoveeUi(res.state);
+        });
+        r.append(cLbl, picker);
+      }
+
+      if (!isRoom && hasScenes && window.unifiAPI.getGoveeScenes) {
+        const sel = document.createElement('select');
+        sel.className = 'v1131-gv-select';
+        sel.innerHTML = '<option value="">Scene...</option>';
+        let loaded = false;
+        const loadScenes = async () => {
+          if (loaded) return;
+          loaded = true;
+          sel.innerHTML = '<option value="">Loading scenes...</option>';
+          const sRes = await window.unifiAPI.getGoveeScenes({ sku: dev.sku, device: dev.id });
+          sel.innerHTML = '<option value="">Scene...</option>';
+          ((sRes && sRes.scenes) || []).forEach((sc) => {
+            const opt = document.createElement('option');
+            opt.value = JSON.stringify(sc.value);
+            opt.textContent = sc.name;
+            sel.appendChild(opt);
+          });
+        };
+        sel.addEventListener('focus', loadScenes);
+        sel.addEventListener('mousedown', loadScenes);
+        sel.addEventListener('change', async () => {
+          if (!sel.value) return;
+          let parsedVal = sel.value;
+          try { parsedVal = JSON.parse(sel.value); } catch (_) {}
+          const res = await window.unifiAPI.goveeCommand({ action: 'scene', sku: dev.sku, device: dev.id, value: parsedVal });
+          if (res && res.state) renderGoveeUi(res.state);
+        });
+        r.appendChild(sel);
+      }
+
+      frag.appendChild(r);
+    }
+
+    return frag;
+  }
+
+  function renderGoveeUi(st) {
+    latestState = st || { configured: false, ok: false, devices: [] };
+    if (!pill || !listEl) return;
+
+    if (!latestState.configured || (!latestState.ok && !(latestState.devices && latestState.devices.length))) {
+      pill.classList.remove('visible');
+      return;
+    }
+
+    const devs = Array.isArray(latestState.devices) ? latestState.devices : [];
+    const onCount = devs.filter((d) => d && d.on).length;
+    pill.classList.add('visible');
+    pill.classList.toggle('lights-on', onCount > 0);
+    const lbl = pill.querySelector('.gv-label');
+    if (lbl) lbl.textContent = onCount > 0 ? `${onCount}/${devs.length} On` : 'Lights Off';
+
+    listEl.innerHTML = '';
+    if (!devs.length) {
+      listEl.innerHTML = '<div style="font-size:11.5px; color:var(--text-secondary);">No controllable Govee lights found.</div>';
+      return;
+    }
+
+    // Group devices into Dining Room -> Kitchen -> Living Room -> Other
+    const groups = new Map();
+    ROOM_ORDER.forEach((r) => groups.set(r, []));
+    devs.forEach((d) => {
+      const rName = d.room || 'Other Lights';
+      if (!groups.has(rName)) groups.set(rName, []);
+      groups.get(rName).push(d);
+    });
+
+    for (const [roomName, roomDevs] of groups.entries()) {
+      if (!roomDevs.length) continue;
+
+      const roomOnCount = roomDevs.filter((d) => d.on).length;
+      const isExpanded = expandedRooms.has(roomName);
+
+      const grp = document.createElement('div');
+      grp.className = 'v1131-gv-group' + (isExpanded ? ' expanded' : '');
+
+      const hdr = document.createElement('div');
+      hdr.className = 'v1131-gv-group-hdr';
+      hdr.innerHTML = `
+        <div class="v1131-gv-group-title">
+          <span style="font-size:11px; opacity:0.75;">${isExpanded ? '▾' : '▸'}</span>
+          <span>${roomName}</span>
+          <span class="v1131-gv-group-meta">${roomOnCount}/${roomDevs.length} On</span>
+        </div>
+      `;
+
+      const roomToggle = document.createElement('button');
+      roomToggle.type = 'button';
+      roomToggle.className = 'v1131-gv-toggle' + (roomOnCount > 0 ? ' on' : '');
+      roomToggle.textContent = roomOnCount > 0 ? 'ON' : 'OFF';
+      roomToggle.title = `Turn all ${roomName} ${roomOnCount > 0 ? 'Off' : 'On'}`;
+      roomToggle.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        roomToggle.disabled = true;
+        const res = await window.unifiAPI.goveeCommand({ action: 'power', room: roomName, value: roomOnCount === 0 });
+        roomToggle.disabled = false;
+        if (res && res.state) renderGoveeUi(res.state);
+      });
+      hdr.appendChild(roomToggle);
+
+      hdr.addEventListener('click', () => {
+        if (expandedRooms.has(roomName)) expandedRooms.delete(roomName);
+        else expandedRooms.add(roomName);
+        renderGoveeUi(latestState);
+      });
+
+      const body = document.createElement('div');
+      body.className = 'v1131-gv-group-body';
+
+      if (isExpanded) {
+        // Room-wide master controls (if 2+ bulbs in this room)
+        if (roomDevs.length > 1) {
+          const roomCtrl = document.createElement('div');
+          roomCtrl.className = 'v1131-gv-room-ctrl';
+          const rcTitle = document.createElement('div');
+          rcTitle.style.cssText = 'font-size:10.5px; font-weight:700; color:var(--accent-hover); text-transform:uppercase; letter-spacing:0.04em;';
+          rcTitle.textContent = `All ${roomName}`;
+          roomCtrl.appendChild(rcTitle);
+          roomCtrl.appendChild(buildControlsBlock({
+            isRoom: true,
+            roomName,
+            dev: null,
+            minK: Math.max(...roomDevs.map((d) => d.colorTempMin || 2000)),
+            maxK: Math.min(...roomDevs.map((d) => d.colorTempMax || 9000)),
+            hasBri: roomDevs.some((d) => d.hasBrightness),
+            hasTemp: roomDevs.some((d) => d.hasColorTemp),
+            hasRgb: roomDevs.some((d) => d.hasColorRgb),
+            hasScenes: false
+          }));
+          body.appendChild(roomCtrl);
+        }
+
+        // Individual bulbs in this room
+        roomDevs.forEach((d) => {
+          const row = document.createElement('div');
+          row.className = 'v1131-gv-row';
+
+          const top = document.createElement('div');
+          top.className = 'v1131-gv-top';
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'v1131-gv-name';
+          nameEl.textContent = d.name + (d.online === false ? ' (Offline)' : '');
+          nameEl.title = `${d.name} (${d.sku})`;
+
+          const tBtn = document.createElement('button');
+          tBtn.type = 'button';
+          tBtn.className = 'v1131-gv-toggle' + (d.on ? ' on' : '');
+          tBtn.textContent = d.on ? 'ON' : 'OFF';
+          tBtn.addEventListener('click', async () => {
+            tBtn.disabled = true;
+            const res = await window.unifiAPI.goveeCommand({ action: 'power', sku: d.sku, device: d.id, value: !d.on });
+            tBtn.disabled = false;
+            if (res && res.state) renderGoveeUi(res.state);
+          });
+
+          top.append(nameEl, tBtn);
+          row.appendChild(top);
+
+          if (window.unifiAPI.setGoveeRoom) {
+            const grpRow = document.createElement('div');
+            grpRow.className = 'v1131-gv-ctrl-row';
+            const grpLbl = document.createElement('span');
+            grpLbl.style.minWidth = '36px';
+            grpLbl.textContent = 'Group';
+
+            const grpSel = document.createElement('select');
+            grpSel.className = 'v1131-gv-select';
+            const allRoomNames = Array.from(new Set([...ROOM_ORDER, ...devs.map((x) => x.room).filter(Boolean)]));
+            allRoomNames.forEach((rn) => {
+              const opt = document.createElement('option');
+              opt.value = rn;
+              opt.textContent = rn;
+              if (rn === d.room) opt.selected = true;
+              grpSel.appendChild(opt);
+            });
+            const customOpt = document.createElement('option');
+            customOpt.value = '__CUSTOM_GROUP__';
+            customOpt.textContent = '+ Custom Group...';
+            grpSel.appendChild(customOpt);
+
+            const customWrap = document.createElement('div');
+            customWrap.className = 'v1131-gv-ctrl-row';
+            customWrap.style.display = 'none';
+            const customInp = document.createElement('input');
+            customInp.type = 'text';
+            customInp.placeholder = 'New group name...';
+            customInp.style.cssText = 'flex:1; height:23px; padding:0 6px; border-radius:5px; border:1px solid var(--border-strong); background:var(--bg-bar); color:var(--text-primary); font-size:10.5px; outline:none;';
+            const customSet = document.createElement('button');
+            customSet.type = 'button';
+            customSet.className = 'v1131-gv-toggle';
+            customSet.textContent = 'Set';
+
+            const saveCustomGroup = async () => {
+              const newName = customInp.value.trim();
+              if (!newName) return;
+              expandedRooms.add(newName);
+              const res = await window.unifiAPI.setGoveeRoom({ device: d.id, room: newName });
+              if (res && res.state) renderGoveeUi(res.state);
+            };
+            customSet.addEventListener('click', saveCustomGroup);
+            customInp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') saveCustomGroup(); });
+            customWrap.append(customInp, customSet);
+
+            grpSel.addEventListener('change', async () => {
+              if (grpSel.value === '__CUSTOM_GROUP__') {
+                customWrap.style.display = 'flex';
+                customInp.focus();
+                return;
+              }
+              customWrap.style.display = 'none';
+              expandedRooms.add(grpSel.value);
+              const res = await window.unifiAPI.setGoveeRoom({ device: d.id, room: grpSel.value });
+              if (res && res.state) renderGoveeUi(res.state);
+            });
+
+            grpRow.append(grpLbl, grpSel);
+            row.append(grpRow, customWrap);
+          }
+
+          row.appendChild(buildControlsBlock({
+            isRoom: false,
+            roomName,
+            dev: d,
+            minK: d.colorTempMin,
+            maxK: d.colorTempMax,
+            hasBri: d.hasBrightness,
+            hasTemp: d.hasColorTemp,
+            hasRgb: d.hasColorRgb,
+            hasScenes: d.hasScenes
+          }));
+
+          body.appendChild(row);
+        });
+      }
+
+      grp.append(hdr, body);
+      listEl.appendChild(grp);
+    }
+  }
+
+  pill?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const opening = !pop.classList.contains('open');
+    if (opening) {
+      const r = pill.getBoundingClientRect();
+      pop.style.left = Math.max(12, Math.min(window.innerWidth - 365, r.left)) + 'px';
+    }
+    pop.classList.toggle('open', opening);
+    if (window.unifiAPI.setModalOpen) window.unifiAPI.setModalOpen(opening);
+  });
+
+  pop?.addEventListener('click', (e) => e.stopPropagation());
+
+  document.addEventListener('click', (e) => {
+    if (pop && pop.classList.contains('open') && !pop.contains(e.target) && !e.target.closest('#v1131-govee-pill')) {
+      pop.classList.remove('open');
+      if (typeof syncActiveState === 'function') syncActiveState();
+    }
+  });
+
+  document.getElementById('v1131-gv-alloff')?.addEventListener('click', async () => {
+    const res = await window.unifiAPI.goveeCommand({ action: 'allOff' });
+    if (res && res.state) renderGoveeUi(res.state);
+  });
+
+  document.getElementById('v1131-gv-refresh')?.addEventListener('click', async () => {
+    if (window.unifiAPI.getGoveeState) renderGoveeUi(await window.unifiAPI.getGoveeState());
+  });
+
+  function injectGoveeSettingsCard() {
+    const modalBody = document.querySelector('#settings-modal .modal-body');
+    if (!modalBody || document.getElementById('v1131-govee-settings-card')) return;
+    const card = document.createElement('div');
+    card.id = 'v1131-govee-settings-card';
+    card.className = 'section-card';
+    card.dataset.settingsTab = 'connections';
+    card.innerHTML = `
+      <div class="section-head">
+        <div>
+          <span class="section-title">Govee Lights (Cloud OpenAPI)</span>
+          <span class="section-sub">Auto-discovers Wi-Fi bulbs &amp; plugs • Govee Home App → Profile → Settings → Apply for API Key</span>
+        </div>
+        <button id="v1131-govee-test" type="button" class="btn btn-secondary" style="height:26px; font-size:11px;">Test &amp; Connect</button>
+      </div>
+      <div class="api-field">
+        <label for="govee-api-key">Govee-API-Key</label>
+        <input id="govee-api-key" class="field-input" type="password" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+      </div>
+      <div id="v1131-govee-test-msg" style="font-size:11px; color:var(--text-secondary);"></div>
+    `;
+    modalBody.appendChild(card);
+
+    document.getElementById('v1131-govee-test')?.addEventListener('click', async () => {
+      const msg = document.getElementById('v1131-govee-test-msg');
+      const key = (document.getElementById('govee-api-key')?.value || '').trim();
+      if (msg) { msg.style.color = 'var(--text-secondary)'; msg.textContent = 'Connecting to Govee OpenAPI...'; }
+      const res = await window.unifiAPI.testGoveeConnection(key);
+      if (msg) {
+        if (res && res.ok) {
+          msg.style.color = '#4ade80';
+          msg.textContent = `Connected: found ${(res.devices || []).length} controllable Govee device(s).`;
+        } else {
+          msg.style.color = '#f87171';
+          msg.textContent = (res && res.error) || 'Connection failed.';
+        }
+      }
+    });
+  }
+
+  if (window.unifiAPI.onGoveeUpdated) window.unifiAPI.onGoveeUpdated(renderGoveeUi);
+
+  setTimeout(async () => {
+    injectGoveeSettingsCard();
+    const cfg = await window.unifiAPI.getConfig();
+    const gk = (cfg && cfg.goveeConfig && cfg.goveeConfig.apiKey) || '';
+    const inp = document.getElementById('govee-api-key');
+    if (inp && gk) inp.value = gk;
+    if (window.unifiAPI.getGoveeState) window.unifiAPI.getGoveeState().then(renderGoveeUi);
+  }, 750);
+
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    const apiKey = (document.getElementById('govee-api-key')?.value || '').trim();
+    const prevCfg = await window.unifiAPI.getConfig(); await window.unifiAPI.saveConfig({ goveeConfig: { ...((prevCfg && prevCfg.goveeConfig) || {}), apiKey } });
+    if (window.unifiAPI.getGoveeState) window.unifiAPI.getGoveeState().then(renderGoveeUi);
+  });
+})();
+</script>
+<!-- v1131-govee-ui-end -->
+<!-- v1131-automations-ui-start -->
+<style id="v1131-automations-style">
+  .v1131-routine-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .v1131-auto-block {
+    display: flex; flex-direction: column; gap: 7px;
+    padding: 10px; border-radius: 8px;
+    background: var(--bg-surface); border: 1px solid var(--border);
+  }
+  .v1131-auto-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .v1131-auto-title {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; color: var(--text-primary); cursor: pointer;
+  }
+  .v1131-auto-checks {
+    display: flex; flex-wrap: wrap; gap: 5px 10px;
+    max-height: 92px; overflow-y: auto;
+    padding: 6px 8px; border-radius: 6px;
+    background: var(--bg-bar); border: 1px solid var(--border);
+  }
+  .v1131-auto-chk {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; color: var(--text-secondary); cursor: pointer; white-space: nowrap;
+  }
+  .v1131-auto-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    font-size: 11.5px; color: var(--text-secondary);
+  }
+</style>
+<script id="v1131-automations-script">
+(function initV1131AutomationsUi() {
+  if (!window.unifiAPI || !window.unifiAPI.getAutomations) return;
+
+  let cachedDevices = [];
+
+  function getRoomList() {
+    const base = ['Dining Room Lights', 'Kitchen Lights', 'Living Room Lights', 'Other Lights'];
+    const found = cachedDevices.map((d) => d && d.room).filter(Boolean);
+    return Array.from(new Set([...base, ...found]));
+  }
+
+  function refreshRoutineRoomSelects() {
+    const rooms = getRoomList();
+    ['v1131-gv-movie-room', 'v1131-qa-movie-room'].forEach((id) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = '';
+      rooms.forEach((r) => {
+        const o = document.createElement('option');
+        o.value = r;
+        o.textContent = r;
+        sel.appendChild(o);
+      });
+      if (prev && rooms.includes(prev)) sel.value = prev;
+      else if (rooms.includes('Living Room Lights')) sel.value = 'Living Room Lights';
+    });
+  }
+
+  // 1. Add One-Click Routines bar inside Govee Popover
+  function injectGoveePopoverRoutines() {
+    const pop = document.getElementById('v1131-govee-popover');
+    const list = document.getElementById('v1131-gv-list');
+    if (!pop || !list || document.getElementById('v1131-gv-routines')) return;
+
+    const bar = document.createElement('div');
+    bar.id = 'v1131-gv-routines';
+    bar.className = 'v1131-routine-bar';
+    bar.innerHTML = `
+      <button id="v1131-gv-goodnight" type="button" class="btn btn-secondary" style="height:24px; padding:0 8px; font-size:10.5px;">🌙 Goodnight</button>
+      <select id="v1131-gv-movie-room" class="v1131-gv-select" style="flex:1; min-width:110px;"></select>
+      <button id="v1131-gv-movie" type="button" class="btn btn-primary" style="height:24px; padding:0 8px; font-size:10.5px;">🎬 Movie</button>
+    `;
+    pop.insertBefore(bar, list);
+    refreshRoutineRoomSelects();
+
+    document.getElementById('v1131-gv-goodnight')?.addEventListener('click', () => {
+      window.unifiAPI.runRoutine({ name: 'goodnight' });
+    });
+    document.getElementById('v1131-gv-movie')?.addEventListener('click', () => {
+      const room = document.getElementById('v1131-gv-movie-room')?.value || '';
+      window.unifiAPI.runRoutine({ name: 'movie', room });
+    });
+  }
+
+  // 2. Add One-Click Routines section to Quick Actions Drawer (Ctrl+Shift+Q)
+  function injectQuickActionsRoutines() {
+    const qaBody = document.querySelector('#v1110-qa-drawer .v1110-qa-body');
+    if (!qaBody || document.getElementById('v1131-qa-routines-sec')) return;
+
+    const sec = document.createElement('div');
+    sec.id = 'v1131-qa-routines-sec';
+    sec.className = 'v1110-qa-sec';
+    sec.innerHTML = `
+      <h4>One-Click Routines</h4>
+      <div class="v1110-qa-row" style="margin-bottom:6px;">
+        <button id="v1131-qa-goodnight" type="button" class="v1110-btn">🌙 Goodnight (Lights Off + Nest Eco)</button>
+      </div>
+      <div class="v1110-qa-row" style="align-items:center;">
+        <select id="v1131-qa-movie-room" class="v1110-input" style="margin-bottom:0; flex:1; width:auto;"></select>
+        <button id="v1131-qa-movie" type="button" class="v1110-btn">🎬 Movie Mode</button>
+      </div>
+    `;
+    qaBody.insertBefore(sec, qaBody.firstChild);
+    refreshRoutineRoomSelects();
+
+    document.getElementById('v1131-qa-goodnight')?.addEventListener('click', () => {
+      window.unifiAPI.runRoutine({ name: 'goodnight' });
+    });
+    document.getElementById('v1131-qa-movie')?.addEventListener('click', () => {
+      const room = document.getElementById('v1131-qa-movie-room')?.value || '';
+      window.unifiAPI.runRoutine({ name: 'movie', room });
+    });
+  }
+
+  // 3. Inject Cross-Device Automations card into Settings -> Telemetry & Alerts
+  function buildDeviceCheckboxes(containerId, selectedIds) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const selSet = new Set((selectedIds || []).map(String));
+    el.innerHTML = '';
+    if (!cachedDevices.length) {
+      el.innerHTML = '<span style="font-size:11px; color:var(--text-muted);">Connect Govee API first to list bulbs.</span>';
+      return;
+    }
+    cachedDevices.forEach((d) => {
+      const lbl = document.createElement('label');
+      lbl.className = 'v1131-auto-chk';
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.value = d.id;
+      chk.checked = selSet.has(String(d.id));
+      const sp = document.createElement('span');
+      sp.textContent = d.name;
+      lbl.append(chk, sp);
+      el.appendChild(lbl);
+    });
+  }
+
+  function readCheckedIds(containerId) {
+    const el = document.getElementById(containerId);
+    if (!el) return [];
+    return Array.from(el.querySelectorAll('input[type="checkbox"]:checked')).map((c) => c.value);
+  }
+
+  async function injectAutomationsSettingsCard() {
+    const modalBody = document.querySelector('#settings-modal .modal-body');
+    if (!modalBody) return;
+
+    if (!document.getElementById('v1131-automations-card')) {
+      const card = document.createElement('div');
+      card.id = 'v1131-automations-card';
+      card.className = 'section-card';
+      card.dataset.settingsTab = 'telemetry';
+      card.innerHTML = `
+        <div class="section-head">
+          <div>
+            <span class="section-title">Cross-Device Automations (Govee Lights)</span>
+            <span class="section-sub">Lights automatically restore to their previous state after alerts, flashes, or playback</span>
+          </div>
+        </div>
+
+        <div class="v1131-auto-block">
+          <div class="v1131-auto-head">
+            <label class="v1131-auto-title"><input id="auto-ns-en" type="checkbox" /> Nightscout CGM → Govee Alert</label>
+            <button id="auto-ns-test" type="button" class="btn btn-secondary" style="height:23px; padding:0 8px; font-size:10.5px;">Test Flash</button>
+          </div>
+          <div class="v1131-auto-row">
+            <label>Low Color <input id="auto-ns-low" type="color" class="v1131-gv-color" value="#ef4444" /></label>
+            <label>High Color <input id="auto-ns-high" type="color" class="v1131-gv-color" value="#3b82f6" /></label>
+            <label>Max Duration (min, 0 = until BG normal) <input id="auto-ns-dur" type="number" min="0" max="240" value="0" class="hex-input" style="width:54px;" /></label>
+          </div>
+          <div id="auto-ns-devs" class="v1131-auto-checks"></div>
+        </div>
+
+        <div class="v1131-auto-block">
+          <div class="v1131-auto-head">
+            <label class="v1131-auto-title"><input id="auto-bambu-en" type="checkbox" /> Bambu Lab → Govee Print Status Flash</label>
+            <button id="auto-bambu-test" type="button" class="btn btn-secondary" style="height:23px; padding:0 8px; font-size:10.5px;">Test Flash</button>
+          </div>
+          <div class="v1131-auto-row">
+            <label>Finish Color <input id="auto-bambu-fin" type="color" class="v1131-gv-color" value="#22c55e" /></label>
+            <label>Fail Color <input id="auto-bambu-fail" type="color" class="v1131-gv-color" value="#ef4444" /></label>
+          </div>
+          <div id="auto-bambu-devs" class="v1131-auto-checks"></div>
+        </div>
+
+        <div class="v1131-auto-block">
+          <div class="v1131-auto-head">
+            <label class="v1131-auto-title"><input id="auto-bosch-en" type="checkbox" /> Bosch Dishwasher → Govee Cycle Complete Flash</label>
+            <button id="auto-bosch-test" type="button" class="btn btn-secondary" style="height:23px; padding:0 8px; font-size:10.5px;">Test Flash</button>
+          </div>
+          <div class="v1131-auto-row">
+            <label>Finish Color <input id="auto-bosch-fin" type="color" class="v1131-gv-color" value="#38bdf8" /></label>
+          </div>
+          <div id="auto-bosch-devs" class="v1131-auto-checks"></div>
+        </div>
+
+        <div class="v1131-auto-block">
+          <div class="v1131-auto-head">
+            <label class="v1131-auto-title"><input id="auto-taut-en" type="checkbox" /> Tautulli / Plex → Govee Playback Scene</label>
+          </div>
+          <div class="v1131-auto-row">
+            <label style="flex:1; min-width:180px;">Player Name <input id="auto-taut-player" type="text" class="field-input" style="height:26px;" placeholder="Living Room Shield" /></label>
+            <label class="v1131-auto-chk"><input id="auto-taut-restore" type="checkbox" checked /> Restore lights when playback stops</label>
+          </div>
+          <div style="font-size:10.5px; color:var(--text-secondary);">Turn <strong>OFF</strong> when playing (e.g. Living Room Fan lights):</div>
+          <div id="auto-taut-off-devs" class="v1131-auto-checks"></div>
+          <div style="font-size:10.5px; color:var(--text-secondary);">Turn <strong>ON</strong> when playing (e.g. Backlight Tv 3, Uplifter Lamp, Floor lamp):</div>
+          <div id="auto-taut-on-devs" class="v1131-auto-checks"></div>
+        </div>
+
+        <div class="v1131-auto-block">
+          <div class="v1131-auto-title">Routine Options (Goodnight &amp; Movie Mode)</div>
+          <div class="v1131-auto-row">
+            <label class="v1131-auto-chk"><input id="auto-rt-eco" type="checkbox" checked /> Goodnight sets Nest to Eco</label>
+            <label class="v1131-auto-chk"><input id="auto-rt-sab" type="checkbox" checked /> Movie Mode throttles SABnzbd to 25%</label>
+            <label>Movie Dim % <input id="auto-rt-bri" type="number" min="1" max="100" value="15" class="hex-input" style="width:54px;" /></label>
+          </div>
+        </div>
+      `;
+      modalBody.appendChild(card);
+
+      document.getElementById('auto-ns-test')?.addEventListener('click', () => window.unifiAPI.testAutomation('nightscout'));
+      document.getElementById('auto-bambu-test')?.addEventListener('click', () => window.unifiAPI.testAutomation('bambu'));
+      document.getElementById('auto-bosch-test')?.addEventListener('click', () => window.unifiAPI.testAutomation('bosch'));
+    }
+
+    const cfg = await window.unifiAPI.getAutomations();
+    const setChk = (id, v) => { const e = document.getElementById(id); if (e) e.checked = Boolean(v); };
+    const setVal = (id, v) => { const e = document.getElementById(id); if (e && v !== undefined) e.value = String(v); };
+
+    setChk('auto-ns-en', cfg.nightscout.enabled);
+    setVal('auto-ns-low', cfg.nightscout.lowColor);
+    setVal('auto-ns-high', cfg.nightscout.highColor);
+    setVal('auto-ns-dur', cfg.nightscout.durationMin);
+    buildDeviceCheckboxes('auto-ns-devs', cfg.nightscout.deviceIds);
+
+    setChk('auto-bambu-en', cfg.bambu.enabled);
+    setVal('auto-bambu-fin', cfg.bambu.finishColor);
+    setVal('auto-bambu-fail', cfg.bambu.failColor);
+    buildDeviceCheckboxes('auto-bambu-devs', cfg.bambu.deviceIds);
+
+    setChk('auto-bosch-en', cfg.bosch.enabled);
+    setVal('auto-bosch-fin', cfg.bosch.finishColor);
+    buildDeviceCheckboxes('auto-bosch-devs', cfg.bosch.deviceIds);
+
+    setChk('auto-taut-en', cfg.tautulli.enabled);
+    setVal('auto-taut-player', cfg.tautulli.playerName);
+    setChk('auto-taut-restore', cfg.tautulli.restoreOnStop);
+    buildDeviceCheckboxes('auto-taut-off-devs', cfg.tautulli.turnOffIds);
+    buildDeviceCheckboxes('auto-taut-on-devs', cfg.tautulli.turnOnIds);
+
+    setChk('auto-rt-eco', cfg.routines.goodnightNestEco);
+    setChk('auto-rt-sab', cfg.routines.movieThrottleSab);
+    setVal('auto-rt-bri', cfg.routines.movieBrightness);
+  }
+
+  if (window.unifiAPI.onGoveeUpdated) {
+    window.unifiAPI.onGoveeUpdated((st) => {
+      if (st && Array.isArray(st.devices)) {
+        cachedDevices = st.devices;
+        refreshRoutineRoomSelects();
+      }
+    });
+  }
+
+  setTimeout(async () => {
+    if (window.unifiAPI.getGoveeState) {
+      const st = await window.unifiAPI.getGoveeState();
+      if (st && Array.isArray(st.devices)) cachedDevices = st.devices;
+    }
+    injectGoveePopoverRoutines();
+    injectQuickActionsRoutines();
+    injectAutomationsSettingsCard();
+  }, 900);
+
+  const settingsModal = document.getElementById('settings-modal');
+  if (settingsModal && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(() => {
+      if (settingsModal.classList.contains('open')) injectAutomationsSettingsCard();
+    }).observe(settingsModal, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    if (!document.getElementById('v1131-automations-card')) return;
+    await window.unifiAPI.saveAutomations({
+      nightscout: {
+        enabled: Boolean(document.getElementById('auto-ns-en')?.checked),
+        lowColor: document.getElementById('auto-ns-low')?.value || '#ef4444',
+        highColor: document.getElementById('auto-ns-high')?.value || '#3b82f6',
+        durationMin: Math.max(0, Number(document.getElementById('auto-ns-dur')?.value) || 0),
+        deviceIds: readCheckedIds('auto-ns-devs')
+      },
+      bambu: {
+        enabled: Boolean(document.getElementById('auto-bambu-en')?.checked),
+        finishColor: document.getElementById('auto-bambu-fin')?.value || '#22c55e',
+        failColor: document.getElementById('auto-bambu-fail')?.value || '#ef4444',
+        deviceIds: readCheckedIds('auto-bambu-devs')
+      },
+      bosch: {
+        enabled: Boolean(document.getElementById('auto-bosch-en')?.checked),
+        finishColor: document.getElementById('auto-bosch-fin')?.value || '#38bdf8',
+        deviceIds: readCheckedIds('auto-bosch-devs')
+      },
+      tautulli: {
+        enabled: Boolean(document.getElementById('auto-taut-en')?.checked),
+        playerName: (document.getElementById('auto-taut-player')?.value || '').trim() || 'Living Room Shield',
+        restoreOnStop: Boolean(document.getElementById('auto-taut-restore')?.checked),
+        turnOffIds: readCheckedIds('auto-taut-off-devs'),
+        turnOnIds: readCheckedIds('auto-taut-on-devs')
+      },
+      routines: {
+        goodnightNestEco: Boolean(document.getElementById('auto-rt-eco')?.checked),
+        movieThrottleSab: Boolean(document.getElementById('auto-rt-sab')?.checked),
+        movieBrightness: Math.max(1, Math.min(100, Number(document.getElementById('auto-rt-bri')?.value) || 15))
+      }
+    });
+  });
+})();
+</script>
+<!-- v1131-automations-ui-end -->
+<!-- v1131-settings-accordion-start -->
+<style id="v1131-settings-accordion-style">
+  .section-card {
+    transition: border-color 0.15s ease;
+  }
+  .section-card .section-head {
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-card .section-head::after {
+    content: '▾';
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .section-card.collapsed .section-head::after {
+    transform: rotate(-90deg);
+  }
+  .section-card.collapsed > :not(.section-head) {
+    display: none !important;
+  }
+</style>
+<script id="v1131-settings-accordion-script">
+(function initV1131SettingsAccordion() {
+  const modal = document.getElementById('settings-modal');
+  if (!modal) return;
+
+  function setupAccordions() {
+    modal.querySelectorAll('.section-card').forEach((card, idx) => {
+      const head = card.querySelector('.section-head');
+      if (!head || head.dataset.accordionWired) return;
+      head.dataset.accordionWired = '1';
+
+      // Default expand the first 2 sections, collapse the rest to keep settings compact
+      if (idx >= 2) {
+        card.classList.add('collapsed');
+      }
+
+      head.addEventListener('click', () => {
+        card.classList.toggle('collapsed');
+      });
+    });
+  }
+
+  const mo = new MutationObserver(() => {
+    if (modal.classList.contains('open')) setupAccordions();
+  });
+  mo.observe(modal, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(setupAccordions, 800);
+})();
+</script>
+<!-- v1131-settings-accordion-end -->
+<!-- v1132-multitaut-ui-start -->
+<style id="v1132-multitaut-style">
+  .v1132-taut-rule-card {
+    display: flex; flex-direction: column; gap: 7px;
+    padding: 9px; border-radius: 7px;
+    background: var(--bg-bar); border: 1px solid var(--border);
+    margin-top: 6px;
+  }
+</style>
+<script id="v1132-multitaut-script">
+(function initV1132MultiTautUi() {
+  const modal = document.getElementById('settings-modal');
+  if (!modal) return;
+
+  function renderTautulliRulesList(rulesList, cachedDevs) {
+    const wrap = document.getElementById('v1132-taut-rules-wrap');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+
+    const list = Array.isArray(rulesList) && rulesList.length ? rulesList : [{
+      id: 'rule-' + Date.now().toString(36),
+      enabled: false,
+      playerName: 'Living Room TV',
+      restoreOnStop: true,
+      turnOffIds: [],
+      turnOnIds: []
+    }];
+
+    list.forEach((rule, idx) => {
+      const card = document.createElement('div');
+      card.className = 'v1132-taut-rule-card';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'v1131-auto-row';
+      topRow.innerHTML = `
+        <label class="v1131-auto-chk"><input type="checkbox" class="tr-en" ${rule.enabled ? 'checked' : ''} /> Enable Rule #${idx + 1}</label>
+        <label style="flex:1; min-width:160px;">Player Name <input type="text" class="field-input tr-player" style="height:26px;" value="${String(rule.playerName || '').replace(/"/g, '&quot;')}" placeholder="Living Room TV / Shield" /></label>
+        <label class="v1131-auto-chk"><input type="checkbox" class="tr-restore" ${rule.restoreOnStop !== false ? 'checked' : ''} /> Restore on stop</label>
+        <button type="button" class="icon-btn tr-del" title="Remove Rule" style="color:var(--offline);">×</button>
+      `;
+
+      topRow.querySelector('.tr-del').addEventListener('click', () => {
+        list.splice(idx, 1);
+        renderTautulliRulesList(list, cachedDevs);
+      });
+
+      const makeChecks = (titleText, selectedIds) => {
+        const box = document.createElement('div');
+        box.style.cssText = 'display:flex; flex-direction:column; gap:3px; margin-top:2px;';
+        const lbl = document.createElement('div');
+        lbl.style.cssText = 'font-size:10.5px; color:var(--text-secondary);';
+        lbl.textContent = titleText;
+        box.appendChild(lbl);
+
+        const chks = document.createElement('div');
+        chks.className = 'v1131-auto-checks tr-checks-' + (titleText.includes('OFF') ? 'off' : 'on');
+        const selSet = new Set((selectedIds || []).map(String));
+
+        if (!cachedDevs.length) {
+          chks.innerHTML = '<span style="font-size:11px; color:var(--text-muted);">Connect Govee API first to list bulbs.</span>';
+        } else {
+          cachedDevs.forEach((d) => {
+            const clbl = document.createElement('label');
+            clbl.className = 'v1131-auto-chk';
+            const chk = document.createElement('input');
+            chk.type = 'checkbox';
+            chk.value = d.id;
+            chk.checked = selSet.has(String(d.id));
+            const sp = document.createElement('span');
+            sp.textContent = d.name;
+            clbl.append(chk, sp);
+            chks.appendChild(clbl);
+          });
+        }
+        box.appendChild(chks);
+        return box;
+      };
+
+      card.appendChild(topRow);
+      card.appendChild(makeChecks('Turn OFF when playing:', rule.turnOffIds));
+      card.appendChild(makeChecks('Turn ON when playing:', rule.turnOnIds));
+      wrap.appendChild(card);
+    });
+  }
+
+  // Replace legacy single-rule block in automations card
+  const mo = new MutationObserver(() => {
+    const card = document.getElementById('v1131-automations-card');
+    if (!card || card.dataset.multitautWired) return;
+    card.dataset.multitautWired = '1';
+
+    const oldBlock = card.querySelector('#auto-taut-en')?.closest('.v1131-auto-block');
+    if (!oldBlock) return;
+
+    const newBlock = document.createElement('div');
+    newBlock.className = 'v1131-auto-block';
+    newBlock.innerHTML = `
+      <div class="v1131-auto-head">
+        <span class="v1131-auto-title">Tautulli / Plex → Multi-Room Playback Scenes</span>
+        <button id="v1132-add-rule" type="button" class="btn btn-secondary" style="height:23px; padding:0 8px; font-size:10.5px;">+ Add Room Rule</button>
+      </div>
+      <div id="v1132-taut-rules-wrap"></div>
+    `;
+    oldBlock.replaceWith(newBlock);
+
+    window.unifiAPI.getAutomations().then(async (cfg) => {
+      const cachedDevs = (window.lastGoveeDevs || (await window.unifiAPI.getGoveeState()).devices) || [];
+      const rules = Array.isArray(cfg && cfg.tautulliRules) ? cfg.tautulliRules : (cfg && cfg.tautulli ? [cfg.tautulli] : []);
+      renderTautulliRulesList(rules, cachedDevs);
+
+      document.getElementById('v1132-add-rule')?.addEventListener('click', () => {
+        const wrap = document.getElementById('v1132-taut-rules-wrap');
+        const cards = wrap ? Array.from(wrap.querySelectorAll('.v1132-taut-rule-card')) : [];
+        const currentRules = cards.map((c) => ({
+          enabled: c.querySelector('.tr-en')?.checked,
+          playerName: c.querySelector('.tr-player')?.value || '',
+          restoreOnStop: c.querySelector('.tr-restore')?.checked,
+          turnOffIds: Array.from(c.querySelectorAll('.tr-checks-off input:checked')).map((i) => i.value),
+          turnOnIds: Array.from(c.querySelectorAll('.tr-checks-on input:checked')).map((i) => i.value)
+        }));
+        currentRules.push({
+          id: 'rule-' + Date.now().toString(36),
+          enabled: true,
+          playerName: 'Bedroom TV',
+          restoreOnStop: true,
+          turnOffIds: [],
+          turnOnIds: []
+        });
+        renderTautulliRulesList(currentRules, cachedDevs);
+      });
+    });
+  });
+
+  mo.observe(modal, { attributes: true, attributeFilter: ['class'] });
+
+  // Hook save button to collect multiple rules
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    const wrap = document.getElementById('v1132-taut-rules-wrap');
+    if (!wrap) return;
+    const cards = Array.from(wrap.querySelectorAll('.v1132-taut-rule-card'));
+    const tautulliRules = cards.map((c) => ({
+      enabled: Boolean(c.querySelector('.tr-en')?.checked),
+      playerName: (c.querySelector('.tr-player')?.value || '').trim(),
+      restoreOnStop: Boolean(c.querySelector('.tr-restore')?.checked),
+      turnOffIds: Array.from(c.querySelectorAll('.tr-checks-off input:checked')).map((i) => i.value),
+      turnOnIds: Array.from(c.querySelectorAll('.tr-checks-on input:checked')).map((i) => i.value)
+    }));
+    const cur = await window.unifiAPI.getAutomations();
+    await window.unifiAPI.saveAutomations({ ...cur, tautulliRules });
+  });
+})();
+</script>
+<!-- v1132-multitaut-ui-end -->
+<!-- v1131-maceaudio-brand-start -->
+<style id="v1131-maceaudio-brand-style">
+  .mace-audio-brand-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    object-fit: contain;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(124, 58, 237, 0.35);
+  }
+  .mace-audio-lock-logo {
+    width: 86px;
+    height: 86px;
+    border-radius: 14px;
+    object-fit: contain;
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.45);
+    margin-bottom: 4px;
+  }
+</style>
+<script id="v1131-maceaudio-brand-script">
+(function initMaceAudioBranding() {
+  // 1. Swap Settings Modal side marks to logo.jpg if available
+  const sideMarks = document.querySelectorAll('.settings-side-mark');
+  sideMarks.forEach((m) => {
+    if (!m.querySelector('img')) {
+      m.innerHTML = '<img src="../assets/logo.jpg" alt="Mace Audio" style="width:100%; height:100%; border-radius:inherit; object-fit:contain;" />';
+    }
+  });
+
+  // 2. Swap main brand mark SVG with logo.jpg image if available
+  const brandMarks = document.querySelectorAll('.brand-mark');
+  brandMarks.forEach((bm) => {
+    if (!bm.querySelector('img')) {
+      bm.innerHTML = '<img src="../assets/logo.jpg" alt="Mace Audio" class="mace-audio-brand-logo" />';
+    }
+  });
+
+  // 3. Ensure lock screen uses logo.jpg
+  const lockLogo = document.querySelector('.lock-card img');
+  if (lockLogo) {
+    lockLogo.src = '../assets/logo.jpg';
+    lockLogo.className = 'mace-audio-lock-logo';
+    lockLogo.style.display = 'block';
+  }
+})();
+</script>
+<!-- v1131-maceaudio-brand-end -->
 </body>
 </html>
