@@ -8020,24 +8020,26 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
   <span>MACE AUDIO • Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.</span>
 </div>
 <!-- v1131-maceaudio-footer-end -->
+
 <!-- v1132-agenda-fix-start -->
 <style id="v1132-agenda-fix-style">
-  /* Ensure sidebar leaves room for the global watermark footer and auto-expands agenda */
-  .sidebar, aside, .left-sidebar {
-    padding-bottom: 36px !important;
+  #v1130-sidebar {
+    bottom: 22px !important;
+    padding-bottom: 0 !important;
   }
-  .sidebar-agenda, #sidebar-agenda, .agenda-container, [id*="agenda"] {
-    max-height: none !important;
-    overflow-y: visible !important;
+  #v1130-sidebar-agenda {
     height: auto !important;
+    max-height: 45vh !important;
+    overflow-y: auto !important;
+    flex-shrink: 0 !important;
+    padding: 8px 8px 10px !important;
   }
-  .agenda-item, .agenda-row {
+  .v1130-ag-item {
     cursor: pointer;
-    transition: background 0.15s ease;
+    transition: background 0.14s ease;
   }
-  .agenda-item:hover, .agenda-row:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-radius: 6px;
+  .v1130-ag-item:hover {
+    background: var(--bg-elevated) !important;
   }
   #mace-event-modal {
     position: fixed; inset: 0; background: rgba(0,0,0,0.6);
@@ -8058,7 +8060,7 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
   <div class="mace-event-card">
     <div id="mace-ev-title" class="mace-event-title">Event Title</div>
     <div id="mace-ev-time" class="mace-event-time">All Day</div>
-    <div id="mace-ev-desc" style="font-size:13px; color:var(--text-secondary); line-height:1.4;">Synced calendar entry.</div>
+    <div id="mace-ev-desc" style="font-size:13px; color:var(--text-secondary); line-height:1.4;"></div>
     <div style="margin-top:18px; text-align:right;">
       <button id="mace-ev-close" type="button" class="btn btn-primary" style="height:28px; padding:0 14px; font-size:11.5px;">Close</button>
     </div>
@@ -8066,51 +8068,809 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
 </div>
 
 <script id="v1132-agenda-fix-script">
-(function initPerfectAgendaDedup() {
+(function initAgendaDateAndModal() {
   const modal = document.getElementById('mace-event-modal');
-  document.getElementById('mace-ev-close')?.addEventListener('click', () => modal.classList.remove('open'));
-  modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+  const closeModal = () => {
+    if (modal) modal.classList.remove('open');
+    if (typeof syncActiveState === 'function') syncActiveState();
+  };
+  document.getElementById('mace-ev-close')?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-  const observer = new MutationObserver(() => {
-    const items = document.querySelectorAll('.sidebar-agenda div, .agenda-item, [class*="agenda"]');
-    const seenSignatures = new Set();
+  function updateAgendaDateHeader() {
+    const headSpan = document.querySelector('#v1130-sidebar-agenda .v1130-ag-head > span');
+    if (!headSpan) return;
+    const dStr = new Date().toLocaleDateString([], { month: 'short', day: 'numeric' });
+    headSpan.textContent = `Today's Agenda • ${dStr}`;
+  }
 
-    items.forEach((el) => {
-      if (el.children.length > 2 || el.tagName === 'SPAN') return;
-      const rawText = el.textContent.trim();
-      if (!rawText || rawText === "TODAY'S AGENDA") return;
-
-      // Create a strict signature combining the title text + time slot (e.g. "Change Maggie's Site" + "All Day")
-      const isAllDay = /all day/i.test(rawText);
-      const cleanTitle = rawText
-        .replace(/All Day/gi, '')
-        .replace(/\d{1,2}:\d{2}\s*(am|pm)?/gi, '')
-        .trim();
-
-      if (!cleanTitle) return;
-      const signature = cleanTitle.toLowerCase() + (isAllDay ? '-allday' : '-timed');
-
-      if (seenSignatures.has(signature)) {
-        el.style.display = 'none'; // Hide exact duplicates across multi-calendars
-      } else {
-        seenSignatures.add(signature);
-        el.style.display = '';
-        if (!el.dataset.clickWired) {
-          el.dataset.clickWired = '1';
-          el.style.cursor = 'pointer';
-          el.addEventListener('click', () => {
-            document.getElementById('mace-ev-title').textContent = cleanTitle;
-            document.getElementById('mace-ev-time').textContent = isAllDay ? 'All Day Event' : 'Scheduled Event';
-            modal.classList.add('open');
-          });
-        }
-      }
-    });
+  document.addEventListener('click', (e) => {
+    const item = e.target.closest('#v1130-ag-list .v1130-ag-item');
+    if (!item || !modal) return;
+    const timeTxt = item.querySelector('.v1130-ag-time')?.textContent?.trim() || 'All Day';
+    const titleSpans = item.querySelectorAll('span');
+    const titleTxt = titleSpans.length ? titleSpans[titleSpans.length - 1].textContent.trim() : item.textContent.trim();
+    const calName = item.getAttribute('title') || 'Synced Calendar';
+    document.getElementById('mace-ev-title').textContent = titleTxt;
+    document.getElementById('mace-ev-time').textContent = `${new Date().toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })} • ${timeTxt}`;
+    document.getElementById('mace-ev-desc').textContent = `Calendar: ${calName}`;
+    modal.classList.add('open');
+    if (window.unifiAPI && window.unifiAPI.setModalOpen) window.unifiAPI.setModalOpen(true);
   });
 
-  observer.observe(document.body, { childList: true, subtree: true });
+  setTimeout(updateAgendaDateHeader, 300);
+  setInterval(updateAgendaDateHeader, 60000);
 })();
 </script>
 <!-- v1132-agenda-fix-end -->
+
+<!-- v1132-rolling-ui-start -->
+<style id="v1132-rolling-ui-style">
+  #v1130-sidebar-agenda {
+    height: auto !important;
+    max-height: 48vh !important;
+    overflow-y: auto !important;
+    flex-shrink: 0 !important;
+    padding: 8px 8px 10px !important;
+  }
+  .v1132-day-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .v1132-day-group:last-child { margin-bottom: 0; }
+
+  /* Focused Today card */
+  .v1132-day-group.is-today {
+    padding: 7px 7px 8px;
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent-border);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+  .v1132-day-hdr {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    padding: 2px 2px 1px;
+  }
+  .v1132-day-group.is-today .v1132-day-hdr {
+    font-size: 10.5px;
+    color: var(--accent-hover);
+    padding-bottom: 3px;
+  }
+  .v1132-day-group.is-today .v1130-ag-item {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 6px;
+    background: var(--bg-bar);
+  }
+  .v1132-day-group.is-upcoming {
+    padding: 2px 3px 0;
+    opacity: 0.84;
+  }
+  .v1132-day-group.is-upcoming .v1130-ag-item {
+    font-size: 10.5px;
+    padding: 3px 5px;
+  }
+
+  /* Lock Screen MACE AUDIO Logo & Larger Copyright */
+  #mace-lock-brand-footer {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+  }
+  #mace-lock-brand-footer img {
+    width: 150px;
+    max-width: 45vw;
+    height: auto;
+    max-height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
+  }
+  #mace-lock-brand-footer .mace-lock-copy {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+  }
+</style>
+
+<script id="v1132-rolling-ui-script">
+(function initV1132RollingAgendaAndLockBrand() {
+  // 1. Inject large MACE AUDIO logo + bigger copyright underneath lock card
+  const lockOverlay = document.getElementById('lock-screen-overlay');
+  if (lockOverlay && !document.getElementById('mace-lock-brand-footer')) {
+    const brandFooter = document.createElement('div');
+    brandFooter.id = 'mace-lock-brand-footer';
+    brandFooter.innerHTML = `
+      <img src="../assets/logo.png" alt="MACE AUDIO" onerror="this.style.display='none'" />
+      <div class="mace-lock-copy">Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.</div>
+    `;
+    lockOverlay.appendChild(brandFooter);
+  }
+
+  // 2. Render 5-Day Rolling Agenda with Today focused
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderRollingAgenda(data) {
+    const list = document.getElementById('v1130-ag-list');
+    const headSpan = document.querySelector('#v1130-sidebar-agenda .v1130-ag-head > span');
+    if (headSpan) headSpan.textContent = '5-Day Agenda';
+    if (!list) return;
+
+    if (!data || !data.configured) {
+      list.innerHTML = '<div class="v1130-ag-empty">Add iCloud or Google .ics calendars in Settings</div>';
+      return;
+    }
+    if (data.error) {
+      list.innerHTML = `<div class="v1130-ag-empty" style="color:#fda4af;">${escHtml(data.error)}</div>`;
+      return;
+    }
+
+    const days = Array.isArray(data.days) && data.days.length
+      ? data.days
+      : [{ isToday: true, label: 'Today', fullDate: new Date().toLocaleDateString(), events: data.events || [] }];
+
+    const htmlParts = [];
+    days.forEach((day) => {
+      // Always render Today; only render upcoming days that have events
+      if (!day.isToday && (!day.events || !day.events.length)) return;
+
+      const itemsHtml = (day.events && day.events.length)
+        ? day.events.map((ev) => {
+            const col = ev.color || '#8b5cf6';
+            return `<div class="v1130-ag-item" style="border-left-color:${col};" title="${escHtml(ev.calendarName || 'Calendar')}" data-full-date="${escHtml(day.fullDate || day.label)}">
+              <span class="v1130-ag-dot" style="background:${col};"></span>
+              <span class="v1130-ag-time" style="color:${col};">${escHtml(ev.timeLabel || 'All Day')}</span>
+              <span>${escHtml(ev.summary)}</span>
+            </div>`;
+          }).join('')
+        : '<div class="v1130-ag-empty">No events scheduled today</div>';
+
+      htmlParts.push(`
+        <div class="v1132-day-group ${day.isToday ? 'is-today' : 'is-upcoming'}">
+          <div class="v1132-day-hdr">${escHtml(day.label)}</div>
+          ${itemsHtml}
+        </div>
+      `);
+    });
+
+    list.innerHTML = htmlParts.join('');
+  }
+
+  // Update event modal click handler to show the clicked day's actual date
+  document.addEventListener('click', (e) => {
+    const item = e.target.closest('#v1130-ag-list .v1130-ag-item');
+    if (!item) return;
+    const fullDate = item.dataset.fullDate;
+    const timeTxt = item.querySelector('.v1130-ag-time')?.textContent?.trim() || 'All Day';
+    if (fullDate) {
+      setTimeout(() => {
+        const timeEl = document.getElementById('mace-ev-time');
+        if (timeEl) timeEl.textContent = `${fullDate} • ${timeTxt}`;
+      }, 0);
+    }
+  }, true);
+
+  if (window.unifiAPI && window.unifiAPI.onAgendaUpdated) {
+    window.unifiAPI.onAgendaUpdated((data) => setTimeout(() => renderRollingAgenda(data), 20));
+  }
+  if (window.unifiAPI && window.unifiAPI.getTodayAgenda) {
+    setTimeout(() => window.unifiAPI.getTodayAgenda().then(renderRollingAgenda), 650);
+  }
+})();
+</script>
+<!-- v1132-rolling-ui-end -->
+
+<!-- v1132-govee-rename-start -->
+<style id="v1132-govee-rename-style">
+  .v1132-gv-edit-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--text-muted);
+    font-size: 11px;
+    padding: 1px 4px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .v1132-gv-edit-btn:hover {
+    color: var(--text-primary);
+    background: var(--accent-soft);
+    border-color: var(--border);
+  }
+  .v1132-gv-edit-input {
+    height: 22px;
+    width: 145px;
+    padding: 0 6px;
+    border-radius: 5px;
+    border: 1px solid var(--accent);
+    background: var(--bg-bar);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 11.5px;
+    font-weight: 600;
+    outline: none;
+    user-select: text;
+  }
+</style>
+<script id="v1132-govee-rename-script">
+(function initV1132GoveeRoomRename() {
+  const listEl = document.getElementById('v1131-gv-list');
+  if (!listEl || !window.unifiAPI || !window.unifiAPI.renameGoveeRoom) return;
+
+  function wireGroupHeaders() {
+    listEl.querySelectorAll('.v1131-gv-group-title').forEach((titleWrap) => {
+      if (titleWrap.dataset.renameWired) return;
+      titleWrap.dataset.renameWired = '1';
+
+      const spans = titleWrap.querySelectorAll(':scope > span');
+      const nameSpan = spans[1];
+      if (!nameSpan) return;
+
+      const oldRoom = nameSpan.textContent.trim();
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'v1132-gv-edit-btn';
+      editBtn.title = `Rename "${oldRoom}"`;
+      editBtn.textContent = '✎';
+
+      editBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (titleWrap.querySelector('.v1132-gv-edit-input')) return;
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'v1132-gv-edit-input';
+        inp.value = oldRoom;
+
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'v1132-gv-edit-btn';
+        saveBtn.textContent = '✓';
+        saveBtn.title = 'Save group name';
+        saveBtn.style.color = '#4ade80';
+
+        let finished = false;
+        const commit = async () => {
+          if (finished) return;
+          finished = true;
+          const nextName = inp.value.trim();
+          if (nextName && nextName !== oldRoom) {
+            await window.unifiAPI.renameGoveeRoom({ oldRoom, newRoom: nextName });
+          } else {
+            inp.replaceWith(nameSpan);
+            saveBtn.remove();
+            editBtn.style.display = '';
+          }
+        };
+
+        const cancel = () => {
+          if (finished) return;
+          finished = true;
+          inp.replaceWith(nameSpan);
+          saveBtn.remove();
+          editBtn.style.display = '';
+        };
+
+        inp.addEventListener('click', (ev) => ev.stopPropagation());
+        inp.addEventListener('keydown', (ev) => {
+          ev.stopPropagation();
+          if (ev.key === 'Enter') commit();
+          else if (ev.key === 'Escape') cancel();
+        });
+        saveBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          commit();
+        });
+
+        editBtn.style.display = 'none';
+        nameSpan.replaceWith(inp);
+        inp.insertAdjacentElement('afterend', saveBtn);
+        inp.focus();
+        inp.select();
+      });
+
+      nameSpan.insertAdjacentElement('afterend', editBtn);
+    });
+  }
+
+  const mo = new MutationObserver(() => wireGroupHeaders());
+  mo.observe(listEl, { childList: true, subtree: true });
+  setTimeout(wireGroupHeaders, 800);
+})();
+</script>
+<!-- v1132-govee-rename-end -->
+
+<!-- v1132-lock-and-days-start -->
+<style id="v1132-lock-and-days-style">
+  body.mace-locked .mace-audio-global-watermark {
+    display: none !important;
+  }
+</style>
+<script id="v1132-lock-and-days-script">
+(function initLockFooterHideAndAgendaDays() {
+  // 1. Hide bottom MACE AUDIO banner whenever lock screen is visible
+  const lockOverlay = document.getElementById('lock-screen-overlay');
+  function syncLockBodyClass() {
+    if (!lockOverlay) return;
+    const isLocked = lockOverlay.style.display === 'flex' || window.getComputedStyle(lockOverlay).display === 'flex';
+    document.body.classList.toggle('mace-locked', isLocked);
+  }
+  if (lockOverlay) {
+    new MutationObserver(syncLockBodyClass).observe(lockOverlay, { attributes: true, attributeFilter: ['style', 'class'] });
+    syncLockBodyClass();
+    setTimeout(syncLockBodyClass, 400);
+  }
+
+  // 2. Add Agenda Days dropdown (1, 3, 5, 7, 14) to Settings > General & Updates
+  function injectAgendaDaysSetting() {
+    const calList = document.getElementById('v1130-cal-list');
+    if (!calList || document.getElementById('v1132-agenda-days')) return;
+
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:8px; margin:2px 0 4px;';
+    row.innerHTML = `
+      <label for="v1132-agenda-days" style="font-size:11.5px; color:var(--text-secondary);">Rolling Agenda Range</label>
+      <select id="v1132-agenda-days" class="reload-select" style="width:140px; height:26px;">
+        <option value="1">1 Day (Today)</option>
+        <option value="3">3 Days</option>
+        <option value="5">5 Days</option>
+        <option value="7">7 Days</option>
+        <option value="14">14 Days</option>
+      </select>
+    `;
+    calList.insertAdjacentElement('beforebegin', row);
+
+    if (window.unifiAPI && window.unifiAPI.getConfig) {
+      window.unifiAPI.getConfig().then((cfg) => {
+        const sel = document.getElementById('v1132-agenda-days');
+        if (sel) sel.value = String((cfg && cfg.agendaDays) || 5);
+      });
+    }
+  }
+
+  // Update agenda header label to reflect chosen day count
+  if (window.unifiAPI && window.unifiAPI.onAgendaUpdated) {
+    window.unifiAPI.onAgendaUpdated((data) => {
+      const n = Number(data && data.numDays) || (Array.isArray(data && data.days) ? data.days.length : 5);
+      setTimeout(() => {
+        const headSpan = document.querySelector('#v1130-sidebar-agenda .v1130-ag-head > span');
+        if (headSpan) headSpan.textContent = n === 1 ? "Today's Agenda" : `${n}-Day Agenda`;
+      }, 30);
+    });
+  }
+
+  setTimeout(injectAgendaDaysSetting, 850);
+
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    const sel = document.getElementById('v1132-agenda-days');
+    if (!sel) return;
+    const agendaDays = Math.max(1, Math.min(14, Number(sel.value) || 5));
+    await window.unifiAPI.saveConfig({ agendaDays });
+    if (window.unifiAPI.getTodayAgenda) window.unifiAPI.getTodayAgenda();
+  });
+})();
+</script>
+<!-- v1132-lock-and-days-end -->
+
+<!-- v1132-cameras-ui-start -->
+<style id="v1132-cameras-style">
+  #v1132-cameras-pill {
+    display: none; align-items: center; gap: 5px;
+    height: 26px; padding: 0 9px; border-radius: 7px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+    font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    flex-shrink: 0; -webkit-app-region: no-drag;
+  }
+  #v1132-cameras-pill.visible { display: inline-flex; }
+  #v1132-cameras-pill:hover { filter: brightness(1.12); }
+  #v1132-cameras-pill svg { width: 13px; height: 13px; flex: 0 0 13px; display: block; }
+
+  #v1132-cameras-popover {
+    position: fixed; top: 48px; left: 460px; z-index: 9830;
+    width: 440px; max-width: calc(100vw - 24px); max-height: min(640px, calc(100vh - 68px));
+    padding: 14px; border-radius: 12px;
+    background: var(--bg-surface); border: 1px solid var(--accent-border);
+    box-shadow: 0 18px 42px rgba(0,0,0,0.6);
+    display: none; flex-direction: column; gap: 10px;
+  }
+  #v1132-cameras-popover.open { display: flex; }
+  .v1132-cam-list {
+    display: flex; flex-direction: column; gap: 10px;
+    overflow-y: auto; flex: 1 1 auto; min-height: 0; padding-right: 4px;
+  }
+  .v1132-cam-card {
+    display: flex; flex-direction: column; gap: 7px;
+    padding: 9px; border-radius: 9px;
+    background: var(--bg-bar); border: 1px solid var(--border);
+  }
+  .v1132-cam-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .v1132-cam-name {
+    font-size: 12.5px; font-weight: 700; color: var(--text-primary);
+  }
+  .v1132-cam-badge {
+    font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px;
+    background: var(--bg-elevated); color: var(--text-secondary);
+  }
+  .v1132-cam-media {
+    width: 100%; aspect-ratio: 16 / 9; border-radius: 7px;
+    background: #090b10; border: 1px solid var(--border);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+    color: var(--text-secondary); font-size: 11.5px;
+  }
+  .v1132-cam-media video, .v1132-cam-media img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+</style>
+
+<div id="v1132-cameras-popover" role="dialog" aria-label="Nest & Ring Cameras">
+  <div class="v1132-cam-hdr">
+    <span style="font-size:13.5px; font-weight:700; color:var(--text-primary);">Nest &amp; Ring Cameras</span>
+    <button id="v1132-cam-refresh" type="button" class="icon-btn" style="width:24px; height:24px;" title="Refresh Cameras">↻</button>
+  </div>
+  <div id="v1132-cam-list" class="v1132-cam-list"></div>
+</div>
+
+<script id="v1132-cameras-script">
+(function initV1132CamerasUi() {
+  if (!window.unifiAPI || !window.unifiAPI.getCamerasState) return;
+
+  const CAM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>';
+  const anchor = document.getElementById('v1131-govee-pill') || document.getElementById('v1130-bambu-pills') || document.getElementById('v1130-nest-pill') || document.getElementById('v1130-hero-pills');
+  const pop = document.getElementById('v1132-cameras-popover');
+  const listEl = document.getElementById('v1132-cam-list');
+
+  let pill = document.getElementById('v1132-cameras-pill');
+  if (anchor && !pill) {
+    pill = document.createElement('button');
+    pill.id = 'v1132-cameras-pill';
+    pill.type = 'button';
+    pill.title = 'Click to view Nest & Ring Cameras';
+    pill.innerHTML = CAM_SVG + '<span class="cam-label">Cameras</span>';
+    anchor.insertAdjacentElement('afterend', pill);
+  }
+
+  let latestState = { configured: false, nest: [], ring: [] };
+  const activeWebRtc = new Map(); // deviceId -> { pc, mediaSessionId, timer }
+
+  function stopNestStream(deviceId) {
+    const sess = activeWebRtc.get(deviceId);
+    if (!sess) return;
+    if (sess.timer) clearInterval(sess.timer);
+    try { sess.pc.close(); } catch (_) {}
+    if (sess.mediaSessionId && window.unifiAPI.stopNestWebRtc) {
+      window.unifiAPI.stopNestWebRtc({ deviceName: deviceId, mediaSessionId: sess.mediaSessionId });
+    }
+    activeWebRtc.delete(deviceId);
+  }
+
+  function stopAllNestStreams() {
+    Array.from(activeWebRtc.keys()).forEach((id) => stopNestStream(id));
+  }
+
+  async function startNestLive(cam, mediaBox, btn) {
+    if (activeWebRtc.has(cam.id)) {
+      stopNestStream(cam.id);
+      mediaBox.innerHTML = '<span>Stream stopped</span>';
+      btn.textContent = 'Live View';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Connecting...';
+    mediaBox.innerHTML = '<span>Negotiating WebRTC...</span>';
+
+    try {
+      const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+      pc.addTransceiver('audio', { direction: 'recvonly' });
+      pc.addTransceiver('video', { direction: 'recvonly' });
+      pc.createDataChannel('dataSendChannel');
+
+      const remoteStream = new MediaStream();
+      pc.ontrack = (ev) => {
+        if (ev.streams && ev.streams[0]) {
+          ev.streams[0].getTracks().forEach((t) => remoteStream.addTrack(t));
+        } else if (ev.track) {
+          remoteStream.addTrack(ev.track);
+        }
+      };
+
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+
+      const res = await window.unifiAPI.startNestWebRtc({
+        deviceName: cam.id,
+        offerSdp: pc.localDescription.sdp
+      });
+
+      if (!res || !res.ok || !res.answerSdp) {
+        pc.close();
+        throw new Error((res && res.error) || 'Failed to start stream');
+      }
+
+      await pc.setRemoteDescription({ type: 'answer', sdp: res.answerSdp });
+
+      const video = document.createElement('video');
+      video.autoplay = true;
+      video.playsInline = true;
+      video.muted = true;
+      video.controls = true;
+      video.srcObject = remoteStream;
+      mediaBox.innerHTML = '';
+      mediaBox.appendChild(video);
+
+      const extendTimer = setInterval(() => {
+        if (window.unifiAPI.extendNestWebRtc && res.mediaSessionId) {
+          window.unifiAPI.extendNestWebRtc({ deviceName: cam.id, mediaSessionId: res.mediaSessionId });
+        }
+      }, 4 * 60 * 1000);
+
+      activeWebRtc.set(cam.id, { pc, mediaSessionId: res.mediaSessionId, timer: extendTimer });
+      btn.textContent = 'Stop';
+    } catch (err) {
+      mediaBox.innerHTML = `<span style="color:#fda4af;">${String(err && err.message || 'WebRTC error').replace(/</g, '&lt;')}</span>`;
+      btn.textContent = 'Live View';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function loadRingSnap(cam, mediaBox, btn) {
+    btn.disabled = true;
+    btn.textContent = 'Loading...';
+    const res = await window.unifiAPI.getRingSnapshot(cam.id);
+    if (res && res.ok && res.dataUrl) {
+      mediaBox.innerHTML = `<img src="${res.dataUrl}" alt="${String(cam.name).replace(/"/g, '&quot;')}" />`;
+    } else {
+      mediaBox.innerHTML = `<span style="color:#fda4af;">${String((res && res.error) || 'Snapshot failed').replace(/</g, '&lt;')}</span>`;
+    }
+    btn.textContent = 'Refresh Snapshot';
+    btn.disabled = false;
+  }
+
+  function renderCamerasUi(st) {
+    latestState = st || { configured: false, nest: [], ring: [] };
+    if (!pill || !listEl) return;
+
+    const total = (latestState.nest || []).length + (latestState.ring || []).length;
+    pill.classList.toggle('visible', total > 0);
+    const lbl = pill.querySelector('.cam-label');
+    if (lbl) lbl.textContent = `${total} Cam${total === 1 ? '' : 's'}`;
+
+    listEl.innerHTML = '';
+    if (total === 0) {
+      listEl.innerHTML = '<div style="font-size:11.5px; color:var(--text-secondary);">No Nest or Ring cameras configured.</div>';
+      return;
+    }
+
+    (latestState.nest || []).forEach((cam) => {
+      const card = document.createElement('div');
+      card.className = 'v1132-cam-card';
+      const hdr = document.createElement('div');
+      hdr.className = 'v1132-cam-hdr';
+      hdr.innerHTML = `<div style="display:flex; align-items:center; gap:6px;"><span class="v1132-cam-name">${String(cam.name).replace(/</g, '&lt;')}</span><span class="v1132-cam-badge">Nest</span></div>`;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-primary';
+      btn.style.cssText = 'height:24px; padding:0 9px; font-size:11px;';
+      btn.textContent = cam.supportsWebRtc ? 'Live View' : 'RTSP Only';
+      btn.disabled = !cam.supportsWebRtc;
+      hdr.appendChild(btn);
+
+      const mediaBox = document.createElement('div');
+      mediaBox.className = 'v1132-cam-media';
+      mediaBox.innerHTML = '<span>Click Live View to start WebRTC stream</span>';
+
+      btn.addEventListener('click', () => startNestLive(cam, mediaBox, btn));
+      card.append(hdr, mediaBox);
+      listEl.appendChild(card);
+    });
+
+    (latestState.ring || []).forEach((cam) => {
+      const card = document.createElement('div');
+      card.className = 'v1132-cam-card';
+      const batt = typeof cam.batteryLevel === 'number' ? ` • ${cam.batteryLevel}%` : '';
+      const hdr = document.createElement('div');
+      hdr.className = 'v1132-cam-hdr';
+      hdr.innerHTML = `<div style="display:flex; align-items:center; gap:6px;"><span class="v1132-cam-name">${String(cam.name).replace(/</g, '&lt;')}</span><span class="v1132-cam-badge">Ring${batt}</span></div>`;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-secondary';
+      btn.style.cssText = 'height:24px; padding:0 9px; font-size:11px;';
+      btn.textContent = 'Load Snapshot';
+      hdr.appendChild(btn);
+
+      const mediaBox = document.createElement('div');
+      mediaBox.className = 'v1132-cam-media';
+      mediaBox.innerHTML = '<span>Click Load Snapshot</span>';
+
+      btn.addEventListener('click', () => loadRingSnap(cam, mediaBox, btn));
+      card.append(hdr, mediaBox);
+      listEl.appendChild(card);
+    });
+  }
+
+  pill?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const opening = !pop.classList.contains('open');
+    if (opening) {
+      const r = pill.getBoundingClientRect();
+      pop.style.left = Math.max(12, Math.min(window.innerWidth - 455, r.left)) + 'px';
+    } else {
+      stopAllNestStreams();
+    }
+    pop.classList.toggle('open', opening);
+    if (window.unifiAPI.setModalOpen) window.unifiAPI.setModalOpen(opening);
+  });
+
+  pop?.addEventListener('click', (e) => e.stopPropagation());
+
+  document.addEventListener('click', (e) => {
+    if (pop && pop.classList.contains('open') && !pop.contains(e.target) && !e.target.closest('#v1132-cameras-pill')) {
+      stopAllNestStreams();
+      pop.classList.remove('open');
+      if (typeof syncActiveState === 'function') syncActiveState();
+    }
+  });
+
+  document.getElementById('v1132-cam-refresh')?.addEventListener('click', async () => {
+    stopAllNestStreams();
+    renderCamerasUi(await window.unifiAPI.getCamerasState());
+  });
+
+  function injectRingSettingsCard() {
+    const modalBody = document.querySelector('#settings-modal .modal-body');
+    if (!modalBody || document.getElementById('v1132-ring-settings-card')) return;
+    const card = document.createElement('div');
+    card.id = 'v1132-ring-settings-card';
+    card.className = 'section-card';
+    card.dataset.settingsTab = 'connections';
+    card.innerHTML = `
+      <div class="section-head">
+        <div>
+          <span class="section-title">Ring Cameras &amp; Doorbells (ring-client-api)</span>
+          <span class="section-sub">Generate a refresh token once with: npx -p ring-client-api ring-auth-cli • Nest Cameras auto-discover from Google Nest SDM above</span>
+        </div>
+        <button id="v1132-ring-test" type="button" class="btn btn-secondary" style="height:26px; font-size:11px;">Test &amp; Connect</button>
+      </div>
+      <div class="api-field">
+        <label for="ring-refresh-token">Ring Refresh Token</label>
+        <input id="ring-refresh-token" class="field-input" type="password" placeholder="Paste Ring refreshToken (auto-rotated & encrypted)" />
+      </div>
+      <div id="v1132-ring-test-msg" style="font-size:11px; color:var(--text-secondary);"></div>
+    `;
+    modalBody.appendChild(card);
+
+    document.getElementById('v1132-ring-test')?.addEventListener('click', async () => {
+      const msg = document.getElementById('v1132-ring-test-msg');
+      const tok = (document.getElementById('ring-refresh-token')?.value || '').trim();
+      if (msg) { msg.style.color = 'var(--text-secondary)'; msg.textContent = 'Connecting to Ring...'; }
+      const res = await window.unifiAPI.testRingConnection(tok);
+      if (msg) {
+        if (res && res.ok) {
+          msg.style.color = '#4ade80';
+          msg.textContent = `Connected: found ${(res.cameras || []).length} Ring camera(s).`;
+        } else {
+          msg.style.color = '#f87171';
+          msg.textContent = (res && res.error) || 'Ring connection failed.';
+        }
+      }
+    });
+  }
+
+  if (window.unifiAPI.onCamerasUpdated) window.unifiAPI.onCamerasUpdated(renderCamerasUi);
+
+  setTimeout(async () => {
+    injectRingSettingsCard();
+    const cfg = await window.unifiAPI.getConfig();
+    const rt = (cfg && cfg.ringConfig && cfg.ringConfig.refreshToken) || '';
+    const inp = document.getElementById('ring-refresh-token');
+    if (inp && rt) inp.value = rt;
+    window.unifiAPI.getCamerasState().then(renderCamerasUi);
+  }, 950);
+
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    const refreshToken = (document.getElementById('ring-refresh-token')?.value || '').trim();
+    await window.unifiAPI.saveConfig({ ringConfig: { refreshToken } });
+    window.unifiAPI.getCamerasState().then(renderCamerasUi);
+  });
+})();
+</script>
+<!-- v1132-cameras-ui-end -->
+
+<!-- v1132-ring-login-ui-start -->
+<script id="v1132-ring-login-ui-script">
+(function initV1132RingLoginUi() {
+  if (!window.unifiAPI || !window.unifiAPI.ringCloudLogin) return;
+
+  function injectRingLoginBox() {
+    const card = document.getElementById('v1132-ring-settings-card');
+    if (!card || document.getElementById('v1132-ring-login-box')) return;
+
+    const sub = card.querySelector('.section-sub');
+    if (sub) {
+      sub.textContent = 'Sign in with your Ring account below to generate & auto-fill your encrypted Refresh Token • Nest Cameras auto-discover from Google Nest SDM above';
+    }
+
+    const box = document.createElement('div');
+    box.id = 'v1132-ring-login-box';
+    box.style.cssText = 'display:flex; flex-direction:column; gap:6px; padding:8px 10px; border-radius:7px; background:var(--bg-surface); border:1px solid var(--border);';
+    box.innerHTML = `
+      <div style="font-size:11px; font-weight:600; color:var(--text-primary);">Sign in to Ring (No Node.js or Terminal Needed)</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 110px auto; gap:6px;">
+        <input id="ring-login-email" class="field-input" type="text" placeholder="Ring Email" />
+        <input id="ring-login-pass" class="field-input" type="password" placeholder="Ring Password" />
+        <input id="ring-login-code" class="field-input" type="text" placeholder="2FA Code" />
+        <button id="ring-login-btn" type="button" class="btn btn-primary" style="height:30px; font-size:11px;">Sign In</button>
+      </div>
+      <div id="ring-login-msg" style="font-size:11px; color:var(--text-secondary);"></div>
+    `;
+
+    const testMsg = document.getElementById('v1132-ring-test-msg');
+    if (testMsg) card.insertBefore(box, testMsg);
+    else card.appendChild(box);
+
+    document.getElementById('ring-login-btn')?.addEventListener('click', async () => {
+      const msg = document.getElementById('ring-login-msg');
+      const btn = document.getElementById('ring-login-btn');
+      if (msg) { msg.style.color = 'var(--text-secondary)'; msg.textContent = 'Signing in to Ring...'; }
+      if (btn) btn.disabled = true;
+
+      const res = await window.unifiAPI.ringCloudLogin({
+        email: document.getElementById('ring-login-email')?.value.trim() || '',
+        password: document.getElementById('ring-login-pass')?.value || '',
+        code: document.getElementById('ring-login-code')?.value.trim() || ''
+      });
+
+      if (btn) btn.disabled = false;
+
+      if (res && res.ok && res.refreshToken) {
+        const tokInp = document.getElementById('ring-refresh-token');
+        if (tokInp) tokInp.value = res.refreshToken;
+        document.getElementById('ring-login-pass').value = '';
+        document.getElementById('ring-login-code').value = '';
+        if (msg) {
+          msg.style.color = '#4ade80';
+          msg.textContent = 'Signed in! Refresh Token filled below — click Test & Connect, then Save & Apply.';
+        }
+      } else {
+        if (msg) {
+          msg.style.color = res && res.needsCode ? '#fcd34d' : '#f87171';
+          msg.textContent = (res && res.error) || 'Ring sign-in failed.';
+        }
+        if (res && res.needsCode) {
+          document.getElementById('ring-login-code')?.focus();
+        }
+      }
+    });
+  }
+
+  setTimeout(injectRingLoginBox, 1100);
+})();
+</script>
+<!-- v1132-ring-login-ui-end -->
+
+
+
+
 </body>
 </html>

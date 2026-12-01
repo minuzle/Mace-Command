@@ -185,7 +185,7 @@ const crypto = require('crypto');
 const CHROME_USER_AGENT = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${process.versions.chrome} Safari/537.36`;
 app.userAgentFallback = CHROME_USER_AGENT;
 if (process.platform === 'win32') {
-  app.setAppUserModelId('com.minuzle.macecommand');
+  app.setAppUserModelId('MaceCommand.Desktop');
 }
 
 const gotTheLock = app.requestSingleInstanceLock();
@@ -279,9 +279,11 @@ const DEFAULT_CONFIG = {
   dakboardUrl: '',
   icalUrl: '',
   calendars: [],
+  agendaDays: 5,
   boschConfig: { clientId: '', clientSecret: '', refreshToken: '', haId: '', rinseAidLow: false },
   bambuPrinters: [],
   nestConfig: { projectId: '', clientId: '', clientSecret: '', refreshToken: '', deviceId: '' },
+  ringConfig: { refreshToken: '' },
   sidebarPinned: true,
   sidebarAutoHide: true,
   autoCheckUpdates: true,
@@ -446,15 +448,14 @@ function sendDesktopNotification(title, body, tabId, iconPath) {
   if (config.notificationsEnabled === false) return;
   try {
     if (!Notification.isSupported()) return;
-    let iconObj = getAppIcon();
+    let iconObj = (typeof getToastIconPath === 'function' ? getToastIconPath() : '') || getAppIcon();
     if (iconPath && fs.existsSync(iconPath)) {
       iconObj = iconPath;
     }
-    const notif = new Notification({
-      title,
-      body,
-      icon: iconObj
-    });
+    const notifOpts = (process.platform === 'win32' && typeof buildWindowsToastXml === 'function' && typeof iconObj === 'string' && iconObj)
+      ? { toastXml: buildWindowsToastXml(title, body, iconObj) }
+      : { title, body, icon: iconObj };
+    const notif = new Notification(notifOpts);
     notif.on('click', () => {
       if (mainWindow && !mainWindow.isDestroyed()) {
         if (mainWindow.isMinimized()) mainWindow.restore();
@@ -4249,28 +4250,99 @@ function parseTodayEventsFromIcs(icsText) {
   const now = new Date();
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
   const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+  const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const dayNames = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+  const todayDayCode = dayNames[now.getDay()];
+
+  const toLocalDateKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const dayDiff = (a, b) => {
+    const utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    const utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((utcB - utcA) / 86400000);
+  };
+
   const events = [];
   let cur = null;
 
   for (const line of lines) {
-    if (line === 'BEGIN:VEVENT') { cur = {}; continue; }
+    if (line === 'BEGIN:VEVENT') { cur = { exdates: [] }; continue; }
     if (line === 'END:VEVENT') {
       if (cur && cur.dtstart && cur.summary) {
-        const parsed = parseIcsDate(cur.dtstart);
-        if (parsed) {
-          const d = parsed.date;
-          let matchesToday = d >= startOfToday && d <= endOfToday;
-          if (!matchesToday && cur.rrule) {
-            if (/FREQ=DAILY/i.test(cur.rrule) && d <= endOfToday) matchesToday = true;
-            if (/FREQ=WEEKLY/i.test(cur.rrule) && d <= endOfToday && d.getDay() === now.getDay()) matchesToday = true;
-            if (/FREQ=YEARLY/i.test(cur.rrule) && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) matchesToday = true;
+        const parsedStart = parseIcsDate(cur.dtstart);
+        if (parsedStart) {
+          const startDate = parsedStart.date;
+          const parsedEnd = cur.dtend ? parseIcsDate(cur.dtend) : null;
+
+          // Check EXDATE exclusions for today
+          const isExcludedToday = cur.exdates.some((exRaw) => {
+            const pEx = parseIcsDate(exRaw);
+            return pEx && toLocalDateKey(pEx.date) === todayKey;
+          });
+
+          let matchesToday = false;
+          if (!isExcludedToday) {
+            if (parsedStart.allDay && parsedEnd) {
+              // ICS all-day DTEND is exclusive (e.g., Dec 1..Dec 7 means Dec 1 through Dec 6)
+              const endExclusive = parsedEnd.date;
+              matchesToday = startDate <= startOfToday && endExclusive > startOfToday;
+            } else if (parsedEnd) {
+              matchesToday = startDate <= endOfToday && parsedEnd.date >= startOfToday;
+            } else {
+              matchesToday = toLocalDateKey(startDate) === todayKey;
+            }
+
+            if (!matchesToday && cur.rrule && !cur.recurrenceId) {
+              const parts = {};
+              String(cur.rrule).split(';').forEach((kv) => {
+                const [k, v] = kv.split('=');
+                if (k && v) parts[k.toUpperCase()] = v.toUpperCase();
+              });
+
+              const freq = parts.FREQ || '';
+              const interval = Math.max(1, parseInt(parts.INTERVAL || '1', 10) || 1);
+              const count = parts.COUNT ? parseInt(parts.COUNT, 10) : null;
+              const untilParsed = parts.UNTIL ? parseIcsDate(parts.UNTIL) : null;
+              const withinUntil = !untilParsed || startOfToday <= untilParsed.date;
+              const diffDays = dayDiff(startDate, startOfToday);
+
+              if (diffDays >= 0 && withinUntil) {
+                if (freq === 'DAILY') {
+                  if (diffDays % interval === 0) {
+                    const occIndex = Math.floor(diffDays / interval) + 1;
+                    if (!count || occIndex <= count) matchesToday = true;
+                  }
+                } else if (freq === 'WEEKLY') {
+                  const byDays = parts.BYDAY ? parts.BYDAY.split(',').map((s) => s.replace(/[^A-Z]/g, '')) : [dayNames[startDate.getDay()]];
+                  const startWeekSun = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() - startDate.getDay());
+                  const todayWeekSun = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+                  const diffWeeks = Math.round(dayDiff(startWeekSun, todayWeekSun) / 7);
+                  if (diffWeeks >= 0 && diffWeeks % interval === 0 && byDays.includes(todayDayCode)) {
+                    const approxOcc = Math.floor(diffWeeks / interval) * byDays.length + 1;
+                    if (!count || approxOcc <= count) matchesToday = true;
+                  }
+                } else if (freq === 'MONTHLY') {
+                  const diffMonths = (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth());
+                  if (diffMonths >= 0 && diffMonths % interval === 0 && startDate.getDate() === now.getDate()) {
+                    const occIndex = Math.floor(diffMonths / interval) + 1;
+                    if (!count || occIndex <= count) matchesToday = true;
+                  }
+                } else if (freq === 'YEARLY') {
+                  const diffYears = now.getFullYear() - startDate.getFullYear();
+                  if (diffYears >= 0 && diffYears % interval === 0 && startDate.getMonth() === now.getMonth() && startDate.getDate() === now.getDate()) {
+                    const occIndex = Math.floor(diffYears / interval) + 1;
+                    if (!count || occIndex <= count) matchesToday = true;
+                  }
+                }
+              }
+            }
           }
+
           if (matchesToday) {
             events.push({
-              summary: cur.summary.replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\n/g, ' '),
-              allDay: parsed.allDay,
-              sortKey: parsed.allDay ? -1 : (d.getHours() * 60 + d.getMinutes()),
-              timeLabel: parsed.allDay ? 'All Day' : d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+              summary: cur.summary.replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\n/g, ' ').trim(),
+              allDay: parsedStart.allDay,
+              sortKey: parsedStart.allDay ? -1 : (startDate.getHours() * 60 + startDate.getMinutes()),
+              timeLabel: parsedStart.allDay ? 'All Day' : startDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
             });
           }
         }
@@ -4285,10 +4357,24 @@ function parseTodayEventsFromIcs(icsText) {
     const val = line.slice(colonIdx + 1);
     if (key === 'SUMMARY') cur.summary = val;
     else if (key === 'DTSTART') cur.dtstart = val;
+    else if (key === 'DTEND') cur.dtend = val;
     else if (key === 'RRULE') cur.rrule = val;
+    else if (key === 'RECURRENCE-ID') cur.recurrenceId = val;
+    else if (key === 'EXDATE') {
+      val.split(',').forEach((v) => { if (v.trim()) cur.exdates.push(v.trim()); });
+    }
   }
 
-  return events.sort((a, b) => a.sortKey - b.sortKey).slice(0, 8);
+  // Deduplicate identical events within the same feed
+  const seen = new Set();
+  const unique = [];
+  for (const ev of events.sort((a, b) => a.sortKey - b.sortKey)) {
+    const sig = `${ev.summary.toLowerCase()}|${ev.timeLabel}`;
+    if (seen.has(sig)) continue;
+    seen.add(sig);
+    unique.push(ev);
+  }
+  return unique.slice(0, 12);
 }
 
 async function pollIcalAgendaOnce() {
@@ -4535,9 +4621,17 @@ async function pollAllCalendarsOnce() {
     }
   }));
   allEvents.sort((a, b) => a.sortKey - b.sortKey);
+  const dedupedAll = [];
+  const seenAll = new Set();
+  for (const ev of allEvents) {
+    const sig = (String(ev.summary || '').toLowerCase().trim()) + '|' + (ev.timeLabel || '');
+    if (seenAll.has(sig)) continue;
+    seenAll.add(sig);
+    dedupedAll.push(ev);
+  }
   const payload = {
     configured: true,
-    events: allEvents.slice(0, 12),
+    events: dedupedAll.slice(0, 15),
     error: allEvents.length === 0 && errors.length ? errors[0] : '',
     updatedAt: Date.now()
   };
@@ -6196,22 +6290,685 @@ function injectWatermarkIntoView(view) {
 }
 // === v1132-watermark-end ===
 
-// === v1133-calendar-date-start ===
-// Force strict local YYYY-MM-DD comparison for calendar agenda items
-function filterAgendaEventsForToday(events) {
-  if (!Array.isArray(events)) return [];
+// === v1132-rolling-agenda-start ===
+function parseRollingEventsFromIcs(icsText, numDays = 5) {
+  const unfolded = String(icsText || '').replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '');
+  const lines = unfolded.split(/\r?\n/);
   const now = new Date();
-  const localYyyyMmDd = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-  
-  return events.filter((ev) => {
-    if (!ev) return false;
-    // If event has a start date string, match against local date
-    const evDateStr = String(ev.start || ev.date || '').split('T')[0];
-    if (evDateStr && evDateStr === localYyyyMmDd) return true;
-    
-    // Also include all-day or recurring instances that fall on today
-    if (ev.isAllDay || ev.recurring) return true;
-    return false;
-  });
+  const dayNames = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+
+  const toLocalDateKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const dayDiff = (a, b) => {
+    const utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    const utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((utcB - utcA) / 86400000);
+  };
+
+  const daySlots = [];
+  for (let i = 0; i < numDays; i++) {
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 0, 0, 0, 0);
+    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 23, 59, 59, 999);
+    const shortDate = start.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    const fullDate = start.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    daySlots.push({
+      offset: i,
+      isToday: i === 0,
+      dateKey: toLocalDateKey(start),
+      dayCode: dayNames[start.getDay()],
+      label: i === 0 ? `Today • ${shortDate}` : (i === 1 ? `Tomorrow • ${shortDate}` : shortDate),
+      fullDate,
+      start,
+      end,
+      events: []
+    });
+  }
+
+  let cur = null;
+  for (const line of lines) {
+    if (line === 'BEGIN:VEVENT') { cur = { exdates: [] }; continue; }
+    if (line === 'END:VEVENT') {
+      if (cur && cur.dtstart && cur.summary) {
+        const parsedStart = parseIcsDate(cur.dtstart);
+        if (parsedStart) {
+          const startDate = parsedStart.date;
+          const parsedEnd = cur.dtend ? parseIcsDate(cur.dtend) : null;
+          const cleanSummary = cur.summary.replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\n/g, ' ').trim();
+          const exKeys = new Set(
+            cur.exdates
+              .map((exRaw) => parseIcsDate(exRaw))
+              .filter(Boolean)
+              .map((p) => toLocalDateKey(p.date))
+          );
+
+          let rruleParts = null;
+          if (cur.rrule && !cur.recurrenceId) {
+            rruleParts = {};
+            String(cur.rrule).split(';').forEach((kv) => {
+              const [k, v] = kv.split('=');
+              if (k && v) rruleParts[k.toUpperCase()] = v.toUpperCase();
+            });
+          }
+
+          for (const slot of daySlots) {
+            if (exKeys.has(slot.dateKey)) continue;
+
+            let matches = false;
+            if (parsedStart.allDay && parsedEnd) {
+              matches = startDate <= slot.start && parsedEnd.date > slot.start;
+            } else if (parsedEnd) {
+              matches = startDate <= slot.end && parsedEnd.date >= slot.start;
+            } else {
+              matches = toLocalDateKey(startDate) === slot.dateKey;
+            }
+
+            if (!matches && rruleParts) {
+              const freq = rruleParts.FREQ || '';
+              const interval = Math.max(1, parseInt(rruleParts.INTERVAL || '1', 10) || 1);
+              const count = rruleParts.COUNT ? parseInt(rruleParts.COUNT, 10) : null;
+              const untilParsed = rruleParts.UNTIL ? parseIcsDate(rruleParts.UNTIL) : null;
+              const withinUntil = !untilParsed || slot.start <= untilParsed.date;
+              const diffDays = dayDiff(startDate, slot.start);
+
+              if (diffDays >= 0 && withinUntil) {
+                if (freq === 'DAILY') {
+                  if (diffDays % interval === 0) {
+                    const occIndex = Math.floor(diffDays / interval) + 1;
+                    if (!count || occIndex <= count) matches = true;
+                  }
+                } else if (freq === 'WEEKLY') {
+                  const byDays = rruleParts.BYDAY
+                    ? rruleParts.BYDAY.split(',').map((s) => s.replace(/[^A-Z]/g, ''))
+                    : [dayNames[startDate.getDay()]];
+                  const startWeekSun = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() - startDate.getDay());
+                  const slotWeekSun = new Date(slot.start.getFullYear(), slot.start.getMonth(), slot.start.getDate() - slot.start.getDay());
+                  const diffWeeks = Math.round(dayDiff(startWeekSun, slotWeekSun) / 7);
+                  if (diffWeeks >= 0 && diffWeeks % interval === 0 && byDays.includes(slot.dayCode)) {
+                    const approxOcc = Math.floor(diffWeeks / interval) * byDays.length + 1;
+                    if (!count || approxOcc <= count) matches = true;
+                  }
+                } else if (freq === 'MONTHLY') {
+                  const diffMonths = (slot.start.getFullYear() - startDate.getFullYear()) * 12 + (slot.start.getMonth() - startDate.getMonth());
+                  if (diffMonths >= 0 && diffMonths % interval === 0 && startDate.getDate() === slot.start.getDate()) {
+                    const occIndex = Math.floor(diffMonths / interval) + 1;
+                    if (!count || occIndex <= count) matches = true;
+                  }
+                } else if (freq === 'YEARLY') {
+                  const diffYears = slot.start.getFullYear() - startDate.getFullYear();
+                  if (diffYears >= 0 && diffYears % interval === 0 && startDate.getMonth() === slot.start.getMonth() && startDate.getDate() === slot.start.getDate()) {
+                    const occIndex = Math.floor(diffYears / interval) + 1;
+                    if (!count || occIndex <= count) matches = true;
+                  }
+                }
+              }
+            }
+
+            if (matches) {
+              slot.events.push({
+                summary: cleanSummary,
+                allDay: parsedStart.allDay,
+                sortKey: parsedStart.allDay ? -1 : (startDate.getHours() * 60 + startDate.getMinutes()),
+                timeLabel: parsedStart.allDay ? 'All Day' : startDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+              });
+            }
+          }
+        }
+      }
+      cur = null;
+      continue;
+    }
+    if (!cur) continue;
+    const colonIdx = line.indexOf(':');
+    if (colonIdx === -1) continue;
+    const key = line.slice(0, colonIdx).split(';')[0].toUpperCase();
+    const val = line.slice(colonIdx + 1);
+    if (key === 'SUMMARY') cur.summary = val;
+    else if (key === 'DTSTART') cur.dtstart = val;
+    else if (key === 'DTEND') cur.dtend = val;
+    else if (key === 'RRULE') cur.rrule = val;
+    else if (key === 'RECURRENCE-ID') cur.recurrenceId = val;
+    else if (key === 'EXDATE') {
+      val.split(',').forEach((v) => { if (v.trim()) cur.exdates.push(v.trim()); });
+    }
+  }
+
+  return daySlots.map((slot) => ({
+    offset: slot.offset,
+    isToday: slot.isToday,
+    dateKey: slot.dateKey,
+    label: slot.label,
+    fullDate: slot.fullDate,
+    events: slot.events
+  }));
 }
-// === v1133-calendar-date-end ===
+
+async function pollRollingCalendarsOnce() {
+  const cals = getConfiguredCalendars();
+  if (!cals.length) {
+    const empty = { configured: false, days: [], events: [] };
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agenda-updated', empty);
+    return empty;
+  }
+
+  const numDays = Math.max(1, Math.min(14, Number(config && config.agendaDays) || 5));
+  const now = new Date();
+  const mergedDays = [];
+  for (let i = 0; i < numDays; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    const shortDate = d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    const fullDate = d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    mergedDays.push({
+      offset: i,
+      isToday: i === 0,
+      dateKey: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+      label: i === 0 ? `Today • ${shortDate}` : (i === 1 ? `Tomorrow • ${shortDate}` : shortDate),
+      fullDate,
+      events: []
+    });
+  }
+
+  const errors = [];
+  await Promise.all(cals.map(async (cal) => {
+    try {
+      const ics = await fetchTextUrl(cal.url, 8000);
+      const calDays = parseRollingEventsFromIcs(ics, numDays);
+      calDays.forEach((cd, idx) => {
+        if (!mergedDays[idx]) return;
+        cd.events.forEach((ev) => {
+          mergedDays[idx].events.push({
+            ...ev,
+            calendarName: cal.name || 'Calendar',
+            color: cal.color || '#8b5cf6'
+          });
+        });
+      });
+    } catch (err) {
+      errors.push(`${cal.name || 'Calendar'}: ${(err && err.message) || 'fetch failed'}`);
+    }
+  }));
+
+  mergedDays.forEach((day) => {
+    day.events.sort((a, b) => a.sortKey - b.sortKey);
+    const seen = new Set();
+    day.events = day.events.filter((ev) => {
+      const sig = `${String(ev.summary || '').toLowerCase().trim()}|${ev.timeLabel || ''}`;
+      if (seen.has(sig)) return false;
+      seen.add(sig);
+      return true;
+    }).slice(0, 12);
+  });
+
+  const totalEvents = mergedDays.reduce((sum, d) => sum + d.events.length, 0);
+  const payload = {
+    configured: true,
+    numDays,
+    days: mergedDays,
+    events: mergedDays[0] ? mergedDays[0].events : [],
+    error: totalEvents === 0 && errors.length ? errors[0] : '',
+    updatedAt: Date.now()
+  };
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agenda-updated', payload);
+  return payload;
+}
+
+ipcMain.removeHandler('get-today-agenda');
+ipcMain.handle('get-today-agenda', async () => pollRollingCalendarsOnce());
+setTimeout(() => pollRollingCalendarsOnce(), 10000);
+setInterval(() => pollRollingCalendarsOnce(), 10 * 60 * 1000);
+// === v1132-rolling-agenda-end ===
+
+// === v1132-govee-rename-start ===
+ipcMain.handle('rename-govee-room', (_, payload) => {
+  const oldRoom = String((payload && payload.oldRoom) || '').trim();
+  const newRoom = String((payload && payload.newRoom) || '').trim();
+  if (!oldRoom || !newRoom || oldRoom === newRoom) {
+    return { ok: false, error: 'Enter a new room group name.' };
+  }
+
+  config.goveeConfig = { ...(config.goveeConfig || {}) };
+  const overrides = { ...(config.goveeConfig.roomOverrides || {}) };
+
+  (lastGoveeState.devices || []).forEach((d) => {
+    if (d && d.room === oldRoom) {
+      d.room = newRoom;
+      overrides[d.id] = newRoom;
+    }
+  });
+
+  Object.keys(overrides).forEach((devId) => {
+    if (overrides[devId] === oldRoom) overrides[devId] = newRoom;
+  });
+
+  config.goveeConfig.roomOverrides = overrides;
+  saveConfig();
+
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
+    mainWindow.webContents.send('toast', `Renamed "${oldRoom}" to "${newRoom}"`);
+  }
+  return { ok: true, state: lastGoveeState };
+});
+// === v1132-govee-rename-end ===
+
+// === v1132-toast-icon-start ===
+function getToastIconPath() {
+  const dirs = [
+    path.join(__dirname, '..', 'assets'),
+    path.join(process.resourcesPath || __dirname, 'assets'),
+    path.join(app.getAppPath(), 'assets')
+  ];
+  const files = ['icon.png', 'logo.png', 'icon.ico'];
+  for (const dir of dirs) {
+    for (const f of files) {
+      const p = path.join(dir, f);
+      try { if (fs.existsSync(p)) return p; } catch (_) {}
+    }
+  }
+  return '';
+}
+
+function registerWindowsToastBrandingSync() {
+  if (process.platform !== 'win32') return;
+  try {
+    const iconPath = getToastIconPath();
+    if (!iconPath) return;
+    const { execFileSync } = require('child_process');
+    const regKey = 'HKCU\\Software\\Classes\\AppUserModelId\\MaceCommand.Desktop';
+    execFileSync('reg.exe', ['add', regKey, '/v', 'DisplayName', '/t', 'REG_SZ', '/d', 'Mace Command', '/f'], { windowsHide: true });
+    execFileSync('reg.exe', ['add', regKey, '/v', 'IconUri', '/t', 'REG_SZ', '/d', iconPath, '/f'], { windowsHide: true });
+    execFileSync('reg.exe', ['add', regKey, '/v', 'IconBackgroundColor', '/t', 'REG_SZ', '/d', 'FF141322', '/f'], { windowsHide: true });
+  } catch (_) {}
+}
+
+function buildWindowsToastXml(title, body, iconFilePath) {
+  const esc = (s) => String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+  const fileUri = iconFilePath ? ('file:///' + iconFilePath.replace(/\\/g, '/')) : '';
+  const imgTag = fileUri ? `<image placement="appLogoOverride" src="${esc(fileUri)}"/>` : '';
+  return `<toast><visual><binding template="ToastGeneric">${imgTag}<text>${esc(title)}</text><text>${esc(body)}</text></binding></visual></toast>`;
+}
+
+registerWindowsToastBrandingSync();
+// === v1132-toast-icon-end ===
+
+// === v1132-cameras-start ===
+let ringApiInstance = null;
+let ringCamerasCache = new Map();
+let lastCamerasState = { configured: false, nest: [], ring: [] };
+
+function getDecryptedRingToken(overrideToken) {
+  const raw = overrideToken !== undefined
+    ? String(overrideToken || '').trim()
+    : String((config && config.ringConfig && config.ringConfig.refreshToken) || '').trim();
+  if (!raw) return '';
+  return raw.startsWith(ENC_PREFIX) ? (decryptSecret(raw) || '') : raw;
+}
+
+function broadcastCamerasState() {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('cameras-updated', { ...lastCamerasState });
+  }
+}
+
+async function discoverNestCameras() {
+  try {
+    const nc = getDecryptedNestConfig();
+    if (!nc.projectId || !nc.clientId || !nc.clientSecret || !nc.refreshToken) return [];
+    const token = await ensureNestToken(nc);
+    const listRes = await httpGetJson(
+      `https://smartdevicemanagement.googleapis.com/v1/enterprises/${encodeURIComponent(nc.projectId)}/devices`,
+      6000,
+      { Authorization: `Bearer ${token}` }
+    );
+    const devices = Array.isArray(listRes && listRes.devices) ? listRes.devices : [];
+    return devices
+      .filter((d) => {
+        if (!d || !d.traits) return false;
+        const t = String(d.type || '');
+        return t.includes('CAMERA') || t.includes('DOORBELL') || Boolean(d.traits['sdm.devices.traits.CameraLiveStream']);
+      })
+      .map((d) => {
+        const info = d.traits['sdm.devices.traits.Info'] || {};
+        const streamTrait = d.traits['sdm.devices.traits.CameraLiveStream'] || {};
+        const protocols = Array.isArray(streamTrait.supportedProtocols) ? streamTrait.supportedProtocols : [];
+        const roomName = (Array.isArray(d.parentRelations) && d.parentRelations[0] && d.parentRelations[0].displayName) || '';
+        const name = info.customName || roomName || 'Nest Camera';
+        return {
+          id: d.name,
+          name,
+          type: String(d.type || '').includes('DOORBELL') ? 'doorbell' : 'camera',
+          supportsWebRtc: protocols.includes('WEB_RTC'),
+          protocols
+        };
+      });
+  } catch (_) {
+    return [];
+  }
+}
+
+async function initRingCameras(overrideToken) {
+  const token = getDecryptedRingToken(overrideToken);
+  if (!token) {
+    ringCamerasCache.clear();
+    return { ok: true, configured: false, cameras: [] };
+  }
+
+  let RingApi;
+  try {
+    const ringMod = await (async () => { try { return require('ring-client-api'); } catch (_) { return await import('ring-client-api'); } })(); ({ RingApi } = ringMod);
+  } catch (_) {
+    return { ok: false, configured: true, cameras: [], error: 'ring-client-api not installed. Run: npm install ring-client-api' };
+  }
+
+  try {
+    if (ringApiInstance && !overrideToken) {
+      try { ringApiInstance.disconnect(); } catch (_) {}
+      ringApiInstance = null;
+    }
+
+    const api = new RingApi({ refreshToken: token, cameraStatusPollingSeconds: 30 });
+    if (!overrideToken) {
+      ringApiInstance = api;
+      if (api.onRefreshTokenUpdated && typeof api.onRefreshTokenUpdated.subscribe === 'function') {
+        api.onRefreshTokenUpdated.subscribe(({ newRefreshToken }) => {
+          if (newRefreshToken && config) {
+            config.ringConfig = { ...(config.ringConfig || {}), refreshToken: encryptSecret(newRefreshToken) };
+            saveConfig();
+          }
+        });
+      }
+    }
+
+    const cams = await api.getCameras();
+    const list = [];
+    if (!overrideToken) ringCamerasCache.clear();
+
+    for (const cam of (cams || [])) {
+      const id = String(cam.id);
+      if (!overrideToken) {
+        ringCamerasCache.set(id, cam);
+        if (cam.onDoorbellPressed && typeof cam.onDoorbellPressed.subscribe === 'function') {
+          cam.onDoorbellPressed.subscribe(() => {
+            sendDesktopNotification(`Ring Doorbell: ${cam.name}`, 'Someone is at the door!', null);
+          });
+        }
+        if (cam.onMotionDetected && typeof cam.onMotionDetected.subscribe === 'function') {
+          let lastMotionAt = 0;
+          cam.onMotionDetected.subscribe((motion) => {
+            if (motion && Date.now() - lastMotionAt > 45000) {
+              lastMotionAt = Date.now();
+              sendDesktopNotification(`Ring Motion: ${cam.name}`, 'Motion detected on camera.', null);
+            }
+          });
+        }
+      }
+      list.push({
+        id,
+        name: cam.name || 'Ring Camera',
+        model: cam.model || '',
+        isDoorbell: Boolean(cam.isDoorbot),
+        batteryLevel: typeof cam.batteryLevel === 'number' ? cam.batteryLevel : null
+      });
+    }
+
+    if (overrideToken) {
+      try { api.disconnect(); } catch (_) {}
+    }
+    return { ok: true, configured: true, cameras: list };
+  } catch (err) {
+    return { ok: false, configured: true, cameras: [], error: (err && err.message) || 'Ring connection failed.' };
+  }
+}
+
+async function pollCamerasOnce() {
+  const [nestCams, ringRes] = await Promise.all([
+    discoverNestCameras(),
+    initRingCameras()
+  ]);
+  const ringCams = (ringRes && ringRes.cameras) || [];
+  lastCamerasState = {
+    configured: nestCams.length > 0 || ringCams.length > 0,
+    nest: nestCams,
+    ring: ringCams,
+    ringError: (ringRes && !ringRes.ok && ringRes.error) ? ringRes.error : ''
+  };
+  broadcastCamerasState();
+  return lastCamerasState;
+}
+
+ipcMain.handle('get-cameras-state', async () => pollCamerasOnce());
+
+ipcMain.handle('test-ring-connection', async (_, refreshToken) => {
+  return initRingCameras(String(refreshToken || '').trim());
+});
+
+ipcMain.handle('get-ring-snapshot', async (_, cameraId) => {
+  try {
+    const cam = ringCamerasCache.get(String(cameraId || ''));
+    if (!cam) return { ok: false, error: 'Ring camera not connected.' };
+    const buf = await cam.getSnapshot();
+    if (!buf || !buf.length) return { ok: false, error: 'Empty snapshot returned.' };
+    return { ok: true, dataUrl: 'data:image/jpeg;base64,' + Buffer.from(buf).toString('base64') };
+  } catch (err) {
+    return { ok: false, error: (err && err.message) || 'Snapshot failed.' };
+  }
+});
+
+ipcMain.handle('start-nest-webrtc', async (_, payload) => {
+  try {
+    const deviceName = String((payload && payload.deviceName) || '').trim();
+    const offerSdp = String((payload && payload.offerSdp) || '');
+    if (!deviceName || !offerSdp) return { ok: false, error: 'Missing deviceName or offerSdp.' };
+    const nc = getDecryptedNestConfig();
+    const token = await ensureNestToken(nc);
+    const res = await httpPostJson(
+      `https://smartdevicemanagement.googleapis.com/v1/${deviceName}:executeCommand`,
+      {
+        command: 'sdm.devices.commands.CameraLiveStream.GenerateWebRtcStream',
+        params: { offerSdp }
+      },
+      10000,
+      { Authorization: `Bearer ${token}` }
+    );
+    const r = res && res.results;
+    if (!r || !r.answerSdp) return { ok: false, error: 'No WebRTC answerSdp returned from Google SDM.' };
+    return { ok: true, answerSdp: r.answerSdp, mediaSessionId: r.mediaSessionId || '' };
+  } catch (err) {
+    return { ok: false, error: (err && err.message) || 'Failed to start Nest WebRTC stream.' };
+  }
+});
+
+ipcMain.handle('extend-nest-webrtc', async (_, payload) => {
+  try {
+    const deviceName = String((payload && payload.deviceName) || '').trim();
+    const mediaSessionId = String((payload && payload.mediaSessionId) || '').trim();
+    if (!deviceName || !mediaSessionId) return { ok: false };
+    const nc = getDecryptedNestConfig();
+    const token = await ensureNestToken(nc);
+    await httpPostJson(
+      `https://smartdevicemanagement.googleapis.com/v1/${deviceName}:executeCommand`,
+      {
+        command: 'sdm.devices.commands.CameraLiveStream.ExtendWebRtcStream',
+        params: { mediaSessionId }
+      },
+      6000,
+      { Authorization: `Bearer ${token}` }
+    );
+    return { ok: true };
+  } catch (_) {
+    return { ok: false };
+  }
+});
+
+ipcMain.handle('stop-nest-webrtc', async (_, payload) => {
+  try {
+    const deviceName = String((payload && payload.deviceName) || '').trim();
+    const mediaSessionId = String((payload && payload.mediaSessionId) || '').trim();
+    if (!deviceName || !mediaSessionId) return { ok: false };
+    const nc = getDecryptedNestConfig();
+    const token = await ensureNestToken(nc);
+    await httpPostJson(
+      `https://smartdevicemanagement.googleapis.com/v1/${deviceName}:executeCommand`,
+      {
+        command: 'sdm.devices.commands.CameraLiveStream.StopWebRtcStream',
+        params: { mediaSessionId }
+      },
+      5000,
+      { Authorization: `Bearer ${token}` }
+    );
+    return { ok: true };
+  } catch (_) {
+    return { ok: false };
+  }
+});
+
+app.on('before-quit', () => {
+  try { if (ringApiInstance) ringApiInstance.disconnect(); } catch (_) {}
+});
+
+setTimeout(() => pollCamerasOnce(), 12000);
+// === v1132-cameras-end ===
+
+// === v1132-ring-login-start ===
+let pendingRingRestClient = null;
+
+function loadRingRestClientClass() {
+  const pkgEntry = require.resolve('ring-client-api');
+  const pkgDir = path.dirname(pkgEntry);
+  const candidates = [
+    path.join(pkgDir, 'rest-client.js'),
+    path.join(pkgDir, 'api', 'rest-client.js'),
+    'ring-client-api/lib/rest-client',
+    'ring-client-api/lib/api/rest-client',
+    'ring-client-api'
+  ];
+  for (const modPath of candidates) {
+    try {
+      const m = require(modPath);
+      if (m && typeof m.RingRestClient === 'function') return m.RingRestClient;
+    } catch (_) {}
+  }
+  return null;
+}
+
+ipcMain.handle('ring-cloud-login', async (_, payload) => {
+  const email = String((payload && payload.email) || '').trim();
+  const password = String((payload && payload.password) || '');
+  const code = String((payload && payload.code) || '').trim();
+  if (!email || !password) {
+    return { ok: false, error: 'Enter your Ring email and password.' };
+  }
+
+  let RingRestClient = loadRingRestClientClass(); if (!RingRestClient) { try { const rm = await import('ring-client-api'); RingRestClient = rm.RingRestClient; } catch (_) {} }
+  if (!RingRestClient) {
+    return { ok: false, error: 'Could not locate RingRestClient inside ring-client-api.' };
+  }
+
+  try {
+    if (!code || !pendingRingRestClient) {
+      pendingRingRestClient = new RingRestClient({ email, password });
+    }
+    const auth = await pendingRingRestClient.getAuth(code || undefined);
+    if (auth && auth.refresh_token) {
+      pendingRingRestClient = null;
+      return { ok: true, refreshToken: auth.refresh_token };
+    }
+    return { ok: false, error: 'Ring did not return a refresh token.' };
+  } catch (err) {
+    const msg = (err && err.message) || 'Ring sign-in failed.';
+    if (pendingRingRestClient && pendingRingRestClient.promptFor2fa) {
+      return {
+        ok: false,
+        needsCode: true,
+        error: `${pendingRingRestClient.promptFor2fa} — enter the code and click Sign In again.`
+      };
+    }
+    if (/2fa|two.factor|verification|412/i.test(msg)) {
+      return {
+        ok: false,
+        needsCode: true,
+        error: 'Ring sent a 2FA code — enter it and click Sign In again.'
+      };
+    }
+    return { ok: false, error: msg };
+  }
+});
+// === v1132-ring-login-end ===
+
+// === v1132-ring-live-start ===
+const activeRingCalls = new Map(); // cameraId -> { call, keepAliveTimer }
+
+async function stopRingCallSession(cameraId) {
+  const key = String(cameraId || '');
+  const entry = activeRingCalls.get(key);
+  if (!entry) return;
+  if (entry.keepAliveTimer) clearInterval(entry.keepAliveTimer);
+  try {
+    if (entry.call && typeof entry.call.stop === 'function') {
+      await entry.call.stop();
+    }
+  } catch (_) {}
+  activeRingCalls.delete(key);
+}
+
+ipcMain.handle('start-ring-live', async (_, cameraId) => {
+  const key = String(cameraId || '');
+  try {
+    await stopRingCallSession(key);
+    const cam = (typeof ringCamerasCache !== 'undefined' && ringCamerasCache) ? ringCamerasCache.get(key) : null;
+    if (!cam) return { ok: false, error: 'Ring camera not connected in cache.' };
+    if (typeof cam.createLiveCall !== 'function') {
+      return { ok: false, error: 'Ring camera does not expose createLiveCall().' };
+    }
+
+    const call = await cam.createLiveCall();
+    if (!call) {
+      return { ok: false, error: 'createLiveCall() returned empty.' };
+    }
+
+    const keepAliveTimer = setInterval(() => {
+      try {
+        if (call && typeof call.requestKeyFrame === 'function') call.requestKeyFrame();
+      } catch (_) {}
+    }, 25000);
+
+    activeRingCalls.set(key, { call, keepAliveTimer });
+
+    if (call && typeof call.onCallEnded === 'object' && typeof call.onCallEnded.subscribe === 'function') {
+      call.onCallEnded.subscribe((reason) => {
+        console.log('[ring] live call ended:', key, reason || '');
+        if (activeRingCalls.has(key)) {
+          const cur = activeRingCalls.get(key);
+          if (cur && cur.keepAliveTimer) clearInterval(cur.keepAliveTimer);
+          activeRingCalls.delete(key);
+        }
+      });
+    }
+
+    return {
+      ok: true,
+      sessionId: key,
+      sipSessionId: (call && call.sipSessionId) || '',
+      hasOnCallEnded: Boolean(call && call.onCallEnded)
+    };
+  } catch (err) {
+    await stopRingCallSession(key);
+    const msg = (err && err.message) || 'Failed to start Ring live call.';
+    console.error('[ring] start-ring-live failed:', msg);
+    return { ok: false, error: msg };
+  }
+});
+
+ipcMain.handle('stop-ring-live', async (_, cameraId) => {
+  await stopRingCallSession(cameraId);
+  return { ok: true };
+});
+
+app.on('before-quit', () => {
+  for (const id of Array.from(activeRingCalls.keys())) {
+    stopRingCallSession(id);
+  }
+});
+// === v1132-ring-live-end ===

@@ -105,10 +105,21 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   goveeCommand: (payload) => ipcRenderer.invoke('govee-command', payload),
   getGoveeScenes: (payload) => ipcRenderer.invoke('get-govee-scenes', payload),
   setGoveeRoom: (payload) => ipcRenderer.invoke('set-govee-room', payload),
+  renameGoveeRoom: (payload) => ipcRenderer.invoke('rename-govee-room', payload),
   testGoveeConnection: (apiKey) => ipcRenderer.invoke('test-govee-connection', apiKey),
   onGoveeUpdated: (cb) => onChannel('govee-updated', cb),
   getAutomations: () => ipcRenderer.invoke('get-automations'),
   saveAutomations: (partial) => ipcRenderer.invoke('save-automations', partial),
   runRoutine: (payload) => ipcRenderer.invoke('run-routine', payload),
-  testAutomation: (kind) => ipcRenderer.invoke('test-automation', kind)
+  testAutomation: (kind) => ipcRenderer.invoke('test-automation', kind),
+  getCamerasState: () => ipcRenderer.invoke('get-cameras-state'),
+  testRingConnection: (refreshToken) => ipcRenderer.invoke('test-ring-connection', refreshToken),
+  ringCloudLogin: (payload) => ipcRenderer.invoke('ring-cloud-login', payload),
+  getRingSnapshot: (cameraId) => ipcRenderer.invoke('get-ring-snapshot', cameraId),
+  startRingLive: (cameraId) => ipcRenderer.invoke('start-ring-live', cameraId),
+  stopRingLive: (cameraId) => ipcRenderer.invoke('stop-ring-live', cameraId),
+  startNestWebRtc: (payload) => ipcRenderer.invoke('start-nest-webrtc', payload),
+  extendNestWebRtc: (payload) => ipcRenderer.invoke('extend-nest-webrtc', payload),
+  stopNestWebRtc: (payload) => ipcRenderer.invoke('stop-nest-webrtc', payload),
+  onCamerasUpdated: (cb) => onChannel('cameras-updated', cb)
 });
