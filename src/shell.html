@@ -7977,52 +7977,54 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
 })();
 </script>
 <!-- v1132-multitaut-ui-end -->
-<!-- v1131-maceaudio-brand-start -->
-<style id="v1131-maceaudio-brand-style">
-  .mace-audio-brand-logo {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    object-fit: contain;
-    flex-shrink: 0;
-    box-shadow: 0 0 8px rgba(124, 58, 237, 0.35);
+<!-- v1131-maceaudio-footer-start -->
+<style id="v1131-maceaudio-footer-style">
+  .mace-audio-settings-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    pointer-events: none;
+    z-index: 10;
   }
-  .mace-audio-lock-logo {
-    width: 86px;
-    height: 86px;
-    border-radius: 14px;
+  .mace-audio-settings-badge img {
+    width: 22px;
+    height: 22px;
     object-fit: contain;
-    box-shadow: 0 0 20px rgba(124, 58, 237, 0.45);
-    margin-bottom: 4px;
+    border-radius: 4px;
+  }
+  .mace-audio-settings-badge span {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.03em;
   }
 </style>
-<script id="v1131-maceaudio-brand-script">
-(function initMaceAudioBranding() {
-  // 1. Swap Settings Modal side marks to logo.png if available
-  const sideMarks = document.querySelectorAll('.settings-side-mark');
-  sideMarks.forEach((m) => {
-    if (!m.querySelector('img')) {
-      m.innerHTML = '<img src="../assets/logo.png" alt="Mace Audio" style="width:100%; height:100%; border-radius:inherit; object-fit:contain;" />';
-    }
-  });
+<script id="v1131-maceaudio-footer-script">
+(function initMaceAudioSettingsBadge() {
+  const settingsModal = document.getElementById('settings-modal');
+  if (!settingsModal) return;
 
-  // 2. Swap main brand mark SVG with logo.png image if available
-  const brandMarks = document.querySelectorAll('.brand-mark');
-  brandMarks.forEach((bm) => {
-    if (!bm.querySelector('img')) {
-      bm.innerHTML = '<img src="../assets/logo.png" alt="Mace Audio" class="mace-audio-brand-logo" />';
-    }
-  });
-
-  // 3. Ensure lock screen uses logo.png
-  const lockLogo = document.querySelector('.lock-card img');
-  if (lockLogo) {
-    lockLogo.src = '../assets/logo.png';
-    lockLogo.className = 'mace-audio-lock-logo';
-    lockLogo.style.display = 'block';
+  const content = settingsModal.querySelector('.modal-content');
+  if (content && !content.querySelector('.mace-audio-settings-badge')) {
+    content.style.position = 'relative';
+    const badge = document.createElement('div');
+    badge.className = 'mace-audio-settings-badge';
+    badge.innerHTML = `
+      <img src="../assets/logo.png" alt="MACE AUDIO" />
+      <span>MACE AUDIO • Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.</span>
+    `;
+    content.appendChild(badge);
   }
 })();
 </script>
-<!-- v1131-maceaudio-brand-end -->
+<!-- v1131-maceaudio-footer-end -->
 </body>
 </html>
