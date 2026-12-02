@@ -45,7 +45,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           RAW_TAG="${{ github.event.release.tag_name || github.ref_name }}"
-          if [[ "$RAW_TAG" == v* ]]; then TAG="$RAW_TAG"; else TAG="v1.10.6"; fi
+          if [[ "$RAW_TAG" == v* ]]; then TAG="$RAW_TAG"; elif [[ -n "$RAW_TAG" ]]; then TAG="v$RAW_TAG"; else TAG="v$(node -p "require('./package.json').version")"; fi
           shopt -s nullglob
           for f in dist/*.dmg dist/*.blockmap dist/latest-mac.yml; do
             gh release upload "$TAG" "$f" --repo "${{ github.repository }}" --clobber

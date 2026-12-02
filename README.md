@@ -1,8 +1,16 @@
-# Mace Command (v1.13.5)
+# Mace Command (v1.13.6)
 
 ---
 
-## What's New in v1.13.5
+## What's New in v1.13.6
+
+#### Ring Live Video, Camera Wall & Bambu Lab Max-Res Streaming
+- **Ring WebRTC Live View & MP4 Playback:** Added WebRTC live streaming (`createSimpleWebRtcSession`) and inline MP4 recording playback (`getEvents` / `getRecordingUrl`) in the Cameras popover and Camera Wall.
+- **Protect-Style Camera Wall:** Added a sidebar-aligned **Camera Wall** view with telemetry and recent detections on the left, **2x2 Fill**, **1 Top + 3**, **1 Left + 3**, and **Auto** layout modes, hero camera pinning (`★`), and theater playback.
+- **Bambu Lab Live Camera (P1S & H2C):** Added a **Live Camera (Max Res)** modal supporting native LAN TLS (`port 6000`) for P1S/A1 and bundled `ffmpeg-static` RTSPS (`port 322`) for H2C/X1C, plus optional LAN IP and Access Code inputs in Cloud mode.
+- **Layering & Stability Fixes:** Prevented background tab flashes on popover close, kept Settings modals layered above Camera Wall, and guarded `pollStatusesAndTelemetry` against a null `mainWindow`.
+
+---## What's New in v1.13.5
 
 #### Govee & Bosch Home Connect Reliability
 - **Fast 8-Worker Govee Polling Queue:** Replaced fixed batch polling with an 8-worker sliding queue, 3.5-second per-device timeout, 30-minute in-memory device list cache, and in-flight poll deduplication—cutting full 24-device polls from ~20s down to ~2–3s while keeping Nightscout BG light alerts instant.
@@ -94,3 +102,9 @@
     ```
 
 Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.
+
+### v1.13.6
+- **Ring Live Video & Recording Playback:** Added native WebRTC live streaming (`createSimpleWebRtcSession`) and inline MP4 recording playback (`getEvents` / `getRecordingUrl`) directly in the Cameras popover and Camera Wall.
+- **Protect-Style Camera Wall:** Added a **Camera Wall** sidebar view with a left telemetry and recent-detections rail, **2×2 Fill**, **1 Top + 3**, **1 Left + 3**, and **Auto** layout modes, hero camera pinning (`★`), and full-screen theater playback.
+- **Bambu Lab Max-Resolution Live Camera (P1S & H2C):** Added a full-viewport **Live Camera (Max Res)** viewer in the top Bambu pill supporting native LAN TLS (`port 6000`) for P1S/A1 and bundled `ffmpeg-static` RTSPS (`port 322`) for H2C/X1C, plus optional LAN IP and Access Code fields for Cloud-mode printers.
+- **UI Layering & Stability Fixes:** Fixed zero-flash popover transitions over Camera Wall, aligned Camera Wall alongside the collapsible sidebar, kept Settings modals on top of camera overlays, guarded `pollStatusesAndTelemetry` against null `mainWindow`, and added a 15-minute `429` cooldown for Bosch Home Connect.

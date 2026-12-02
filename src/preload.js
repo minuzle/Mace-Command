@@ -27,7 +27,14 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   deferPendingUpdate: () => ipcRenderer.invoke('defer-pending-update'),
   switchTab: (id) => ipcRenderer.send('switch-tab', id),
   cycleTab: (dir) => ipcRenderer.send('cycle-tab', dir),
-  setModalOpen: (open) => ipcRenderer.send('set-modal-open', open),
+  setModalOpen: (open) => {
+    if (!open) {
+      const w = document.getElementById('v1136-cam-wall');
+      const b = document.getElementById('v1136-bambu-modal');
+      if ((w && w.classList.contains('open')) || (b && b.classList.contains('open'))) return;
+    }
+    ipcRenderer.send('set-modal-open', open);
+  },
   setTopbarHeight: (height) => ipcRenderer.send('set-topbar-height', height),
   markSetupComplete: () => ipcRenderer.send('mark-setup-complete'),
   toggleTheater: (force) => ipcRenderer.send('toggle-theater', force),
@@ -119,8 +126,15 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   testRingConnection: (refreshToken) => ipcRenderer.invoke('test-ring-connection', refreshToken),
   ringCloudLogin: (payload) => ipcRenderer.invoke('ring-cloud-login', payload),
   getRingSnapshot: (cameraId) => ipcRenderer.invoke('get-ring-snapshot', cameraId),
-  startRingLive: (cameraId) => ipcRenderer.invoke('start-ring-live', cameraId),
+  startRingLive: (cameraId, sdpOffer) => ipcRenderer.invoke('start-ring-live', { cameraId, sdpOffer }),
   stopRingLive: (cameraId) => ipcRenderer.invoke('stop-ring-live', cameraId),
+  getRingEvents: (cameraId) => ipcRenderer.invoke('get-ring-events', cameraId),
+  getRingRecordingUrl: (cameraId, dingId) => ipcRenderer.invoke('get-ring-recording-url', { cameraId, dingId }),
+  getRingAllEvents: (limitPerCam) => ipcRenderer.invoke('get-ring-all-events', limitPerCam),
+  startBambuCamera: (printerIdOrName) => ipcRenderer.invoke('start-bambu-camera', printerIdOrName),
+  stopBambuCamera: (printerId) => ipcRenderer.invoke('stop-bambu-camera', printerId),
+  onBambuCamFrame: (cb) => { const h = (_, d) => cb(d); ipcRenderer.on('bambu-cam-frame', h); return () => ipcRenderer.removeListener('bambu-cam-frame', h); },
+  onBambuCamError: (cb) => { const h = (_, d) => cb(d); ipcRenderer.on('bambu-cam-error', h); return () => ipcRenderer.removeListener('bambu-cam-error', h); },
   startNestWebRtc: (payload) => ipcRenderer.invoke('start-nest-webrtc', payload),
   extendNestWebRtc: (payload) => ipcRenderer.invoke('extend-nest-webrtc', payload),
   stopNestWebRtc: (payload) => ipcRenderer.invoke('stop-nest-webrtc', payload),

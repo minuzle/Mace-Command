@@ -1663,9 +1663,9 @@ async function pollStatusesAndTelemetry() {
         statusMap[t.id] = await probeTabUrl(t.url);
       })
     );
-    mainWindow.webContents.send('tab-statuses', statusMap);
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('tab-statuses', statusMap);
   } else {
-    mainWindow.webContents.send('tab-statuses', {});
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('tab-statuses', {});
   }
 
   if (config.telemetryEnabled !== false) {
@@ -5098,6 +5098,248 @@ function restartBambuClients() {
   broadcastBambuStates();
 }
 
+// === v1136-bambu-cam-start ===
+const bambuCamStreams = new Map();
+const { spawn: spawnBambuFfmpeg } = require('child_process');
+
+function resolveBambuFfmpegPath() {
+  try {
+    let bundled = require('ffmpeg-static');
+    if (bundled && typeof bundled === 'string') {
+      if (bundled.includes('app.asar') && !bundled.includes('app.asar.unpacked')) {
+        bundled = bundled.replace('app.asar', 'app.asar.unpacked');
+      }
+      if (fs.existsSync(bundled)) return bundled;
+    }
+  } catch (_) {}
+  const candidates = process.platform === 'win32'
+    ? ['C:\\ffmpeg\\bin\\ffmpeg.exe', 'C:\\Program Files\\ffmpeg\\bin\\ffmpeg.exe', 'ffmpeg']
+    : ['/opt/homebrew/bin/ffmpeg', '/usr/local/bin/ffmpeg', 'ffmpeg'];
+  for (const c of candidates) {
+    if (c === 'ffmpeg') return c;
+    try { if (fs.existsSync(c)) return c; } catch (_) {}
+  }
+  return 'ffmpeg';
+}
+
+function stopBambuCamStream(printerId) {
+  const key = String(printerId || '');
+  const entry = bambuCamStreams.get(key);
+  if (!entry) return;
+  bambuCamStreams.delete(key);
+  try { if (entry.socket) entry.socket.destroy(); } catch (_) {}
+  try { if (entry.proc) entry.proc.kill('SIGKILL'); } catch (_) {}
+}
+
+function stopAllBambuCamStreams() {
+  for (const key of Array.from(bambuCamStreams.keys())) stopBambuCamStream(key);
+}
+
+function buildBambuCamAuthPacket(accessCode) {
+  const buf = Buffer.alloc(80, 0);
+  buf.writeUInt32LE(0x40, 0);
+  buf.writeUInt32LE(0x3000, 4);
+  buf.writeUInt32LE(0, 8);
+  buf.writeUInt32LE(0, 12);
+  buf.write('bblp', 16, 32, 'utf8');
+  buf.write(String(accessCode || ''), 48, 32, 'utf8');
+  return buf;
+}
+
+function startBambuRtspsStream(printerId, ip, accessCode, webContents) {
+  const url = `rtsps://bblp:${encodeURIComponent(accessCode)}@${ip}:322/streaming/live/1`;
+  const ffBin = resolveBambuFfmpegPath();
+  const proc = spawnBambuFfmpeg(ffBin, [
+    '-hide_banner',
+    '-loglevel', 'warning',
+    '-rtsp_transport', 'tcp',
+    '-i', url,
+    '-f', 'image2pipe',
+    '-vcodec', 'mjpeg',
+    '-q:v', '2',
+    '-r', '10',
+    '-'
+  ], { windowsHide: true });
+
+  const entry = { proc, mode: 'rtsps' };
+  bambuCamStreams.set(printerId, entry);
+
+  let buf = Buffer.alloc(0);
+  const SOI = Buffer.from([0xFF, 0xD8]);
+  const EOI = Buffer.from([0xFF, 0xD9]);
+  let gotFrame = false;
+  let errLog = '';
+
+  const firstFrameTimer = setTimeout(() => {
+    if (!gotFrame && bambuCamStreams.get(printerId) === entry) {
+      stopBambuCamStream(printerId);
+      const lastLine = errLog.trim().split(/\r?\n/).filter(Boolean).slice(-2).join(' | ');
+      const msg = lastLine
+        ? ('H2C RTSPS timeout: ' + lastLine)
+        : 'H2C RTSPS timed out after 12s. Verify LAN IP, Access Code, and that LAN Liveview is enabled on the H2C.';
+      if (webContents && !webContents.isDestroyed()) {
+        webContents.send('bambu-cam-error', { printerId, error: msg });
+      }
+    }
+  }, 12000);
+
+  if (proc.stderr) {
+    proc.stderr.on('data', (d) => {
+      errLog += d.toString('utf8');
+      if (errLog.length > 2000) errLog = errLog.slice(-2000);
+    });
+  }
+
+  proc.stdout.on('data', (chunk) => {
+    if (bambuCamStreams.get(printerId) !== entry) return;
+    buf = Buffer.concat([buf, chunk]);
+    while (true) {
+      const start = buf.indexOf(SOI);
+      if (start === -1) { buf = Buffer.alloc(0); break; }
+      const end = buf.indexOf(EOI, start + 2);
+      if (end === -1) {
+        if (start > 0) buf = buf.subarray(start);
+        break;
+      }
+      const frame = buf.subarray(start, end + 2);
+      buf = buf.subarray(end + 2);
+      if (!gotFrame) { gotFrame = true; clearTimeout(firstFrameTimer); }
+      if (webContents && !webContents.isDestroyed()) {
+        webContents.send('bambu-cam-frame', {
+          printerId,
+          source: 'RTSPS (322)',
+          dataUrl: 'data:image/jpeg;base64,' + frame.toString('base64')
+        });
+      }
+    }
+  });
+
+  proc.on('error', (err) => {
+    if (bambuCamStreams.get(printerId) !== entry) return;
+    stopBambuCamStream(printerId);
+    const msg = (err && err.code === 'ENOENT')
+      ? 'H2C/X1C RTSPS stream requires ffmpeg. Run: winget install Gyan.FFmpeg (Windows) or brew install ffmpeg (macOS), then restart Mace Command.'
+      : ('RTSPS stream error: ' + (err && err.message ? err.message : String(err)));
+    if (webContents && !webContents.isDestroyed()) {
+      webContents.send('bambu-cam-error', { printerId, error: msg });
+    }
+  });
+
+  proc.on('close', (code) => {
+    if (bambuCamStreams.get(printerId) !== entry) return;
+    bambuCamStreams.delete(printerId);
+    clearTimeout(firstFrameTimer);
+    if (!gotFrame && code !== 0 && webContents && !webContents.isDestroyed()) {
+      webContents.send('bambu-cam-error', {
+        printerId,
+        error: (errLog.trim().split(/\r?\n/).filter(Boolean).slice(-2).join(' | ') || 'RTSPS stream closed before first frame. Check printer LAN IP, Access Code, and LAN Liveview setting.')
+      });
+    }
+  });
+}
+
+ipcMain.handle('start-bambu-camera', async (event, printerIdOrName) => {
+  try {
+    const printers = Array.isArray(config && config.bambuPrinters) ? config.bambuPrinters : [];
+    const target = String(printerIdOrName || '').trim().toLowerCase();
+    const printer =
+      printers.find((p) => {
+        const id = String(p.id || '').trim().toLowerCase();
+        const name = String(p.name || '').trim().toLowerCase();
+        const serial = String(p.serial || '').trim().toLowerCase();
+        return target && (id === target || name === target || serial === target);
+      }) ||
+      printers.find((p) => {
+        const name = String(p.name || '').trim().toLowerCase();
+        return name && target && (target.startsWith(name) || target.includes(name));
+      }) ||
+      printers.find((p) => String(p.ip || p.host || '').trim()) ||
+      printers[0];
+
+    if (!printer) return { ok: false, error: 'No Bambu Lab printer found in Settings.' };
+    const printerId = String(printer.id || printer.serial || printer.name || 'bambu');
+    const ip = String(printer.ip || printer.host || '').trim();
+    const rawCode = String(printer.accessCode || printer.password || '').trim();
+    const accessCode = rawCode ? (typeof decryptSecret === 'function' ? (decryptSecret(rawCode) || rawCode) : rawCode) : '';
+    if (!ip || !accessCode) return { ok: false, error: 'Missing Bambu printer LAN IP or Access Code.' };
+
+    stopBambuCamStream(printerId);
+
+    // Try native TLS port 6000 first (P1S/A1); auto-fallback to RTSPS port 322 (H2C/X1C)
+    const wc = event.sender;
+    const socket = bambuTls.connect({ host: ip, port: 6000, rejectUnauthorized: false });
+    const entry = { socket, mode: 'tls-6000' };
+    bambuCamStreams.set(printerId, entry);
+
+    let buf = Buffer.alloc(0);
+    let expectedLen = 0;
+    let gotFirstFrame = false;
+
+    const fallbackTimer = setTimeout(() => {
+      if (!gotFirstFrame && bambuCamStreams.get(printerId) === entry) {
+        stopBambuCamStream(printerId);
+        startBambuRtspsStream(printerId, ip, accessCode, wc);
+      }
+    }, 3500);
+
+    socket.on('secureConnect', () => {
+      try { socket.write(buildBambuCamAuthPacket(accessCode)); } catch (_) {}
+    });
+
+    socket.on('data', (chunk) => {
+      if (bambuCamStreams.get(printerId) !== entry) return;
+      buf = Buffer.concat([buf, chunk]);
+      while (true) {
+        if (expectedLen === 0) {
+          if (buf.length < 16) break;
+          const payloadLen = buf.readUInt32LE(0);
+          if (payloadLen <= 0 || payloadLen > 5 * 1024 * 1024) {
+            buf = Buffer.alloc(0);
+            break;
+          }
+          expectedLen = payloadLen;
+          buf = buf.subarray(16);
+        }
+        if (buf.length < expectedLen) break;
+        const frame = buf.subarray(0, expectedLen);
+        buf = buf.subarray(expectedLen);
+        expectedLen = 0;
+        if (frame.length > 2 && frame[0] === 0xFF && frame[1] === 0xD8) {
+          gotFirstFrame = true;
+          clearTimeout(fallbackTimer);
+          if (wc && !wc.isDestroyed()) {
+            wc.send('bambu-cam-frame', {
+              printerId,
+              source: 'LAN TLS (6000)',
+              dataUrl: 'data:image/jpeg;base64,' + frame.toString('base64')
+            });
+          }
+        }
+      }
+    });
+
+    socket.on('error', () => {
+      clearTimeout(fallbackTimer);
+      if (!gotFirstFrame && bambuCamStreams.get(printerId) === entry) {
+        stopBambuCamStream(printerId);
+        startBambuRtspsStream(printerId, ip, accessCode, wc);
+      }
+    });
+
+    return { ok: true, printerId, name: printer.name || printerId };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Failed to start Bambu camera.' };
+  }
+});
+
+ipcMain.handle('stop-bambu-camera', async (_, printerId) => {
+  if (printerId) stopBambuCamStream(printerId);
+  else stopAllBambuCamStreams();
+  return { ok: true };
+});
+
+app.on('before-quit', () => stopAllBambuCamStreams());
+// === v1136-bambu-cam-end ===
 ipcMain.handle('get-bambu-state', () => ({ ...bambuStates }));
 
 ipcMain.handle('test-bambu-printer', (_, payload) => {
@@ -6768,9 +7010,25 @@ async function initRingCameras(overrideToken) {
 
   let RingApi;
   try {
-    const ringMod = await (async () => { try { return require('ring-client-api'); } catch (_) { return await import('ring-client-api'); } })(); ({ RingApi } = ringMod);
-  } catch (_) {
-    return { ok: false, configured: true, cameras: [], error: 'ring-client-api not installed. Run: npm install ring-client-api' };
+    let ringMod;
+    try {
+      ringMod = require('ring-client-api');
+    } catch (reqErr) {
+      try {
+        const resolvedEntry = require.resolve('ring-client-api');
+        ringMod = require(resolvedEntry);
+      } catch (_resErr) {
+        ringMod = await import('ring-client-api');
+      }
+    }
+    RingApi = (ringMod && (ringMod.RingApi || (ringMod.default && ringMod.default.RingApi))) || null;
+    if (!RingApi) {
+      throw new Error('RingApi export not found in ring-client-api');
+    }
+  } catch (loadErr) {
+    const detail = loadErr && loadErr.message ? loadErr.message : String(loadErr);
+    console.log('[Ring] Failed to load ring-client-api:', detail);
+    return { ok: false, configured: true, cameras: [], error: 'Ring API load error: ' + detail };
   }
 
   try {
@@ -6855,6 +7113,121 @@ ipcMain.handle('test-ring-connection', async (_, refreshToken) => {
   return initRingCameras(String(refreshToken || '').trim());
 });
 
+// === v1136-ring-live-recordings-start ===
+const ringLiveSessions = new Map();
+
+ipcMain.handle('start-ring-live', async (_, payload) => {
+  try {
+    const cameraId = String((payload && payload.cameraId) || payload || '');
+    const sdpOffer = String((payload && payload.sdpOffer) || '');
+    if (!cameraId || !sdpOffer) {
+      return { ok: false, error: 'Missing cameraId or SDP offer.' };
+    }
+    const cam = ringCamerasCache.get(cameraId);
+    if (!cam) return { ok: false, error: 'Ring camera not found. Click Refresh first.' };
+
+    const existing = ringLiveSessions.get(cameraId);
+    if (existing) {
+      try { existing.end(); } catch (_) {}
+      ringLiveSessions.delete(cameraId);
+    }
+
+    if (typeof cam.createSimpleWebRtcSession !== 'function') {
+      return { ok: false, error: 'This Ring camera or ring-client-api build does not support WebRTC live view.' };
+    }
+    const session = cam.createSimpleWebRtcSession();
+    ringLiveSessions.set(cameraId, session);
+    const sdpAnswer = await session.start(sdpOffer);
+    return { ok: true, sdpAnswer };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Failed to start Ring live view.' };
+  }
+});
+
+ipcMain.handle('stop-ring-live', async (_, cameraId) => {
+  const id = String(cameraId || '');
+  const session = ringLiveSessions.get(id);
+  if (session) {
+    try { session.end(); } catch (_) {}
+    ringLiveSessions.delete(id);
+  }
+  return { ok: true };
+});
+
+ipcMain.handle('get-ring-events', async (_, cameraId) => {
+  try {
+    const cam = ringCamerasCache.get(String(cameraId || ''));
+    if (!cam) return { ok: false, events: [], error: 'Ring camera not found.' };
+    const res = await cam.getEvents({ limit: 10 });
+    const list = Array.isArray(res && res.events) ? res.events : [];
+    const events = list.map((ev) => ({
+      dingId: String(ev.ding_id_str || ev.ding_id || ''),
+      kind: String(ev.kind || 'motion'),
+      createdAt: ev.created_at || '',
+      recordingStatus: String((ev.recording && ev.recording.status) || '')
+    })).filter((ev) => ev.dingId);
+    return { ok: true, events };
+  } catch (err) {
+    return { ok: false, events: [], error: err && err.message ? err.message : 'Failed to load Ring events.' };
+  }
+});
+
+ipcMain.handle('get-ring-recording-url', async (_, payload) => {
+  try {
+    const cameraId = String((payload && payload.cameraId) || '');
+    const dingId = String((payload && payload.dingId) || '');
+    const cam = ringCamerasCache.get(cameraId);
+    if (!cam || !dingId) return { ok: false, error: 'Missing camera or event ID.' };
+    const url = await cam.getRecordingUrl(dingId, { transcoded: true });
+    if (!url) return { ok: false, error: 'No recording URL available (Ring Protect plan required).' };
+    return { ok: true, url };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : 'Failed to fetch recording URL.' };
+  }
+});
+
+ipcMain.handle('get-ring-all-events', async (_, limitPerCam) => {
+  try {
+    const perCam = Math.max(2, Math.min(10, Number(limitPerCam) || 5));
+    const cams = Array.from(ringCamerasCache.values());
+    const all = [];
+    const telemetry = [];
+    await Promise.all(cams.map(async (cam) => {
+      const id = String(cam.id);
+      const name = String(cam.name || 'Ring Camera');
+      const d = cam.data || {};
+      telemetry.push({
+        id,
+        name,
+        model: String(cam.model || d.kind || 'Ring'),
+        battery: cam.batteryLevel != null ? cam.batteryLevel : (d.battery_life != null ? Number(d.battery_life) : null),
+        rssi: d.alerts && d.alerts.connection ? d.alerts.connection : (d.rssi != null ? d.rssi : null),
+        online: d.alerts ? d.alerts.connection !== 'offline' : true
+      });
+      try {
+        const res = await cam.getEvents({ limit: perCam });
+        const list = Array.isArray(res && res.events) ? res.events : [];
+        for (const ev of list) {
+          const dingId = String(ev.ding_id_str || ev.ding_id || '');
+          if (!dingId) continue;
+          all.push({
+            cameraId: id,
+            cameraName: name,
+            dingId,
+            kind: String(ev.kind || 'motion'),
+            createdAt: ev.created_at || '',
+            ts: ev.created_at ? new Date(ev.created_at).getTime() : 0
+          });
+        }
+      } catch (_) {}
+    }));
+    all.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    return { ok: true, events: all.slice(0, 30), telemetry };
+  } catch (err) {
+    return { ok: false, events: [], telemetry: [], error: err && err.message ? err.message : 'Failed to load detections' };
+  }
+});
+// === v1136-ring-live-recordings-end ===
 ipcMain.handle('get-ring-snapshot', async (_, cameraId) => {
   try {
     const cam = ringCamerasCache.get(String(cameraId || ''));
@@ -7024,58 +7397,7 @@ async function stopRingCallSession(cameraId) {
   activeRingCalls.delete(key);
 }
 
-ipcMain.handle('start-ring-live', async (_, cameraId) => {
-  const key = String(cameraId || '');
-  try {
-    await stopRingCallSession(key);
-    const cam = (typeof ringCamerasCache !== 'undefined' && ringCamerasCache) ? ringCamerasCache.get(key) : null;
-    if (!cam) return { ok: false, error: 'Ring camera not connected in cache.' };
-    if (typeof cam.createLiveCall !== 'function') {
-      return { ok: false, error: 'Ring camera does not expose createLiveCall().' };
-    }
 
-    const call = await cam.createLiveCall();
-    if (!call) {
-      return { ok: false, error: 'createLiveCall() returned empty.' };
-    }
-
-    const keepAliveTimer = setInterval(() => {
-      try {
-        if (call && typeof call.requestKeyFrame === 'function') call.requestKeyFrame();
-      } catch (_) {}
-    }, 25000);
-
-    activeRingCalls.set(key, { call, keepAliveTimer });
-
-    if (call && typeof call.onCallEnded === 'object' && typeof call.onCallEnded.subscribe === 'function') {
-      call.onCallEnded.subscribe((reason) => {
-        console.log('[ring] live call ended:', key, reason || '');
-        if (activeRingCalls.has(key)) {
-          const cur = activeRingCalls.get(key);
-          if (cur && cur.keepAliveTimer) clearInterval(cur.keepAliveTimer);
-          activeRingCalls.delete(key);
-        }
-      });
-    }
-
-    return {
-      ok: true,
-      sessionId: key,
-      sipSessionId: (call && call.sipSessionId) || '',
-      hasOnCallEnded: Boolean(call && call.onCallEnded)
-    };
-  } catch (err) {
-    await stopRingCallSession(key);
-    const msg = (err && err.message) || 'Failed to start Ring live call.';
-    console.error('[ring] start-ring-live failed:', msg);
-    return { ok: false, error: msg };
-  }
-});
-
-ipcMain.handle('stop-ring-live', async (_, cameraId) => {
-  await stopRingCallSession(cameraId);
-  return { ok: true };
-});
 
 app.on('before-quit', () => {
   for (const id of Array.from(activeRingCalls.keys())) {

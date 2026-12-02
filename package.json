@@ -1,6 +1,6 @@
 {
   "name": "mace-command",
-  "version": "1.13.5",
+  "version": "1.13.6",
   "description": "Mace Command - Native Windows desktop control center for UniFi Network, Protect, unRAID, and Docker web UIs",
   "author": "Justin Mace",
   "main": "src/main.js",
@@ -52,7 +52,10 @@
     },
     "appId": "MaceCommand.Desktop",
     "productName": "Mace Command",
-    "afterSign": "scripts/after-sign-mac.js"
+    "afterSign": "scripts/after-sign-mac.js",
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ]
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -62,6 +65,7 @@
     "electron@35.7.5": true
   },
   "dependencies": {
+    "ffmpeg-static": "^5.3.0",
     "ring-client-api": "^14.3.0"
   }
 }
