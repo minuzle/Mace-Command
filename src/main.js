@@ -4548,6 +4548,7 @@ async function pollNestStateOnce(override) {
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('nest-updated', lastNestState);
     return lastNestState;
   } catch (err) {
+    console.log('[Nest SDM] Poll failed:', err && err.message ? err.message : err);
     const errState = { configured: true, ok: false, error: err && err.message ? err.message : 'Nest SDM error' };
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('nest-updated', errState);
     return errState;
@@ -4852,13 +4853,33 @@ async function pollBoschStateOnce(override) {
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('bosch-updated', lastBoschState);
     return lastBoschState;
   } catch (err) {
+    const errMsg = err && err.message ? err.message : String(err);
+    if (/429/.test(errMsg)) {
+      boschBackoffUntil = Date.now() + 15 * 60 * 1000;
+      console.log('[Home Connect] Rate limited (HTTP 429) — pausing polls for 15 minutes');
+    } else {
+      console.log('[Home Connect] Poll failed:', errMsg);
+    }
     const errState = { configured: true, ok: false, error: err && err.message ? err.message : 'Home Connect error' };
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('bosch-updated', errState);
     return errState;
   }
 }
 
-ipcMain.handle('get-bosch-state', async () => pollBoschStateOnce());
+let boschPollInFlight = null;
+let boschBackoffUntil = 0;
+async function pollBoschStateSafe(override) {
+  if (!override && Date.now() < boschBackoffUntil) {
+    return lastBoschState || { configured: true, ok: false, error: 'Home Connect rate limited (cooling down)' };
+  }
+  if (!override && boschPollInFlight) return boschPollInFlight;
+  const p = pollBoschStateOnce(override).finally(() => {
+    if (boschPollInFlight === p) boschPollInFlight = null;
+  });
+  if (!override) boschPollInFlight = p;
+  return p;
+}
+ipcMain.handle('get-bosch-state', async () => pollBoschStateSafe());
 ipcMain.handle('test-bosch-connection', async (_, payload) => pollBoschStateOnce(payload));
 ipcMain.handle('clear-bosch-rinse-aid', async () => {
   if (config && config.boschConfig) {
@@ -4868,9 +4889,9 @@ ipcMain.handle('clear-bosch-rinse-aid', async () => {
   return pollBoschStateOnce();
 });
 
-setTimeout(() => { pollAllCalendarsOnce(); pollBoschStateOnce(); }, 9500);
+setTimeout(() => { pollAllCalendarsOnce(); pollBoschStateSafe(); }, 9500);
 setInterval(pollAllCalendarsOnce, 10 * 60 * 1000);
-setInterval(() => pollBoschStateOnce(), 90 * 1000);
+setInterval(() => pollBoschStateSafe(), 5 * 60 * 1000);
 // === v1130-multical-bosch-end ===
 
 // === v1130-bambu-mqtt-start ===
@@ -5566,6 +5587,7 @@ function classifyGoveeRoom(name) {
 async function pollGoveeStateOnce(overrideKey) {
   const apiKey = getDecryptedGoveeKey(overrideKey);
   if (!apiKey) {
+    console.log('[Govee] Skipped poll: no decrypted API key');
     lastGoveeState = { configured: false, ok: false, devices: [] };
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', lastGoveeState);
     return lastGoveeState;
@@ -5573,8 +5595,31 @@ async function pollGoveeStateOnce(overrideKey) {
 
   try {
     const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
-    const devRes = await httpGetJson('https://openapi.api.govee.com/router/api/v1/user/devices', 7000, headers);
-    const rawList = Array.isArray(devRes && devRes.data) ? devRes.data : [];
+    let rawList = [];
+    const now = Date.now();
+    if (
+      global.__goveeDevCache &&
+      global.__goveeDevCache.apiKey === apiKey &&
+      Array.isArray(global.__goveeDevCache.list) &&
+      global.__goveeDevCache.list.length > 0 &&
+      (now - global.__goveeDevCache.fetchedAt) < 30 * 60 * 1000
+    ) {
+      rawList = global.__goveeDevCache.list;
+    } else {
+      try {
+        const devRes = await httpGetJson('https://openapi.api.govee.com/router/api/v1/user/devices', 7000, headers);
+        rawList = Array.isArray(devRes && devRes.data) ? devRes.data : [];
+        if (rawList.length > 0) {
+          global.__goveeDevCache = { apiKey, list: rawList, fetchedAt: now };
+        }
+      } catch (devErr) {
+        if (global.__goveeDevCache && global.__goveeDevCache.apiKey === apiKey && global.__goveeDevCache.list.length > 0) {
+          rawList = global.__goveeDevCache.list;
+        } else {
+          throw devErr;
+        }
+      }
+    }
 
     const controllable = rawList.filter((d) => {
       if (!d || !d.sku || !d.device) return false;
@@ -5583,69 +5628,97 @@ async function pollGoveeStateOnce(overrideKey) {
       return caps.some((c) => c && c.type === 'devices.capabilities.on_off' && c.instance === 'powerSwitch');
     });
 
-    const devices = [];
-    for (const d of controllable) {
-      const caps = Array.isArray(d.capabilities) ? d.capabilities : [];
-      const hasBrightness = caps.some((c) => c && c.type === 'devices.capabilities.range' && c.instance === 'brightness');
-      const hasColorRgb = caps.some((c) => c && c.type === 'devices.capabilities.color_setting' && c.instance === 'colorRgb');
-      const ctCap = caps.find((c) => c && c.type === 'devices.capabilities.color_setting' && c.instance === 'colorTemperatureK');
-      const hasColorTemp = Boolean(ctCap);
-      const colorTempMin = (ctCap && ctCap.parameters && ctCap.parameters.range && Number(ctCap.parameters.range.min)) || 2000;
-      const colorTempMax = (ctCap && ctCap.parameters && ctCap.parameters.range && Number(ctCap.parameters.range.max)) || 9000;
-      const hasScenes = caps.some((c) => c && c.type === 'devices.capabilities.dynamic_scene' && c.instance === 'lightScene');
-
-      let online = true;
-      let on = false;
-      let brightness = 100;
-      let colorHex = '#ffffff';
-      let colorTempK = 3500;
-
-      try {
-        const stRes = await httpPostJson(
-          'https://openapi.api.govee.com/router/api/v1/device/state',
-          { requestId: goveeRequestId(), payload: { sku: d.sku, device: d.device } },
-          5000,
-          headers
-        );
-        const stCaps = (stRes && stRes.payload && Array.isArray(stRes.payload.capabilities))
-          ? stRes.payload.capabilities
-          : [];
-        for (const sc of stCaps) {
-          if (!sc || !sc.state) continue;
-          if (sc.instance === 'online' && typeof sc.state.value === 'boolean') online = sc.state.value;
-          if (sc.instance === 'powerSwitch') on = Number(sc.state.value) === 1;
-          if (sc.instance === 'brightness' && typeof sc.state.value === 'number') brightness = sc.state.value;
-          if (sc.instance === 'colorRgb' && typeof sc.state.value === 'number' && sc.state.value > 0) colorHex = goveeIntToHex(sc.state.value);
-          if (sc.instance === 'colorTemperatureK' && typeof sc.state.value === 'number' && sc.state.value > 0) colorTempK = sc.state.value;
-        }
-      } catch (_) {}
-
-      const name = d.deviceName || d.sku;
-      devices.push({
-        id: d.device,
-        sku: d.sku,
-        name,
-        room: (config && config.goveeConfig && config.goveeConfig.roomOverrides && config.goveeConfig.roomOverrides[d.device]) || classifyGoveeRoom(name),
-        type: d.type || '',
-        online,
-        on,
-        hasBrightness,
-        brightness,
-        hasColorRgb,
-        colorHex,
-        hasColorTemp,
-        colorTempMin,
-        colorTempMax,
-        colorTempK,
-        hasScenes
-      });
+    const prevById = new Map();
+    for (const prev of (lastGoveeState && Array.isArray(lastGoveeState.devices) ? lastGoveeState.devices : [])) {
+      if (prev && prev.id) prevById.set(prev.id, prev);
     }
 
+    const devices = [];
+    const CONCURRENCY = 8;
+    const pollStart = Date.now();
+    let okCount = 0, failCount = 0, sampleErr = '';
+    const pollOne = async (d) => {
+        const caps = Array.isArray(d.capabilities) ? d.capabilities : [];
+        const hasBrightness = caps.some((c) => c && c.type === 'devices.capabilities.range' && c.instance === 'brightness');
+        const hasColorRgb = caps.some((c) => c && c.type === 'devices.capabilities.color_setting' && c.instance === 'colorRgb');
+        const ctCap = caps.find((c) => c && c.type === 'devices.capabilities.color_setting' && c.instance === 'colorTemperatureK');
+        const hasColorTemp = Boolean(ctCap);
+        const colorTempMin = (ctCap && ctCap.parameters && ctCap.parameters.range && Number(ctCap.parameters.range.min)) || 2000;
+        const colorTempMax = (ctCap && ctCap.parameters && ctCap.parameters.range && Number(ctCap.parameters.range.max)) || 9000;
+        const hasScenes = caps.some((c) => c && c.type === 'devices.capabilities.dynamic_scene' && c.instance === 'lightScene');
+
+        const prev = prevById.get(d.device);
+        let online = prev ? prev.online : true;
+        let on = prev ? prev.on : false;
+        let brightness = prev ? prev.brightness : 100;
+        let colorHex = prev ? prev.colorHex : '#ffffff';
+        let colorTempK = prev ? prev.colorTempK : 3500;
+
+        try {
+          const stRes = await httpPostJson(
+            'https://openapi.api.govee.com/router/api/v1/device/state',
+            { requestId: goveeRequestId(), payload: { sku: d.sku, device: d.device } },
+            3500,
+            headers
+          );
+          const stCaps = (stRes && stRes.payload && Array.isArray(stRes.payload.capabilities))
+            ? stRes.payload.capabilities
+            : [];
+          for (const sc of stCaps) {
+            if (!sc || !sc.state) continue;
+            if (sc.instance === 'online' && typeof sc.state.value === 'boolean') online = sc.state.value;
+            if (sc.instance === 'powerSwitch' && sc.state.value !== '' && sc.state.value !== null && sc.state.value !== undefined) on = Number(sc.state.value) === 1;
+            if (sc.instance === 'brightness' && typeof sc.state.value === 'number') brightness = sc.state.value;
+            if (sc.instance === 'colorRgb' && typeof sc.state.value === 'number' && sc.state.value > 0) colorHex = goveeIntToHex(sc.state.value);
+            if (sc.instance === 'colorTemperatureK' && typeof sc.state.value === 'number' && sc.state.value > 0) colorTempK = sc.state.value;
+          }
+          if (stRes && typeof stRes.code === 'number' && stRes.code !== 200) {
+            failCount++;
+            if (!sampleErr) sampleErr = 'HTTP/API ' + stRes.code + (stRes.message ? ' ' + stRes.message : '');
+          } else {
+            okCount++;
+          }
+        } catch (e) {
+          failCount++;
+          if (!sampleErr) sampleErr = (e && e.message) ? e.message : String(e);
+        }
+
+        const name = d.deviceName || d.sku;
+        return {
+          id: d.device,
+          sku: d.sku,
+          name,
+          room: (config && config.goveeConfig && config.goveeConfig.roomOverrides && config.goveeConfig.roomOverrides[d.device]) || classifyGoveeRoom(name),
+          type: d.type || '',
+          online,
+          on,
+          hasBrightness,
+          brightness,
+          hasColorRgb,
+          colorHex,
+          hasColorTemp,
+          colorTempMin,
+          colorTempMax,
+          colorTempK,
+          hasScenes
+        };
+    };
+    let nextIdx = 0;
+    const workers = Array.from({ length: Math.min(CONCURRENCY, controllable.length) }, async () => {
+      while (nextIdx < controllable.length) {
+        const idx = nextIdx++;
+        devices.push(await pollOne(controllable[idx]));
+      }
+    });
+    await Promise.all(workers);
+
+    console.log('[Govee] Polled ' + devices.length + ' devices in ' + ((Date.now() - pollStart) / 1000).toFixed(1) + 's | ok=' + okCount + ' fail=' + failCount + (sampleErr ? ' | err=' + sampleErr : ''));
     devices.sort((a, b) => String(a.name).localeCompare(String(b.name)));
     lastGoveeState = { configured: true, ok: true, devices, updatedAt: Date.now() };
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', lastGoveeState);
     return lastGoveeState;
   } catch (err) {
+    console.log('[Govee] Poll failed:', err && err.message ? err.message : err);
     const errState = {
       configured: true,
       ok: false,
@@ -5666,7 +5739,16 @@ async function sendGoveeCapability(headers, sku, device, capability) {
   );
 }
 
-ipcMain.handle('get-govee-state', async () => pollGoveeStateOnce());
+let goveePollInFlight = null;
+async function pollGoveeStateSafe(overrideKey) {
+  if (!overrideKey && goveePollInFlight) return goveePollInFlight;
+  const p = pollGoveeStateOnce(overrideKey).finally(() => {
+    if (goveePollInFlight === p) goveePollInFlight = null;
+  });
+  if (!overrideKey) goveePollInFlight = p;
+  return p;
+}
+ipcMain.handle('get-govee-state', async () => pollGoveeStateSafe());
 
 ipcMain.handle('set-govee-room', (_, payload) => {
   const device = String((payload && payload.device) || '').trim();
@@ -5779,8 +5861,8 @@ ipcMain.handle('govee-command', async (_, payload) => {
   }
 });
 
-setTimeout(() => pollGoveeStateOnce(), 11000);
-setInterval(() => pollGoveeStateOnce(), 90 * 1000);
+setTimeout(() => pollGoveeStateSafe(), 2000);
+setInterval(() => pollGoveeStateSafe(), 180 * 1000);
 // === v1131-govee-end ===
 
 // === v1131-automations-start ===

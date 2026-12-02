@@ -1,7 +1,15 @@
-# Mace Command (v1.13.4)
+# Mace Command (v1.13.5)
 
 ---
 
+## What's New in v1.13.5
+
+#### Govee & Bosch Home Connect Reliability
+- **Fast 8-Worker Govee Polling Queue:** Replaced fixed batch polling with an 8-worker sliding queue, 3.5-second per-device timeout, 30-minute in-memory device list cache, and in-flight poll deduplication—cutting full 24-device polls from ~20s down to ~2–3s while keeping Nightscout BG light alerts instant.
+- **Bosch Home Connect Rate-Limit Protection:** Bumped background polling from 90 seconds to 5 minutes, added in-flight deduplication, and added an automatic 15-minute cooldown whenever Home Connect returns `HTTP 429`.
+- **Cleaner Diagnostics:** Scoped error logging accurately across Govee, Nest SDM, and Home Connect pollers.
+
+---
 ## What's New in v1.13.4
 
 #### Cross-Platform Config Migration (Windows ↔ macOS)
@@ -20,8 +28,6 @@
 - **Tab Viewport Clearance:** Reserved `24px` at the bottom of embedded tab bounds (`getViewBounds`) so web content (such as unRAID's bottom status bar) renders cleanly above the global footer.
 - **Quick Actions Button:** Replaced the lightning bolt icon on the Quick Actions button with the **MACE AUDIO** logo and lifted its position (`bottom: 36px`) to clear the footer.
 - **Lock Screen Branding:** Enlarged the **MACE AUDIO** emblem (`300px`) on the lock screen and updated the lock screen copyright text to all-caps `MACE AUDIO`.
-
-
 - **macOS Local Network Prompt:** Added `NSLocalNetworkUsageDescription` to macOS `Info.plist` via `package.json` so macOS reliably prompts for local LAN access (unRAID, Pi-hole, UniFi, Bambu Lab) on fresh installs and updates.
 - **Settings Config Transfer Cleanup:** Moved **Full Config Transfer (Export/Import JSON)** into **General & Updates** and removed the duplicate **Copy Config JSON / Import JSON** buttons from the version card.
 
@@ -30,7 +36,6 @@
 
 ---
 ## What's New in v1.13.2
-
 
 ### Nest & Ring Cameras Popover & Doorbell/Motion Alerts
 
@@ -47,40 +52,6 @@
 * **Clean Lock Screen Watermark:** Automatically hides the bottom global MACE AUDIO banner whenever the app lock screen is active and restores it upon unlock, paired with centered MACE AUDIO lock-screen branding.
 
 * **Windows Toast Branding (`MaceCommand.Desktop`):** Configures the Windows AppUserModelId with synchronous `IconUri` registration and toast XML logo overrides so notifications display the Mace Command icon reliably.
-
----
-## What's New in v1.13.1
-
-
-### Govee Lights Integration (Cloud OpenAPI & Room Groups)
-
-* **Auto-Discovery & Room Grouping:** Automatically discovers all Wi-Fi bulbs and smart plugs on your Govee account and organizes them into clean, collapsible room groups (**Dining Room Lights**, **Kitchen Lights**, **Living Room Lights**, and **Other Lights**).
-
-* **Custom Group Overrides & Scrolling Lists:** Assign individual bulbs to custom room groups right from the popover with live smooth-scrolling containers and sticky headers.
-
-* **Full API Control Suite:** Control **Power (On/Off)**, **Brightness sliders**, **White Color Temperature (Kelvin)**, **RGB Color picker**, and fetch/apply **Dynamic Scenes** on both a room-wide level and per individual bulb.
-
-### Nightscout CGM Graph Popover & Alarm Snooze
-
-* **Interactive History Chart:** Click Maggie's Nightscout pill on the top bar to open an interactive SVG glucose graph popover with range selectors (**1h**, **3h**, **6h**, **12h**, **24h**), target-zone shading, and live stats (**Avg**, **Min-Max**, **Time-in-Range %**).
-
-* **Direct Site Link:** Click **Open Site** in the popover header to jump straight to your personal Nightscout site.
-
-* **Alarm Snooze Timer:** Silence Nightscout web audio and suppress native alerts for **30m**, **60m**, **120m**, or a **Custom** number of minutes with a one-click **Unsnooze** button.
-
-### Cross-Device Automations & State Restoration
-
-* **Nightscout CGM Alerts:** Automatically flashes or sets designated Govee bulbs to Low/High alert colors when BG goes out of range, holding until readings return to normal or a max duration expires—automatically restoring bulbs to their exact prior state.
-
-* **Bambu Lab & Bosch Dishwasher Flashes:** Flash selected Govee bulbs when a 3D print finishes/fails or when a dishwasher cycle completes, then seamlessly restore previous lighting states.
-
-* **Multi-Room Tautulli / Plex Playback Scenes:** Configure multiple independent room rules (e.g., Living Room TV, Bedroom TV) so that when playback starts on a specified player, room-specific fan lights turn off while backlight/uplighter accent lamps turn on—restoring previous lighting states when playback stops.
-
-### One-Click Routines & UI Polish
-
-* **Goodnight & Movie Mode Routines:** Quick actions available in the Govee popover and Quick Actions drawer (`Ctrl+Shift+Q`) to turn off all lights (and optionally set Nest to Eco mode) or dim lights to a custom percentage and throttle SABnzbd downloads.
-
-* **Collapsible Settings Accordion Dropdowns:** Streamlined Settings modal where all section cards collapse into clean dropdown headers to eliminate scrolling fatigue on standard 1080p/1440p monitors.
 
 ---
 ## Key Features
@@ -120,7 +91,6 @@
     ```
     Set-Location "C:\Users\Justin\Projects\Mace-Command"
     .\publish.ps1
-    
     ```
 
 Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.
