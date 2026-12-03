@@ -6233,6 +6233,29 @@ async function restoreGoveeSnapshots(snaps, powerOnly = false) {
 
   await Promise.all(snaps.map(async (s) => {
     if (!s.on) {
+      if (!powerOnly && (s.hasColorTemp || s.hasColorRgb || s.colorHex || s.colorTempK || s.brightness)) {
+        await sendGoveeCapability(headers, s.sku, s.id, {
+          type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
+        }).catch(() => {});
+        await sleepMs(450);
+        if (s.hasColorTemp && (s.useColorTemp || !s.colorHex || String(s.colorHex).toLowerCase() === '#ffffff')) {
+          await sendGoveeCapability(headers, s.sku, s.id, {
+            type: 'devices.capabilities.color_setting', instance: 'colorTemperatureK', value: s.colorTempK || 3500
+          }).catch(() => {});
+          await sleepMs(400);
+        } else if (s.hasColorRgb && s.colorHex) {
+          await sendGoveeCapability(headers, s.sku, s.id, {
+            type: 'devices.capabilities.color_setting', instance: 'colorRgb', value: goveeHexToInt(s.colorHex)
+          }).catch(() => {});
+          await sleepMs(400);
+        }
+        if (s.hasBrightness && s.brightness) {
+          await sendGoveeCapability(headers, s.sku, s.id, {
+            type: 'devices.capabilities.range', instance: 'brightness', value: Math.max(1, Math.min(100, Number(s.brightness)))
+          }).catch(() => {});
+          await sleepMs(400);
+        }
+      }
       await sendGoveeCapability(headers, s.sku, s.id, {
         type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
       }).catch(() => {});
@@ -9498,3 +9521,29 @@ ipcMain.handle('get-nightscout-basals', async (_, hoursArg) => {
   }, 6000);
 })();
 // === v1151-alexa-end ===
+// v1152-govee-restore-fix-start
+function __maceNormalizeGoveeColorSnapshot(snap) {
+  if (!snap || typeof snap !== 'object') return null;
+  const out = Object.assign({}, snap);
+  if (out.color && typeof out.color === 'object') {
+    const r = Number(out.color.r);
+    const g = Number(out.color.g);
+    const b = Number(out.color.b);
+    if (Number.isFinite(r) && Number.isFinite(g) && Number.isFinite(b)) {
+      out.color = { r: Math.max(0, Math.min(255, Math.round(r))), g: Math.max(0, Math.min(255, Math.round(g))), b: Math.max(0, Math.min(255, Math.round(b))) };
+    }
+  }
+  if (out.colorTemInKelvin !== undefined || out.colorTem !== undefined) {
+    const kel = Number(out.colorTemInKelvin !== undefined ? out.colorTemInKelvin : out.colorTem);
+    if (Number.isFinite(kel) && kel > 0) {
+      out.colorTemInKelvin = Math.round(kel);
+      out.colorTem = Math.round(kel);
+    }
+  }
+  if (out.brightness !== undefined) {
+    const br = Number(out.brightness);
+    if (Number.isFinite(br)) out.brightness = Math.max(1, Math.min(100, Math.round(br)));
+  }
+  return out;
+}
+// v1152-govee-restore-fix-end

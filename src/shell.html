@@ -12182,7 +12182,7 @@ setTimeout(attachEyeButtons, 600);
     const rows = [
       ['Gateway', gw.gatewayIp || gw.hostname],
       ['Uptime', gw.uptime || '—'],
-      ['ISP', gw.ispName ? gw.ispName.slice(0, 18) : 'WAN'],
+      ['ISP', gw.ispName || 'WAN'],
       ['WAN IP', gw.wanIp || '—'],
       ['Down / Up', `${gw.downRate || '0'} / ${gw.upRate || '0'}`],
       ['Latency', gw.latencyMs !== null ? `${gw.latencyMs} ms` : '—']
@@ -12508,7 +12508,7 @@ setTimeout(attachEyeButtons, 600);
     const netRows = [
       ['Clients', clientsVal],
       ['Uptime', gw.uptime || '—'],
-      ['ISP', gw.ispName ? gw.ispName.slice(0, 18) : 'WAN'],
+      ['ISP', gw.ispName || 'WAN'],
       ['WAN IP', gw.wanIp || '—'],
       ['Down / Up', `${gw.downRate || '0'} / ${gw.upRate || '0'}`],
       ['Latency', gw.latencyMs !== null && gw.latencyMs !== undefined ? `${gw.latencyMs} ms` : '—']
@@ -14938,5 +14938,245 @@ setTimeout(attachEyeButtons, 600);
 })();
 </script>
 <!-- v1151-alexa-polish-end -->
+<!-- v1152-header-alexa-start -->
+<style id="v1152-header-alexa-style">
+  #v1152-mc-alexa-dock {
+    flex: 1 1 auto;
+    min-width: 260px;
+    max-width: 760px;
+    margin: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  #v1152-mc-alexa-dock #v1151-mc-alexa-bar {
+    margin: 0;
+    padding: 5px 9px;
+    gap: 6px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+  #v1152-mc-alexa-dock #v1151-mc-alexa-input {
+    height: 26px;
+    font-size: 11.5px;
+    padding: 0 8px;
+  }
+  #v1152-mc-alexa-dock #v1151-mc-alexa-send {
+    height: 26px !important;
+    padding: 0 10px !important;
+    font-size: 11px !important;
+  }
+  #v1152-mc-alexa-dock #v1151-mc-alexa-status {
+    font-size: 10.5px;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #v1152-mc-alexa-dock #v1151-mc-alexa-feedback {
+    margin-top: 0;
+    min-height: 0;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #v1152-mc-alexa-dock .v1151-alexa-chips {
+    margin-top: 0;
+    gap: 4px;
+  }
+  #v1152-mc-alexa-dock .v1151-alexa-chip,
+  #v1152-mc-alexa-dock .v1151-alexa-chip-edit-btn {
+    height: 20px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+  #v1152-mc-alexa-dock .v1151-chip-add-row {
+    margin-top: 4px;
+  }
+  @media (max-width: 1220px) {
+    #v1152-mc-alexa-dock {
+      max-width: none;
+      width: 100%;
+      margin: 6px 0 2px 0;
+    }
+  }
+</style>
+<script id="v1152-header-alexa-script">
+(function initV1152HeaderAlexa() {
+  function dockIntoHeader() {
+    const mc = document.getElementById('v1140-mission-control');
+    const bar = document.getElementById('v1151-mc-alexa-bar');
+    const polishWrap = document.getElementById('v1151-alexa-polish-wrap');
+    if (!mc || !bar) return false;
+
+    const titleEl = Array.from(mc.querySelectorAll('h1, h2, .v1140-mc-title, div, span')).find((el) => {
+      const txt = (el.textContent || '').trim();
+      return txt === 'Mission Control' && el.children.length === 0;
+    });
+
+    const zoomBtn = Array.from(mc.querySelectorAll('button')).find((b) => (b.textContent || '').trim() === '100%');
+    const rightGroup = zoomBtn ? zoomBtn.parentElement : null;
+    const headerRow = (titleEl && rightGroup)
+      ? (titleEl.closest('div[style*="flex"], header, .v1140-mc-hdr, .v1140-mc-header') || rightGroup.parentElement)
+      : null;
+
+    if (!headerRow || !rightGroup) return false;
+
+    headerRow.style.flexWrap = 'wrap';
+    headerRow.style.alignItems = 'center';
+    headerRow.style.gap = '8px';
+
+    let dock = document.getElementById('v1152-mc-alexa-dock');
+    if (!dock) {
+      dock = document.createElement('div');
+      dock.id = 'v1152-mc-alexa-dock';
+      headerRow.insertBefore(dock, rightGroup);
+    }
+
+    if (bar.parentElement !== dock) dock.appendChild(bar);
+    if (polishWrap && polishWrap.parentElement !== dock) dock.appendChild(polishWrap);
+
+    // Hide standalone subtitle/feedback line in tight header mode unless a command has just run
+    const fb = document.getElementById('v1151-mc-alexa-feedback');
+    if (fb && !fb.dataset.userSent) {
+      fb.style.display = 'none';
+    }
+    return true;
+  }
+
+  const sendBtn = document.getElementById('v1151-mc-alexa-send');
+  sendBtn?.addEventListener('click', () => {
+    const fb = document.getElementById('v1151-mc-alexa-feedback');
+    if (fb) {
+      fb.dataset.userSent = '1';
+      fb.style.display = '';
+    }
+  });
+
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries++;
+    if (dockIntoHeader() || tries >= 25) clearInterval(timer);
+  }, 250);
+})();
+</script>
+<!-- v1152-header-alexa-end -->
+
+
+
+
+
+
+<!-- v1152-isp-clean-start -->
+<style id="v1152-isp-clean-style">
+  .v1152-isp-full,
+  .v1152-isp-full * {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+    max-width: none !important;
+  }
+</style>
+<script id="v1152-isp-clean-script">
+(function cleanIspRender() {
+  function applyIspStyle() {
+    document.querySelectorAll('div, span, td, strong, b, p').forEach((el) => {
+      if (el.children.length > 0) return;
+      if ((el.textContent || '').trim() === 'ISP' && el.nextElementSibling) {
+        el.nextElementSibling.classList.add('v1152-isp-full');
+        if (el.parentElement) el.parentElement.classList.add('v1152-isp-full');
+      }
+    });
+  }
+  applyIspStyle();
+  const obs = new MutationObserver(() => applyIspStyle());
+  if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<!-- v1152-isp-clean-end -->
+<!-- v1152-alexa-dock-start -->
+<style id="v1152-alexa-dock-style">
+  #v1152-header-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 340px;
+    min-width: 240px;
+    max-width: 780px;
+    margin: 0 12px;
+  }
+  #v1152-header-dock #v1151-mc-alexa-bar {
+    margin: 0 !important;
+    padding: 4px 8px !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+  #v1152-header-dock #v1151-mc-alexa-input {
+    height: 26px !important;
+    font-size: 11.5px !important;
+  }
+  #v1152-header-dock #v1151-mc-alexa-send {
+    height: 26px !important;
+    padding: 0 10px !important;
+    font-size: 11px !important;
+  }
+  #v1152-header-dock #v1151-mc-alexa-feedback,
+  #v1152-header-dock .v1151-alexa-chips {
+    margin-top: 0 !important;
+  }
+</style>
+<script id="v1152-alexa-dock-script">
+(function restoreAlexaHeaderDock() {
+  function moveAlexaToTopHeader() {
+    const bar = document.getElementById('v1151-mc-alexa-bar');
+    if (!bar) return false;
+    const polishWrap = document.getElementById('v1151-alexa-polish-wrap');
+
+    const anchorBtn = Array.from(document.querySelectorAll('button')).find((b) => {
+      const t = (b.textContent || '').replace(/\s+/g, ' ').trim();
+      return t.includes('Refresh All') || t.includes('Customize');
+    });
+    if (!anchorBtn) return false;
+
+    const actionCluster = anchorBtn.parentElement;
+    const headerBar = actionCluster ? actionCluster.parentElement : null;
+    if (!headerBar || !actionCluster) return false;
+
+    headerBar.style.display = 'flex';
+    headerBar.style.flexWrap = 'wrap';
+    headerBar.style.alignItems = 'center';
+    headerBar.style.justifyContent = 'space-between';
+    headerBar.style.gap = '8px';
+
+    let dock = document.getElementById('v1152-header-dock');
+    if (!dock) {
+      dock = document.createElement('div');
+      dock.id = 'v1152-header-dock';
+      headerBar.insertBefore(dock, actionCluster);
+    }
+
+    if (bar.parentElement !== dock) dock.appendChild(bar);
+    if (polishWrap && polishWrap.parentElement !== dock) dock.appendChild(polishWrap);
+
+    const fb = document.getElementById('v1151-mc-alexa-feedback');
+    if (fb && !fb.dataset.v1152Shown) fb.style.display = 'none';
+    return true;
+  }
+
+  const sendBtn = document.getElementById('v1151-mc-alexa-send');
+  sendBtn?.addEventListener('click', () => {
+    const fb = document.getElementById('v1151-mc-alexa-feedback');
+    if (fb) {
+      fb.dataset.v1152Shown = '1';
+      fb.style.display = '';
+    }
+  });
+
+  moveAlexaToTopHeader();
+  const obs = new MutationObserver(() => moveAlexaToTopHeader());
+  if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<!-- v1152-alexa-dock-end -->
 </body>
 </html>

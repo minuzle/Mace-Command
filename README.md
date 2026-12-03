@@ -1,7 +1,16 @@
-# Mace Command (v1.15.1)
+# Mace Command (v1.15.2)
 
 ---
 
+## What's New in v1.15.2
+
+#### Header-Docked Alexa Command Bar, Quick Chips & Full ISP Display
+- **Mission Control Header Placement:** Relocated the **Type to Alexa** input bar, target Echo status, command feedback, and customizable quick-action chips into the top Mission Control header strip next to the title and zoom/action controls, freeing vertical space across the dashboard canvas.
+- **Full ISP Name Rendering:** Removed the `.slice(0, 18)` character cap on `gw.ispName` in `src\shell.html` so full gateway ISP names (such as `Montana Sky Networks`) display without truncation.
+- **Govee Off-State Color/Temp Restore:** Updated `restoreGoveeSnapshots` in `src\main.js` so bulbs that started off restore their saved color (`colorRgb`), color temperature (`colorTemperatureK`), and brightness before powering back off—preventing bulbs from staying stuck on red when turned back on later.
+- **Responsive Header & Layout Stability:** Kept the header dock responsive across window widths and stabilized Homelab/Nightscout layout updates.
+
+---
 ## What's New in v1.15.1
 
 #### Type-to-Alexa Integration & Local Govee Command Routing
@@ -29,28 +38,6 @@
 - **Seerr Requests Mission Control Card:** Added a draggable, resizable **Seerr Requests** card displaying pending requests and the last 5 approved movie/TV requests with TMDB poster artwork, requester details, inline Radarr/Sonarr quality profile dropdowns, and one-click **Approve** / **Deny** controls.
 - **UniFi Protect Per-Camera Motion Alert Muting:** Added an **Alerts** button and popover inside the Homelab Services UniFi Protect section to selectively mute or unmute motion notifications and live preview popups for individual cameras.
 - **Individual Event Dismissal:** Added per-item `x` dismiss buttons to the Recent Events timeline so individual entries can be cleared without wiping the entire log.
-
----
-## What's New in v1.14.0
-
-#### Mission Control Unified Dashboard & Auto-Stacking Layout Engine
-- **Unified Mission Control Canvas:** Introduced a full-screen Mission Control overview bringing together Active Streams (Tautulli), Homelab Services, 3D Printers (Bambu Lab), Nightscout CGM, Climate & Appliances, Govee Lighting, and Recent Events on a draggable, resizable canvas (`mace.mcCanvasLayout.v2`).
-- **Smart Auto-Height & Vertical Collision Engine:** Cards now hug their live content cleanly without runaway empty space or overlapping. When an upper card expands (such as SABnzbd queuing downloads above Nightscout CGM, or new Tautulli streams starting above Recent Events), cards underneath smoothly push down—and glide back up to a tight gap when content shrinks.
-- **Tautulli Active Streams Card:** Displays live Plex playback with cached poster artwork, video/audio/container transcode details, WAN/LAN location, bandwidth, end-time estimates, auto-sizing card height, and accurate player badges (**LG / webOS**, **Samsung / Tizen**, **Apple TV**, **Roku**, **Edge**, **Xbox**, **PlayStation**, and **Plex**).
-- **Homelab Services Live Panel:** Combines a live **UniFi Gateway** summary (WAN IP, ISP, uptime, live Down/Up throughput, latency, and client count), **UniFi Protect** camera status, version number, **Update Available** badges (for both Network & Protect), and real-time **Last Motion** camera tracking, plus a full **SABnzbd** queue list (showing all queued items, progress %, and remaining size) alongside unRAID, Pi-hole, Sonarr, Radarr, and Seerr—rendered flicker-free with synchronous DOM updates.
-- **3D Printers Card:** Respects manual card width and cleanly hugs its content whether inline Live Video is open or closed.
-
-#### Real-Time UniFi Protect Motion, Rich Recent Events & Automations
-- **UniFi Protect Live WebSocket & Motion Preview Popup:** Added a zero-dependency native HTTPS WebSocket listener (`/proxy/protect/integration/v1/subscribe/events`) for instant Protect motion and doorbell alerts. Triggering motion pops up a 15-second **Live Motion Preview** above the Windows toast area (refreshing every 1.2s, pausing while hovered, with a one-click **Open Protect** button).
-- **Rich Recent Events Timeline:** Records up to 150 recent events with **16:9 camera snapshot thumbnails** for UniFi Protect motion/doorbell alerts and **movie/TV poster artwork** for SABnzbd downloads (including category, size, and completed download speed). Removed the redundant Notification Bell and Recent Events Test button for a cleaner UI.
-- **Reliable SABnzbd Completion Detection:** Upgraded history tracking (`seenCompletedNzoIds`) so both movies and TV episodes that spend time verifying or unpacking always trigger Windows toast notifications (with poster artwork) and Recent Events entries the moment they complete.
-- **Visual IFTTT Automation Rule Engine:** Create custom trigger-to-action rules with optional time-window scheduling (`Start` / `End` times). Supports triggers from Ring, UniFi Protect, Nightscout, Bambu Lab, Bosch, and service health—driving Govee flashes/room toggles, Nest Eco mode, SABnzbd 25% throttling, Protect PiP pop-out, or custom webhooks.
-- **Local LAN Telemetry & Control API (Port 3742):** Optional local HTTP server (`GET /api/state`, `GET /api/events`, `POST /api/action`) with optional `X-Api-Key` header authentication for integrating Mace Command with Home Assistant, Stream Deck, or local scripts.
-
-#### Ring Zero-Setup Packaging & Diagnostics
-- **Zero-Install Bundled Ring Support (`ring-client-api` v14):** Replaced legacy CommonJS `require()` fallbacks with a pure native ESM `import()` loader (`loadRingModule`) and explicitly bundled `node_modules/@shinyoshiaki/binary-data/src/node_modules` in `package.json` (`build.files`) alongside a module resolver shim. Users can now install Mace Command, sign in to Ring with 2FA, and connect cameras out of the box with no external Node.js or package installs.
-- **Rolling Diagnostics Log & Export:** Added a 512 KB rolling `mace-command.log` in `userData` with a one-click **Export Logs** button in Settings for troubleshooting.
-- **Cleaner Console & Performance:** Condensed `[telemetry]` terminal logging to a single line and consolidated multiple `document.body` `MutationObserver` loops in `shell.html` into a single debounced observer.
 
 ---
 ## Key Features
