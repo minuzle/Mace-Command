@@ -5142,12 +5142,32 @@
     const ns = tabTelemetry.nightscout;
     if (ns && ns.text) {
       const zoneCls = ns.zone ? (' ns-zone-' + ns.zone) : '';
-      const formatted = esc(ns.text).replace(/\b(IOB|COB)\b/g, '<span class="ns-unit-tag">$1</span>');
+      const zCol = ns.zone === 'alert' ? '#fda4af' : ((ns.zone === 'warn' || ns.zone === 'stale') ? '#fcd34d' : '#6ee7b7');
+      const rawEsc = esc(ns.text);
+      let formatted = rawEsc.replace(/^(\d{2,3})\s*/, `<span style="color:${zCol};margin-right:4px;">$1</span>`);
+      if (typeof ns.basalDelta === 'number' && Number.isFinite(ns.basalDelta)) {
+        const d = ns.basalDelta;
+        const dCol = d < -0.005 ? '#f59e0b' : (d > 0.005 ? '#38bdf8' : '#94a3b8');
+        const dPath = d < -0.005 ? 'M1 3 H5 V9 H13 V3 H17' : (d > 0.005 ? 'M1 9 H5 V3 H13 V9 H17' : 'M1 6 H17');
+        const dSign = d > 0 ? '+' : '';
+        const dTxt = `${dSign}${d.toFixed(2).replace(/\.?0+$/, '')}u/hr`;
+        const dBadge = `<span style="display:inline-flex;align-items:center;gap:3px;margin-left:5px;color:${dCol};font-family:var(--font);font-size:11.5px;font-weight:700;" title="vs. scheduled ${ns.scheduledBasal ?? ''}u/hr"><svg width="16" height="11" viewBox="0 0 18 12" fill="none" style="flex-shrink:0;"><path d="${dPath}" stroke="${dCol}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${dTxt}</span>`;
+        formatted += dBadge;
+      }
       pills.push({
         id: 'nightscout',
         cls: 'v1130-hero-pill' + zoneCls,
         title: ns.tooltip || ns.title || 'Nightscout CGM',
-        html: `<span class="v1130-hero-label">${esc(ns.label || 'CGM')}</span><span>${formatted}</span>`
+        html: (() => {
+          const lCol = ns.loopStatus === 'ok' ? '#22c55e' : (ns.loopStatus === 'warn' ? '#f59e0b' : (ns.loopStatus === 'error' ? '#f43f5e' : ''));
+          const isOpenLoop = Boolean(ns.loopOpen);
+          const lTip = ns.loopAgeMin != null ? `${isOpenLoop ? 'Open Loop (Off)' : 'Closed Loop'}: ${ns.loopStatus === 'ok' ? 'Active' : (ns.loopStatus === 'warn' ? 'Aging' : 'Issue')} (${ns.loopAgeMin}m ago)` : 'Loop Status';
+          const loopShape = isOpenLoop
+            ? `<circle cx="10" cy="10" r="7" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="3.4"/><path d="M10 3 A7 7 0 0 1 10 17" fill="none" stroke="${lCol}" stroke-width="3.4" stroke-linecap="round"/>`
+            : `<circle cx="10" cy="10" r="7" fill="none" stroke="${lCol}" stroke-width="3.4"/>`;
+          const loopRing = lCol ? `<svg width="13" height="13" viewBox="0 0 20 20" style="margin-right:4px;flex-shrink:0;" title="${lTip}">${loopShape}</svg>` : '';
+          return `<span style="color:var(--accent-hover);opacity:1;font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:normal;text-transform:none;margin-right:3px;">${esc(ns.label || 'CGM')}</span>${loopRing}<span style="display:inline-flex;align-items:center;font-family:var(--font);font-size:11.5px;font-weight:700;color:var(--text-primary);">${formatted}</span>`;
+        })()
       });
     }
 
@@ -13038,10 +13058,6 @@ setTimeout(attachEyeButtons, 600);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
   .v11419-ev-row:last-child { border-bottom: none; }
-  .v11419-ev-thumb.is-cam {
-    width: 72px;
-    height: 42px;
-  }
   .v11419-ev-thumb {
     width: 34px;
     height: 50px;
@@ -13050,6 +13066,10 @@ setTimeout(attachEyeButtons, 600);
     flex-shrink: 0;
     border: 1px solid var(--border);
     background: var(--bg-bar);
+  }
+  .v11419-ev-thumb.is-cam {
+    width: 72px;
+    height: 42px;
   }
   .v11419-ev-text {
     min-width: 0;
@@ -13084,14 +13104,12 @@ setTimeout(attachEyeButtons, 600);
   }
 
   function hideBellAndTestBtn() {
-    // Remove Notification Bell button in header/toolbar
     document.querySelectorAll('header.titlebar button, .toolbar-actions button').forEach((btn) => {
       const t = ((btn.title || '') + ' ' + (btn.id || '') + ' ' + (btn.textContent || '')).toLowerCase();
       if (t.includes('bell') || t.includes('notification') || t.includes('timeline') || t.includes('🔔')) {
         btn.style.display = 'none';
       }
     });
-    // Remove Test button inside Recent Events card
     const evCard = document.querySelector('#v1140-mission-control .v1140-mc-card[data-mc-key="recent-events"]');
     if (evCard) {
       evCard.querySelectorAll('button').forEach((btn) => {
@@ -13102,43 +13120,69 @@ setTimeout(attachEyeButtons, 600);
     }
   }
 
+  function getEventsListEl() {
+    const evCard = document.querySelector('#v1140-mission-control .v1140-mc-card[data-mc-key="recent-events"]');
+    return evCard && (evCard.querySelector('#mc-events') || evCard.querySelector('.v1140-mc-list') || evCard.lastElementChild);
+  }
+
   let latestTimeline = [];
   let isRendering = false;
+  let listObserverAttached = false;
 
   function renderRichEvents(list) {
     if (Array.isArray(list)) latestTimeline = list;
     if (isRendering) return;
-    const evCard = document.querySelector('#v1140-mission-control .v1140-mc-card[data-mc-key="recent-events"]');
-    const listEl = evCard && (evCard.querySelector('#mc-events') || evCard.querySelector('.v1140-mc-list') || evCard.lastElementChild);
+    const listEl = getEventsListEl();
     if (!listEl) return;
 
+    attachListObserver(listEl);
     isRendering = true;
     try {
+      listEl.style.maxHeight = '420px';
+      listEl.style.overflowY = 'auto';
       if (!latestTimeline.length) {
-        listEl.innerHTML = '<div style="font-size:12px; color:var(--text-secondary); padding:4px 0;">No recent events.</div>';
+        listEl.innerHTML = '<div data-v11419-rich="1" style="font-size:12px; color:var(--text-secondary); padding:4px 0;">No recent events.</div>';
         return;
       }
-      listEl.innerHTML = latestTimeline.slice(0, 15).map((ev) => {
+      listEl.innerHTML = latestTimeline.slice(0, 100).map((ev) => {
         const tStr = ev.ts ? new Date(ev.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
-        const isCam = ev.category === 'protect' || ev.category === 'ring';
+        const isCam = ev.category === 'protect' || ev.category === 'ring' || /protect|ring|doorbell/i.test(String(ev.title || ''));
         const imgHtml = ev.iconDataUrl ? `<img class="v11419-ev-thumb${isCam ? ' is-cam' : ''}" src="${ev.iconDataUrl}" alt="" />` : '';
         const subHtml = ev.body ? `<div class="v11419-ev-sub" title="${esc(ev.body)}">${esc(ev.body)}</div>` : '';
-        return `<div class="v11419-ev-row">${imgHtml}<div class="v11419-ev-text"><div class="v11419-ev-top"><strong>${esc(ev.title)}</strong>${tStr ? ` <span class="v11419-ev-time">— ${esc(tStr)}</span>` : ''}</div>${subHtml}</div></div>`;
+        return `<div class="v11419-ev-row" data-v11419-rich="1" data-ev-id="${esc(ev.id)}">${imgHtml}<div class="v11419-ev-text"><div class="v11419-ev-top"><strong>${esc(ev.title)}</strong>${tStr ? ` <span class="v11419-ev-time">— ${esc(tStr)}</span>` : ''}</div>${subHtml}</div><button type="button" class="icon-btn v11500-ev-del" data-ev-id="${esc(ev.id)}" title="Dismiss event" style="width:22px;height:22px;opacity:0.65;flex-shrink:0;">✕</button></div>`;
       }).join('');
     } finally {
       isRendering = false;
     }
   }
 
-  if (window.unifiAPI.onTimelineUpdated) {
-    window.unifiAPI.onTimelineUpdated((list) => setTimeout(() => renderRichEvents(list), 20));
+  function attachListObserver(listEl) {
+    if (listObserverAttached || !listEl) return;
+    listObserverAttached = true;
+    new MutationObserver(() => {
+      if (isRendering) return;
+      // If the legacy renderer overwrote #mc-events with plain rows, immediately restore rich rows
+      if (!listEl.querySelector('[data-v11419-rich="1"]')) {
+        if (latestTimeline.length) renderRichEvents();
+        else refreshFromMain();
+      }
+    }).observe(listEl, { childList: true });
   }
 
   function refreshFromMain() {
     hideBellAndTestBtn();
+    const listEl = getEventsListEl();
+    if (listEl) attachListObserver(listEl);
     if (window.unifiAPI.getEventTimeline) {
       window.unifiAPI.getEventTimeline().then((list) => renderRichEvents(list));
     }
+  }
+
+  if (window.unifiAPI.onTimelineUpdated) {
+    window.unifiAPI.onTimelineUpdated((list) => {
+      latestTimeline = Array.isArray(list) ? list : [];
+      setTimeout(() => renderRichEvents(), 25);
+    });
   }
 
   document.getElementById('v1140-mc-btn')?.addEventListener('click', () => setTimeout(refreshFromMain, 200));
@@ -13375,5 +13419,1074 @@ setTimeout(attachEyeButtons, 600);
 })();
 </script>
 <!-- v11421-protect-live-end -->
+<!-- v11500-mc-upgrades-start -->
+<style id="v11500-mc-upgrades-style">
+  #v1140-mission-control .v1140-mc-card[data-mc-key="seerr-requests"] {
+    height: auto !important;
+  }
+  .v11500-ev-del:hover { opacity: 1 !important; color: #f87171 !important; }
+
+  /* Nightscout Profile Name Banner */
+  #v11500-ns-profile-banner {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--accent-hover);
+    letter-spacing: 0.01em;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  /* Protect Camera Mute Popover */
+  #v11500-cam-mute-pop {
+    position: fixed;
+    z-index: 9960;
+    width: 260px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-border);
+    box-shadow: 0 16px 38px rgba(0,0,0,0.6);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #v11500-cam-mute-pop.open { display: flex; }
+  .v11500-cam-mute-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-primary);
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: var(--bg-bar);
+    cursor: pointer;
+  }
+
+  /* Seerr Requests Card */
+  .v11500-seerr-sec {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-secondary);
+    margin: 8px 0 5px;
+  }
+  .v11500-seerr-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 6px;
+    border-radius: 8px;
+    background: var(--bg-bar);
+    border: 1px solid var(--border);
+    margin-bottom: 6px;
+  }
+  .v11500-seerr-poster {
+    width: 38px;
+    height: 56px;
+    border-radius: 5px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--bg-elevated);
+  }
+  .v11500-seerr-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .v11500-seerr-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .v11500-seerr-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .v11500-seerr-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .v11500-seerr-btn {
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .v11500-seerr-btn.approve { border-color: rgba(34,197,94,0.5); color: #86efac; }
+  .v11500-seerr-btn.approve:hover { background: rgba(34,197,94,0.25); }
+  .v11500-seerr-btn.deny { border-color: rgba(244,63,94,0.5); color: #fda4af; }
+  .v11500-seerr-btn.deny:hover { background: rgba(244,63,94,0.25); }
+  .v11500-seerr-btn.modify:hover { border-color: var(--accent); }
+  .v11505-seerr-select {
+    height: 24px;
+    max-width: 130px;
+    padding: 0 5px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+  .v11505-seerr-select:hover, .v11505-seerr-select:focus {
+    border-color: var(--accent);
+  }
+</style>
+
+<div id="v11500-cam-mute-pop" role="dialog" aria-label="Protect Camera Motion Alerts">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <strong style="font-size:12.5px;">Motion Alerts by Camera</strong>
+    <button id="v11500-cam-mute-close" type="button" class="icon-btn" style="width:22px;height:22px;">✕</button>
+  </div>
+  <div style="font-size:10.5px; color:var(--text-secondary);">Uncheck a camera to silence its motion alerts &amp; popups.</div>
+  <div id="v11500-cam-mute-list" style="display:flex; flex-direction:column; gap:5px; max-height:240px; overflow-y:auto;"></div>
+</div>
+
+<script id="v11500-mc-upgrades-script">
+(function initV11500MissionControlUpgrades() {
+  if (!window.unifiAPI) return;
+  const mc = document.getElementById('v1140-mission-control');
+  const grid = mc && mc.querySelector('.v1140-mc-grid');
+
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // 1. Recent Events 1-by-1 dismiss click handler
+  document.addEventListener('click', async (e) => {
+    const delBtn = e.target.closest('.v11500-ev-del');
+    if (!delBtn) return;
+    e.stopPropagation();
+    const id = delBtn.dataset.evId;
+    if (id && window.unifiAPI.deleteEventTimelineItem) {
+      await window.unifiAPI.deleteEventTimelineItem(id);
+    }
+  });
+
+  // 2. Nightscout Mission Control Card: Live Sync with Top Bar + Large Profile Name
+  function syncNightscoutMcCard(ns) {
+    if (!ns || !ns.text) return;
+    const nsCard = document.querySelector('#v1140-mission-control .v1140-mc-card[data-mc-key*="nightscout"]')
+      || Array.from(document.querySelectorAll('#v1140-mission-control .v1140-mc-card')).find((c) => (c.textContent || '').toUpperCase().includes('NIGHTSCOUT'));
+    if (!nsCard) return;
+
+    const body = nsCard.querySelector('.v1140-mc-body') || nsCard.children[1] || nsCard;
+    if (ns.label && ns.label !== 'CGM') {
+      let banner = nsCard.querySelector('#v11500-ns-profile-banner');
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'v11500-ns-profile-banner';
+        body.insertBefore(banner, body.firstChild);
+      }
+      if (banner.textContent !== ns.label) banner.textContent = ns.label;
+    }
+
+    // Keep full telemetry text synced with top bar so IOB/COB/Basal stay live
+    const fullText = String(ns.text || '').trim();
+    window.__maceNsLiveText = fullText;
+    const bigEl = nsCard.querySelector('[data-v11509-host="1"], #mc-ns-val, .v1140-ns-big, .mc-ns-reading');
+    if (bigEl && fullText && bigEl.dataset.v11509Raw !== fullText) {
+      bigEl.dataset.v11509Raw = fullText;
+      bigEl.textContent = fullText;
+    }
+  }
+
+  if (window.unifiAPI.onTabTelemetry) {
+    window.unifiAPI.onTabTelemetry((map) => {
+      if (map && map.nightscout) syncNightscoutMcCard(map.nightscout);
+    });
+  }
+
+  // 3. Protect Per-Camera Motion Alert Mute Button & Popover
+  const mutePop = document.getElementById('v11500-cam-mute-pop');
+  const muteList = document.getElementById('v11500-cam-mute-list');
+  document.getElementById('v11500-cam-mute-close')?.addEventListener('click', () => mutePop?.classList.remove('open'));
+
+  async function openCamMutePopover(anchorBtn) {
+    if (!mutePop || !muteList || !window.unifiAPI.getProtectCamerasMute) return;
+    const r = anchorBtn.getBoundingClientRect();
+    mutePop.style.left = Math.max(12, Math.min(window.innerWidth - 275, r.left - 120)) + 'px';
+    mutePop.style.top = Math.max(52, Math.min(window.innerHeight - 280, r.bottom + 6)) + 'px';
+    mutePop.classList.add('open');
+    muteList.innerHTML = '<div style="font-size:11.5px; color:var(--text-secondary);">Loading cameras...</div>';
+
+    const res = await window.unifiAPI.getProtectCamerasMute();
+    if (!res || !res.ok || !res.cameras.length) {
+      muteList.innerHTML = '<div style="font-size:11.5px; color:#fda4af;">No Protect cameras found.</div>';
+      return;
+    }
+    muteList.innerHTML = '';
+    res.cameras.forEach((cam) => {
+      const lbl = document.createElement('label');
+      lbl.className = 'v11500-cam-mute-row';
+      lbl.innerHTML = `<span>${esc(cam.name)}</span><input type="checkbox" ${cam.muted ? '' : 'checked'} />`;
+      const chk = lbl.querySelector('input');
+      chk.addEventListener('change', async () => {
+        await window.unifiAPI.setProtectCameraMuted({ cameraId: cam.id, muted: !chk.checked });
+        if (typeof showToast === 'function') {
+          showToast(chk.checked ? `Motion alerts ON for ${cam.name}` : `Motion alerts MUTED for ${cam.name}`);
+        }
+      });
+      muteList.appendChild(lbl);
+    });
+  }
+
+  function injectCamMuteButton() {
+    const svcEl = document.getElementById('mc-services');
+    if (!svcEl) return;
+    const protHdr = Array.from(svcEl.querySelectorAll('.v1147-hl-sec-hdr')).find((h) => (h.textContent || '').includes('UniFi Protect'));
+    if (!protHdr || protHdr.querySelector('#v11500-cam-mute-btn')) return;
+    const btn = document.createElement('button');
+    btn.id = 'v11500-cam-mute-btn';
+    btn.type = 'button';
+    btn.className = 'btn btn-secondary';
+    btn.style.cssText = 'height:24px; padding:0 8px; font-size:11px; margin-left:auto; margin-right:6px;';
+    btn.textContent = 'Alerts';
+    btn.title = 'Mute/unmute motion alerts per camera';
+    btn.addEventListener('click', (e) => { e.stopPropagation(); openCamMutePopover(btn); });
+    const pipBtn = protHdr.querySelector('button');
+    if (pipBtn) protHdr.insertBefore(btn, pipBtn);
+    else protHdr.appendChild(btn);
+  }
+
+  const svcEl = document.getElementById('mc-services');
+  if (svcEl) new MutationObserver(injectCamMuteButton).observe(svcEl, { childList: true, subtree: true });
+
+  // 4. Seerr Requests Mission Control Card (with full drag, resize & layout persistence)
+  function ensureSeerrCard() {
+    if (!grid || grid.querySelector('.v1140-mc-card[data-mc-key="seerr-requests"]')) return;
+    const STORAGE_KEY = 'mace.mcCanvasLayout.v2';
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) {}
+    const pos = saved['seerr-requests'] || {};
+    const initX = typeof pos.x === 'number' ? pos.x : 920;
+    const initY = typeof pos.y === 'number' ? pos.y : 20;
+    const initW = typeof pos.w === 'number' ? pos.w : 420;
+
+    const card = document.createElement('div');
+    card.className = 'v1140-mc-card';
+    card.dataset.mcKey = 'seerr-requests';
+    card.dataset.baseY = String(initY);
+    card.style.cssText = `position:absolute; left:${initX}px; top:${initY}px; width:${initW}px; height:auto;`;
+    card.innerHTML = `
+      <div class="v1140-mc-card-hdr" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; cursor:grab; user-select:none;" title="Drag to move">
+        <span style="font-size:12px; font-weight:700; letter-spacing:0.06em; color:var(--accent-hover); text-transform:uppercase;">SEERR REQUESTS</span>
+        <button id="v11500-seerr-refresh" type="button" class="btn btn-secondary" style="height:22px; padding:0 8px; font-size:10.5px; cursor:pointer;">Refresh</button>
+      </div>
+      <div id="mc-seerr-body" style="font-size:12px; color:var(--text-secondary);">Loading Seerr requests...</div>
+      <div class="v11500-seerr-resizer" title="Drag to resize width" style="position:absolute; right:2px; bottom:2px; width:16px; height:16px; cursor:nwse-resize; opacity:0.55; display:flex; align-items:flex-end; justify-content:flex-end; font-size:11px; color:var(--text-secondary); user-select:none;">↘</div>
+    `;
+    grid.appendChild(card);
+
+    function persistSeerrLayout() {
+      let cur = {};
+      try { cur = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) {}
+      const x = Math.round(parseFloat(card.style.left) || 0);
+      const y = Math.round(parseFloat(card.style.top) || 0);
+      const w = Math.round(card.offsetWidth || parseFloat(card.style.width) || 420);
+      card.dataset.baseY = String(y);
+      cur['seerr-requests'] = { ...(cur['seerr-requests'] || {}), x, y, w };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cur)); } catch (_) {}
+    }
+
+    const hdr = card.querySelector('.v1140-mc-card-hdr');
+    hdr?.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      e.preventDefault();
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origLeft = parseFloat(card.style.left) || 0;
+      const origTop = parseFloat(card.style.top) || 0;
+      card.classList.add('is-dragging');
+      card.style.zIndex = '50';
+
+      const onMove = (ev) => {
+        card.style.left = Math.max(0, Math.round(origLeft + (ev.clientX - startX))) + 'px';
+        card.style.top = Math.max(0, Math.round(origTop + (ev.clientY - startY))) + 'px';
+      };
+      const onUp = () => {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        card.classList.remove('is-dragging');
+        card.style.zIndex = '';
+        persistSeerrLayout();
+      };
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+
+    const resizer = card.querySelector('.v11500-seerr-resizer');
+    resizer?.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const startX = e.clientX;
+      const origW = card.offsetWidth || parseFloat(card.style.width) || 420;
+      card.classList.add('is-resizing');
+
+      const onMove = (ev) => {
+        card.style.width = Math.max(280, Math.round(origW + (ev.clientX - startX))) + 'px';
+      };
+      const onUp = () => {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        card.classList.remove('is-resizing');
+        persistSeerrLayout();
+      };
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+
+    document.getElementById('v11500-seerr-refresh')?.addEventListener('click', pollSeerrCard);
+  }
+
+  async function pollSeerrCard() {
+    if (!mc || !mc.classList.contains('open') || !window.unifiAPI.getSeerrRequests) return;
+    ensureSeerrCard();
+    const body = document.getElementById('mc-seerr-body');
+    if (!body) return;
+    const res = await window.unifiAPI.getSeerrRequests();
+    if (!res || !res.configured) {
+      body.innerHTML = '<div style="opacity:0.75;">Configure Seerr URL &amp; API key in Settings.</div>';
+      return;
+    }
+    if (!res.ok) {
+      body.innerHTML = `<div style="color:#fda4af;">${esc(res.error || 'Failed to load Seerr')}</div>`;
+      return;
+    }
+
+    const renderList = (items, isPending) => {
+      if (!items.length) return `<div style="font-size:11.5px; opacity:0.65; padding:2px 0;">${isPending ? 'No pending requests.' : 'No recent approved requests.'}</div>`;
+      return items.map((r) => {
+        const poster = r.posterUrl ? `<img class="v11500-seerr-poster" src="${esc(r.posterUrl)}" alt="" />` : '<div class="v11500-seerr-poster"></div>';
+        const profTag = r.profileName ? ` • ${r.profileName}` : (r.is4k ? ' • 4K' : '');
+        const tag = `${r.mediaType === 'tv' ? 'TV' : 'Movie'}${r.year ? ' • ' + r.year : ''}${profTag}`;
+        let profSelect = '';
+        if (isPending && Array.isArray(r.profiles) && r.profiles.length) {
+          const opts = r.profiles.map((p) => {
+            const sel = (Number(p.profileId) === Number(r.profileId) && (r.serverId == null || Number(p.serverId) === Number(r.serverId))) ? ' selected' : '';
+            const val = `${p.serverId}:${p.profileId}:${p.is4k ? 1 : 0}`;
+            return `<option value="${esc(val)}"${sel}>${esc(p.label || p.name)}</option>`;
+          }).join('');
+          const seasonsAttr = Array.isArray(r.seasons) ? r.seasons.join(',') : '';
+          profSelect = `<select class="v11505-seerr-select" data-seerr-prof="1" data-id="${r.id}" data-type="${esc(r.mediaType)}" data-seasons="${esc(seasonsAttr)}" title="Quality profile">${opts}</select>`;
+        }
+        const actions = isPending
+          ? `<div class="v11500-seerr-actions" style="flex-wrap:wrap; justify-content:flex-end;">
+               ${profSelect}
+               <button type="button" class="v11500-seerr-btn approve" data-seerr-act="approve" data-id="${r.id}">Approve</button>
+               <button type="button" class="v11500-seerr-btn deny" data-seerr-act="decline" data-id="${r.id}">Deny</button>
+             </div>`
+          : '';
+        return `<div class="v11500-seerr-row">${poster}<div class="v11500-seerr-info"><div class="v11500-seerr-title" title="${esc(r.title)}">${esc(r.title)}</div><div class="v11500-seerr-meta">${esc(tag)} • by <strong>${esc(r.requestedBy)}</strong></div></div>${actions}</div>`;
+      }).join('');
+    };
+
+    body.innerHTML = `
+      <div class="v11500-seerr-sec">Pending (${res.pending.length})</div>
+      ${renderList(res.pending, true)}
+      <div class="v11500-seerr-sec">Last 5 Approved</div>
+      ${renderList(res.approved, false)}
+    `;
+  }
+
+  document.addEventListener('change', async (e) => {
+    const sel = e.target.closest('select[data-seerr-prof]');
+    if (!sel || !window.unifiAPI.seerrRequestAction) return;
+    const id = Number(sel.dataset.id);
+    const mediaType = sel.dataset.type || 'movie';
+    const parts = String(sel.value || '').split(':');
+    const serverId = Number(parts[0]);
+    const profileId = Number(parts[1]);
+    const is4k = parts[2] === '1';
+    const seasons = (sel.dataset.seasons || '').split(',').map((s) => Number(s)).filter((n) => Number.isFinite(n) && n > 0);
+    const profLabel = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : 'profile';
+    sel.disabled = true;
+    const r = await window.unifiAPI.seerrRequestAction({ id, action: 'modify', mediaType, serverId, profileId, is4k, seasons });
+    sel.disabled = false;
+    if (typeof showToast === 'function') {
+      showToast(r && r.ok ? `Profile updated to ${profLabel}` : ((r && r.error) || 'Failed to update profile'));
+    }
+    pollSeerrCard();
+  });
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-seerr-act]');
+    if (!btn || !window.unifiAPI.seerrRequestAction) return;
+    btn.disabled = true;
+    const action = btn.dataset.seerrAct;
+    const id = Number(btn.dataset.id);
+    const payload = { id, action };
+    if (action === 'modify') {
+      payload.mediaType = btn.dataset.type || 'movie';
+      payload.is4k = btn.dataset['4k'] !== '1';
+    }
+    const r = await window.unifiAPI.seerrRequestAction(payload);
+    if (typeof showToast === 'function') {
+      showToast(r && r.ok ? `Seerr request ${action}d` : ((r && r.error) || 'Seerr action failed'));
+    }
+    pollSeerrCard();
+  });
+
+  document.getElementById('v1140-mc-btn')?.addEventListener('click', () => {
+    setTimeout(() => {
+      injectCamMuteButton();
+      ensureSeerrCard();
+      pollSeerrCard();
+      if (typeof tabTelemetry !== 'undefined' && tabTelemetry && tabTelemetry.nightscout) {
+        syncNightscoutMcCard(tabTelemetry.nightscout);
+      }
+    }, 250);
+  });
+
+  setInterval(() => { if (mc && mc.classList.contains('open')) pollSeerrCard(); }, 30000);
+})();
+</script>
+<!-- v11500-mc-upgrades-end -->
+<!-- v11502-ns-pro-start -->
+<style id="v11502-ns-pro-style">
+  #v1140-mission-control .v1140-mc-card[data-mc-key="seerr-requests"].is-dragging .v1140-mc-card-hdr {
+    cursor: grabbing !important;
+  }
+  .v11503-t1d-corner {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 8px;
+    z-index: 6;
+  }
+  .v11503-t1d-img {
+    width: 118px;
+    height: 118px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 1.5px solid rgba(236, 72, 153, 0.55);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.25);
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+  .v11503-ns-cfg-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-bar);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .v11503-ns-cfg-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--accent);
+  }
+  #v11503-ns-cfg-pop {
+    position: fixed;
+    z-index: 9970;
+    width: 230px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-border);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #v11503-ns-cfg-pop.open { display: flex; }
+  .v11503-cfg-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--text-primary);
+  }
+  .v11503-cfg-row input {
+    width: 64px;
+    height: 24px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-bar);
+    color: var(--text-primary);
+    padding: 0 6px;
+    font-size: 12px;
+    text-align: right;
+  }
+  #v11502-mc-ns-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 4px 4px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+  #v11502-mc-ns-stats strong {
+    font-weight: 700;
+  }
+  #v1140-mission-control .v1140-mc-card[data-mc-key*="nightscout"] {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .v11509-ns-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-right: 168px;
+    margin: 2px 0 8px;
+    min-height: 44px;
+    flex-wrap: nowrap;
+  }
+  .v11509-ns-left {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .v11509-ns-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding-left: 14px;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    min-width: 0;
+  }
+  #v11503-ns-tooltip {
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: rgba(15, 18, 28, 0.96);
+    border: 1px solid var(--accent-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    font-size: 12px;
+    color: var(--text-primary);
+    display: none;
+    white-space: nowrap;
+  }
+</style>
+
+<div id="v11503-ns-tooltip"></div>
+
+<div id="v11503-ns-cfg-pop" role="dialog" aria-label="Nightscout Color Thresholds">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <strong style="font-size:12px;">CGM Color Thresholds</strong>
+    <button id="v11503-cfg-close" type="button" class="icon-btn" style="width:20px;height:20px;">✕</button>
+  </div>
+  <label class="v11503-cfg-row"><span style="color:#f43f5e;">Low Red (&lt;)</span><input id="v11503-t-low" type="number" min="40" max="120" /></label>
+  <label class="v11503-cfg-row"><span style="color:#22c55e;">Green Max (&le;)</span><input id="v11503-t-green" type="number" min="90" max="200" /></label>
+  <label class="v11503-cfg-row"><span style="color:#f43f5e;">High Red (&gt;)</span><input id="v11503-t-high" type="number" min="140" max="300" /></label>
+  <div style="font-size:10.5px; color:var(--text-secondary);">Between Green Max and High Red displays <span style="color:#f59e0b; font-weight:700;">Yellow</span>.</div>
+  <button id="v11503-cfg-save" type="button" class="btn btn-primary" style="height:26px; font-size:11.5px;">Save Colors</button>
+</div>
+
+<script id="v11502-ns-pro-script">
+(function initV11504NightscoutProUnified() {
+  if (!window.unifiAPI) return;
+  const mc = document.getElementById('v1140-mission-control');
+  const tooltip = document.getElementById('v11503-ns-tooltip');
+  const cfgPop = document.getElementById('v11503-ns-cfg-pop');
+  const THRESH_KEY = 'mace.nsColorThresholds.v1';
+
+  function getThresholds() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(THRESH_KEY) || '{}');
+      return {
+        lowRed: Number(saved.lowRed) || 80,
+        greenMax: Number(saved.greenMax) || 130,
+        highRed: Number(saved.highRed) || 180
+      };
+    } catch (_) {
+      return { lowRed: 80, greenMax: 130, highRed: 180 };
+    }
+  }
+
+  function colorForBg(val) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return 'var(--text-primary)';
+    const t = getThresholds();
+    if (n < t.lowRed || n > t.highRed) return '#f43f5e';
+    if (n <= t.greenMax) return '#22c55e';
+    return '#f59e0b';
+  }
+
+  let activeMcHours = 3;
+  let activePopHours = 3;
+  let lastMcRes = null;
+  let lastPopRes = null;
+
+  function getNsCard() {
+    return document.querySelector('#v1140-mission-control .v1140-mc-card[data-mc-key*="nightscout"]')
+      || Array.from(document.querySelectorAll('#v1140-mission-control .v1140-mc-card')).find((c) => {
+        const t = (c.textContent || '').toUpperCase();
+        return t.includes('NIGHTSCOUT CGM') || t.includes('NIGHTSCOUT PRO');
+      });
+  }
+
+  // Reliably locate the top-bar Nightscout popover regardless of its element ID
+  function getTopBarPopover() {
+    const candidates = Array.from(document.querySelectorAll('body > div, div[role="dialog"]')).filter((el) => {
+      if (!el || el.id === 'v1140-mission-control' || el.closest('#v1140-mission-control')) return false;
+      const st = window.getComputedStyle(el);
+      if (st.display === 'none' || st.visibility === 'hidden' || st.opacity === '0') return false;
+      const txt = el.textContent || '';
+      return txt.includes('Silence Alarms') && txt.includes('Open Site') && el.querySelector('svg');
+    });
+    return candidates[0] || null;
+  }
+
+  function colorCurrentReadingLine(card) {
+    if (!card) return;
+    card.style.height = 'auto';
+    card.style.overflow = 'visible';
+
+    const bigEl = card.querySelector('[data-v11509-host="1"], #mc-ns-val, .v1140-ns-big, .mc-ns-reading')
+      || Array.from(card.querySelectorAll('div, strong, span')).find((el) =>
+        !el.closest('.v11509-ns-row') && el.childElementCount === 0 && (
+          /^\s*\d{2,3}\s*[↑↗→↘↓⇈⇊]/.test(el.textContent || '') ||
+          (el.textContent || '').trim().toLowerCase() === 'not configured'
+        )
+      );
+    if (!bigEl) return;
+    bigEl.dataset.v11509Host = '1';
+
+    const telemText = (typeof tabTelemetry !== 'undefined' && tabTelemetry && tabTelemetry.nightscout && tabTelemetry.nightscout.text)
+      ? String(tabTelemetry.nightscout.text).trim()
+      : '';
+    if (telemText && !telemText.toLowerCase().includes('not configured')) {
+      window.__maceNsLiveText = telemText;
+    }
+    let raw = (window.__maceNsLiveText || telemText || (!bigEl.querySelector('.v11509-ns-row') ? bigEl.textContent : bigEl.dataset.v11509Raw) || '').trim();
+    if (!raw || raw.toLowerCase().includes('not configured')) return;
+    if (typeof window.__maceNsLiveBasal === 'number' && Number.isFinite(window.__maceNsLiveBasal)) {
+      const cbStr = `${window.__maceNsLiveBasal.toFixed(2).replace(/\.?0+$/, '')}u/hr`;
+      if (/\d+\.?\d*\s*u\/hr?/i.test(raw)) {
+        raw = raw.replace(/(?:Basal\s+)?[\d.]+\s*u\/hr?/gi, cbStr);
+      }
+    }
+    if (bigEl.querySelector('.v11509-ns-row') && bigEl.dataset.v11509Rendered === raw) return;
+
+    const parts = raw.split('•').map((s) => s.trim()).filter(Boolean);
+    if (!parts.length) return;
+    const headMatch = parts[0].match(/^(\d{2,3}\s*[↑↗→↘↓⇈⇊]?)\s*(.*)$/);
+    if (!headMatch) return;
+
+    const bgPart = headMatch[1].trim();
+    const deltaPart = (headMatch[2] || '').trim();
+    const bgNum = parseInt(bgPart, 10);
+    const col = colorForBg(bgNum);
+
+    const rest = parts.slice(1);
+    const iobCob = rest.filter((p) => /\b(IOB|COB)\b/i.test(p));
+    const pollAndBasal = rest
+      .filter((p) => !/\b(IOB|COB)\b/i.test(p))
+      .map((p) => {
+        if (/u\/h(r)?$/i.test(p)) {
+          const norm = p.replace(/u\/hr?$/i, 'u/hr');
+          return /^basal/i.test(norm) ? norm : `Basal ${norm}`;
+        }
+        if (/^\d+m$/i.test(p)) return `${p} ago`;
+        return p;
+      });
+
+    const escH = (s) => String(s || '').replace(/</g, '&lt;');
+    const leftHtml = `<div class="v11509-ns-left">` +
+      `<span style="color:${col}; font-size:26px; font-weight:800; line-height:1.1;">${escH(bgPart)}</span>` +
+      (deltaPart ? `<span style="font-size:15px; font-weight:700; color:var(--text-primary);">${escH(deltaPart)}</span>` : '') +
+      `</div>`;
+
+    const rightLines = [];
+    if (iobCob.length) {
+      rightLines.push(`<div style="font-size:13px; font-weight:600; color:var(--text-primary); white-space:nowrap;">${escH(iobCob.join(' • '))}</div>`);
+    }
+    if (pollAndBasal.length) {
+      rightLines.push(`<div style="font-size:12px; font-weight:500; color:var(--text-secondary); white-space:nowrap;">${escH(pollAndBasal.join(' • '))}</div>`);
+    }
+    const nsObj = (typeof tabTelemetry !== 'undefined' && tabTelemetry && tabTelemetry.nightscout) ? tabTelemetry.nightscout : null;
+    const bDelta = (nsObj && typeof nsObj.basalDelta === 'number' && Number.isFinite(nsObj.basalDelta)) ? nsObj.basalDelta : null;
+    if (bDelta !== null) {
+      const dCol = bDelta < -0.005 ? '#f59e0b' : (bDelta > 0.005 ? '#38bdf8' : '#94a3b8');
+      const dPath = bDelta < -0.005 ? 'M1 3 H6 V10 H16 V3 H21' : (bDelta > 0.005 ? 'M1 10 H6 V3 H16 V10 H21' : 'M1 6.5 H21');
+      const dSign = bDelta > 0 ? '+' : '';
+      const dTxt = `${dSign}${bDelta.toFixed(2).replace(/\.?0+$/, '')} u/hr`;
+      const schedHint = nsObj.scheduledBasal != null ? ` (sched ${nsObj.scheduledBasal}u/hr)` : '';
+      rightLines.push(`<div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:${dCol};white-space:nowrap;margin-top:1px;" title="Difference from scheduled basal${schedHint}"><svg width="22" height="13" viewBox="0 0 22 13" fill="none" style="flex-shrink:0;"><path d="${dPath}" stroke="${dCol}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${dTxt}</span></div>`);
+    }
+    const rightHtml = rightLines.length ? `<div class="v11509-ns-right">${rightLines.join('')}</div>` : '';
+    const profLabel = (nsObj && nsObj.label && nsObj.label !== 'CGM') ? nsObj.label : ((lastMcRes && lastMcRes.label) || '');
+    const lStatus = (nsObj && nsObj.loopStatus) || '';
+    const lColMc = lStatus === 'ok' ? '#22c55e' : (lStatus === 'warn' ? '#f59e0b' : (lStatus === 'error' ? '#f43f5e' : ''));
+    const isMcOpenLoop = Boolean(nsObj && nsObj.loopOpen);
+    const lTipMc = (nsObj && nsObj.loopAgeMin != null) ? `${isMcOpenLoop ? 'Open Loop (Off)' : 'Closed Loop'}: ${lStatus === 'ok' ? 'Active' : (lStatus === 'warn' ? 'Aging' : 'Issue')} (${nsObj.loopAgeMin}m ago)` : 'Loop Status';
+    const mcLoopShape = isMcOpenLoop
+      ? `<circle cx="10" cy="10" r="7" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="3.2"/><path d="M10 3 A7 7 0 0 1 10 17" fill="none" stroke="${lColMc}" stroke-width="3.2" stroke-linecap="round"/>`
+      : `<circle cx="10" cy="10" r="7" fill="none" stroke="${lColMc}" stroke-width="3.2"/>`;
+    const mcLoopSvg = lColMc ? `<svg width="18" height="18" viewBox="0 0 20 20" style="flex-shrink:0;" title="${lTipMc}">${mcLoopShape}</svg>` : '';
+    const profHtml = (profLabel || mcLoopSvg) ? `<div class="v11509-ns-prof" style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:var(--accent-hover);line-height:1.15;margin-bottom:3px;"><span>${escH(profLabel)}</span>${mcLoopSvg}</div>` : '';
+
+    bigEl.style.height = 'auto';
+    bigEl.style.minHeight = '0';
+    bigEl.style.flex = '0 0 auto';
+    bigEl.style.overflow = 'visible';
+    const renderSig = `${raw}|${bDelta}|${profLabel}|${lStatus}|${isMcOpenLoop}`;
+    bigEl.dataset.v11509Raw = raw;
+    bigEl.dataset.v11509Rendered = renderSig;
+    bigEl.innerHTML = `${profHtml}<div class="v11509-ns-row">${leftHtml}${rightHtml}</div>`;
+  }
+
+  function applyHeaderAndEmblem() {
+    const card = getNsCard();
+    if (!card) return;
+
+    card.querySelectorAll('span, div, h3, h4').forEach((el) => {
+      if (el.childElementCount === 0 && (el.textContent || '').trim().toUpperCase() === 'NIGHTSCOUT CGM') {
+        el.textContent = 'NIGHTSCOUT PRO';
+      }
+    });
+
+    if (!card.querySelector('.v11503-t1d-corner')) {
+      const corner = document.createElement('div');
+      corner.className = 'v11503-t1d-corner';
+      corner.innerHTML =
+        `<button type="button" class="v11503-ns-cfg-btn" title="Configure CGM color thresholds">⚙</button>` +
+        `<img class="v11503-t1d-img" src="../assets/t1d-warrior.png" alt="T1D Warrior" title="T1D Warrior" onerror="this.style.display='none'" />`;
+      card.appendChild(corner);
+
+      const gear = corner.querySelector('.v11503-ns-cfg-btn');
+      gear.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const t = getThresholds();
+        document.getElementById('v11503-t-low').value = t.lowRed;
+        document.getElementById('v11503-t-green').value = t.greenMax;
+        document.getElementById('v11503-t-high').value = t.highRed;
+        const r = gear.getBoundingClientRect();
+        cfgPop.style.left = Math.max(12, Math.min(window.innerWidth - 245, r.left - 190)) + 'px';
+        cfgPop.style.top = Math.max(52, Math.min(window.innerHeight - 220, r.bottom + 6)) + 'px';
+        cfgPop.classList.add('open');
+      });
+    }
+
+    colorCurrentReadingLine(card);
+  }
+
+  document.getElementById('v11503-cfg-close')?.addEventListener('click', () => cfgPop?.classList.remove('open'));
+  document.getElementById('v11503-cfg-save')?.addEventListener('click', () => {
+    const lowRed = Number(document.getElementById('v11503-t-low').value) || 80;
+    const greenMax = Number(document.getElementById('v11503-t-green').value) || 130;
+    const highRed = Number(document.getElementById('v11503-t-high').value) || 180;
+    try { localStorage.setItem(THRESH_KEY, JSON.stringify({ lowRed, greenMax, highRed })); } catch (_) {}
+    cfgPop?.classList.remove('open');
+    applyHeaderAndEmblem();
+    if (lastMcRes) renderGraphInto(getMcChartContainer(), lastMcRes, true, null);
+    const pop = getTopBarPopover();
+    if (pop && lastPopRes) renderGraphInto(getTopBarChartContainer(pop), lastPopRes, false, pop);
+  });
+
+  function getMcChartContainer() {
+    const card = getNsCard();
+    if (!card) return null;
+    const graphSvg = Array.from(card.querySelectorAll('svg')).find((s) => !s.closest('.v11503-t1d-corner') && !s.closest('.v11509-ns-row') && !s.closest('.v11509-ns-prof'));
+    return (graphSvg && graphSvg.parentElement) || card.querySelector('#mc-ns-chart, .v1140-ns-chart, .mc-ns-chart');
+  }
+
+  function getTopBarChartContainer(pop) {
+    if (!pop) return null;
+    const graphSvg = pop.querySelector('svg');
+    return (graphSvg && graphSvg.parentElement) || null;
+  }
+
+  function renderGraphInto(chartWrap, res, isMissionControl, popEl) {
+    if (!chartWrap || !res || !res.ok) return;
+    const pts = res.points || [];
+    const low = res.low || 70;
+    const high = res.high || 250;
+    if (!pts.length) return;
+
+    const W = 520, H = 205;
+    const padL = 42, padR = 14, padT = 14, padB = 26;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const nowMs = Date.now();
+    const minT = nowMs - (res.hours * 3600 * 1000);
+    const maxT = Math.max(nowMs, pts[pts.length - 1].date);
+
+    const sgvs = pts.map((p) => p.sgv);
+    const minV = Math.min(...sgvs);
+    const maxV = Math.max(...sgvs);
+
+    const yMin = Math.max(30, Math.min(50, Math.floor((minV - 15) / 10) * 10));
+    const yMax = Math.max(300, Math.ceil((maxV + 15) / 10) * 10);
+
+    const xOf = (t) => padL + ((t - minT) / Math.max(1, maxT - minT)) * plotW;
+    const yOf = (v) => padT + (1 - (v - yMin) / Math.max(1, yMax - yMin)) * plotH;
+
+    const yHigh = yOf(high);
+    const yLow = yOf(low);
+    const midTick = Math.round((low + high) / 2);
+    const rawTicks = [yMin, low, midTick, high, yMax];
+    const yTicks = rawTicks.filter((v, i, arr) => i === 0 || Math.abs(v - arr[i - 1]) >= 22);
+
+    const polyPoints = pts.map((p) => `${xOf(p.date).toFixed(1)},${yOf(p.sgv).toFixed(1)}`).join(' ');
+    const dots = pts.map((p) => {
+      const cx = xOf(p.date).toFixed(1);
+      const cy = yOf(p.sgv).toFixed(1);
+      const col = colorForBg(p.sgv);
+      const tStr = new Date(p.date).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      const r = pts.length > 90 ? 2.6 : 3.8;
+      return `<circle class="v11503-ns-dot" cx="${cx}" cy="${cy}" r="${r}" fill="${col}" data-sgv="${p.sgv}" data-time="${tStr}" style="cursor:pointer;" />`;
+    }).join('');
+
+    const xLabels = [0, 0.5, 1].map((f) => {
+      const t = minT + f * (maxT - minT);
+      const x = xOf(t).toFixed(1);
+      const lbl = new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      return `<text x="${x}" y="${H - 6}" text-anchor="${f === 0 ? 'start' : (f === 1 ? 'end' : 'middle')}" fill="var(--text-secondary)" font-size="11">${lbl}</text>`;
+    }).join('');
+
+    const yGrid = yTicks.map((val) => {
+      const y = yOf(val).toFixed(1);
+      const isBound = val === low || val === high;
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isBound ? 'rgba(148,163,184,0.45)' : 'rgba(148,163,184,0.16)'}" stroke-dasharray="${isBound ? '4,4' : '0'}" />` +
+        `<text x="${padL - 7}" y="${(Number(y) + 4).toFixed(1)}" text-anchor="end" fill="${isBound ? 'var(--text-primary)' : 'var(--text-secondary)'}" font-size="11.5" font-weight="${isBound ? '600' : '400'}">${val}</text>`;
+    }).join('');
+
+    // Build blue stepped basal overlay anchored to the bottom across the full timeframe
+    let basalSvg = '';
+    const basals = Array.isArray(res._basals) ? res._basals : [];
+    const visBasals = basals
+      .map((b) => ({
+        s: Math.max(minT, b.start),
+        e: Math.min(maxT, b.end),
+        rate: Number(b.rate) || 0
+      }))
+      .filter((b) => b.e > b.s)
+      .sort((a, b) => a.s - b.s);
+
+    if (visBasals.length) {
+      // Stretch seamlessly from minT (left edge) to maxT (right edge) with no gaps
+      if (visBasals[0].s > minT) visBasals[0].s = minT;
+      for (let i = 0; i < visBasals.length - 1; i++) {
+        if (visBasals[i].e < visBasals[i + 1].s) {
+          visBasals[i].e = visBasals[i + 1].s;
+        }
+      }
+      if (visBasals[visBasals.length - 1].e < maxT) {
+        visBasals[visBasals.length - 1].e = maxT;
+      }
+
+      const maxRate = Math.max(2.0, ...visBasals.map((b) => b.rate));
+      const basalBaseY = padT + plotH;
+      const basalMaxH = plotH * 0.34;
+      basalSvg = visBasals.map((b) => {
+        const x1 = xOf(b.s).toFixed(1);
+        const x2 = xOf(b.e).toFixed(1);
+        const w = Math.max(1, Number(x2) - Number(x1)).toFixed(1);
+        const h = Math.max(1.5, (b.rate / maxRate) * basalMaxH).toFixed(1);
+        const y = (basalBaseY - Number(h)).toFixed(1);
+        const tStr = new Date(b.s).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        return `<rect class="v11508-basal-bar" x="${x1}" y="${y}" width="${w}" height="${h}" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.65)" stroke-width="1" data-basal="${b.rate.toFixed(2)}" data-time="${tStr}" />`;
+      }).join('');
+    }
+
+    chartWrap.innerHTML = `<svg data-v11504="1" viewBox="0 0 ${W} ${H}" width="100%" height="100%" style="display:block;">
+      <rect x="${padL}" y="${yHigh.toFixed(1)}" width="${plotW}" height="${Math.max(1, yLow - yHigh).toFixed(1)}" fill="rgba(34,197,94,0.09)" />
+      ${yGrid}
+      ${basalSvg}
+      <polyline fill="none" stroke="rgba(167,139,250,0.65)" stroke-width="1.8" points="${polyPoints}" />
+      ${dots}
+      ${xLabels}
+    </svg>`;
+
+    const avg = Math.round(sgvs.reduce((a, b) => a + b, 0) / sgvs.length);
+    const avgCol = colorForBg(avg);
+    const inRange = Math.round((sgvs.filter((v) => v >= low && v <= high).length / sgvs.length) * 100);
+    const tirCol = inRange >= 70 ? '#22c55e' : (inRange >= 50 ? '#f59e0b' : '#f43f5e');
+
+    const statsHtml =
+      `<span>Avg: <strong style="color:${avgCol}; font-size:13.5px;">${avg}</strong></span>` +
+      `<span>Range: <strong style="color:var(--text-primary);">${minV}–${maxV}</strong></span>` +
+      `<span>In Range (${low}–${high}): <strong style="color:${tirCol};">${inRange}%</strong></span>`;
+
+    if (isMissionControl) {
+      chartWrap.style.height = '210px';
+      chartWrap.style.minHeight = '210px';
+      chartWrap.style.flex = '0 0 auto';
+      const card = getNsCard();
+      if (card) {
+        let statsEl = card.querySelector('#v11502-mc-ns-stats');
+        if (!statsEl) {
+          statsEl = document.createElement('div');
+          statsEl.id = 'v11502-mc-ns-stats';
+        }
+        if (statsEl.previousElementSibling !== chartWrap) {
+          chartWrap.insertAdjacentElement('afterend', statsEl);
+        }
+        statsEl.innerHTML = statsHtml;
+      }
+    } else if (popEl) {
+      // Update the top-bar popover's stats row with matching colors
+      const popStats = Array.from(popEl.querySelectorAll('div')).find((d) =>
+        d.childElementCount >= 2 && (d.textContent || '').includes('Avg:') && (d.textContent || '').includes('In Range')
+      );
+      if (popStats) {
+        popStats.innerHTML = statsHtml;
+      }
+    }
+  }
+
+  // Instant hover tooltip for dots on BOTH Mission Control & Top-Bar Nightscout graphs
+  document.addEventListener('mousemove', (e) => {
+    const dot = e.target.closest && e.target.closest('.v11503-ns-dot');
+    const bar = !dot && e.target.closest && e.target.closest('.v11508-basal-bar');
+    if ((!dot && !bar) || !tooltip) {
+      if (tooltip) tooltip.style.display = 'none';
+      return;
+    }
+    if (dot) {
+      const sgv = dot.getAttribute('data-sgv');
+      const time = dot.getAttribute('data-time');
+      const col = colorForBg(sgv);
+      tooltip.innerHTML = `<strong style="color:${col}; font-size:13px;">${sgv} mg/dL</strong> <span style="color:var(--text-secondary);">• ${time}</span>`;
+    } else if (bar) {
+      const rate = bar.getAttribute('data-basal');
+      const time = bar.getAttribute('data-time');
+      tooltip.innerHTML = `<strong style="color:#38bdf8; font-size:13px;">Basal: ${rate} u/hr</strong> <span style="color:var(--text-secondary);">• ${time}</span>`;
+    }
+    tooltip.style.display = 'block';
+    tooltip.style.left = Math.min(window.innerWidth - 170, e.clientX + 12) + 'px';
+    tooltip.style.top = Math.max(10, e.clientY - 34) + 'px';
+  });
+
+  async function refreshMcGraph(hoursOverride) {
+    if (!mc || !mc.classList.contains('open') || !window.unifiAPI.getNightscoutHistory) return;
+    if (hoursOverride) activeMcHours = hoursOverride;
+    applyHeaderAndEmblem();
+    const [res, bRes] = await Promise.all([
+      window.unifiAPI.getNightscoutHistory(activeMcHours),
+      window.unifiAPI.getNightscoutBasals ? window.unifiAPI.getNightscoutBasals(activeMcHours).catch(() => null) : Promise.resolve(null)
+    ]);
+    if (res && res.ok) {
+      res._basals = (bRes && bRes.ok && Array.isArray(bRes.basals)) ? bRes.basals : [];
+      if (bRes && bRes.ok && bRes.currentBasal != null && Number.isFinite(Number(bRes.currentBasal))) {
+        window.__maceNsLiveBasal = Number(bRes.currentBasal);
+        applyHeaderAndEmblem();
+      }
+      lastMcRes = res;
+      renderGraphInto(getMcChartContainer(), res, true, null);
+    }
+  }
+
+  async function refreshTopBarGraph(hoursOverride) {
+    const pop = getTopBarPopover();
+    if (!pop || !window.unifiAPI.getNightscoutHistory) return;
+    if (hoursOverride) activePopHours = hoursOverride;
+    const [res, bRes] = await Promise.all([
+      window.unifiAPI.getNightscoutHistory(activePopHours),
+      window.unifiAPI.getNightscoutBasals ? window.unifiAPI.getNightscoutBasals(activePopHours).catch(() => null) : Promise.resolve(null)
+    ]);
+    if (res && res.ok) {
+      res._basals = (bRes && bRes.ok && Array.isArray(bRes.basals)) ? bRes.basals : [];
+      lastPopRes = res;
+      renderGraphInto(getTopBarChartContainer(pop), res, false, pop);
+    }
+  }
+
+  // Guard loop: if either graph is overwritten by a legacy timer or just opened, immediately upgrade it
+  setInterval(() => {
+    if (mc && mc.classList.contains('open')) {
+      applyHeaderAndEmblem();
+      const wrap = getMcChartContainer();
+      if (wrap && !wrap.querySelector('svg[data-v11504="1"]')) {
+        if (lastMcRes) renderGraphInto(wrap, lastMcRes, true, null);
+        else refreshMcGraph();
+      }
+    }
+    const pop = getTopBarPopover();
+    if (pop) {
+      const wrap = getTopBarChartContainer(pop);
+      if (wrap && !wrap.querySelector('svg[data-v11504="1"]')) {
+        if (lastPopRes) renderGraphInto(wrap, lastPopRes, false, pop);
+        else refreshTopBarGraph();
+      }
+    }
+  }, 800);
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (btn) {
+      const m = (btn.textContent || '').trim().match(/^(\d+)h$/i);
+      if (m) {
+        const hrs = Number(m[1]) || 3;
+        const card = getNsCard();
+        const pop = getTopBarPopover();
+        if (card && card.contains(btn)) {
+          lastMcRes = null;
+          setTimeout(() => refreshMcGraph(hrs), 220);
+        } else if (pop && pop.contains(btn)) {
+          lastPopRes = null;
+          setTimeout(() => refreshTopBarGraph(hrs), 220);
+        }
+        return;
+      }
+    }
+    setTimeout(() => {
+      if (getTopBarPopover()) refreshTopBarGraph();
+    }, 350);
+  });
+
+  if (window.unifiAPI.onTabTelemetry) {
+    window.unifiAPI.onTabTelemetry((map) => {
+      if (map && map.nightscout) {
+        if (map.nightscout.text && !String(map.nightscout.text).toLowerCase().includes('not configured')) {
+          window.__maceNsLiveText = String(map.nightscout.text).trim();
+        }
+        setTimeout(() => {
+          applyHeaderAndEmblem();
+          refreshMcGraph();
+          if (getTopBarPopover()) refreshTopBarGraph();
+        }, 150);
+      }
+    });
+  }
+
+  document.getElementById('v1140-mc-btn')?.addEventListener('click', () => {
+    setTimeout(() => { applyHeaderAndEmblem(); refreshMcGraph(); }, 400);
+  });
+
+  // Always launch directly to Mission Control regardless of the last active tab
+  setTimeout(() => {
+    const mcEl = document.getElementById('v1140-mission-control');
+    const mcBtn = document.getElementById('v1140-mc-btn');
+    if (mcEl && mcBtn && !mcEl.classList.contains('open')) {
+      mcBtn.click();
+    }
+  }, 450);
+})();
+</script>
+<!-- v11502-ns-pro-end -->
 </body>
 </html>

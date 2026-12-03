@@ -4119,8 +4119,11 @@ async function pollNightscoutTelemetryOnce() {
         let batt = null;
         let rate = null;
 
-        // 1. Check devicestatus.json for uploader battery & loop/pump basal
-        const ds = await httpGetJson(`${base}/api/v1/devicestatus.json?count=3${tokenParam ? '&' + tokenParam : ''}`, 3500).catch(() => null);
+        // 1. Check devicestatus.json for uploader battery, live basal & Loop status
+        let loopTs = null;
+        let loopFailed = false;
+        let loopOpen = false;
+        const ds = await httpGetJson(`${base}/api/v1/devicestatus.json?count=50${tokenParam ? '&' + tokenParam : ''}`, 4500).catch(() => null);
         const list = Array.isArray(ds) ? ds : [];
         for (const st of list) {
           if (!st) continue;
@@ -4128,17 +4131,50 @@ async function pollNightscoutTelemetryOnce() {
             const b = st.uploaderBattery ?? (st.uploader && st.uploader.battery) ?? (st.pump && st.pump.battery && st.pump.battery.percent);
             if (typeof b === 'number' && !Number.isNaN(b)) batt = b;
           }
+          const loopObj = st.loop || st.openaps || st.insiight || st.twiist || null;
+          if (loopTs === null && loopObj) {
+            const tsCand = Date.parse((loopObj.enacted && loopObj.enacted.timestamp) || loopObj.timestamp || st.created_at || '') || Number(st.mills);
+            if (Number.isFinite(tsCand) && tsCand > 0) {
+              loopTs = tsCand;
+              if (loopObj.failureReason) loopFailed = true;
+              if (
+                loopObj.dosingEnabled === false ||
+                loopObj.closedLoop === false ||
+                loopObj.openLoop === true
+              ) {
+                loopOpen = true;
+              }
+            }
+          }
           if (prefs.basal && rate === null) {
-            const r = (st.loop && st.loop.enacted && st.loop.enacted.rate)
-              ?? (st.openaps && st.openaps.enacted && st.openaps.enacted.rate)
+            const lObj = loopObj || {};
+            const enacted = lObj.enacted || lObj.basal || st.basal || null;
+            const r = (enacted && (enacted.rate ?? enacted.absolute))
               ?? (st.pump && st.pump.extended && (st.pump.extended.TempBasalAbsoluteRate ?? st.pump.extended.BaseBasalRate))
               ?? (st.pump && st.pump.status && st.pump.status.basal)
-              ?? (st.pump && st.pump.basal);
+              ?? (st.pump && st.pump.basal)
+              ?? st.rate;
             if (r !== undefined && r !== null && !Number.isNaN(Number(r))) rate = Number(r);
+          }
+          if (batt !== null && loopTs !== null && (!prefs.basal || rate !== null)) break;
+        }
+
+        // 2. Check latest basal treatment from treatments.json (matches graph / Insiight / Twiist)
+        if (prefs.basal && rate === null) {
+          const tr = await httpGetJson(`${base}/api/v1/treatments.json?count=25${tokenParam ? '&' + tokenParam : ''}`, 3500).catch(() => null);
+          const tList = Array.isArray(tr) ? tr : [];
+          const tb = tList.find((t) => t && (t.rate != null || t.absolute != null));
+          if (tb) {
+            const trRate = tb.rate != null ? Number(tb.rate) : Number(tb.absolute);
+            if (Number.isFinite(trRate)) rate = trRate;
+            if (loopTs === null) {
+              const tMs = Number(tb.mills) || Date.parse(tb.created_at || tb.timestamp || '');
+              if (Number.isFinite(tMs) && tMs > 0) loopTs = tMs;
+            }
           }
         }
 
-        // 2. Fallback to Nightscout's server-computed /api/v2/properties/basal
+        // 3. Fallback to Nightscout's server-computed /api/v2/properties/basal
         if (prefs.basal && rate === null) {
           const prop = await httpGetJson(`${base}/api/v2/properties/basal${tokenParam ? '?' + tokenParam : ''}`, 3500).catch(() => null);
           const pb = prop && prop.basal;
@@ -4148,28 +4184,21 @@ async function pollNightscoutTelemetryOnce() {
           if (pr !== undefined && pr !== null && !Number.isNaN(Number(pr))) rate = Number(pr);
         }
 
-        // 3. Fallback to active Temp Basal treatment
-        if (prefs.basal && rate === null) {
-          const tr = await httpGetJson(`${base}/api/v1/treatments.json?find[eventType]=Temp%20Basal&count=1${tokenParam ? '&' + tokenParam : ''}`, 3500).catch(() => null);
-          const tb = Array.isArray(tr) && tr[0] ? tr[0] : null;
-          if (tb) {
-            const createdMs = tb.mills ? Number(tb.mills) : Date.parse(tb.created_at || '');
-            const durMin = Number(tb.duration) || 0;
-            const isActive = Number.isFinite(createdMs) && durMin > 0 && (Date.now() - createdMs) <= durMin * 60000;
-            const trRate = tb.absolute ?? tb.rate;
-            if (isActive && trRate !== undefined && trRate !== null && !Number.isNaN(Number(trRate))) {
-              rate = Number(trRate);
-            }
+        // 4. Always resolve scheduled basal rate from active profile (cached 10m) to compute +/- delta
+        let scheduledRate = null;
+        if (prefs.basal) {
+          if (!global.__nsProfileCache) global.__nsProfileCache = { base: '', fetchedAt: 0, sched: null };
+          let basalSched = null;
+          if (global.__nsProfileCache.base === base && (Date.now() - global.__nsProfileCache.fetchedAt) < 10 * 60 * 1000) {
+            basalSched = global.__nsProfileCache.sched;
+          } else {
+            const profRes = await httpGetJson(`${base}/api/v1/profile.json?count=1${tokenParam ? '&' + tokenParam : ''}`, 3500).catch(() => null);
+            const latestProf = Array.isArray(profRes) && profRes[0] ? profRes[0] : null;
+            const defName = latestProf && latestProf.defaultProfile;
+            const activeProf = defName && latestProf.store ? latestProf.store[defName] : null;
+            basalSched = activeProf && Array.isArray(activeProf.basal) ? activeProf.basal : null;
+            if (basalSched) global.__nsProfileCache = { base, fetchedAt: Date.now(), sched: basalSched };
           }
-        }
-
-        // 4. Fallback to scheduled basal rate from active profile
-        if (prefs.basal && rate === null) {
-          const profRes = await httpGetJson(`${base}/api/v1/profile.json?count=1${tokenParam ? '&' + tokenParam : ''}`, 3500).catch(() => null);
-          const latestProf = Array.isArray(profRes) && profRes[0] ? profRes[0] : null;
-          const defName = latestProf && latestProf.defaultProfile;
-          const activeProf = defName && latestProf.store ? latestProf.store[defName] : null;
-          const basalSched = activeProf && Array.isArray(activeProf.basal) ? activeProf.basal : null;
           if (basalSched && basalSched.length) {
             const now = new Date();
             const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
@@ -4183,16 +4212,39 @@ async function pollNightscoutTelemetryOnce() {
               if (Number.isFinite(sec) && sec <= nowSec) matched = entry;
             }
             if (matched && matched.value !== undefined && !Number.isNaN(Number(matched.value))) {
-              rate = Number(matched.value);
+              scheduledRate = Number(matched.value);
             }
           }
+          if (rate === null && scheduledRate !== null) rate = scheduledRate;
         }
 
         if (prefs.battery && batt !== null) pillParts.push(`${Math.round(batt)}%`);
-        if (prefs.basal && rate !== null) pillParts.push(`${rate.toFixed(2).replace(/\.?0+$/, '')}u/h`);
+        if (prefs.basal && rate !== null) pillParts.push(`${rate.toFixed(2).replace(/\.?0+$/, '')}u/hr`);
+        if (prefs.basal && rate !== null && scheduledRate !== null) {
+          global.__nsLastBasalDelta = Number((rate - scheduledRate).toFixed(2));
+          global.__nsLastScheduledBasal = scheduledRate;
+        } else {
+          global.__nsLastBasalDelta = null;
+          global.__nsLastScheduledBasal = scheduledRate;
+        }
+        if (loopTs !== null) {
+          const lAge = Math.max(0, Math.round((Date.now() - loopTs) / 60000));
+          global.__nsLastLoopAgeMin = lAge;
+          global.__nsLastLoopStatus = loopFailed ? 'error' : (lAge <= 10 ? 'ok' : (lAge <= 15 ? 'warn' : 'error'));
+          global.__nsLastLoopOpen = loopOpen;
+        } else {
+          global.__nsLastLoopAgeMin = null;
+          global.__nsLastLoopStatus = '';
+          global.__nsLastLoopOpen = false;
+        }
       } catch (_) {}
     }
     const text = pillParts.join(' \u2022 ');
+    const basalDelta = typeof global.__nsLastBasalDelta === 'number' ? global.__nsLastBasalDelta : null;
+    const scheduledBasal = typeof global.__nsLastScheduledBasal === 'number' ? global.__nsLastScheduledBasal : null;
+    const loopAgeMin = typeof global.__nsLastLoopAgeMin === 'number' ? global.__nsLastLoopAgeMin : null;
+    const loopStatus = typeof global.__nsLastLoopStatus === 'string' ? global.__nsLastLoopStatus : '';
+    const loopOpenFlag = Boolean(global.__nsLastLoopOpen);
 
     const extras = [];
     if (iob !== null) extras.push(`IOB ${iob}u`);
@@ -4200,13 +4252,12 @@ async function pollNightscoutTelemetryOnce() {
     extras.push(`${ageMin}m ago`);
     const title = `Nightscout CGM: ${sgv}${arrow ? ' ' + arrow : ''} mg/dL • ${extras.join(' • ')}`;
 
+    const nsPayload = { text, alert: isAlert, zone, title, tooltip: title, label: v1130NsCustomTitle || 'CGM', basalDelta, scheduledBasal, loopStatus, loopAgeMin, loopOpen: loopOpenFlag };
     if (mainWindow && !mainWindow.isDestroyed()) {
       if (typeof lastTelemetry === 'object' && lastTelemetry !== null) {
-        lastTelemetry.nightscout = { text, alert: isAlert, zone, title, tooltip: title, label: v1130NsCustomTitle || 'CGM' };
+        lastTelemetry.nightscout = nsPayload;
       }
-      mainWindow.webContents.send('tab-telemetry', {
-        nightscout: { text, alert: isAlert, zone, title, tooltip: title, label: v1130NsCustomTitle || 'CGM' }
-      });
+      mainWindow.webContents.send('tab-telemetry', { nightscout: nsPayload });
     }
 
     if (typeof handleNightscoutGoveeAutomation === 'function') handleNightscoutGoveeAutomation({ sgv, isLow, isHigh, isStale, zone });
@@ -6644,11 +6695,71 @@ function parseRollingEventsFromIcs(icsText, numDays = 5) {
             });
           }
 
+          const isMidnight = (d) => d && d.getHours() === 0 && d.getMinutes() === 0 && d.getSeconds() === 0;
+          const isEffectiveAllDay = Boolean(
+            parsedStart.allDay ||
+            (parsedEnd && isMidnight(startDate) && isMidnight(parsedEnd.date) && dayDiff(startDate, parsedEnd.date) >= 1)
+          );
+
+          // Calculate how many calendar days a single occurrence spans (e.g., 7 for a week-long block)
+          let spanDays = 1;
+          if (parsedEnd) {
+            const rawSpan = dayDiff(startDate, parsedEnd.date);
+            if (isEffectiveAllDay || isMidnight(parsedEnd.date)) {
+              spanDays = Math.max(1, rawSpan);
+            } else {
+              spanDays = Math.max(1, rawSpan + 1);
+            }
+          }
+
+          const matchesRruleStart = (candDate) => {
+            if (!rruleParts) return false;
+            const freq = rruleParts.FREQ || '';
+            const interval = Math.max(1, parseInt(rruleParts.INTERVAL || '1', 10) || 1);
+            const count = rruleParts.COUNT ? parseInt(rruleParts.COUNT, 10) : null;
+            const untilParsed = rruleParts.UNTIL ? parseIcsDate(rruleParts.UNTIL) : null;
+            if (untilParsed && candDate > untilParsed.date) return false;
+            const diffDays = dayDiff(startDate, candDate);
+            if (diffDays < 0) return false;
+
+            if (freq === 'DAILY') {
+              if (diffDays % interval === 0) {
+                const occIndex = Math.floor(diffDays / interval) + 1;
+                return !count || occIndex <= count;
+              }
+            } else if (freq === 'WEEKLY') {
+              const byDays = rruleParts.BYDAY
+                ? rruleParts.BYDAY.split(',').map((s) => s.replace(/[^A-Z]/g, ''))
+                : [dayNames[startDate.getDay()]];
+              const startWeekSun = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() - startDate.getDay());
+              const candWeekSun = new Date(candDate.getFullYear(), candDate.getMonth(), candDate.getDate() - candDate.getDay());
+              const diffWeeks = Math.round(dayDiff(startWeekSun, candWeekSun) / 7);
+              const candDayCode = dayNames[candDate.getDay()];
+              if (diffWeeks >= 0 && diffWeeks % interval === 0 && byDays.includes(candDayCode)) {
+                const approxOcc = Math.floor(diffWeeks / interval) * byDays.length + 1;
+                return !count || approxOcc <= count;
+              }
+            } else if (freq === 'MONTHLY') {
+              const diffMonths = (candDate.getFullYear() - startDate.getFullYear()) * 12 + (candDate.getMonth() - startDate.getMonth());
+              if (diffMonths >= 0 && diffMonths % interval === 0 && startDate.getDate() === candDate.getDate()) {
+                const occIndex = Math.floor(diffMonths / interval) + 1;
+                return !count || occIndex <= count;
+              }
+            } else if (freq === 'YEARLY') {
+              const diffYears = candDate.getFullYear() - startDate.getFullYear();
+              if (diffYears >= 0 && diffYears % interval === 0 && startDate.getMonth() === candDate.getMonth() && startDate.getDate() === candDate.getDate()) {
+                const occIndex = Math.floor(diffYears / interval) + 1;
+                return !count || occIndex <= count;
+              }
+            }
+            return false;
+          };
+
           for (const slot of daySlots) {
             if (exKeys.has(slot.dateKey)) continue;
 
             let matches = false;
-            if (parsedStart.allDay && parsedEnd) {
+            if (isEffectiveAllDay && parsedEnd) {
               matches = startDate <= slot.start && parsedEnd.date > slot.start;
             } else if (parsedEnd) {
               matches = startDate <= slot.end && parsedEnd.date >= slot.start;
@@ -6657,42 +6768,14 @@ function parseRollingEventsFromIcs(icsText, numDays = 5) {
             }
 
             if (!matches && rruleParts) {
-              const freq = rruleParts.FREQ || '';
-              const interval = Math.max(1, parseInt(rruleParts.INTERVAL || '1', 10) || 1);
-              const count = rruleParts.COUNT ? parseInt(rruleParts.COUNT, 10) : null;
-              const untilParsed = rruleParts.UNTIL ? parseIcsDate(rruleParts.UNTIL) : null;
-              const withinUntil = !untilParsed || slot.start <= untilParsed.date;
-              const diffDays = dayDiff(startDate, slot.start);
-
-              if (diffDays >= 0 && withinUntil) {
-                if (freq === 'DAILY') {
-                  if (diffDays % interval === 0) {
-                    const occIndex = Math.floor(diffDays / interval) + 1;
-                    if (!count || occIndex <= count) matches = true;
-                  }
-                } else if (freq === 'WEEKLY') {
-                  const byDays = rruleParts.BYDAY
-                    ? rruleParts.BYDAY.split(',').map((s) => s.replace(/[^A-Z]/g, ''))
-                    : [dayNames[startDate.getDay()]];
-                  const startWeekSun = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() - startDate.getDay());
-                  const slotWeekSun = new Date(slot.start.getFullYear(), slot.start.getMonth(), slot.start.getDate() - slot.start.getDay());
-                  const diffWeeks = Math.round(dayDiff(startWeekSun, slotWeekSun) / 7);
-                  if (diffWeeks >= 0 && diffWeeks % interval === 0 && byDays.includes(slot.dayCode)) {
-                    const approxOcc = Math.floor(diffWeeks / interval) * byDays.length + 1;
-                    if (!count || approxOcc <= count) matches = true;
-                  }
-                } else if (freq === 'MONTHLY') {
-                  const diffMonths = (slot.start.getFullYear() - startDate.getFullYear()) * 12 + (slot.start.getMonth() - startDate.getMonth());
-                  if (diffMonths >= 0 && diffMonths % interval === 0 && startDate.getDate() === slot.start.getDate()) {
-                    const occIndex = Math.floor(diffMonths / interval) + 1;
-                    if (!count || occIndex <= count) matches = true;
-                  }
-                } else if (freq === 'YEARLY') {
-                  const diffYears = slot.start.getFullYear() - startDate.getFullYear();
-                  if (diffYears >= 0 && diffYears % interval === 0 && startDate.getMonth() === slot.start.getMonth() && startDate.getDate() === slot.start.getDate()) {
-                    const occIndex = Math.floor(diffYears / interval) + 1;
-                    if (!count || occIndex <= count) matches = true;
-                  }
+              // Check if an occurrence started today or up to (spanDays - 1) days ago
+              const maxBack = Math.min(spanDays, 60);
+              for (let back = 0; back < maxBack; back++) {
+                const cand = new Date(slot.start.getFullYear(), slot.start.getMonth(), slot.start.getDate() - back);
+                if (exKeys.has(toLocalDateKey(cand))) continue;
+                if (matchesRruleStart(cand)) {
+                  matches = true;
+                  break;
                 }
               }
             }
@@ -6700,9 +6783,9 @@ function parseRollingEventsFromIcs(icsText, numDays = 5) {
             if (matches) {
               slot.events.push({
                 summary: cleanSummary,
-                allDay: parsedStart.allDay,
-                sortKey: parsedStart.allDay ? -1 : (startDate.getHours() * 60 + startDate.getMinutes()),
-                timeLabel: parsedStart.allDay ? 'All Day' : startDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+                allDay: isEffectiveAllDay,
+                sortKey: isEffectiveAllDay ? -1 : (startDate.getHours() * 60 + startDate.getMinutes()),
+                timeLabel: isEffectiveAllDay ? 'All Day' : startDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
               });
             }
           }
@@ -7644,7 +7727,7 @@ ipcMain.handle('clear-ring-token', async () => {
     eventHistory.unshift(entry);
     if (eventHistory.length > MAX_EVENTS) eventHistory.length = MAX_EVENTS;
     if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send('timeline-updated', eventHistory.slice(0, 80));
+      mainWindow.webContents.send('timeline-updated', eventHistory.slice(0, 100));
     }
     evaluateIftttRulesFromEvent(entry);
   }
@@ -7667,7 +7750,7 @@ ipcMain.handle('clear-ring-token', async () => {
     };
   }
 
-  ipcMain.handle('get-event-timeline', () => eventHistory.slice(0, 80));
+  ipcMain.handle('get-event-timeline', () => eventHistory.slice(0, 100));
   global.__maceRecordEvent = recordTimelineEvent;
   ipcMain.handle('test-timeline-event', () => {
     recordTimelineEvent('Test Event', 'Notification timeline & Mission Control Recent Events are working.', '', 'system');
@@ -7679,6 +7762,13 @@ ipcMain.handle('clear-ring-token', async () => {
   ipcMain.handle('clear-event-timeline', () => {
     eventHistory.length = 0;
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('timeline-updated', []);
+    return { ok: true };
+  });
+  ipcMain.handle('delete-event-timeline-item', (_, id) => {
+    const target = String(id || '');
+    const idx = eventHistory.findIndex((e) => e && String(e.id) === target);
+    if (idx !== -1) eventHistory.splice(idx, 1);
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('timeline-updated', eventHistory.slice(0, 100));
     return { ok: true };
   });
 
@@ -8224,6 +8314,24 @@ ipcMain.handle('get-tautulli-activity', async () => {
         } catch (_) {}
       }
 
+      // 2b. Check Protect /api/bootstrap for UNVR update status
+      if (!protectUpdate) {
+        try {
+          const ses = session.fromPartition('persist:protect');
+          const r = await ses.fetch(`${ctx.origin}/proxy/protect/api/bootstrap`, { headers: { Accept: 'application/json' } });
+          if (r && r.ok) {
+            const b = await r.json();
+            const nvr = b && b.nvr;
+            if (nvr) {
+              if (!version && nvr.version) version = String(nvr.version);
+              if (nvr.availableUpdate || nvr.isUpdating || (nvr.firmwareVersion && nvr.availableFirmwareVersion && nvr.firmwareVersion !== nvr.availableFirmwareVersion)) {
+                protectUpdate = true;
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
       // 3. Fallback Network update check via stat/sysinfo
       if (!networkUpdate) {
         try {
@@ -8245,6 +8353,10 @@ ipcMain.handle('get-tautulli-activity', async () => {
 
   async function emitProtectAlert(ctx, { kind, cameraId, name, ts }) {
     latestProtectMotion = { name, ts: ts || Date.now(), cameraId };
+    const mutedList = Array.isArray(config && config.mutedProtectCameras) ? config.mutedProtectCameras : [];
+    if (kind !== 'doorbell' && (mutedList.includes(String(cameraId)) || mutedList.includes(String(name)))) {
+      return;
+    }
     const isRing = kind === 'doorbell';
     const title = isRing ? `Protect Doorbell: ${name}` : `Protect Motion: ${name}`;
     const body = isRing ? `Someone rang ${name}!` : `Motion detected on ${name}.`;
@@ -8597,3 +8709,327 @@ ipcMain.handle('get-sab-queue-details', async () => {
   }
 });
 // === v11413-sab-details-end ===
+
+// === v11500-seerr-and-mute-start ===
+ipcMain.handle('get-protect-cameras-mute', async () => {
+  try {
+    const protectTab = (config.tabs || []).find((t) => t && t.id === 'protect' && t.enabled);
+    const rawKey = (config.apiKeys && config.apiKeys.protect) || '';
+    const apiKey = rawKey && typeof decryptSecret === 'function' ? (decryptSecret(rawKey) || rawKey) : rawKey;
+    if (!protectTab || !protectTab.url || !apiKey) return { ok: false, cameras: [] };
+    const origin = new URL(protectTab.url).origin;
+    const cams = await httpGetJson(`${origin}/proxy/protect/integration/v1/cameras`, 3500, { 'X-API-Key': apiKey, Accept: 'application/json' });
+    const list = Array.isArray(cams) ? cams : (Array.isArray(cams && cams.data) ? cams.data : []);
+    const muted = new Set(Array.isArray(config.mutedProtectCameras) ? config.mutedProtectCameras.map(String) : []);
+    const cameras = list
+      .filter((c) => c && c.id)
+      .map((c) => ({
+        id: String(c.id),
+        name: String(c.name || 'Protect Camera'),
+        muted: muted.has(String(c.id)) || muted.has(String(c.name || ''))
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    return { ok: true, cameras };
+  } catch (err) {
+    return { ok: false, cameras: [], error: (err && err.message) || 'Failed to load cameras' };
+  }
+});
+
+ipcMain.handle('set-protect-camera-muted', (_, payload) => {
+  const id = String((payload && payload.cameraId) || '').trim();
+  const muted = Boolean(payload && payload.muted);
+  if (!id) return { ok: false };
+  const cur = new Set(Array.isArray(config.mutedProtectCameras) ? config.mutedProtectCameras.map(String) : []);
+  if (muted) cur.add(id);
+  else cur.delete(id);
+  config.mutedProtectCameras = Array.from(cur);
+  saveConfig();
+  return { ok: true, mutedProtectCameras: config.mutedProtectCameras };
+});
+
+const seerrMediaCache = new Map();
+
+function getSeerrCtx() {
+  const seerrTab = (config.tabs || []).find((t) => t && t.id === 'seerr');
+  const rawKey = (config.apiKeys && config.apiKeys.seerr) || '';
+  const apiKey = rawKey && typeof decryptSecret === 'function' ? (decryptSecret(rawKey) || rawKey) : rawKey;
+  if (!seerrTab || !seerrTab.url || !apiKey) return null;
+  return { base: String(seerrTab.url).replace(/\/+$/, ''), apiKey };
+}
+
+async function fetchSeerrMediaMeta(ctx, mediaType, tmdbId) {
+  const key = `${mediaType}:${tmdbId}`;
+  if (seerrMediaCache.has(key)) return seerrMediaCache.get(key);
+  try {
+    const endpoint = mediaType === 'tv' ? 'tv' : 'movie';
+    const d = await httpGetJson(`${ctx.base}/api/v1/${endpoint}/${encodeURIComponent(tmdbId)}`, 4000, { 'X-Api-Key': ctx.apiKey });
+    const meta = {
+      title: String((d && (d.title || d.name || d.originalTitle || d.originalName)) || `TMDB #${tmdbId}`),
+      year: String((d && (d.releaseDate || d.firstAirDate) || '').slice(0, 4)),
+      posterUrl: (d && d.posterPath) ? `https://image.tmdb.org/t/p/w185${d.posterPath}` : ''
+    };
+    seerrMediaCache.set(key, meta);
+    return meta;
+  } catch (_) {
+    return { title: `TMDB #${tmdbId}`, year: '', posterUrl: '' };
+  }
+}
+
+let seerrProfilesCache = { ts: 0, movie: [], tv: [] };
+
+async function fetchSeerrServiceProfiles(ctx) {
+  if (Date.now() - seerrProfilesCache.ts < 300000 && (seerrProfilesCache.movie.length || seerrProfilesCache.tv.length)) {
+    return seerrProfilesCache;
+  }
+  const headers = { 'X-Api-Key': ctx.apiKey };
+  const loadType = async (svc) => {
+    const out = [];
+    try {
+      const servers = await httpGetJson(`${ctx.base}/api/v1/service/${svc}`, 4000, headers);
+      const list = Array.isArray(servers) ? servers : [];
+      for (const s of list) {
+        if (!s || typeof s.id === 'undefined') continue;
+        try {
+          const det = await httpGetJson(`${ctx.base}/api/v1/service/${svc}/${s.id}`, 4000, headers);
+          const profs = Array.isArray(det && det.profiles) ? det.profiles : [];
+          for (const p of profs) {
+            if (!p || typeof p.id === 'undefined') continue;
+            out.push({
+              serverId: Number(s.id),
+              serverName: String(s.name || svc),
+              is4k: Boolean(s.is4k),
+              isDefault: Boolean(s.isDefault),
+              defaultProfileId: Number(s.activeProfileId || 0),
+              profileId: Number(p.id),
+              name: String(p.name || `Profile #${p.id}`),
+              label: list.length > 1 ? `${p.name} (${s.name || (s.is4k ? '4K' : 'HD')})` : String(p.name || `Profile #${p.id}`)
+            });
+          }
+        } catch (_) {}
+      }
+    } catch (_) {}
+    return out;
+  };
+  const [movie, tv] = await Promise.all([loadType('radarr'), loadType('sonarr')]);
+  seerrProfilesCache = { ts: Date.now(), movie, tv };
+  return seerrProfilesCache;
+}
+
+ipcMain.handle('get-seerr-requests', async () => {
+  try {
+    const ctx = getSeerrCtx();
+    if (!ctx) return { ok: false, configured: false, pending: [], approved: [] };
+    const headers = { 'X-Api-Key': ctx.apiKey };
+
+    const [pendRes, apprRes, profs] = await Promise.all([
+      httpGetJson(`${ctx.base}/api/v1/request?take=10&filter=pending&sort=added`, 4500, headers).catch(() => null),
+      httpGetJson(`${ctx.base}/api/v1/request?take=5&filter=approved&sort=modified`, 4500, headers).catch(() => null),
+      fetchSeerrServiceProfiles(ctx)
+    ]);
+
+    const normalize = async (rawList) => {
+      const arr = Array.isArray(rawList) ? rawList : [];
+      return Promise.all(arr.map(async (r) => {
+        const media = r.media || {};
+        const mediaType = String(r.type || media.mediaType || 'movie').toLowerCase();
+        const tmdbId = media.tmdbId || '';
+        const meta = tmdbId ? await fetchSeerrMediaMeta(ctx, mediaType, tmdbId) : { title: 'Unknown', year: '', posterUrl: '' };
+        const reqBy = (r.requestedBy && (r.requestedBy.displayName || r.requestedBy.plexUsername || r.requestedBy.email)) || 'Unknown';
+        const avail = mediaType === 'tv' ? profs.tv : profs.movie;
+
+        let match = null;
+        if (r.profileId != null) {
+          match = avail.find((p) => p.profileId === Number(r.profileId) && (r.serverId == null || p.serverId === Number(r.serverId)))
+            || avail.find((p) => p.profileId === Number(r.profileId));
+        }
+        if (!match) {
+          match = avail.find((p) => p.is4k === Boolean(r.is4k) && p.isDefault && p.profileId === p.defaultProfileId)
+            || avail.find((p) => p.is4k === Boolean(r.is4k))
+            || avail[0]
+            || null;
+        }
+
+        return {
+          id: r.id,
+          mediaType,
+          tmdbId,
+          title: meta.title,
+          year: meta.year,
+          posterUrl: meta.posterUrl,
+          is4k: Boolean(r.is4k),
+          serverId: r.serverId != null ? Number(r.serverId) : (match ? match.serverId : null),
+          profileId: r.profileId != null ? Number(r.profileId) : (match ? match.profileId : null),
+          profileName: match ? match.name : (r.is4k ? '4K' : 'Default'),
+          profiles: avail,
+          requestedBy: String(reqBy),
+          createdAt: r.createdAt || r.updatedAt || '',
+          seasons: Array.isArray(r.seasons) ? r.seasons.map((s) => s.seasonNumber) : []
+        };
+      }));
+    };
+
+    const [pending, approved] = await Promise.all([
+      normalize(pendRes && pendRes.results),
+      normalize(apprRes && apprRes.results)
+    ]);
+    return { ok: true, configured: true, pending, approved };
+  } catch (err) {
+    return { ok: false, configured: true, pending: [], approved: [], error: (err && err.message) || 'Seerr error' };
+  }
+});
+
+ipcMain.handle('seerr-request-action', async (_, payload) => {
+  try {
+    const ctx = getSeerrCtx();
+    if (!ctx) return { ok: false, error: 'Seerr not configured' };
+    const id = Number(payload && payload.id);
+    const action = String((payload && payload.action) || '').toLowerCase();
+    if (!id) return { ok: false, error: 'Invalid request ID' };
+    const headers = { 'X-Api-Key': ctx.apiKey };
+
+    if (action === 'approve' || action === 'decline') {
+      await httpPostJson(`${ctx.base}/api/v1/request/${id}/${action}`, {}, 5000, headers);
+      return { ok: true };
+    }
+    if (action === 'modify') {
+      const parsed = new URL(`${ctx.base}/api/v1/request/${id}`);
+      const bodyObj = {
+        mediaType: String(payload.mediaType || 'movie'),
+        is4k: Boolean(payload.is4k)
+      };
+      if (payload.profileId != null && Number.isFinite(Number(payload.profileId))) {
+        bodyObj.profileId = Number(payload.profileId);
+      }
+      if (payload.serverId != null && Number.isFinite(Number(payload.serverId))) {
+        bodyObj.serverId = Number(payload.serverId);
+      }
+      if (bodyObj.mediaType === 'tv' && Array.isArray(payload.seasons) && payload.seasons.length) {
+        bodyObj.seasons = payload.seasons;
+      }
+      const bodyStr = JSON.stringify(bodyObj);
+      const client = parsed.protocol === 'https:' ? https : http;
+      await new Promise((resolve, reject) => {
+        const req = client.request({
+          hostname: parsed.hostname,
+          port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+          path: parsed.pathname,
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Content-Length': Buffer.byteLength(bodyStr),
+            'X-Api-Key': ctx.apiKey
+          },
+          family: 4,
+          rejectUnauthorized: false,
+          timeout: 5000
+        }, (res) => {
+          res.resume();
+          if (res.statusCode >= 400) return reject(new Error(`HTTP ${res.statusCode}`));
+          resolve();
+        });
+        req.on('error', reject);
+        req.write(bodyStr);
+        req.end();
+      });
+      return { ok: true };
+    }
+    return { ok: false, error: 'Unknown action' };
+  } catch (err) {
+    return { ok: false, error: (err && err.message) || 'Seerr action failed' };
+  }
+});
+// === v11500-seerr-and-mute-end ===
+
+// === v11508-ns-basal-start ===
+ipcMain.handle('get-nightscout-basals', async (_, hoursArg) => {
+  try {
+    const hours = Math.max(1, Math.min(48, Number(hoursArg) || 3));
+    const nsTab = (config.tabs || []).find((t) => t && t.id === 'nightscout');
+    const siteUrl = String((config && config.nightscoutSiteUrl) || (nsTab && nsTab.url) || '').trim();
+    if (!siteUrl) return { ok: false, basals: [], currentBasal: null };
+    const base = new URL(siteUrl).origin;
+    if (!base || base === 'https://my.nightscoutpro.com') return { ok: false, basals: [], currentBasal: null };
+
+    const rawToken = (config.apiKeys && config.apiKeys.nightscout) || '';
+    const token = rawToken && typeof decryptSecret === 'function' ? (decryptSecret(rawToken) || rawToken) : rawToken;
+    const tokenParam = token ? `&token=${encodeURIComponent(token)}` : '';
+
+    const cutoffMs = Date.now() - (hours + 2) * 3600 * 1000;
+    let segs = [];
+    let currentBasal = null;
+
+    // 1. Fetch devicestatus.json (Insiight / Twiist / Loop / OpenAPS live delivery & enacted rates)
+    try {
+      const dRaw = await httpGetJson(`${base}/api/v1/devicestatus.json?count=50${tokenParam}`, 6000);
+      const dList = Array.isArray(dRaw) ? dRaw : [];
+      
+      // Grab the most recent valid basal rate for the header
+      for (const d of dList) {
+        const loopObj = d.loop || d.openaps || d.insiight || d.twiist || {};
+        const enacted = loopObj.enacted || loopObj.basal || d.basal || null;
+        const candidateRate = enacted && (enacted.rate != null ? Number(enacted.rate) : (enacted.absolute != null ? Number(enacted.absolute) : NaN));
+        if (Number.isFinite(candidateRate)) {
+          currentBasal = candidateRate;
+          break;
+        }
+        if (d.rate != null && Number.isFinite(Number(d.rate))) {
+          currentBasal = Number(d.rate);
+          break;
+        }
+      }
+
+      segs = dList
+        .map((d) => {
+          const loopObj = d.loop || d.openaps || d.insiight || d.twiist || {};
+          const enacted = loopObj.enacted || loopObj.basal || null;
+          const rate = enacted && (enacted.rate != null ? Number(enacted.rate) : (enacted.absolute != null ? Number(enacted.absolute) : NaN));
+          if (!Number.isFinite(rate)) return null;
+          const start = Number(d.mills) || Date.parse((enacted && enacted.timestamp) || d.created_at || '');
+          if (!Number.isFinite(start) || start < cutoffMs) return null;
+          const durMin = Number(enacted && enacted.duration);
+          const durationMs = (Number.isFinite(durMin) && durMin > 0 ? durMin : 30) * 60000;
+          return { start, end: start + durationMs, rate };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.start - b.start);
+    } catch (_) {}
+
+    // 2. Fallback to treatments.json if devicestatus didn't yield segments
+    if (!segs.length) {
+      try {
+        const tRaw = await httpGetJson(`${base}/api/v1/treatments.json?count=250${tokenParam}`, 6000);
+        const tList = Array.isArray(tRaw) ? tRaw : [];
+        if (tList.length && currentBasal == null) {
+          const latest = tList.find((t) => t && (t.rate != null || t.absolute != null));
+          if (latest) currentBasal = Number(latest.rate != null ? latest.rate : latest.absolute);
+        }
+        segs = tList
+          .map((t) => {
+            const et = String((t && t.eventType) || '');
+            const rate = t && (t.rate != null ? Number(t.rate) : (t.absolute != null ? Number(t.absolute) : NaN));
+            if (!Number.isFinite(rate)) return null;
+            if (!/basal/i.test(et) && t.rate == null && t.absolute == null) return null;
+            const start = Number(t.mills) || Date.parse(t.created_at || t.timestamp || '');
+            if (!Number.isFinite(start) || start < cutoffMs) return null;
+            const durMin = Number(t.duration);
+            const durationMs = (Number.isFinite(durMin) && durMin > 0 ? durMin : 30) * 60000;
+            return { start, end: start + durationMs, rate };
+          })
+          .filter(Boolean)
+          .sort((a, b) => a.start - b.start);
+      } catch (_) {}
+    }
+
+    // Trim overlapping segments
+    for (let i = 0; i < segs.length - 1; i++) {
+      if (segs[i].end > segs[i + 1].start) {
+        segs[i].end = segs[i + 1].start;
+      }
+    }
+
+    return { ok: true, basals: segs, currentBasal };
+  } catch (err) {
+    return { ok: false, basals: [], currentBasal: null, error: (err && err.message) || 'Failed to load basals' };
+  }
+});
+// === v11508-ns-basal-end ===

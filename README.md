@@ -1,7 +1,24 @@
-# Mace Command (v1.14.0)
+# Mace Command (v1.15.0)
 
 ---
 
+## What's New in v1.15.0
+
+#### Nightscout Pro Mission Control & Top-Bar Telemetry Overhaul
+- **NIGHTSCOUT PRO Card & T1D Warrior Emblem:** Upgraded the Mission Control Nightscout card to **NIGHTSCOUT PRO**, featuring a custom **T1D Warrior** corner emblem, a restored purple Profile Name header, a clean side-by-side live reading layout, and a built-in **CGM Color Thresholds** (`⚙`) popover to customize Low Red, Green Max, Yellow, and High Red glucose ranges.
+- **Live Pump-Delivered Basal & Scheduled Profile Delta (`u/hr`):** Rebuilt Nightscout basal polling in `main.js` (`pollNightscoutTelemetryOnce` and `get-nightscout-basals`) to pull live pump-delivered basal rates from `devicestatus.json` (supporting Loop, OpenAPS, Insiight, and Twiist payloads) and `treatments.json`, while caching the active scheduled profile (`profile.json`) to calculate the exact real-time `+/-` difference from the programmed basal rate. Standardized all basal units to `u/hr` across the top bar, Mission Control card, and graph tooltips.
+- **Insiight-Style Stepped Basal Indicator & Loop Status Ring:** Added an Insiight-inspired stepped-line SVG icon (amber dip for reduced basal, cyan step-up for increased basal, flat for scheduled) paired with the live `+/- u/hr` delta below `Basal` in Mission Control and inline on the top-bar pill. Added a live **Loop Status Ring** next to the profile name on both the top bar and Mission Control (green for active `≤ 10m`, yellow for aging `11–15m`, red for stale/error, and a half-circle icon when Closed Loop is explicitly turned off / Open Loop).
+- **Bottom-Anchored Full-Timeframe Basal Graph & Hover Tooltips:** Anchored the blue stepped basal bars cleanly to the bottom of both the Mission Control and top-bar popover graphs, extending seamlessly edge-to-edge across the entire selected timeframe (`1h`, `3h`, `6h`, `12h`, `24h`). Added instant hover tooltips for both CGM readings and basal segments alongside color-coded **Avg**, **Range**, and **In Range %** statistics.
+- **High-Contrast Top-Bar Pill Typography:** Unified the font family, size (`11.5px`), and weight across the entire Nightscout top-bar pill (including `IOB` and `COB`), locked the profile name to purple (`var(--accent-hover)`) across all glucose zones, and kept supporting telemetry crisp white against the zone-colored pill background for easier reading.
+- **Telemetry Sync & Rendering Fixes:** Resolved a startup race condition that could leave the Mission Control Nightscout card stuck on `Not configured` before telemetry hydrated, and scoped the chart container selector so header SVG icons are never overwritten by duplicate graphs.
+
+#### Mission Control Startup, Seerr Requests & UniFi Protect Controls
+- **Always Launch to Mission Control:** Configured Mace Command to open directly to the **Mission Control** dashboard on startup regardless of which tab was active when the app was last closed.
+- **Seerr Requests Mission Control Card:** Added a draggable, resizable **Seerr Requests** card displaying pending requests and the last 5 approved movie/TV requests with TMDB poster artwork, requester details, inline Radarr/Sonarr quality profile dropdowns, and one-click **Approve** / **Deny** controls.
+- **UniFi Protect Per-Camera Motion Alert Muting:** Added an **Alerts** button and popover inside the Homelab Services UniFi Protect section to selectively mute or unmute motion notifications and live preview popups for individual cameras.
+- **Individual Event Dismissal:** Added per-item `✕` dismiss buttons to the Recent Events timeline so individual entries can be cleared without wiping the entire log.
+
+---
 ## What's New in v1.14.0
 
 #### Mission Control Unified Dashboard & Auto-Stacking Layout Engine
@@ -31,14 +48,6 @@
 - **Protect-Style Camera Wall:** Added a sidebar-aligned **Camera Wall** view with telemetry and recent detections on the left, **2x2 Fill**, **1 Top + 3**, **1 Left + 3**, and **Auto** layout modes, hero camera pinning (`★`), and theater playback.
 - **Bambu Lab Live Camera (P1S & H2C):** Added a **Live Camera (Max Res)** modal supporting native LAN TLS (`port 6000`) for P1S/A1 and bundled `ffmpeg-static` RTSPS (`port 322`) for H2C/X1C, plus optional LAN IP and Access Code inputs in Cloud mode.
 - **Layering & Stability Fixes:** Prevented background tab flashes on popover close, kept Settings modals layered above Camera Wall, and guarded `pollStatusesAndTelemetry` against a null `mainWindow`.
-
----
-## What's New in v1.13.5
-
-#### Govee & Bosch Home Connect Reliability
-- **Fast 8-Worker Govee Polling Queue:** Replaced fixed batch polling with an 8-worker sliding queue, 3.5-second per-device timeout, 30-minute in-memory device list cache, and in-flight poll deduplication—cutting full 24-device polls from ~20s down to ~2–3s while keeping Nightscout BG light alerts instant.
-- **Bosch Home Connect Rate-Limit Protection:** Bumped background polling from 90 seconds to 5 minutes, added in-flight deduplication, and added an automatic 15-minute cooldown whenever Home Connect returns `HTTP 429`.
-- **Cleaner Diagnostics:** Scoped error logging accurately across Govee, Nest SDM, and Home Connect pollers.
 
 ---
 ## Key Features

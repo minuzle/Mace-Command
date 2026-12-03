@@ -155,5 +155,11 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   getSabQueueDetails: () => ipcRenderer.invoke('get-sab-queue-details'),
   getProtectSummary: () => ipcRenderer.invoke('get-protect-summary'),
   getProtectSnapshot: (cameraId) => ipcRenderer.invoke('get-protect-snapshot', cameraId),
+  deleteEventTimelineItem: (id) => ipcRenderer.invoke('delete-event-timeline-item', id),
+  getProtectCamerasMute: () => ipcRenderer.invoke('get-protect-cameras-mute'),
+  setProtectCameraMuted: (payload) => ipcRenderer.invoke('set-protect-camera-muted', payload),
+  getSeerrRequests: () => ipcRenderer.invoke('get-seerr-requests'),
+  seerrRequestAction: (payload) => ipcRenderer.invoke('seerr-request-action', payload),
+  getNightscoutBasals: (hours) => ipcRenderer.invoke('get-nightscout-basals', hours),
   onCamerasUpdated: (cb) => onChannel('cameras-updated', cb)
 });
