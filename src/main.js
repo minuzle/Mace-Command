@@ -6197,13 +6197,23 @@ async function fetchLiveGoveeSnapshots(devs) {
       const stCaps = (stRes && stRes.payload && Array.isArray(stRes.payload.capabilities))
         ? stRes.payload.capabilities
         : [];
+      let reportedCt = 0;
+      let reportedRgb = 0;
       for (const sc of stCaps) {
         if (!sc || !sc.state) continue;
         if (sc.instance === 'powerSwitch') s.on = Number(sc.state.value) === 1;
         if (sc.instance === 'brightness' && typeof sc.state.value === 'number') s.brightness = sc.state.value;
-        if (sc.instance === 'colorRgb' && typeof sc.state.value === 'number' && sc.state.value > 0) s.colorHex = goveeIntToHex(sc.state.value);
-        if (sc.instance === 'colorTemperatureK' && typeof sc.state.value === 'number' && sc.state.value > 0) s.colorTempK = sc.state.value;
+        if (sc.instance === 'colorRgb' && typeof sc.state.value === 'number' && sc.state.value > 0) {
+          reportedRgb = sc.state.value;
+          s.colorHex = goveeIntToHex(sc.state.value);
+        }
+        if (sc.instance === 'colorTemperatureK' && typeof sc.state.value === 'number' && sc.state.value > 0) {
+          reportedCt = sc.state.value;
+          s.colorTempK = sc.state.value;
+        }
       }
+      // Govee reports colorTemperatureK > 0 when in white mode (even if colorRgb has a stale value)
+      s.useColorTemp = Boolean(s.hasColorTemp && (reportedCt > 0 || (reportedRgb === 0 && (!s.colorHex || s.colorHex.toLowerCase() === '#ffffff'))));
       const live = (lastGoveeState.devices || []).find((d) => d && d.id === s.id);
       if (live) {
         live.on = s.on;
@@ -6226,7 +6236,7 @@ async function restoreGoveeSnapshots(snaps, powerOnly = false) {
       await sendGoveeCapability(headers, s.sku, s.id, {
         type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
       }).catch(() => {});
-      await sleepMs(350);
+      await sleepMs(500);
       await sendGoveeCapability(headers, s.sku, s.id, {
         type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
       }).catch(() => {});
@@ -6234,19 +6244,23 @@ async function restoreGoveeSnapshots(snaps, powerOnly = false) {
       await sendGoveeCapability(headers, s.sku, s.id, {
         type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
       }).catch(() => {});
-      if (!powerOnly && s.hasBrightness) {
-        await sendGoveeCapability(headers, s.sku, s.id, {
-          type: 'devices.capabilities.range', instance: 'brightness', value: Math.max(1, Math.min(100, s.brightness))
-        }).catch(() => {});
-      }
-      if (!powerOnly && s.hasColorTemp && (!s.colorHex || s.colorHex.toLowerCase() === '#ffffff')) {
-        await sendGoveeCapability(headers, s.sku, s.id, {
-          type: 'devices.capabilities.color_setting', instance: 'colorTemperatureK', value: s.colorTempK
-        }).catch(() => {});
-      } else if (!powerOnly && s.hasColorRgb && s.colorHex) {
-        await sendGoveeCapability(headers, s.sku, s.id, {
-          type: 'devices.capabilities.color_setting', instance: 'colorRgb', value: goveeHexToInt(s.colorHex)
-        }).catch(() => {});
+      if (!powerOnly) {
+        await sleepMs(700);
+        if (s.hasColorTemp && (s.useColorTemp || !s.colorHex || s.colorHex.toLowerCase() === '#ffffff')) {
+          await sendGoveeCapability(headers, s.sku, s.id, {
+            type: 'devices.capabilities.color_setting', instance: 'colorTemperatureK', value: s.colorTempK || 3500
+          }).catch(() => {});
+        } else if (s.hasColorRgb && s.colorHex) {
+          await sendGoveeCapability(headers, s.sku, s.id, {
+            type: 'devices.capabilities.color_setting', instance: 'colorRgb', value: goveeHexToInt(s.colorHex)
+          }).catch(() => {});
+        }
+        if (s.hasBrightness) {
+          await sleepMs(500);
+          await sendGoveeCapability(headers, s.sku, s.id, {
+            type: 'devices.capabilities.range', instance: 'brightness', value: Math.max(1, Math.min(100, s.brightness))
+          }).catch(() => {});
+        }
       }
     }
     const live = (lastGoveeState.devices || []).find((d) => d && d.id === s.id);
@@ -6271,27 +6285,38 @@ async function flashGoveeDevices(deviceIds, colorHex, flashCount = 3) {
   const rgbInt = goveeHexToInt(colorHex || '#22c55e');
   const count = Math.max(1, Math.min(5, Number(flashCount) || 3));
 
-  for (let i = 0; i < count; i++) {
-    await Promise.all(devs.map(async (d) => {
+  // Turn on and set the alert color ONCE first so every flash is the alert color
+  await Promise.all(devs.map(async (d) => {
+    await sendGoveeCapability(headers, d.sku, d.id, {
+      type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
+    }).catch(() => {});
+    if (d.hasColorRgb) {
+      await sleepMs(400);
       await sendGoveeCapability(headers, d.sku, d.id, {
-        type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
+        type: 'devices.capabilities.color_setting', instance: 'colorRgb', value: rgbInt
       }).catch(() => {});
-      if (d.hasColorRgb) {
-        await sendGoveeCapability(headers, d.sku, d.id, {
-          type: 'devices.capabilities.color_setting', instance: 'colorRgb', value: rgbInt
-        }).catch(() => {});
-      }
-    }));
-    await sleepMs(1100);
+    }
+  }));
+  await sleepMs(900);
+
+  for (let i = 0; i < count; i++) {
     await Promise.all(devs.map(async (d) => {
       await sendGoveeCapability(headers, d.sku, d.id, {
         type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
       }).catch(() => {});
     }));
-    if (i < count - 1) await sleepMs(750);
+    await sleepMs(750);
+    if (i < count - 1) {
+      await Promise.all(devs.map(async (d) => {
+        await sendGoveeCapability(headers, d.sku, d.id, {
+          type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
+        }).catch(() => {});
+      }));
+      await sleepMs(950);
+    }
   }
 
-  await sleepMs(500);
+  await sleepMs(800);
   await restoreGoveeSnapshots(snaps, false);
 }
 
@@ -9033,3 +9058,443 @@ ipcMain.handle('get-nightscout-basals', async (_, hoursArg) => {
   }
 });
 // === v11508-ns-basal-end ===
+
+// === v1151-alexa-start ===
+(() => {
+  const ALEXA_AUTH_PATH = path.join(app.getPath('userData'), 'alexa-auth.json');
+  let alexaInstance = null;
+  let alexaLoginWin = null;
+  let alexaState = {
+    connected: false,
+    connecting: false,
+    devices: [],
+    defaultDeviceSerial: '',
+    error: ''
+  };
+
+  function broadcastAlexaState() {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('alexa-updated', { ...alexaState });
+    }
+  }
+
+  function loadSavedAlexaCookie() {
+    try {
+      if (!fs.existsSync(ALEXA_AUTH_PATH)) return null;
+      const raw = JSON.parse(fs.readFileSync(ALEXA_AUTH_PATH, 'utf8'));
+      if (!raw || !raw.data) return null;
+      const dec = typeof decryptSecret === 'function' ? (decryptSecret(raw.data) || raw.data) : raw.data;
+      return JSON.parse(dec);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveAlexaCookie(cookieData) {
+    try {
+      const jsonStr = JSON.stringify(cookieData);
+      const enc = typeof encryptSecret === 'function' ? encryptSecret(jsonStr) : jsonStr;
+      fs.writeFileSync(ALEXA_AUTH_PATH, JSON.stringify({ data: enc, savedAt: Date.now() }, null, 2), 'utf8');
+    } catch (_) {}
+  }
+
+  function clearSavedAlexaCookie() {
+    try { if (fs.existsSync(ALEXA_AUTH_PATH)) fs.unlinkSync(ALEXA_AUTH_PATH); } catch (_) {}
+  }
+
+  function extractEchoDevices(inst) {
+    const out = [];
+    const map = (inst && inst.serialNumbers) || {};
+    for (const [serial, dev] of Object.entries(map)) {
+      if (!dev) continue;
+      const fam = String(dev.deviceFamily || '').toUpperCase();
+      // Prefer Echo / Fire / Alexa-capable devices that support textCommand
+      if (['ECHO', 'KNIGHT', 'ROOK', 'ABACUS', 'WHA', 'FIRE_TV', 'TABLET'].includes(fam) || dev.capabilities?.includes('AUDIO_PLAYER')) {
+        out.push({
+          serialNumber: serial,
+          accountName: String(dev.accountName || dev.deviceType || serial),
+          deviceFamily: fam,
+          online: dev.online !== false
+        });
+      }
+    }
+    out.sort((a, b) => Number(b.online) - Number(a.online) || a.accountName.localeCompare(b.accountName));
+    return out;
+  }
+
+  function initAlexaWithCookie(savedCookie) {
+    return new Promise((resolve) => {
+      let AlexaRemote;
+      try {
+        AlexaRemote = require('alexa-remote2');
+      } catch (e) {
+        alexaState = { connected: false, connecting: false, devices: [], defaultDeviceSerial: '', error: 'alexa-remote2 package not installed. Run: npm install alexa-remote2' };
+        broadcastAlexaState();
+        return resolve({ ok: false, error: alexaState.error });
+      }
+
+      if (!savedCookie) {
+        alexaState = { connected: false, connecting: false, devices: [], defaultDeviceSerial: (config && config.alexaDeviceSerial) || '', error: '' };
+        broadcastAlexaState();
+        return resolve({ ok: false, error: 'Not signed in' });
+      }
+
+      alexaState.connecting = true;
+      alexaState.error = '';
+      broadcastAlexaState();
+
+      const inst = new AlexaRemote();
+      inst.on('cookie', (cookie, csrf, macDms) => {
+        if (inst.cookieData) saveAlexaCookie(inst.cookieData);
+      });
+
+      inst.init({
+        cookie: savedCookie,
+        proxyOnly: false,
+        amazonPage: 'amazon.com',
+        amazonPageProxyLanguage: 'en_US',
+        baseAmazonPage: 'amazon.com',
+        alexaServiceHost: 'pitangui.amazon.com',
+        acceptLanguage: 'en-US',
+        userAgent: CHROME_USER_AGENT,
+        useWsMqtt: false,
+        cookieRefreshInterval: 3 * 24 * 60 * 60 * 1000
+      }, (err) => {
+        if (err) {
+          alexaInstance = null;
+          alexaState = {
+            connected: false,
+            connecting: false,
+            devices: [],
+            defaultDeviceSerial: (config && config.alexaDeviceSerial) || '',
+            error: (err && err.message) || 'Amazon session expired — please sign in again.'
+          };
+          broadcastAlexaState();
+          return resolve({ ok: false, error: alexaState.error });
+        }
+
+        alexaInstance = inst;
+        if (inst.cookieData) saveAlexaCookie(inst.cookieData);
+        const devices = extractEchoDevices(inst);
+        let defSerial = String((config && config.alexaDeviceSerial) || '').trim();
+        if (!defSerial || !devices.some((d) => d.serialNumber === defSerial)) {
+          defSerial = (devices.find((d) => d.online) || devices[0] || {}).serialNumber || '';
+          if (defSerial && config) {
+            config.alexaDeviceSerial = defSerial;
+            saveConfig();
+          }
+        }
+
+        alexaState = {
+          connected: true,
+          connecting: false,
+          devices,
+          defaultDeviceSerial: defSerial,
+          error: ''
+        };
+        broadcastAlexaState();
+        resolve({ ok: true, state: alexaState });
+      });
+    });
+  }
+
+  ipcMain.handle('alexa-get-status', () => ({ ...alexaState }));
+
+  function getFreeLocalPort() {
+    return new Promise((resolve, reject) => {
+      const net = require('net');
+      const srv = net.createServer();
+      srv.unref();
+      srv.on('error', reject);
+      srv.listen(0, '127.0.0.1', () => {
+        const port = srv.address().port;
+        srv.close(() => resolve(port));
+      });
+    });
+  }
+
+  ipcMain.handle('alexa-login', async () => {
+    let AlexaRemote;
+    try {
+      AlexaRemote = require('alexa-remote2');
+    } catch (_) {
+      return { ok: false, error: 'alexa-remote2 not installed. Run: npm install alexa-remote2' };
+    }
+
+    if (alexaLoginWin && !alexaLoginWin.isDestroyed()) {
+      alexaLoginWin.focus();
+      return { ok: false, error: 'Amazon login window is already open.' };
+    }
+
+    let proxyPort = 3745;
+    try { proxyPort = await getFreeLocalPort(); } catch (_) {}
+
+    return new Promise((resolve) => {
+      alexaState.connecting = true;
+      alexaState.error = '';
+      broadcastAlexaState();
+
+      const inst = new AlexaRemote();
+      let settled = false;
+      let winOpened = false;
+
+      const finish = (res) => {
+        if (settled) return;
+        settled = true;
+        if (alexaLoginWin && !alexaLoginWin.isDestroyed()) {
+          try { alexaLoginWin.close(); } catch (_) {}
+        }
+        alexaLoginWin = null;
+        resolve(res);
+      };
+
+      const openLoginPopup = () => {
+        if (settled || winOpened) return;
+        winOpened = true;
+        alexaLoginWin = new BrowserWindow({
+          width: 540,
+          height: 760,
+          autoHideMenuBar: true,
+          title: 'Sign in to Amazon Alexa — Mace Command',
+          icon: getAppIcon(),
+          webPreferences: {
+            partition: 'temp:alexa-login-' + Date.now(),
+            contextIsolation: true,
+            nodeIntegration: false
+          }
+        });
+        alexaLoginWin.webContents.setUserAgent(CHROME_USER_AGENT);
+        alexaLoginWin.loadURL(`http://127.0.0.1:${proxyPort}/`).catch(() => {});
+        alexaLoginWin.on('closed', () => {
+          alexaLoginWin = null;
+          if (!settled) {
+            alexaState.connecting = false;
+            broadcastAlexaState();
+            finish({ ok: false, canceled: true, error: 'Login window closed before completion.' });
+          }
+        });
+      };
+
+      inst.on('cookie', () => {
+        if (inst.cookieData && !settled) {
+          saveAlexaCookie(inst.cookieData);
+          initAlexaWithCookie(inst.cookieData).then((r) => finish(r));
+        }
+      });
+
+      inst.init({
+        proxyOnly: true,
+        proxyOwnIp: '127.0.0.1',
+        proxyListenBind: '127.0.0.1',
+        proxyPort,
+        proxyLogLevel: 'info',
+        logger: (msg) => console.log('[Alexa]', msg),
+        amazonPage: 'amazon.com',
+        amazonPageProxyLanguage: 'en_US',
+        baseAmazonPage: 'amazon.com',
+        alexaServiceHost: 'pitangui.amazon.com',
+        acceptLanguage: 'en-US',
+        userAgent: CHROME_USER_AGENT,
+        useWsMqtt: false
+      }, (err) => {
+        const msg = (err && err.message) ? String(err.message) : '';
+        if (inst.cookieData) {
+          saveAlexaCookie(inst.cookieData);
+          return initAlexaWithCookie(inst.cookieData).then((r) => finish(r));
+        }
+        // alexa-remote2 fires callback with "Please open http://..." when proxy is ready
+        if (/please open|browser|127\.0\.0\.1/i.test(msg)) {
+          openLoginPopup();
+          return;
+        }
+        if (err) {
+          console.error('[Alexa] Proxy init error:', msg);
+          alexaState.connecting = false;
+          alexaState.error = msg || 'Amazon login failed.';
+          broadcastAlexaState();
+          return finish({ ok: false, error: alexaState.error });
+        }
+      });
+
+      // Fallback timer to open window if proxy started silently
+      setTimeout(openLoginPopup, 1200);
+    });
+  });
+
+  ipcMain.handle('alexa-logout', () => {
+    alexaInstance = null;
+    clearSavedAlexaCookie();
+    if (config) {
+      config.alexaDeviceSerial = '';
+      saveConfig();
+    }
+    alexaState = { connected: false, connecting: false, devices: [], defaultDeviceSerial: '', error: '' };
+    broadcastAlexaState();
+    return { ok: true };
+  });
+
+  ipcMain.handle('alexa-set-device', (_, serial) => {
+    const s = String(serial || '').trim();
+    if (config) {
+      config.alexaDeviceSerial = s;
+      saveConfig();
+    }
+    alexaState.defaultDeviceSerial = s;
+    broadcastAlexaState();
+    return { ok: true, defaultDeviceSerial: s };
+  });
+
+  async function tryHandleLocalGoveeCommand(cleanText) {
+    const apiKey = typeof getDecryptedGoveeKey === 'function' ? getDecryptedGoveeKey() : '';
+    const allDevs = (typeof lastGoveeState === 'object' && lastGoveeState && Array.isArray(lastGoveeState.devices))
+      ? lastGoveeState.devices
+      : [];
+    if (!apiKey || !allDevs.length) return null;
+
+    const lower = cleanText.toLowerCase().trim();
+    const COLOR_MAP = {
+      red: '#ef4444', blue: '#3b82f6', green: '#22c55e', purple: '#a855f7',
+      orange: '#f97316', yellow: '#eab308', pink: '#ec4899', cyan: '#06b6d4',
+      teal: '#14b8a6', magenta: '#d946ef'
+    };
+    const TEMP_MAP = {
+      'warm white': 2700, 'soft white': 2700, 'warm': 2700,
+      'white': 4000, 'daylight': 5000, 'cool white': 6000, 'cool': 6000
+    };
+
+    let action = null;
+    let value = null;
+    let targetPhrase = '';
+
+    const mPower = lower.match(/^(?:turn|switch)\s+(on|off)\s+(.+)$/) || lower.match(/^(.+?)\s+(on|off)$/);
+    const mBri = lower.match(/^(?:set|dim|brighten)\s+(.+?)\s+(?:to\s+|by\s+)?(\d{1,3})\s*%?$/);
+    const mCol = lower.match(/^(?:set|change|make|turn)\s+(.+?)\s+(?:to\s+)?(warm white|soft white|cool white|daylight|warm|cool|white|red|blue|green|purple|orange|yellow|pink|cyan|teal|magenta)$/);
+
+    if (mBri) {
+      action = 'brightness';
+      value = Math.max(1, Math.min(100, parseInt(mBri[2], 10)));
+      targetPhrase = mBri[1].trim();
+    } else if (mCol) {
+      targetPhrase = mCol[1].trim();
+      const cWord = mCol[2].trim();
+      if (TEMP_MAP[cWord]) { action = 'colorTemp'; value = TEMP_MAP[cWord]; }
+      else { action = 'colorRgb'; value = COLOR_MAP[cWord]; }
+    } else if (mPower) {
+      const isLead = /^(?:turn|switch)\s+/i.test(lower);
+      action = 'power';
+      value = (isLead ? mPower[1] : mPower[2]) === 'on';
+      targetPhrase = (isLead ? mPower[2] : mPower[1]).trim();
+    } else {
+      return null;
+    }
+
+    targetPhrase = targetPhrase.replace(/^the\s+/i, '').replace(/\s+lights?$/i, '').trim();
+    if (!targetPhrase) return null;
+
+    const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    let matched = [];
+
+    // 1. Check numeric range (e.g. "kitchen 1 through 6", "kitchen1 through kitchen6", "kitchen 1-6")
+    const rangeMatch = targetPhrase.match(/^([a-z\s]+?)\s*(\d+)\s*(?:through|thru|to|-)\s*(?:[a-z\s]*?)(\d+)$/i);
+    if (rangeMatch) {
+      const prefix = norm(rangeMatch[1]);
+      const startN = parseInt(rangeMatch[2], 10);
+      const endN = parseInt(rangeMatch[3], 10);
+      const lo = Math.min(startN, endN);
+      const hi = Math.max(startN, endN);
+      const wanted = new Set();
+      for (let n = lo; n <= hi; n++) wanted.add(`${prefix}${n}`);
+      matched = allDevs.filter((d) => wanted.has(norm(d.name)));
+    }
+
+    // 2. Exact device name match (ignoring spaces/punctuation, e.g. "kitchen 1" -> "Kitchen1", "uplifter lamp")
+    if (!matched.length) {
+      const tNorm = norm(targetPhrase);
+      matched = allDevs.filter((d) => norm(d.name) === tNorm);
+    }
+
+    // 3. Partial device name match (e.g. "living room fan" -> "Living Room Fan 1/2/3", "lamp" -> Floor/Uplifter Lamp)
+    if (!matched.length) {
+      const tLow = targetPhrase.toLowerCase();
+      const tNorm = norm(targetPhrase);
+      matched = allDevs.filter((d) => {
+        const dLow = String(d.name || '').toLowerCase();
+        return dLow.includes(tLow) || norm(d.name).includes(tNorm);
+      });
+    }
+
+    // 4. Room group match (e.g. "dining room" -> "Dining Room Lights")
+    if (!matched.length) {
+      const tLow = targetPhrase.toLowerCase();
+      matched = allDevs.filter((d) => String(d.room || '').toLowerCase().includes(tLow));
+    }
+
+    if (!matched.length) return null;
+
+    const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+    await Promise.all(matched.map(async (d) => {
+      let cap = null;
+      if (action === 'power') {
+        cap = { type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: value ? 1 : 0 };
+      } else if (action === 'brightness' && d.hasBrightness !== false) {
+        cap = { type: 'devices.capabilities.range', instance: 'brightness', value };
+      } else if (action === 'colorRgb' && d.hasColorRgb !== false) {
+        cap = { type: 'devices.capabilities.color_setting', instance: 'colorRgb', value: goveeHexToInt(value) };
+      } else if (action === 'colorTemp' && d.hasColorTemp !== false) {
+        cap = { type: 'devices.capabilities.color_setting', instance: 'colorTemperatureK', value };
+      }
+      if (!cap) return;
+      await sendGoveeCapability(headers, d.sku, d.id, cap).catch(() => {});
+      if (action === 'power') d.on = Boolean(value);
+      else if (action === 'brightness') { d.brightness = value; d.on = true; }
+      else if (action === 'colorRgb') { d.colorHex = value; d.on = true; }
+      else if (action === 'colorTemp') { d.colorTempK = value; d.on = true; }
+    }));
+
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
+      mainWindow.webContents.send('toast', `Govee (${matched.length}): "${cleanText}"`);
+    }
+    return { ok: true, local: true, count: matched.length, command: cleanText };
+  }
+
+  ipcMain.handle('alexa-send-command', async (_, payload) => {
+    const rawText = String((payload && payload.text) || '').trim();
+    const cleanText = rawText.replace(/^alexa[\s,.:;-]+/i, '').trim();
+    if (!cleanText) return { ok: false, error: 'Enter a command.' };
+
+    // 1. Try local Govee control first (instant, supports "Kitchen 1 through 6", "Living Room Fan", etc.)
+    try {
+      const localRes = await tryHandleLocalGoveeCommand(cleanText);
+      if (localRes) return localRes;
+    } catch (_) {}
+
+    // 2. Fall back to Amazon Alexa for everything else
+    return new Promise((resolve) => {
+      if (!alexaInstance || !alexaState.connected) {
+        return resolve({ ok: false, error: 'Alexa is not connected. Sign in under Settings > Connections & APIs.' });
+      }
+      const targetSerial = String((payload && payload.deviceSerial) || alexaState.defaultDeviceSerial || '').trim();
+      if (!targetSerial) {
+        return resolve({ ok: false, error: 'No Echo device selected. Pick a default device in Settings.' });
+      }
+
+      alexaInstance.sendSequenceCommand(targetSerial, 'textCommand', cleanText, (err) => {
+        if (err) {
+          return resolve({ ok: false, error: (err && err.message) || 'Alexa command failed.' });
+        }
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send('toast', `Alexa: "${cleanText}"`);
+        }
+        resolve({ ok: true, command: cleanText });
+      });
+    });
+  });
+
+  // Auto-reconnect on startup if a saved Amazon session exists
+  setTimeout(() => {
+    const saved = loadSavedAlexaCookie();
+    if (saved) initAlexaWithCookie(saved);
+  }, 6000);
+})();
+// === v1151-alexa-end ===

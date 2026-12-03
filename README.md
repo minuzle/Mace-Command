@@ -1,13 +1,25 @@
-# Mace Command (v1.15.0)
+# Mace Command (v1.15.1)
 
 ---
 
+## What's New in v1.15.1
+
+#### Type-to-Alexa Integration & Local Govee Command Routing
+- **Amazon Alexa Session & Echo Device Picker:** Integrated `alexa-remote2` with an English (`en_US`) local proxy login window (`127.0.0.1`), encrypted cookie storage in `userData\alexa-auth.json`, **Sign In / Sign Out** actions, a default Echo device selector, and a **Test Echo** button under **Settings -> Connections & APIs**.
+- **Mission Control Type-to-Alexa Bar & Customizable Quick Chips:** Added a **Type to Alexa** bar in Mission Control with command history (`Up` / `Down`), live status feedback, and customizable quick-action chips (`Edit Chips`, add/rename/remove, and `Reset Defaults` persisted in `localStorage` under `mace.alexaPresets.v1`).
+- **Local Govee Range & Room Interceptor:** Intercepts Govee lighting commands locally first—including numeric bulb ranges (`turn off kitchen 1 through 6`, `turn on Kitchen1-Kitchen6`, and `dim kitchen 1 through 6 to 50%`), individual bulb names (`Living Room Fan`, `Dining Room`, `Lamp`, `Uplifter lamp`), and room groups—before falling back to Amazon Alexa for other commands.
+
+#### Nightscout Loop Ring Alignment & Govee Alert Restore Polish
+- **Centered Nightscout Loop Ring:** Centered the larger Insiight-style Loop status ring in the open space between the IOB/COB telemetry column and the T1D Warrior badge on the Mission Control **NIGHTSCOUT PRO** card, and refined Open Loop detection so active closed-loop ticks keep the full ring.
+- **Reliable Govee Flash & Restore Timing:** Sequenced alert flash color commands and increased post-power-on settle/restore delays in `src\main.js` (`flashGoveeDevices` and `restoreGoveeSnapshots`) so bulbs flash the configured alert color and reliably return to their previous white temperature or RGB color and brightness.
+
+---
 ## What's New in v1.15.0
 
 #### Nightscout Pro Mission Control & Top-Bar Telemetry Overhaul
 - **NIGHTSCOUT PRO Card & T1D Warrior Emblem:** Upgraded the Mission Control Nightscout card to **NIGHTSCOUT PRO**, featuring a custom **T1D Warrior** corner emblem, a restored purple Profile Name header, a clean side-by-side live reading layout, and a built-in **CGM Color Thresholds** (`⚙`) popover to customize Low Red, Green Max, Yellow, and High Red glucose ranges.
 - **Live Pump-Delivered Basal & Scheduled Profile Delta (`u/hr`):** Rebuilt Nightscout basal polling in `main.js` (`pollNightscoutTelemetryOnce` and `get-nightscout-basals`) to pull live pump-delivered basal rates from `devicestatus.json` (supporting Loop, OpenAPS, Insiight, and Twiist payloads) and `treatments.json`, while caching the active scheduled profile (`profile.json`) to calculate the exact real-time `+/-` difference from the programmed basal rate. Standardized all basal units to `u/hr` across the top bar, Mission Control card, and graph tooltips.
-- **Insiight-Style Stepped Basal Indicator & Loop Status Ring:** Added an Insiight-inspired stepped-line SVG icon (amber dip for reduced basal, cyan step-up for increased basal, flat for scheduled) paired with the live `+/- u/hr` delta below `Basal` in Mission Control and inline on the top-bar pill. Added a live **Loop Status Ring** next to the profile name on both the top bar and Mission Control (green for active `≤ 10m`, yellow for aging `11–15m`, red for stale/error, and a half-circle icon when Closed Loop is explicitly turned off / Open Loop).
+- **Insiight-Style Stepped Basal Indicator & Loop Status Ring:** Added an Insiight-inspired stepped-line SVG icon (amber dip for reduced basal, cyan step-up for increased basal, flat for scheduled) paired with the live `+/- u/hr` delta below `Basal` in Mission Control and inline on the top-bar pill. Added a live **Loop Status Ring** next to the profile name on both the top bar and Mission Control (green for active `<= 10m`, yellow for aging `11-15m`, red for stale/error, and a half-circle icon when Closed Loop is explicitly turned off / Open Loop).
 - **Bottom-Anchored Full-Timeframe Basal Graph & Hover Tooltips:** Anchored the blue stepped basal bars cleanly to the bottom of both the Mission Control and top-bar popover graphs, extending seamlessly edge-to-edge across the entire selected timeframe (`1h`, `3h`, `6h`, `12h`, `24h`). Added instant hover tooltips for both CGM readings and basal segments alongside color-coded **Avg**, **Range**, and **In Range %** statistics.
 - **High-Contrast Top-Bar Pill Typography:** Unified the font family, size (`11.5px`), and weight across the entire Nightscout top-bar pill (including `IOB` and `COB`), locked the profile name to purple (`var(--accent-hover)`) across all glucose zones, and kept supporting telemetry crisp white against the zone-colored pill background for easier reading.
 - **Telemetry Sync & Rendering Fixes:** Resolved a startup race condition that could leave the Mission Control Nightscout card stuck on `Not configured` before telemetry hydrated, and scoped the chart container selector so header SVG icons are never overwritten by duplicate graphs.
@@ -16,7 +28,7 @@
 - **Always Launch to Mission Control:** Configured Mace Command to open directly to the **Mission Control** dashboard on startup regardless of which tab was active when the app was last closed.
 - **Seerr Requests Mission Control Card:** Added a draggable, resizable **Seerr Requests** card displaying pending requests and the last 5 approved movie/TV requests with TMDB poster artwork, requester details, inline Radarr/Sonarr quality profile dropdowns, and one-click **Approve** / **Deny** controls.
 - **UniFi Protect Per-Camera Motion Alert Muting:** Added an **Alerts** button and popover inside the Homelab Services UniFi Protect section to selectively mute or unmute motion notifications and live preview popups for individual cameras.
-- **Individual Event Dismissal:** Added per-item `✕` dismiss buttons to the Recent Events timeline so individual entries can be cleared without wiping the entire log.
+- **Individual Event Dismissal:** Added per-item `x` dismiss buttons to the Recent Events timeline so individual entries can be cleared without wiping the entire log.
 
 ---
 ## What's New in v1.14.0
@@ -39,15 +51,6 @@
 - **Zero-Install Bundled Ring Support (`ring-client-api` v14):** Replaced legacy CommonJS `require()` fallbacks with a pure native ESM `import()` loader (`loadRingModule`) and explicitly bundled `node_modules/@shinyoshiaki/binary-data/src/node_modules` in `package.json` (`build.files`) alongside a module resolver shim. Users can now install Mace Command, sign in to Ring with 2FA, and connect cameras out of the box with no external Node.js or package installs.
 - **Rolling Diagnostics Log & Export:** Added a 512 KB rolling `mace-command.log` in `userData` with a one-click **Export Logs** button in Settings for troubleshooting.
 - **Cleaner Console & Performance:** Condensed `[telemetry]` terminal logging to a single line and consolidated multiple `document.body` `MutationObserver` loops in `shell.html` into a single debounced observer.
-
----
-## What's New in v1.13.6
-
-#### Ring Live Video, Camera Wall & Bambu Lab Max-Res Streaming
-- **Ring WebRTC Live View & MP4 Playback:** Added WebRTC live streaming (`createSimpleWebRtcSession`) and inline MP4 recording playback (`getEvents` / `getRecordingUrl`) in the Cameras popover and Camera Wall.
-- **Protect-Style Camera Wall:** Added a sidebar-aligned **Camera Wall** view with telemetry and recent detections on the left, **2x2 Fill**, **1 Top + 3**, **1 Left + 3**, and **Auto** layout modes, hero camera pinning (`★`), and theater playback.
-- **Bambu Lab Live Camera (P1S & H2C):** Added a **Live Camera (Max Res)** modal supporting native LAN TLS (`port 6000`) for P1S/A1 and bundled `ffmpeg-static` RTSPS (`port 322`) for H2C/X1C, plus optional LAN IP and Access Code inputs in Cloud mode.
-- **Layering & Stability Fixes:** Prevented background tab flashes on popover close, kept Settings modals layered above Camera Wall, and guarded `pollStatusesAndTelemetry` against a null `mainWindow`.
 
 ---
 ## Key Features
@@ -89,4 +92,4 @@
     .\publish.ps1
     ```
 
-Copyright © 2026 Justin Mace / Mace Audio. All rights reserved.
+Copyright (c) 2026 Justin Mace / Mace Audio. All rights reserved.

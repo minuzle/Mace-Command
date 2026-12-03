@@ -161,5 +161,11 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   getSeerrRequests: () => ipcRenderer.invoke('get-seerr-requests'),
   seerrRequestAction: (payload) => ipcRenderer.invoke('seerr-request-action', payload),
   getNightscoutBasals: (hours) => ipcRenderer.invoke('get-nightscout-basals', hours),
+  alexaGetStatus: () => ipcRenderer.invoke('alexa-get-status'),
+  alexaLogin: () => ipcRenderer.invoke('alexa-login'),
+  alexaLogout: () => ipcRenderer.invoke('alexa-logout'),
+  alexaSetDevice: (serial) => ipcRenderer.invoke('alexa-set-device', serial),
+  alexaSendCommand: (payload) => ipcRenderer.invoke('alexa-send-command', payload),
+  onAlexaUpdated: (cb) => onChannel('alexa-updated', cb),
   onCamerasUpdated: (cb) => onChannel('cameras-updated', cb)
 });

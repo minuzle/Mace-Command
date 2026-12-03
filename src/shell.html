@@ -14142,10 +14142,12 @@ setTimeout(attachEyeButtons, 600);
     const isMcOpenLoop = Boolean(nsObj && nsObj.loopOpen);
     const lTipMc = (nsObj && nsObj.loopAgeMin != null) ? `${isMcOpenLoop ? 'Open Loop (Off)' : 'Closed Loop'}: ${lStatus === 'ok' ? 'Active' : (lStatus === 'warn' ? 'Aging' : 'Issue')} (${nsObj.loopAgeMin}m ago)` : 'Loop Status';
     const mcLoopShape = isMcOpenLoop
-      ? `<circle cx="10" cy="10" r="7" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="3.2"/><path d="M10 3 A7 7 0 0 1 10 17" fill="none" stroke="${lColMc}" stroke-width="3.2" stroke-linecap="round"/>`
-      : `<circle cx="10" cy="10" r="7" fill="none" stroke="${lColMc}" stroke-width="3.2"/>`;
-    const mcLoopSvg = lColMc ? `<svg width="18" height="18" viewBox="0 0 20 20" style="flex-shrink:0;" title="${lTipMc}">${mcLoopShape}</svg>` : '';
-    const profHtml = (profLabel || mcLoopSvg) ? `<div class="v11509-ns-prof" style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:var(--accent-hover);line-height:1.15;margin-bottom:3px;"><span>${escH(profLabel)}</span>${mcLoopSvg}</div>` : '';
+      ? `<circle cx="28" cy="28" r="21" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="6.5"/><path d="M28 7 A21 21 0 0 1 28 49" fill="none" stroke="${lColMc}" stroke-width="6.5" stroke-linecap="round"/>`
+      : `<circle cx="28" cy="28" r="21" fill="none" stroke="${lColMc}" stroke-width="6.5"/>`;
+    const mcLoopBlock = lColMc
+      ? `<div style="flex:1;display:flex;align-items:center;justify-content:center;min-width:64px;" title="${lTipMc}"><svg width="56" height="56" viewBox="0 0 56 56" style="filter:drop-shadow(0 0 8px ${lColMc}44);">${mcLoopShape}</svg></div>`
+      : '';
+    const profHtml = profLabel ? `<div class="v11509-ns-prof" style="font-size:18px;font-weight:800;color:var(--accent-hover);line-height:1.15;margin-bottom:3px;">${escH(profLabel)}</div>` : '';
 
     bigEl.style.height = 'auto';
     bigEl.style.minHeight = '0';
@@ -14154,7 +14156,7 @@ setTimeout(attachEyeButtons, 600);
     const renderSig = `${raw}|${bDelta}|${profLabel}|${lStatus}|${isMcOpenLoop}`;
     bigEl.dataset.v11509Raw = raw;
     bigEl.dataset.v11509Rendered = renderSig;
-    bigEl.innerHTML = `${profHtml}<div class="v11509-ns-row">${leftHtml}${rightHtml}</div>`;
+    bigEl.innerHTML = `${profHtml}<div class="v11509-ns-row">${leftHtml}${rightHtml}${mcLoopBlock}</div>`;
   }
 
   function applyHeaderAndEmblem() {
@@ -14488,5 +14490,453 @@ setTimeout(attachEyeButtons, 600);
 })();
 </script>
 <!-- v11502-ns-pro-end -->
+<!-- v1151-alexa-start -->
+<style id="v1151-alexa-style">
+  #v1151-mc-alexa-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  }
+  #v1151-mc-alexa-bar:focus-within {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+  }
+  .v1151-alexa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .v1151-alexa-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #64748b;
+  }
+  .v1151-alexa-dot.on {
+    background: #22c55e;
+    box-shadow: 0 0 7px #22c55e;
+  }
+  #v1151-mc-alexa-input {
+    flex: 1;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-bar);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 12.5px;
+    user-select: text;
+    outline: none;
+  }
+  #v1151-mc-alexa-input:focus {
+    border-color: #38bdf8;
+  }
+  #v1151-mc-alexa-status {
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+</style>
+<script id="v1151-alexa-script">
+(function initV1151AlexaUi() {
+  if (!window.unifiAPI || !window.unifiAPI.alexaGetStatus) return;
+
+  let alexaState = { connected: false, connecting: false, devices: [], defaultDeviceSerial: '', error: '' };
+  const cmdHistory = [];
+  let histIdx = -1;
+
+  function renderAlexaUi(st) {
+    if (st) alexaState = st;
+
+    // 1. Update Mission Control bar
+    const dot = document.getElementById('v1151-alexa-dot');
+    const inp = document.getElementById('v1151-mc-alexa-input');
+    const btn = document.getElementById('v1151-mc-alexa-send');
+    const stat = document.getElementById('v1151-mc-alexa-status');
+    if (dot) dot.classList.toggle('on', Boolean(alexaState.connected));
+    if (inp) {
+      inp.placeholder = alexaState.connected
+        ? 'Type to Alexa... (e.g. turn off Kitchen 1 through 6)'
+        : 'Sign in to Amazon Alexa in Settings > Connections & APIs to enable';
+    }
+    if (btn) btn.textContent = alexaState.connected ? 'Send' : 'Sign In';
+    if (stat && !stat.dataset.busy) {
+      if (alexaState.connecting) stat.textContent = 'Connecting...';
+      else if (alexaState.connected) {
+        const dev = (alexaState.devices || []).find((d) => d.serialNumber === alexaState.defaultDeviceSerial);
+        stat.textContent = dev ? `via ${dev.accountName}` : `${(alexaState.devices || []).length} devices`;
+      } else {
+        stat.textContent = 'Not connected';
+      }
+    }
+
+    // 2. Update Settings card
+    const sMsg = document.getElementById('v1151-alexa-settings-msg');
+    const sSel = document.getElementById('v1151-alexa-device-select');
+    const sOut = document.getElementById('v1151-alexa-logout-btn');
+    if (sMsg) {
+      if (alexaState.connecting) {
+        sMsg.style.color = 'var(--text-secondary)';
+        sMsg.textContent = 'Connecting to Amazon Alexa...';
+      } else if (alexaState.connected) {
+        sMsg.style.color = '#4ade80';
+        sMsg.textContent = `Connected (${(alexaState.devices || []).length} Echo devices found)`;
+      } else if (alexaState.error) {
+        sMsg.style.color = '#f87171';
+        sMsg.textContent = alexaState.error;
+      } else {
+        sMsg.style.color = 'var(--text-secondary)';
+        sMsg.textContent = 'Not signed in.';
+      }
+    }
+    if (sSel) {
+      sSel.innerHTML = '';
+      if (!alexaState.devices || !alexaState.devices.length) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Sign in to load Echo devices...';
+        sSel.appendChild(opt);
+      } else {
+        alexaState.devices.forEach((d) => {
+          const opt = document.createElement('option');
+          opt.value = d.serialNumber;
+          opt.textContent = `${d.accountName}${d.online ? '' : ' (Offline)'}`;
+          if (d.serialNumber === alexaState.defaultDeviceSerial) opt.selected = true;
+          sSel.appendChild(opt);
+        });
+      }
+    }
+    if (sOut) sOut.style.display = alexaState.connected ? '' : 'none';
+  }
+
+  // Inject Mission Control Type-to-Alexa bar right under the Mission Control header
+  function injectMissionControlBar() {
+    const mc = document.getElementById('v1140-mission-control');
+    if (!mc || document.getElementById('v1151-mc-alexa-bar')) return;
+
+    const bar = document.createElement('div');
+    bar.id = 'v1151-mc-alexa-bar';
+    bar.innerHTML = `
+      <span class="v1151-alexa-badge">
+        <span id="v1151-alexa-dot" class="v1151-alexa-dot"></span>
+        <span>Alexa</span>
+      </span>
+      <input id="v1151-mc-alexa-input" type="text" autocomplete="off" placeholder="Type to Alexa... (e.g. turn off Kitchen 1 through 6)" />
+      <span id="v1151-mc-alexa-status"></span>
+      <button id="v1151-mc-alexa-send" type="button" class="btn btn-primary" style="height:30px; padding:0 12px; font-size:12px;">Send</button>
+    `;
+
+    // Place right below the Mission Control title header
+    const hdr = mc.querySelector('.v1140-mc-hdr, .v1140-mc-header, header') || mc.firstElementChild;
+    if (hdr) hdr.insertAdjacentElement('afterend', bar);
+    else mc.prepend(bar);
+
+    const inp = document.getElementById('v1151-mc-alexa-input');
+    const btn = document.getElementById('v1151-mc-alexa-send');
+    const stat = document.getElementById('v1151-mc-alexa-status');
+
+    async function submitCmd() {
+      if (!alexaState.connected) {
+        await window.unifiAPI.alexaLogin();
+        return;
+      }
+      const txt = (inp.value || '').trim();
+      if (!txt) return;
+      cmdHistory.unshift(txt);
+      if (cmdHistory.length > 25) cmdHistory.length = 25;
+      histIdx = -1;
+
+      inp.value = '';
+      btn.disabled = true;
+      if (stat) { stat.dataset.busy = '1'; stat.style.color = '#38bdf8'; stat.textContent = 'Sending...'; }
+      const res = await window.unifiAPI.alexaSendCommand({ text: txt });
+      btn.disabled = false;
+      if (stat) {
+        if (res && res.ok) {
+          stat.style.color = '#4ade80';
+          stat.textContent = 'Sent ✓';
+        } else {
+          stat.style.color = '#f87171';
+          stat.textContent = (res && res.error) || 'Failed';
+        }
+        setTimeout(() => {
+          delete stat.dataset.busy;
+          stat.style.color = '';
+          renderAlexaUi();
+        }, 2400);
+      }
+    }
+
+    btn?.addEventListener('click', submitCmd);
+    inp?.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitCmd();
+      } else if (e.key === 'ArrowUp' && cmdHistory.length) {
+        e.preventDefault();
+        histIdx = Math.min(cmdHistory.length - 1, histIdx + 1);
+        inp.value = cmdHistory[histIdx] || '';
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        histIdx = Math.max(-1, histIdx - 1);
+        inp.value = histIdx === -1 ? '' : (cmdHistory[histIdx] || '');
+      }
+    });
+
+    renderAlexaUi();
+  }
+
+  // Inject Amazon Alexa Settings card into Settings -> Connections & APIs
+  function injectAlexaSettingsCard() {
+    const modalBody = document.querySelector('#settings-modal .modal-body');
+    if (!modalBody || document.getElementById('v1151-alexa-settings-card')) return;
+
+    const card = document.createElement('div');
+    card.id = 'v1151-alexa-settings-card';
+    card.className = 'section-card';
+    card.dataset.settingsTab = 'connections';
+    card.innerHTML = `
+      <div class="section-head">
+        <div>
+          <span class="section-title">Amazon Alexa (Type-to-Alexa)</span>
+          <span class="section-sub">Send silent text commands from Mission Control to any Echo device</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="v1151-alexa-login-btn" type="button" class="btn btn-primary" style="height:26px; font-size:11px;">Sign In to Amazon</button>
+          <button id="v1151-alexa-logout-btn" type="button" class="btn btn-secondary" style="height:26px; font-size:11px; display:none;">Sign Out</button>
+        </div>
+      </div>
+      <div class="api-field">
+        <label for="v1151-alexa-device-select">Default Echo Device (receives silent text commands)</label>
+        <select id="v1151-alexa-device-select" class="field-input"></select>
+      </div>
+      <div id="v1151-alexa-settings-msg" style="font-size:11px; color:var(--text-secondary);"></div>
+    `;
+    modalBody.appendChild(card);
+
+    document.getElementById('v1151-alexa-login-btn')?.addEventListener('click', async () => {
+      await window.unifiAPI.alexaLogin();
+    });
+    document.getElementById('v1151-alexa-logout-btn')?.addEventListener('click', async () => {
+      await window.unifiAPI.alexaLogout();
+    });
+    document.getElementById('v1151-alexa-device-select')?.addEventListener('change', async (e) => {
+      await window.unifiAPI.alexaSetDevice(e.target.value);
+    });
+
+    renderAlexaUi();
+  }
+
+  if (window.unifiAPI.onAlexaUpdated) {
+    window.unifiAPI.onAlexaUpdated((st) => renderAlexaUi(st));
+  }
+
+  setTimeout(async () => {
+    injectMissionControlBar();
+    injectAlexaSettingsCard();
+    const st = await window.unifiAPI.alexaGetStatus();
+    renderAlexaUi(st);
+  }, 900);
+})();
+</script>
+<!-- v1151-alexa-end -->
+<!-- v1151-alexa-polish-start -->
+<style id="v1151-alexa-polish-style">
+  .v1151-alexa-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 6px; }
+  .v1151-alexa-chip { height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-secondary); font-family: var(--font); font-size: 10.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+  .v1151-alexa-chip:hover { color: var(--text-primary); border-color: #38bdf8; }
+  .v1151-alexa-chip.editing { border-style: dashed; border-color: var(--accent-border); background: var(--bg-bar); }
+  .v1151-chip-del { border: none; background: transparent; color: var(--offline); font-weight: 700; cursor: pointer; padding: 0 2px; line-height: 1; }
+  .v1151-alexa-chip-edit-btn { height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); font-family: var(--font); font-size: 10.5px; font-weight: 600; cursor: pointer; }
+  .v1151-alexa-chip-edit-btn:hover, .v1151-alexa-chip-edit-btn.active { color: var(--text-primary); border-color: var(--accent); background: var(--accent-soft); }
+  .v1151-chip-add-row { display: none; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .v1151-chip-add-row.open { display: flex; }
+  .v1151-chip-add-input { flex: 1; min-width: 210px; height: 26px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg-bar); color: var(--text-primary); font-family: var(--font); font-size: 11.5px; user-select: text; outline: none; }
+  .v1151-chip-add-input:focus { border-color: #38bdf8; }
+  #v1151-mc-alexa-feedback { font-size: 11px; color: var(--text-secondary); margin-top: 5px; min-height: 14px; }
+</style>
+<script id="v1151-alexa-polish-script">
+(function initV1151AlexaPolish() {
+  if (!window.unifiAPI || !window.unifiAPI.alexaSendCommand) return;
+  const STORAGE_KEY = 'mace.alexaPresets.v1';
+  const DEFAULT_PRESETS = [
+    'turn off kitchen 1 through 6',
+    'turn on kitchen 1 through 6',
+    'turn off living room fan',
+    'dim dining room to 40%'
+  ];
+  let isEditingChips = false;
+
+  function loadPresets() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (Array.isArray(raw)) return raw.map((s) => String(s || '').trim()).filter(Boolean);
+    } catch (_) {}
+    return [...DEFAULT_PRESETS];
+  }
+
+  function savePresets(list) {
+    const clean = (Array.isArray(list) ? list : []).map((s) => String(s || '').trim()).filter(Boolean).slice(0, 16);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(clean)); } catch (_) {}
+    return clean;
+  }
+
+  function enhanceAlexaBar() {
+    const bar = document.getElementById('v1151-mc-alexa-bar');
+    const inp = document.getElementById('v1151-mc-alexa-input');
+    const btn = document.getElementById('v1151-mc-alexa-send');
+    if (!bar || !inp || !btn || document.getElementById('v1151-alexa-polish-wrap')) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'v1151-alexa-polish-wrap';
+    wrap.style.width = '100%';
+
+    const fb = document.createElement('div');
+    fb.id = 'v1151-mc-alexa-feedback';
+    fb.textContent = 'Ready - runs Govee rooms & ranges locally, sends other commands to Echo.';
+
+    const chips = document.createElement('div');
+    chips.className = 'v1151-alexa-chips';
+
+    const addRow = document.createElement('div');
+    addRow.className = 'v1151-chip-add-row';
+    addRow.innerHTML = '<input id="v1151-chip-new-input" class="v1151-chip-add-input" type="text" placeholder="Add quick command (e.g. turn off bedroom lamp)" />' +
+      '<button id="v1151-chip-add-btn" type="button" class="btn btn-secondary" style="height:26px; padding:0 9px; font-size:11px;">+ Add</button>' +
+      '<button id="v1151-chip-reset-btn" type="button" class="btn btn-secondary" style="height:26px; padding:0 9px; font-size:11px;">Reset Defaults</button>';
+
+    function renderChips() {
+      const list = loadPresets();
+      chips.innerHTML = '';
+      list.forEach((cmd, idx) => {
+        const cBtn = document.createElement('button');
+        cBtn.type = 'button';
+        cBtn.className = 'v1151-alexa-chip' + (isEditingChips ? ' editing' : '');
+        cBtn.title = isEditingChips ? 'Click to rename command' : ('Run: ' + cmd);
+
+        const lbl = document.createElement('span');
+        lbl.textContent = cmd;
+        cBtn.appendChild(lbl);
+
+        if (isEditingChips) {
+          const del = document.createElement('span');
+          del.className = 'v1151-chip-del';
+          del.textContent = 'x';
+          del.title = 'Remove chip';
+          del.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            savePresets(list.filter((_, i) => i !== idx));
+            renderChips();
+          });
+          cBtn.appendChild(del);
+
+          cBtn.addEventListener('click', () => {
+            const addInp = document.getElementById('v1151-chip-new-input');
+            if (addInp) { addInp.value = cmd; addInp.dataset.editIndex = String(idx); addInp.focus(); }
+          });
+        } else {
+          cBtn.addEventListener('click', () => { inp.value = cmd; btn.click(); });
+        }
+        chips.appendChild(cBtn);
+      });
+
+      const editToggle = document.createElement('button');
+      editToggle.type = 'button';
+      editToggle.className = 'v1151-alexa-chip-edit-btn' + (isEditingChips ? ' active' : '');
+      editToggle.textContent = isEditingChips ? 'Done' : 'Edit Chips';
+      editToggle.addEventListener('click', () => {
+        isEditingChips = !isEditingChips;
+        addRow.classList.toggle('open', isEditingChips);
+        const addInp = document.getElementById('v1151-chip-new-input');
+        if (addInp) delete addInp.dataset.editIndex;
+        renderChips();
+        if (isEditingChips) addInp?.focus();
+      });
+      chips.appendChild(editToggle);
+    }
+
+    renderChips();
+    wrap.appendChild(fb);
+    wrap.appendChild(chips);
+    wrap.appendChild(addRow);
+    bar.insertAdjacentElement('afterend', wrap);
+
+    const addInp = document.getElementById('v1151-chip-new-input');
+    const commitChip = () => {
+      if (!addInp) return;
+      const val = (addInp.value || '').trim();
+      const list = loadPresets();
+      if (!val) return;
+      const editIdx = addInp.dataset.editIndex !== undefined ? Number(addInp.dataset.editIndex) : -1;
+      if (editIdx >= 0 && editIdx < list.length) { list[editIdx] = val; delete addInp.dataset.editIndex; }
+      else { list.push(val); }
+      savePresets(list);
+      addInp.value = '';
+      renderChips();
+    };
+
+    document.getElementById('v1151-chip-add-btn')?.addEventListener('click', commitChip);
+    addInp?.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter') { e.preventDefault(); commitChip(); }
+    });
+
+    document.getElementById('v1151-chip-reset-btn')?.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      const addInpEl = document.getElementById('v1151-chip-new-input');
+      if (addInpEl) { addInpEl.value = ''; delete addInpEl.dataset.editIndex; }
+      renderChips();
+    });
+
+    btn.addEventListener('click', () => {
+      const sentText = (inp.value || '').trim();
+      if (!sentText) return;
+      setTimeout(() => { fb.textContent = 'Last: "' + sentText + '"'; }, 150);
+    });
+  }
+
+  function enhanceAlexaSettings() {
+    const card = document.getElementById('v1151-alexa-settings-card');
+    if (!card || document.getElementById('v1151-alexa-test-btn')) return;
+    const btnGroup = card.querySelector('.section-head > div:last-child');
+    if (!btnGroup) return;
+
+    const testBtn = document.createElement('button');
+    testBtn.id = 'v1151-alexa-test-btn';
+    testBtn.type = 'button';
+    testBtn.className = 'btn btn-secondary';
+    testBtn.style.cssText = 'height:26px; font-size:11px;';
+    testBtn.textContent = 'Test Echo';
+    testBtn.addEventListener('click', async () => {
+      const msgEl = document.getElementById('v1151-alexa-settings-msg');
+      const selEl = document.getElementById('v1151-alexa-device-select');
+      if (msgEl) { msgEl.style.color = '#38bdf8'; msgEl.textContent = 'Sending test ping to Echo...'; }
+      const res = await window.unifiAPI.alexaSendCommand({ text: 'say Mace Command connected', deviceSerial: selEl ? selEl.value : '' });
+      if (msgEl) {
+        msgEl.style.color = (res && res.ok) ? '#4ade80' : '#f87171';
+        msgEl.textContent = (res && res.ok) ? 'Test command sent.' : ((res && res.error) || 'Test failed.');
+      }
+    });
+    btnGroup.insertBefore(testBtn, btnGroup.firstChild);
+  }
+
+  setTimeout(() => { enhanceAlexaBar(); enhanceAlexaSettings(); }, 1100);
+})();
+</script>
+<!-- v1151-alexa-polish-end -->
 </body>
 </html>
