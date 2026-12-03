@@ -6,3 +6,5 @@ backup_config.json
 device.json
 Mace-Command-*.zip
 Mace-Command-*/
+
+backups/

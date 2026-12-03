@@ -31,7 +31,8 @@ contextBridge.exposeInMainWorld('unifiAPI', {
     if (!open) {
       const w = document.getElementById('v1136-cam-wall');
       const b = document.getElementById('v1136-bambu-modal');
-      if ((w && w.classList.contains('open')) || (b && b.classList.contains('open'))) return;
+      const mc = document.getElementById('v1140-mission-control');
+      if ((w && w.classList.contains('open')) || (b && b.classList.contains('open')) || (mc && mc.classList.contains('open'))) return;
     }
     ipcRenderer.send('set-modal-open', open);
   },
@@ -138,5 +139,21 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   startNestWebRtc: (payload) => ipcRenderer.invoke('start-nest-webrtc', payload),
   extendNestWebRtc: (payload) => ipcRenderer.invoke('extend-nest-webrtc', payload),
   stopNestWebRtc: (payload) => ipcRenderer.invoke('stop-nest-webrtc', payload),
+  exportDiagnosticsLog: () => ipcRenderer.invoke('export-diagnostics-log'),
+  getEventTimeline: () => ipcRenderer.invoke('get-event-timeline'),
+  clearEventTimeline: () => ipcRenderer.invoke('clear-event-timeline'),
+  onTimelineUpdated: (cb) => onChannel('timeline-updated', cb),
+  getIftttRules: () => ipcRenderer.invoke('get-ifttt-rules'),
+  saveIftttRules: (rules) => ipcRenderer.invoke('save-ifttt-rules', rules),
+  testIftttRule: (rule) => ipcRenderer.invoke('test-ifttt-rule', rule),
+  getLanApiConfig: () => ipcRenderer.invoke('get-lan-api-config'),
+  saveLanApiConfig: (payload) => ipcRenderer.invoke('save-lan-api-config', payload),
+  onCameraAlert: (cb) => onChannel('camera-alert', cb),
+  getTautulliActivity: () => ipcRenderer.invoke('get-tautulli-activity'),
+  getUnifiGatewaySummary: () => ipcRenderer.invoke('get-unifi-gateway-summary'),
+  testTimelineEvent: () => ipcRenderer.invoke('test-timeline-event'),
+  getSabQueueDetails: () => ipcRenderer.invoke('get-sab-queue-details'),
+  getProtectSummary: () => ipcRenderer.invoke('get-protect-summary'),
+  getProtectSnapshot: (cameraId) => ipcRenderer.invoke('get-protect-snapshot', cameraId),
   onCamerasUpdated: (cb) => onChannel('cameras-updated', cb)
 });

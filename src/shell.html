@@ -930,7 +930,7 @@
         <div>
           <div class="modal-header-title">
             <h3>Consoles, Theme & Docker Settings</h3>
-            <span id="version-badge" class="version-badge">v1.8.11</span>
+            <span id="version-badge" class="version-badge"></span>
           </div>
           <span class="modal-hint">Ctrl+K palette • Per-tab CSS & auto-reload • Saved profiles • GitHub auto-updates</span>
         </div>
@@ -1140,7 +1140,7 @@
         </div>
 
         <div class="about-strip">
-          <span><strong>Mace Command</strong> — <span id="about-runtime">v1.8.11</span></span>
+          <span><strong>Mace Command</strong> — <span id="about-runtime"></span></span>
           <div class="btn-row" style="margin-top:0;">
             <button id="btn-export-cfg" class="btn btn-secondary" style="height:26px;padding:0 9px;font-size:11px;">Copy Config JSON</button>
             <button id="btn-toggle-import" class="btn btn-secondary" style="height:26px;padding:0 9px;font-size:11px;">Import JSON</button>
@@ -1171,7 +1171,7 @@
         <div>
           <div class="modal-header-title">
             <h3 id="readme-modal-title">Mace Command Release Notes</h3>
-            <span id="readme-version-badge" class="version-badge">v1.8.11</span>
+            <span id="readme-version-badge" class="version-badge"></span>
           </div>
           <span id="readme-subtitle" class="modal-hint">README.md — Styled with your active theme</span>
         </div>
@@ -1507,8 +1507,7 @@
           closeList();
           continue;
         }
-        if (trimmed.startsWith('#### ')) { html += `<h4>${escapeHtml(trimmed.slice(5))}</h4>`; continue; }
-      else if (trimmed.startsWith('#### ')) { html += `<h4>${escapeHtml(trimmed.slice(5))}</h4>`; continue; }
+        if (trimmed.startsWith('#### ')) { closeList(); html += `<h4>${formatInlineMd(trimmed.slice(5))}</h4>`; continue; }
       else if (trimmed.startsWith('### ')) {
           closeList();
           html += `<h3>${formatInlineMd(trimmed.slice(4))}</h3>`;
@@ -2428,7 +2427,7 @@
       setBrandMenuOpen(!brandMenu.classList.contains('open'));
     });
 
-    document.getElementById('menu-palette').addEventListener('click', openPalette);
+    document.getElementById('menu-palette').addEventListener('click', () => { setBrandMenuOpen(false); window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); });
     document.getElementById('menu-refresh').addEventListener('click', () => {
       setBrandMenuOpen(false);
       window.unifiAPI.refreshStatuses();
@@ -2752,10 +2751,7 @@
         if (brandMenu.classList.contains('open')) setBrandMenuOpen(false);
         if (modal.classList.contains('open')) openSettings(false);
       }
-      if (e.ctrlKey && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        paletteModal.classList.contains('open') ? closePalette() : openPalette();
-      }
+      // v1.14: Ctrl+K handled exclusively by #cmd-palette-backdrop
       if (e.ctrlKey && e.key.toLowerCase() === 'q') {
         e.preventDefault();
         window.unifiAPI.windowControl('quit');
@@ -3641,56 +3637,8 @@
       initV195LockScreen();
     }
 
-    // Poll OS idle time and lock when idle seconds >= autoLockMinutes * 60
-    (function initInactivityAutoLockWatcher() {
-      let lastLockedAt = 0;
-      setInterval(async () => {
-        try {
-          const mins = Number(typeof autoLockMinutes !== 'undefined' ? autoLockMinutes : 0) || 0;
-          if (mins <= 0) return;
-          if (!window.unifiAPI || typeof window.unifiAPI.getSystemIdleTime !== 'function') return;
-
-          const overlay = document.getElementById('lock-screen-overlay') || document.querySelector('[id*="lock-screen"]');
-          if (overlay) {
-            const st = window.getComputedStyle(overlay);
-            if (st.display !== 'none' && st.visibility !== 'hidden' && overlay.offsetHeight > 0) return;
-          }
-
-          if (Date.now() - lastLockedAt < 15000) return;
-
-          const idleSec = Number(await window.unifiAPI.getSystemIdleTime()) || 0;
-          if (idleSec >= mins * 60) {
-            lastLockedAt = Date.now();
-            if (typeof showLockScreen === 'function') {
-              showLockScreen();
-            } else if (typeof triggerLock === 'function') {
-              triggerLock();
-            } else {
-              const lockBtn = document.getElementById('btn-lock-app') || document.querySelector('[id*="lock"]');
-              if (lockBtn) lockBtn.click();
-            }
-          }
-        } catch (_) {}
-      }, 5000);
-    })();
-(function initPostUpdateModalGuard() {
-      const checkVisibleModals = () => {
-        const modals = document.querySelectorAll('.modal-backdrop, [id*="readme"], [id*="whats"]');
-        for (const el of modals) {
-          const style = window.getComputedStyle(el);
-          if (el.classList.contains('open') || (style.display !== 'none' && style.visibility !== 'hidden' && el.offsetHeight > 50)) {
-            if (window.unifiAPI && typeof window.unifiAPI.setModalOpen === 'function') {
-              window.unifiAPI.setModalOpen(true);
-            }
-            return;
-          }
-        }
-      };
-      const obs = new MutationObserver(checkVisibleModals);
-      obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
-      setTimeout(checkVisibleModals, 400);
-      setTimeout(checkVisibleModals, 1200);
-    })();
+    // v1.14: removed duplicate inactivity auto-lock watcher (handled inside initV195LockScreen)
+// v1.14: consolidated into unified body MutationObserver
   </script>
   <div id="split-picker-backdrop" class="modal-backdrop" style="display:none; z-index:9500;">
     <div class="modal-card" style="width:400px; max-width:92vw;">
@@ -4009,50 +3957,7 @@
   });
 })();
 </script>
-<!-- v1111-unlock-modal-guard -->
-<script>
-(function initUnlockModalGuard() {
-  if (!window.unifiAPI || typeof window.unifiAPI.setModalOpen !== 'function') return;
-
-  function isUpdateOrOtherModalVisible() {
-    if (typeof anyOverlayOpen === 'function' && anyOverlayOpen()) return true;
-    const selectors = [
-      '#update-choice-modal',
-      '#update-modal',
-      '#readme-modal',
-      '#settings-modal',
-      '#v1110-qa-drawer.open',
-      '.modal.open',
-      '.modal-backdrop.open'
-    ];
-    for (const sel of selectors) {
-      const el = document.querySelector(sel);
-      if (!el) continue;
-      const st = window.getComputedStyle(el);
-      if (st.display !== 'none' && st.visibility !== 'hidden' && st.opacity !== '0') {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  function enforceModalState() {
-    if (isUpdateOrOtherModalVisible()) {
-      try { window.unifiAPI.setModalOpen(true); } catch (_) {}
-    }
-  }
-
-  const observer = new MutationObserver(() => {
-    setTimeout(enforceModalState, 30);
-  });
-
-  observer.observe(document.body, {
-    attributes: true,
-    subtree: true,
-    attributeFilter: ['class', 'style', 'hidden']
-  });
-})();
-</script>
+<!-- v1.14: unlock-modal-guard consolidated into unified observer -->
 <!-- v1113-dynamic-side-logos -->
 <style>
   #settings-modal .settings-side-logo {
@@ -4393,7 +4298,7 @@
       const apiCard = document.createElement('div');
       apiCard.id = 'v1117-ns-api-card';
       apiCard.className = 'v1117-ns-card';
-      apiCard.setAttribute('data-settings-group', 'connections');
+      apiCard.dataset.settingsTab = 'connections';
       apiCard.innerHTML = `
         <h4>Nightscout CGM Token &amp; Admin</h4>
         <div style="font-size:11px; color:var(--text-secondary); margin-bottom:6px;">Optional read token (e.g. nsfollow-...) for restricted Nightscout instances; leave blank if unauthenticated read is enabled.</div>
@@ -4438,7 +4343,7 @@
       const telCard = document.createElement('div');
       telCard.id = 'v1117-ns-telemetry-card';
       telCard.className = 'v1117-ns-card';
-      telCard.setAttribute('data-settings-group', 'telemetry');
+      telCard.dataset.settingsTab = 'telemetry';
       telCard.innerHTML = `
         <h4>Nightscout CGM Telemetry &amp; Alerts</h4>
         <div class="v1117-ns-row">
@@ -4509,45 +4414,85 @@
   }
 </style>
 <script id="mace-v1119-telemetry-and-lock-fix">
-(function () {
+(function initV1140UnifiedGuardAndDiagnostics() {
   function forceHideDisabledLock() {
     const overlay = document.getElementById('lock-screen-overlay');
-    if (!overlay) return;
-    if (overlay.dataset.lockEnabled !== 'true') {
+    if (overlay && overlay.dataset.lockEnabled !== 'true') {
       overlay.style.display = 'none';
       overlay.style.visibility = '';
     }
   }
 
-  // Re-apply telemetry badges whenever DOM mutates (e.g., tab bar renders)
+  function isAnyModalOrDrawerVisible() {
+    if (typeof anyOverlayOpen === 'function' && anyOverlayOpen()) return true;
+    const selectors = [
+      '#update-prompt-modal.open',
+      '#readme-modal.open',
+      '#settings-modal.open',
+      '#v1110-qa-drawer.open',
+      '.modal-backdrop.open'
+    ];
+    for (const sel of selectors) {
+      const el = document.querySelector(sel);
+      if (!el) continue;
+      const st = window.getComputedStyle(el);
+      if (st.display !== 'none' && st.visibility !== 'hidden' && st.opacity !== '0') return true;
+    }
+    return false;
+  }
+
+  // Single debounced MutationObserver replacing 3 stacked document.body observers
   if (typeof MutationObserver !== 'undefined' && document.body) {
     let timer = null;
     const obs = new MutationObserver(() => {
-      forceHideDisabledLock();
-      if (typeof applyTelemetryBadges === 'function') {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
+      if (timer) return;
+      timer = setTimeout(() => {
+        timer = null;
+        forceHideDisabledLock();
+        if (isAnyModalOrDrawerVisible() && window.unifiAPI && typeof window.unifiAPI.setModalOpen === 'function') {
+          try { window.unifiAPI.setModalOpen(true); } catch (_) {}
+        }
+        if (typeof applyTelemetryBadges === 'function') {
           try { applyTelemetryBadges(); } catch (_) {}
-        }, 60);
-      }
+        }
+      }, 100);
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
   }
 
-  // Request an immediate status/telemetry poll once renderer is ready
+  function injectExportLogsButton() {
+    if (document.getElementById('btn-export-diag-log')) return;
+    const aboutRow = document.querySelector('.about-strip .btn-row');
+    if (!aboutRow || !window.unifiAPI || typeof window.unifiAPI.exportDiagnosticsLog !== 'function') return;
+    const btn = document.createElement('button');
+    btn.id = 'btn-export-diag-log';
+    btn.type = 'button';
+    btn.className = 'btn btn-secondary';
+    btn.style.cssText = 'height:26px;padding:0 9px;font-size:11px;';
+    btn.textContent = 'Export Logs';
+    btn.title = 'Save rolling Mace Command diagnostics log for troubleshooting';
+    btn.addEventListener('click', async () => {
+      const res = await window.unifiAPI.exportDiagnosticsLog();
+      if (res && !res.ok && !res.canceled && typeof showToast === 'function') {
+        showToast(res.error || 'Failed to export diagnostics log');
+      }
+    });
+    aboutRow.appendChild(btn);
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     forceHideDisabledLock();
+    injectExportLogsButton();
     try {
       if (window.unifiAPI && typeof window.unifiAPI.refreshStatuses === 'function') {
         setTimeout(() => window.unifiAPI.refreshStatuses(), 300);
       }
     } catch (_) {}
     if (typeof applyTelemetryBadges === 'function') {
-      setTimeout(() => {
-        try { applyTelemetryBadges(); } catch (_) {}
-      }, 500);
+      setTimeout(() => { try { applyTelemetryBadges(); } catch (_) {} }, 500);
     }
   });
+  setTimeout(injectExportLogsButton, 500);
 })();
 </script>
 
@@ -5024,7 +4969,7 @@
   #v1110-qa-fab {
     left: auto !important;
     right: 16px !important;
-    bottom: 16px !important;
+    bottom: 32px !important;
   }
   .toast {
     bottom: 56px !important;
@@ -5058,17 +5003,7 @@
   // 2. Create Top Command HUD in the freed-up header space
   const hud = document.createElement('div');
   hud.id = 'v1130-top-hud';
-  hud.innerHTML = `
-    <div id="v1130-hero-pills"></div>
-    <button id="v1130-hud-cmd" type="button" title="Open Command Palette (Ctrl+K)">
-      <span>Jump to tab or action...</span>
-      <kbd>Ctrl+K</kbd>
-    </button>
-    <div id="v1130-hud-clock">
-      <span id="v1130-clock-time">--:--</span>
-      <span id="v1130-clock-date">---</span>
-    </div>
-  `;
+  hud.innerHTML = `<div id="v1130-hero-pills"></div>`;
   leftGroup.appendChild(hud);
 
   // Wire Command Palette pill
@@ -6344,6 +6279,7 @@
 
 <!-- v1130-bambu-layout-start -->
 <style id="v1130-bambu-layout-style">
+  #settings-modal .modal,
   #settings-modal .modal-dialog,
   #settings-modal .modal-card,
   #settings-modal .modal-content {
@@ -7818,7 +7754,8 @@ window.unifiAPI.getBambuState().then((map) => queueRender(map));
         card.classList.add('collapsed');
       }
 
-      head.addEventListener('click', () => {
+      head.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('button, input, label, select, a')) return;
         card.classList.toggle('collapsed');
       });
     });
@@ -10134,5 +10071,3309 @@ setTimeout(attachEyeButtons, 600);
 })();
 </script>
 <!-- v1136-bambu-cam-ui-end -->
+<!-- v1140-ui-polish-start -->
+<script id="v1140-ui-polish-script">
+(function initV1140UiPolish() {
+  // --- A. Telemetry Pill Styling (live preview + save) ---
+  function applyTelemetryPillStyle(st) {
+    const root = document.documentElement.style;
+    if (st && st.custom) {
+      if (st.bg) root.setProperty('--pill-bg', st.bg);
+      if (st.text) root.setProperty('--pill-text', st.text);
+      if (st.border) root.setProperty('--pill-border', st.border);
+      if (st.dangerBg) root.setProperty('--pill-danger-bg', st.dangerBg);
+      if (st.fontSize) root.setProperty('--pill-font-size', st.fontSize + 'px');
+      if (st.radius !== undefined && st.radius !== '') root.setProperty('--pill-radius', st.radius + 'px');
+    } else {
+      root.removeProperty('--pill-danger-bg');
+      root.removeProperty('--pill-font-size');
+      root.removeProperty('--pill-radius');
+      if (typeof applyThemeVariables === 'function' && typeof currentConfig !== 'undefined' && currentConfig && currentConfig.theme) {
+        applyThemeVariables(currentConfig.theme);
+      }
+    }
+  }
+
+  function readPillStyleFromDom() {
+    return {
+      custom: Boolean(document.getElementById('pill-custom-toggle')?.checked),
+      bg: document.getElementById('pill-bg')?.value || '#f8fafc',
+      text: document.getElementById('pill-text')?.value || '#0f172a',
+      border: document.getElementById('pill-border')?.value || '#cbd5e1',
+      dangerBg: document.getElementById('pill-danger')?.value || '#f43f5e',
+      fontSize: Math.max(8, Math.min(15, Number(document.getElementById('pill-size')?.value) || 10)),
+      radius: Math.max(0, Math.min(14, Number(document.getElementById('pill-radius')?.value) || 5))
+    };
+  }
+
+  window.bindPillStyleInputs = function bindPillStyleInputs() {
+    const st = (typeof currentConfig !== 'undefined' && currentConfig && currentConfig.telemetryStyle) || {};
+    const setVal = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = String(val); };
+    const chk = document.getElementById('pill-custom-toggle');
+    if (chk) chk.checked = Boolean(st.custom);
+    setVal('pill-bg', st.bg || '#f8fafc');
+    setVal('pill-text', st.text || '#0f172a');
+    setVal('pill-border', st.border || '#cbd5e1');
+    setVal('pill-danger', st.dangerBg || '#f43f5e');
+    setVal('pill-size', st.fontSize || 10);
+    setVal('pill-radius', st.radius ?? 5);
+
+    ['pill-custom-toggle', 'pill-bg', 'pill-text', 'pill-border', 'pill-danger', 'pill-size', 'pill-radius'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el || el.dataset.v1140Wired) return;
+      el.dataset.v1140Wired = '1';
+      el.addEventListener('input', () => applyTelemetryPillStyle(readPillStyleFromDom()));
+      el.addEventListener('change', () => applyTelemetryPillStyle(readPillStyleFromDom()));
+    });
+  };
+
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    const telemetryStyle = readPillStyleFromDom();
+    applyTelemetryPillStyle(telemetryStyle);
+    if (window.unifiAPI && typeof window.unifiAPI.saveConfig === 'function') {
+      await window.unifiAPI.saveConfig({ telemetryStyle });
+    }
+  });
+
+  if (window.unifiAPI && typeof window.unifiAPI.getConfig === 'function') {
+    window.unifiAPI.getConfig().then((cfg) => {
+      if (cfg && cfg.telemetryStyle) applyTelemetryPillStyle(cfg.telemetryStyle);
+      window.bindPillStyleInputs();
+    });
+  }
+
+  // --- B. Mutual-Exclusion for Top HUD Popovers ---
+  const HUD_POPOVERS = [
+    { pill: '#v1130-nest-pill', pop: '#v1130-nest-popover' },
+    { pill: '#v1130-bosch-pill', pop: '#v1130-bosch-popover' },
+    { pill: '.v1130-bambu-pill', pop: '#v1130-bambu-popover' },
+    { pill: '[data-hero-id="nightscout"]', pop: '#v1131-ns-popover' },
+    { pill: '#v1131-govee-pill', pop: '#v1131-govee-popover' },
+    { pill: '#v1132-cameras-pill', pop: '#v1132-cameras-popover' }
+  ];
+
+  document.addEventListener('click', (e) => {
+    const hit = HUD_POPOVERS.find((item) => e.target && e.target.closest(item.pill));
+    if (!hit) return;
+    HUD_POPOVERS.forEach((item) => {
+      if (item.pop === hit.pop) return;
+      const el = document.querySelector(item.pop);
+      if (el && el.classList.contains('open')) el.classList.remove('open');
+    });
+  }, true);
+})();
+</script>
+<!-- v1140-ui-polish-end -->
+<!-- v1140-frontend-upgrades-start -->
+<style id="v1140-frontend-style">
+  #v1110-qa-fab.v1140-qa-docked {
+    position: static !important; left: auto !important; right: auto !important; bottom: auto !important;
+    height: 26px !important; padding: 0 9px !important; margin-right: 4px !important;
+    border-radius: 6px !important; font-size: 11.5px !important; box-shadow: none !important;
+    -webkit-app-region: no-drag !important;
+  }
+  #v1140-bell-btn { position: relative; }
+  #v1140-bell-badge {
+    position: absolute; top: 2px; right: 2px; min-width: 14px; height: 14px; padding: 0 3px;
+    border-radius: 999px; background: var(--offline); color: #fff; font-size: 9px; font-weight: 700;
+    display: none; align-items: center; justify-content: center; pointer-events: none;
+  }
+  #v1140-bell-badge.visible { display: inline-flex; }
+  #v1140-timeline-drawer {
+    position: fixed; top: 44px; right: 0; bottom: 22px; width: 340px; max-width: 92vw; z-index: 9650;
+    background: var(--bg-surface); border-left: 1px solid var(--border-strong);
+    box-shadow: -10px 0 32px rgba(0,0,0,0.55); display: none; flex-direction: column;
+  }
+  #v1140-timeline-drawer.open { display: flex; }
+  .v1140-tl-item {
+    padding: 8px 10px; border-radius: 8px; background: var(--bg-bar); border: 1px solid var(--border);
+    cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+  }
+  .v1140-tl-item:hover { border-color: var(--accent); }
+  #v1140-mission-control {
+    position: fixed; top: 44px; left: var(--sidebar-w, 240px); right: 0; bottom: 22px; z-index: 40;
+    background: var(--bg-bar); padding: 18px 22px; overflow-y: auto; display: none; flex-direction: column; gap: 16px;
+  }
+  #v1140-mission-control.open { display: flex; }
+  .v1140-mc-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;
+  }
+  .v1140-mc-card {
+    background: var(--bg-surface); border: 1px solid var(--border); border-radius: 11px;
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .v1140-mc-card h4 {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--accent-hover); display: flex; align-items: center; justify-content: space-between;
+  }
+  .v1140-mc-stat { font-size: 20px; font-weight: 800; color: var(--text-primary); }
+  .v1140-mc-sub { font-size: 11.5px; color: var(--text-secondary); line-height: 1.45; }
+  .v1140-ifttt-row {
+    display: grid; grid-template-columns: 22px 1fr 1fr 1fr auto auto; gap: 6px; align-items: center;
+    padding: 7px; border-radius: 7px; background: var(--bg-bar); border: 1px solid var(--border);
+  }
+</style>
+
+<aside id="v1140-timeline-drawer" aria-label="Event Timeline">
+  <div class="v1110-qa-hdr">
+    <span>🔔 Event Timeline</span>
+    <div style="display:flex; gap:6px;">
+      <button id="v1140-tl-clear" type="button" class="v1110-btn">Clear</button>
+      <button id="v1140-tl-close" type="button" class="v1110-btn">Close</button>
+    </div>
+  </div>
+  <div id="v1140-tl-list" style="flex:1; overflow-y:auto; padding:10px 12px; display:flex; flex-direction:column; gap:7px;"></div>
+</aside>
+
+<section id="v1140-mission-control" aria-label="Mission Control Dashboard">
+  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+    <div>
+      <h2 style="font-size:18px; font-weight:700; color:var(--text-primary);">Mission Control</h2>
+      <div style="font-size:12px; color:var(--text-secondary);">Live unified homelab &amp; smart home overview</div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button id="v1140-mc-refresh" type="button" class="btn btn-secondary">↻ Refresh All</button>
+      <button id="v1140-mc-close" type="button" class="btn btn-primary">Back to Active Tab</button>
+    </div>
+  </div>
+  <div class="v1140-mc-grid">
+    <div class="v1140-mc-card"><h4><span>Homelab Services</span><span id="mc-svc-count"></span></h4><div id="mc-services" class="v1140-mc-sub">Loading...</div></div>
+    <div class="v1140-mc-card"><h4><span>3D Printers (Bambu Lab)</span></h4><div id="mc-bambu" class="v1140-mc-sub">No active printers</div></div>
+    <div class="v1140-mc-card"><h4><span>Climate &amp; Appliances</span></h4><div id="mc-climate" class="v1140-mc-sub">Nest / Bosch status</div></div>
+    <div class="v1140-mc-card"><h4><span>Govee Lighting</span><button id="mc-govee-alloff" type="button" class="btn btn-secondary" style="height:22px;padding:0 7px;font-size:10px;">All Off</button></h4><div id="mc-govee" class="v1140-mc-sub">Loading...</div></div>
+    <div class="v1140-mc-card"><h4><span>Nightscout CGM</span></h4><div id="mc-ns" class="v1140-mc-sub">Not configured</div></div>
+    <div class="v1140-mc-card"><h4><span>Recent Events</span></h4><div id="mc-events" class="v1140-mc-sub">No recent events</div></div>
+  </div>
+</section>
+
+<script id="v1140-frontend-script">
+(function initV1140FrontendUpgrades() {
+  if (!window.unifiAPI) return;
+
+  // 1. Dock Quick Actions into Top-Right Toolbar + Add Notification Bell
+  const fab = document.getElementById('v1110-qa-fab');
+  const settingsBtn = document.getElementById('btn-settings');
+  if (fab && settingsBtn) {
+    fab.classList.add('v1140-qa-docked');
+    settingsBtn.insertAdjacentElement('beforebegin', fab);
+  }
+
+  let unreadCount = 0;
+  let timelineCache = [];
+  const tlDrawer = document.getElementById('v1140-timeline-drawer');
+  const tlList = document.getElementById('v1140-tl-list');
+
+  if (settingsBtn && !document.getElementById('v1140-bell-btn')) {
+    const bell = document.createElement('button');
+    bell.id = 'v1140-bell-btn';
+    bell.type = 'button';
+    bell.className = 'icon-btn';
+    bell.title = 'Notification & Event Timeline';
+    bell.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="v1140-bell-badge">0</span>';
+    bell.addEventListener('click', () => {
+      const opening = !tlDrawer.classList.contains('open');
+      tlDrawer.classList.toggle('open', opening);
+      if (opening) {
+        unreadCount = 0;
+        const b = document.getElementById('v1140-bell-badge');
+        if (b) b.classList.remove('visible');
+        renderTimeline();
+      }
+      window.unifiAPI.setModalOpen(opening);
+    });
+    settingsBtn.insertAdjacentElement('beforebegin', bell);
+  }
+
+  function renderTimeline() {
+    if (!tlList) return;
+    if (!timelineCache.length) {
+      tlList.innerHTML = '<div style="font-size:12px; color:var(--text-secondary);">No events logged yet.</div>';
+      return;
+    }
+    tlList.innerHTML = '';
+    timelineCache.forEach((ev) => {
+      const row = document.createElement('div');
+      row.className = 'v1140-tl-item';
+      const tStr = new Date(ev.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      row.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--text-primary);"><span>${String(ev.title).replace(/</g,'&lt;')}</span><span style="font-size:10px;color:var(--text-muted);">${tStr}</span></div><div style="font-size:11px;color:var(--text-secondary);">${String(ev.body).replace(/</g,'&lt;')}</div>`;
+      if (ev.tabId) {
+        row.addEventListener('click', () => {
+          tlDrawer.classList.remove('open');
+          window.unifiAPI.setModalOpen(false);
+          window.unifiAPI.switchTab(ev.tabId);
+        });
+      }
+      tlList.appendChild(row);
+    });
+  }
+
+  document.getElementById('v1140-tl-close')?.addEventListener('click', () => {
+    tlDrawer.classList.remove('open');
+    if (typeof syncActiveState === 'function') syncActiveState();
+  });
+  document.getElementById('v1140-tl-clear')?.addEventListener('click', async () => {
+    await window.unifiAPI.clearEventTimeline();
+    timelineCache = [];
+    renderTimeline();
+  });
+
+  if (window.unifiAPI.onTimelineUpdated) {
+    window.unifiAPI.onTimelineUpdated((list) => {
+      timelineCache = Array.isArray(list) ? list : [];
+      const b = document.getElementById('v1140-bell-badge');
+      if (timelineCache.length === 0) {
+        unreadCount = 0;
+        if (b) { b.textContent = '0'; b.classList.remove('visible'); }
+        renderTimeline();
+      } else if (!tlDrawer.classList.contains('open')) {
+        unreadCount++;
+        if (b) { b.textContent = unreadCount > 9 ? '9+' : String(unreadCount); b.classList.add('visible'); }
+      } else {
+        renderTimeline();
+      }
+      const evEl = document.getElementById('mc-events');
+      if (evEl) {
+        evEl.innerHTML = timelineCache.length
+          ? timelineCache.slice(0, 8).map((e) => `<div style="padding:3px 0;border-bottom:1px solid var(--border);"><strong>${String(e.title).replace(/</g,'&lt;')}</strong> — ${new Date(e.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</div>`).join('')
+          : 'No recent events.';
+      }
+    });
+    window.unifiAPI.getEventTimeline().then((list) => { timelineCache = list || []; renderTimeline(); });
+  }
+
+  // 2. Native Mission Control Home Dashboard Tab
+  const mcEl = document.getElementById('v1140-mission-control');
+  const sbHead = document.querySelector('#v1130-sidebar .v1130-sb-head');
+  if (sbHead && !document.getElementById('v1140-mc-btn')) {
+    const mcBtn = document.createElement('button');
+    mcBtn.id = 'v1140-mc-btn';
+    mcBtn.type = 'button';
+    mcBtn.className = 'app-tab';
+    mcBtn.style.cssText = 'margin:6px 6px 2px; width:calc(100% - 12px) !important; background:var(--accent-soft); border:1px solid var(--accent-border);';
+    mcBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Mission Control</span>';
+    mcBtn.addEventListener('click', () => {
+      const opening = !mcEl.classList.contains('open');
+      mcEl.classList.toggle('open', opening);
+      window.unifiAPI.setModalOpen(opening);
+      if (opening) renderMissionControl();
+    });
+    sbHead.insertAdjacentElement('afterend', mcBtn);
+  }
+
+  document.getElementById('v1140-mc-close')?.addEventListener('click', () => {
+    mcEl.classList.remove('open');
+    if (typeof syncActiveState === 'function') syncActiveState();
+  });
+  document.getElementById('v1140-mc-refresh')?.addEventListener('click', () => {
+    window.unifiAPI.refreshStatuses();
+    renderMissionControl();
+  });
+  document.getElementById('mc-govee-alloff')?.addEventListener('click', async () => {
+    await window.unifiAPI.goveeCommand({ action: 'allOff' });
+    renderMissionControl();
+  });
+
+  async function renderMissionControl() {
+    if (!mcEl || !mcEl.classList.contains('open')) return;
+    const sb = document.getElementById('v1130-sidebar');
+    if (sb) mcEl.style.left = sb.getBoundingClientRect().width + 'px';
+
+    // Services
+    const svcEl = document.getElementById('mc-services');
+    if (svcEl && typeof tabTelemetry !== 'undefined') {
+      const entries = Object.entries(tabTelemetry || {}).filter(([, v]) => v && v.text);
+      svcEl.innerHTML = entries.length
+        ? entries.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--border);"><strong style="text-transform:capitalize;">${k}</strong><span>${String(v.text).replace(/</g,'&lt;')}</span></div>`).join('')
+        : 'Waiting for telemetry...';
+    }
+
+    // Nightscout
+    const nsEl = document.getElementById('mc-ns');
+    if (nsEl && typeof tabTelemetry !== 'undefined' && tabTelemetry.nightscout) {
+      nsEl.innerHTML = `<div class="v1140-mc-stat">${String(tabTelemetry.nightscout.text).replace(/</g,'&lt;')}</div><div>${String(tabTelemetry.nightscout.tooltip || '').replace(/</g,'&lt;')}</div>`;
+    }
+
+    // Bambu
+    const bEl = document.getElementById('mc-bambu');
+    if (bEl && window.unifiAPI.getBambuState) {
+      const bm = await window.unifiAPI.getBambuState();
+      const list = Object.values(bm || {});
+      bEl.innerHTML = list.length
+        ? list.map((p) => `<div style="padding:4px 0;border-bottom:1px solid var(--border);"><strong>${p.name}</strong>: ${p.gcodeState} (${p.percent || 0}%${p.remainingText ? ' • ' + p.remainingText : ''})<br>Nozzle ${p.nozzleTemp || 0}°C • Bed ${p.bedTemp || 0}°C</div>`).join('')
+        : 'No Bambu printers connected.';
+    }
+
+    // Climate & Bosch
+    const cEl = document.getElementById('mc-climate');
+    if (cEl) {
+      const [nest, bosch] = await Promise.all([
+        window.unifiAPI.getNestState ? window.unifiAPI.getNestState() : null,
+        window.unifiAPI.getBoschState ? window.unifiAPI.getBoschState() : null
+      ]);
+      const parts = [];
+      if (nest && nest.ok) parts.push(`<div class="v1140-mc-stat">${nest.ambientF}°F <span style="font-size:13px;font-weight:500;">(${nest.humidity}% • ${nest.mode})</span></div>`);
+      if (bosch && bosch.ok) parts.push(`<div><strong>Bosch Dishwasher:</strong> ${bosch.opState}${bosch.remainingText ? ' • ' + bosch.remainingText + ' left' : ''}${bosch.rinseAidLow ? ' • <span style="color:#fda4af;">Rinse Aid Low</span>' : ''}</div>`);
+      cEl.innerHTML = parts.length ? parts.join('') : 'Nest / Bosch not configured.';
+    }
+
+    // Govee
+    const gEl = document.getElementById('mc-govee');
+    if (gEl && window.unifiAPI.getGoveeState) {
+      const gv = await window.unifiAPI.getGoveeState();
+      const devs = (gv && gv.devices) || [];
+      const rooms = [...new Set(devs.map((d) => d.room || 'Other Lights'))];
+      gEl.innerHTML = rooms.length ? '' : 'Govee not configured.';
+      rooms.forEach((r) => {
+        const rDevs = devs.filter((d) => (d.room || 'Other Lights') === r);
+        const onC = rDevs.filter((d) => d.on).length;
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--border);';
+        row.innerHTML = `<span><strong>${r}</strong> (${onC}/${rDevs.length})</span>`;
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn btn-secondary'; b.style.cssText = 'height:22px;padding:0 8px;font-size:10.5px;';
+        b.textContent = onC > 0 ? 'Turn Off' : 'Turn On';
+        b.addEventListener('click', async () => {
+          await window.unifiAPI.goveeCommand({ action: 'power', room: r, value: onC === 0 });
+          renderMissionControl();
+        });
+        row.appendChild(b);
+        gEl.appendChild(row);
+      });
+    }
+
+    // Recent Events
+    const evEl = document.getElementById('mc-events');
+    if (evEl) {
+      evEl.innerHTML = timelineCache.length
+        ? timelineCache.slice(0, 5).map((e) => `<div style="padding:3px 0;border-bottom:1px solid var(--border);"><strong>${String(e.title).replace(/</g,'&lt;')}</strong> — ${new Date(e.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</div>`).join('')
+        : 'No recent events.';
+    }
+  }
+
+  // 3. Visual IFTTT Rule Builder & Local LAN API Settings Cards
+  let draftIfttt = [];
+  function renderIftttEditor() {
+    const wrap = document.getElementById('v1140-ifttt-list');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    draftIfttt.forEach((r, idx) => {
+      const row = document.createElement('div');
+      row.className = 'v1140-ifttt-row';
+      row.innerHTML = `
+        <input type="checkbox" class="ir-en" ${r.enabled !== false ? 'checked' : ''} />
+        <select class="reload-select ir-trig">
+          <option value="ring-doorbell">If Ring Doorbell Pressed</option>
+          <option value="ring-motion">If Ring Motion Detected</option>
+          <option value="ns-low">If Nightscout LOW</option>
+          <option value="ns-high">If Nightscout HIGH</option>
+          <option value="bambu-finish">If Bambu Print Finished</option>
+          <option value="bambu-fail">If Bambu Print Failed</option>
+          <option value="bosch-done">If Bosch Cycle Finished</option>
+          <option value="service-offline">If Any Service Goes Offline</option>
+        </select>
+        <select class="reload-select ir-act">
+          <option value="govee-flash">Then Flash Govee Lights</option>
+          <option value="govee-room-on">Then Turn Room Lights ON</option>
+          <option value="govee-room-off">Then Turn Room Lights OFF</option>
+          <option value="nest-eco">Then Set Nest to Eco</option>
+          <option value="sab-throttle">Then Throttle SABnzbd (25%)</option>
+          <option value="pop-protect">Then Pop-Out Protect PiP</option>
+          <option value="webhook">Then Trigger Webhook URL</option>
+        </select>
+        <input type="text" class="field-input ir-param" style="height:26px;" placeholder="Room / #hex / Webhook URL" value="${String(r.room || r.webhookUrl || r.color || '').replace(/"/g,'&quot;')}" />
+        <button type="button" class="btn btn-secondary ir-test" style="height:26px;padding:0 8px;font-size:10.5px;">Test</button>
+        <button type="button" class="icon-btn ir-del" style="color:var(--offline);">×</button>
+      `;
+      row.querySelector('.ir-trig').value = r.trigger || 'ring-doorbell';
+      row.querySelector('.ir-act').value = r.action || 'govee-flash';
+      const sync = () => {
+        draftIfttt[idx].enabled = row.querySelector('.ir-en').checked;
+        draftIfttt[idx].trigger = row.querySelector('.ir-trig').value;
+        draftIfttt[idx].action = row.querySelector('.ir-act').value;
+        const p = row.querySelector('.ir-param').value.trim();
+        draftIfttt[idx].room = (!p.startsWith('#') && !p.startsWith('http')) ? p : '';
+        draftIfttt[idx].color = p.startsWith('#') ? p : '#ef4444';
+        draftIfttt[idx].webhookUrl = p.startsWith('http') ? p : '';
+      };
+      row.querySelectorAll('input, select').forEach((el) => el.addEventListener('change', sync));
+      row.querySelector('.ir-test').addEventListener('click', () => { sync(); window.unifiAPI.testIftttRule(draftIfttt[idx]); });
+      row.querySelector('.ir-del').addEventListener('click', () => { draftIfttt.splice(idx, 1); renderIftttEditor(); });
+      wrap.appendChild(row);
+    });
+  }
+
+  async function injectV1140SettingsCards() {
+    const modalBody = document.querySelector('#settings-modal .modal-body');
+    if (!modalBody) return;
+
+    if (!document.getElementById('v1140-ifttt-card')) {
+      const card = document.createElement('div');
+      card.id = 'v1140-ifttt-card';
+      card.className = 'section-card';
+      card.dataset.settingsTab = 'telemetry';
+      card.innerHTML = `
+        <div class="section-head">
+          <div><span class="section-title">Visual Automation Builder (If This → Then That)</span><span class="section-sub">Trigger Govee, Nest, SABnzbd, Protect PiP, or Webhooks from any alert</span></div>
+          <button id="v1140-ifttt-add" type="button" class="btn btn-secondary" style="height:25px;font-size:11px;">+ Add Rule</button>
+        </div>
+        <div id="v1140-ifttt-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+      `;
+      modalBody.appendChild(card);
+      document.getElementById('v1140-ifttt-add')?.addEventListener('click', () => {
+        draftIfttt.push({ id: 'ir-' + Date.now().toString(36), enabled: true, trigger: 'ring-doorbell', action: 'govee-flash', color: '#ef4444' });
+        renderIftttEditor();
+      });
+    }
+
+    if (!document.getElementById('v1140-lanapi-card')) {
+      const card = document.createElement('div');
+      card.id = 'v1140-lanapi-card';
+      card.className = 'section-card';
+      card.dataset.settingsTab = 'general';
+      card.innerHTML = `
+        <div class="section-head">
+          <div><span class="section-title">Local LAN Telemetry &amp; Control API</span><span class="section-sub">Broadcast unified JSON state &amp; actions to ESP32 desk displays, Stream Deck, or iPad</span></div>
+        </div>
+        <div class="toggle-row"><span class="toggle-title">Enable Local LAN API Server</span><input id="v1140-lan-en" type="checkbox" /></div>
+        <div class="api-grid">
+          <div class="api-field"><label>Port</label><input id="v1140-lan-port" class="field-input" type="number" value="3742" /></div>
+          <div class="api-field"><label>Optional X-Api-Key Token</label><input id="v1140-lan-token" class="field-input" type="password" placeholder="Leave blank for open LAN" /></div>
+        </div>
+        <div id="v1140-lan-url" style="font-size:11px;color:var(--accent-hover);user-select:text;"></div>
+      `;
+      modalBody.appendChild(card);
+    }
+
+    draftIfttt = (await window.unifiAPI.getIftttRules()) || [];
+    renderIftttEditor();
+    const lan = await window.unifiAPI.getLanApiConfig();
+    if (lan) {
+      const en = document.getElementById('v1140-lan-en'); if (en) en.checked = Boolean(lan.enabled);
+      const pt = document.getElementById('v1140-lan-port'); if (pt) pt.value = String(lan.port || 3742);
+      const tk = document.getElementById('v1140-lan-token'); if (tk) tk.value = lan.token || '';
+      const ur = document.getElementById('v1140-lan-url'); if (ur) ur.textContent = `Endpoint: ${lan.url} (GET /api/state, GET /api/events, POST /api/action)`;
+    }
+  }
+
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    if (document.getElementById('v1140-ifttt-card')) await window.unifiAPI.saveIftttRules(draftIfttt);
+    if (document.getElementById('v1140-lanapi-card')) {
+      await window.unifiAPI.saveLanApiConfig({
+        enabled: Boolean(document.getElementById('v1140-lan-en')?.checked),
+        port: Number(document.getElementById('v1140-lan-port')?.value) || 3742,
+        token: document.getElementById('v1140-lan-token')?.value || ''
+      });
+    }
+  });
+
+  setTimeout(injectV1140SettingsCards, 800);
+})();
+</script>
+<!-- v1140-frontend-upgrades-end -->
+<!-- v1141-ui-enhancements-start -->
+<style id="v1141-ui-enhancements-style">
+  #v1140-mission-control.scale-115 .v1140-mc-grid { zoom: 1.15; }
+  #v1140-mission-control.scale-130 .v1140-mc-grid { zoom: 1.30; }
+  .v1141-mc-btn-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .v1141-mc-mini {
+    height: 24px; padding: 0 8px; border-radius: 5px; border: 1px solid var(--border-strong);
+    background: var(--bg-elevated); color: var(--text-primary); font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .v1141-mc-mini:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .v1141-mc-mini.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #v1141-mc-cam-banner {
+    display: none; padding: 10px 14px; border-radius: 10px;
+    background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.55);
+    align-items: center; justify-content: space-between; gap: 12px;
+  }
+  #v1141-mc-cam-banner.open { display: flex; }
+  .v1141-ifttt-card {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 8px; border-radius: 8px; background: var(--bg-bar); border: 1px solid var(--border);
+  }
+  .v1141-ifttt-top {
+    display: grid; grid-template-columns: 20px 1fr 1fr 34px 1fr auto auto; gap: 6px; align-items: center;
+  }
+  .v1141-ifttt-bulbs {
+    display: flex; flex-wrap: wrap; gap: 5px 10px; max-height: 76px; overflow-y: auto;
+    padding: 5px 7px; border-radius: 6px; background: var(--bg-surface); border: 1px solid var(--border);
+  }
+</style>
+
+<script id="v1141-ui-enhancements-script">
+(function initV1141Enhancements() {
+  if (!window.unifiAPI) return;
+
+  // 1. Add Scale Controls + Live Camera Alert Banner to Mission Control
+  const mc = document.getElementById('v1140-mission-control');
+  const mcRefresh = document.getElementById('v1140-mc-refresh');
+  if (mc && mcRefresh && !document.getElementById('v1141-mc-scale-group')) {
+    const grp = document.createElement('div');
+    grp.id = 'v1141-mc-scale-group';
+    grp.style.cssText = 'display:inline-flex; gap:4px; align-items:center; margin-right:6px;';
+    ['100', '115', '130'].forEach((sc) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'v1141-mc-mini';
+      b.dataset.scale = sc;
+      b.textContent = sc + '%';
+      b.addEventListener('click', () => {
+        mc.classList.remove('scale-115', 'scale-130');
+        if (sc !== '100') mc.classList.add('scale-' + sc);
+        localStorage.setItem('mace.mcScale', sc);
+        grp.querySelectorAll('button').forEach((x) => x.classList.toggle('active', x.dataset.scale === sc));
+      });
+      grp.appendChild(b);
+    });
+    mcRefresh.insertAdjacentElement('beforebegin', grp);
+    const savedSc = localStorage.getItem('mace.mcScale') || '100';
+    grp.querySelector(`[data-scale="${savedSc}"]`)?.click();
+
+    const banner = document.createElement('div');
+    banner.id = 'v1141-mc-cam-banner';
+    banner.innerHTML = `
+      <div><strong id="v1141-cam-banner-title" style="color:#fda4af;">Camera Alert</strong> <span id="v1141-cam-banner-sub" style="font-size:12px; color:var(--text-primary); margin-left:6px;"></span></div>
+      <div style="display:flex; gap:6px;">
+        <button id="v1141-cam-open-pip" type="button" class="btn btn-primary" style="height:26px;font-size:11px;">Open Live Feed</button>
+        <button id="v1141-cam-dismiss" type="button" class="btn btn-secondary" style="height:26px;font-size:11px;">Dismiss</button>
+      </div>
+    `;
+    mc.insertBefore(banner, mc.querySelector('.v1140-mc-grid'));
+    document.getElementById('v1141-cam-open-pip')?.addEventListener('click', () => window.unifiAPI.openPip());
+    document.getElementById('v1141-cam-dismiss')?.addEventListener('click', () => banner.classList.remove('open'));
+  }
+
+  if (window.unifiAPI.onCameraAlert) {
+    window.unifiAPI.onCameraAlert((ev) => {
+      const b = document.getElementById('v1141-mc-cam-banner');
+      if (!b || !ev) return;
+      document.getElementById('v1141-cam-banner-title').textContent = `${ev.source === 'protect' ? 'UniFi Protect' : 'Ring'} ${ev.kind === 'doorbell' ? 'Doorbell' : 'Motion'}:`;
+      document.getElementById('v1141-cam-banner-sub').textContent = `${ev.name} • ${new Date(ev.ts || Date.now()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+      b.classList.add('open');
+    });
+  }
+
+  // 2. Enhance Mission Control Cards (Remove duplicate Nightscout, add Nest/Nightscout/Bambu controls)
+  function enhanceMissionControlCards() {
+    if (!mc || !mc.classList.contains('open')) return;
+
+    // Remove redundant Nightscout row from Homelab Services
+    const svcEl = document.getElementById('mc-services');
+    if (svcEl) {
+      Array.from(svcEl.children).forEach((row) => {
+        if ((row.textContent || '').trim().toLowerCase().startsWith('nightscout')) row.remove();
+      });
+    }
+
+    // Add Nightscout Silence Alarms controls
+    const nsCard = document.getElementById('mc-ns')?.closest('.v1140-mc-card');
+    if (nsCard && !document.getElementById('v1141-mc-ns-controls')) {
+      const bar = document.createElement('div');
+      bar.id = 'v1141-mc-ns-controls';
+      bar.className = 'v1141-mc-btn-row';
+      bar.innerHTML = `
+        <span style="font-size:11px;color:var(--text-secondary);align-self:center;">Silence:</span>
+        <button type="button" class="v1141-mc-mini" data-snooze="30">30m</button>
+        <button type="button" class="v1141-mc-mini" data-snooze="60">60m</button>
+        <button type="button" class="v1141-mc-mini" data-snooze="120">2h</button>
+        <button type="button" class="v1141-mc-mini" data-snooze="0">Unsnooze</button>
+      `;
+      bar.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => window.unifiAPI.snoozeNightscout(Number(btn.dataset.snooze)));
+      });
+      nsCard.appendChild(bar);
+    }
+
+    // Add Nest Climate +/- and Mode controls
+    const clCard = document.getElementById('mc-climate')?.closest('.v1140-mc-card');
+    if (clCard && !document.getElementById('v1141-mc-nest-controls')) {
+      const bar = document.createElement('div');
+      bar.id = 'v1141-mc-nest-controls';
+      bar.className = 'v1141-mc-btn-row';
+      bar.innerHTML = `
+        <button type="button" class="v1141-mc-mini" data-nudge="-1">−1°</button>
+        <button type="button" class="v1141-mc-mini" data-nudge="1">+1°</button>
+        <button type="button" class="v1141-mc-mini" data-mode="HEAT">Heat</button>
+        <button type="button" class="v1141-mc-mini" data-mode="COOL">Cool</button>
+        <button type="button" class="v1141-mc-mini" data-mode="HEATCOOL">Auto</button>
+        <button type="button" class="v1141-mc-mini" data-mode="ECO">Eco</button>
+        <button type="button" class="v1141-mc-mini" data-mode="OFF">Off</button>
+      `;
+      bar.querySelectorAll('[data-nudge]').forEach((b) => b.addEventListener('click', async () => {
+        await window.unifiAPI.nestCommand({ action: 'nudgeTemp', deltaF: Number(b.dataset.nudge) });
+        document.getElementById('v1140-mc-refresh')?.click();
+      }));
+      bar.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', async () => {
+        await window.unifiAPI.nestCommand({ action: 'setMode', mode: b.dataset.mode });
+        document.getElementById('v1140-mc-refresh')?.click();
+      }));
+      clCard.appendChild(bar);
+    }
+
+    // Add Live Video buttons for Bambu Printers
+    const bEl = document.getElementById('mc-bambu');
+    if (bEl) {
+      Array.from(bEl.children).forEach((row) => {
+        if (row.querySelector('.v1141-mc-bambu-cam')) return;
+        const nameEl = row.querySelector('strong');
+        if (!nameEl) return;
+        const pName = nameEl.textContent.trim();
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'v1141-mc-mini v1141-mc-bambu-cam';
+        btn.style.marginLeft = '8px';
+        btn.textContent = '📹 Live Video';
+        btn.addEventListener('click', () => {
+          const pill = Array.from(document.querySelectorAll('.v1130-bambu-pill')).find((p) => (p.textContent || '').includes(pName));
+          if (pill) pill.click();
+          else if (window.unifiAPI.startBambuCamera) window.unifiAPI.startBambuCamera(pName);
+        });
+        nameEl.insertAdjacentElement('afterend', btn);
+      });
+    }
+  }
+
+  if (mc) {
+    new MutationObserver(() => setTimeout(enhanceMissionControlCards, 120))
+      .observe(mc, { attributes: true, childList: true, subtree: true });
+  }
+
+  // 3. Upgrade IFTTT Builder: Auto-expand on "+ Add Rule", Color Wheel, Protect Triggers, Per-Bulb Selector
+  let goveeDevsCache = [];
+  if (window.unifiAPI.getGoveeState) {
+    window.unifiAPI.getGoveeState().then((st) => { goveeDevsCache = (st && st.devices) || []; });
+  }
+
+  async function upgradeIftttBuilder() {
+    const card = document.getElementById('v1140-ifttt-card');
+    const addBtn = document.getElementById('v1140-ifttt-add');
+    const wrap = document.getElementById('v1140-ifttt-list');
+    if (!card || !addBtn || !wrap || card.dataset.v1141Upgraded) return;
+    card.dataset.v1141Upgraded = '1';
+
+    let rules = (await window.unifiAPI.getIftttRules()) || [];
+    if (!goveeDevsCache.length && window.unifiAPI.getGoveeState) {
+      const st = await window.unifiAPI.getGoveeState();
+      goveeDevsCache = (st && st.devices) || [];
+    }
+
+    function renderRules() {
+      wrap.innerHTML = '';
+      rules.forEach((r, idx) => {
+        const box = document.createElement('div');
+        box.className = 'v1141-ifttt-card';
+        const selSet = new Set((r.deviceIds || []).map(String));
+
+        box.innerHTML = `
+          <div class="v1141-ifttt-top">
+            <input type="checkbox" class="ir-en" ${r.enabled !== false ? 'checked' : ''} />
+            <select class="reload-select ir-trig">
+              <option value="protect-doorbell">If UniFi Protect Doorbell</option>
+              <option value="protect-motion">If UniFi Protect Motion</option>
+              <option value="ring-doorbell">If Ring Doorbell Pressed</option>
+              <option value="ring-motion">If Ring Motion Detected</option>
+              <option value="ns-low">If Nightscout LOW</option>
+              <option value="ns-high">If Nightscout HIGH</option>
+              <option value="bambu-finish">If Bambu Print Finished</option>
+              <option value="bambu-fail">If Bambu Print Failed</option>
+              <option value="bosch-done">If Bosch Cycle Finished</option>
+              <option value="service-offline">If Any Service Offline</option>
+            </select>
+            <select class="reload-select ir-act">
+              <option value="govee-flash">Then Flash Govee Lights</option>
+              <option value="govee-room-on">Then Turn Lights ON</option>
+              <option value="govee-room-off">Then Turn Lights OFF</option>
+              <option value="nest-eco">Then Set Nest to Eco</option>
+              <option value="sab-throttle">Then Throttle SABnzbd (25%)</option>
+              <option value="pop-protect">Then Pop-Out Protect PiP</option>
+              <option value="webhook">Then Trigger Webhook URL</option>
+            </select>
+            <input type="color" class="color-picker ir-color" value="${r.color || '#ef4444'}" title="Pick Flash Color" />
+            <input type="text" class="field-input ir-extra" style="height:26px;" placeholder="Room or Webhook URL (optional)" value="${String(r.webhookUrl || r.room || '').replace(/"/g,'&quot;')}" />
+            <button type="button" class="btn btn-secondary ir-test" style="height:26px;padding:0 8px;font-size:10.5px;">Test</button>
+            <button type="button" class="icon-btn ir-del" style="color:var(--offline);">×</button>
+          </div>
+          <div class="v1141-ifttt-bulbs" title="Select specific Govee lights (leave unchecked to use Room)"></div>
+        `;
+
+        box.querySelector('.ir-trig').value = r.trigger || 'protect-doorbell';
+        box.querySelector('.ir-act').value = r.action || 'govee-flash';
+
+        const bulbsWrap = box.querySelector('.v1141-ifttt-bulbs');
+        if (goveeDevsCache.length) {
+          goveeDevsCache.forEach((d) => {
+            const lbl = document.createElement('label');
+            lbl.className = 'v1131-auto-chk';
+            const chk = document.createElement('input');
+            chk.type = 'checkbox';
+            chk.value = d.id;
+            chk.checked = selSet.has(String(d.id));
+            chk.addEventListener('change', sync);
+            const sp = document.createElement('span');
+            sp.textContent = d.name;
+            lbl.append(chk, sp);
+            bulbsWrap.appendChild(lbl);
+          });
+        } else {
+          bulbsWrap.innerHTML = '<span style="font-size:10.5px;color:var(--text-muted);">No Govee bulbs loaded yet.</span>';
+        }
+
+        function sync() {
+          rules[idx].enabled = box.querySelector('.ir-en').checked;
+          rules[idx].trigger = box.querySelector('.ir-trig').value;
+          rules[idx].action = box.querySelector('.ir-act').value;
+          rules[idx].color = box.querySelector('.ir-color').value || '#ef4444';
+          const ex = box.querySelector('.ir-extra').value.trim();
+          rules[idx].webhookUrl = ex.startsWith('http') ? ex : '';
+          rules[idx].room = !ex.startsWith('http') ? ex : '';
+          rules[idx].deviceIds = Array.from(bulbsWrap.querySelectorAll('input:checked')).map((c) => c.value);
+          bulbsWrap.style.display = rules[idx].action.startsWith('govee') ? 'flex' : 'none';
+        }
+
+        box.querySelectorAll('input, select').forEach((el) => el.addEventListener('change', sync));
+        box.querySelector('.ir-test').addEventListener('click', () => { sync(); window.unifiAPI.testIftttRule(rules[idx]); });
+        box.querySelector('.ir-del').addEventListener('click', () => { rules.splice(idx, 1); renderRules(); });
+        bulbsWrap.style.display = (r.action || 'govee-flash').startsWith('govee') ? 'flex' : 'none';
+        wrap.appendChild(box);
+      });
+    }
+
+    // Replace + Add Rule button so it auto-expands the accordion card
+    const newAddBtn = addBtn.cloneNode(true);
+    addBtn.replaceWith(newAddBtn);
+    newAddBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      card.classList.remove('collapsed');
+      rules.push({ id: 'ir-' + Date.now().toString(36), enabled: true, trigger: 'protect-doorbell', action: 'govee-flash', color: '#ef4444', deviceIds: [] });
+      renderRules();
+    });
+
+    document.getElementById('btn-save')?.addEventListener('click', async () => {
+      await window.unifiAPI.saveIftttRules(rules);
+    });
+
+    renderRules();
+  }
+
+  setTimeout(upgradeIftttBuilder, 1100);
+})();
+</script>
+<!-- v1141-ui-enhancements-end -->
+<!-- v1142-mc-and-ui-visibility-start -->
+<style id="v1142-style">
+  #v1140-mission-control .v1140-mc-grid {
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)) !important;
+    align-content: start;
+  }
+  #v1142-bambu-cam-modal {
+    position: fixed; inset: 44px 0 22px 0; z-index: 9900;
+    background: rgba(9, 10, 14, 0.88); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  #v1142-bambu-cam-modal.open { display: flex; }
+  .v1142-bambu-cam-box {
+    width: min(960px, 92vw); background: var(--bg-surface); border: 1px solid var(--accent-border);
+    border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+  }
+  .v1142-bambu-cam-stage {
+    width: 100%; aspect-ratio: 16 / 9; background: #07080c;
+    display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 13px;
+  }
+  .v1142-bambu-cam-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .v1142-time-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 11px; color: var(--text-secondary);
+  }
+  .v1142-time-inp {
+    height: 24px; padding: 0 6px; border-radius: 5px;
+    border: 1px solid var(--border-strong); background: var(--bg-surface);
+    color: var(--text-primary); font-size: 11px;
+  }
+</style>
+
+<div id="v1142-bambu-cam-modal" role="dialog" aria-label="Bambu Lab Live Camera">
+  <div class="v1142-bambu-cam-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);">
+      <strong id="v1142-bambu-cam-title" style="font-size:13.5px;color:var(--text-primary);">Bambu Lab Live Camera</strong>
+      <button id="v1142-bambu-cam-close" type="button" class="btn btn-secondary" style="height:26px;font-size:11px;">Close Stream</button>
+    </div>
+    <div id="v1142-bambu-cam-stage" class="v1142-bambu-cam-stage">Connecting to printer camera...</div>
+  </div>
+</div>
+
+<script id="v1142-script">
+(function initV1142Upgrades() {
+  if (!window.unifiAPI) return;
+  const mc = document.getElementById('v1140-mission-control');
+
+  // 1. Auto-close Mission Control whenever any sidebar tab is clicked or changed
+  function closeMissionControlForTab() {
+    if (mc && mc.classList.contains('open')) {
+      mc.classList.remove('open');
+      window.unifiAPI.setModalOpen(false);
+    }
+  }
+  document.getElementById('app-switcher')?.addEventListener('click', (e) => {
+    if (e.target && e.target.closest('.app-tab')) closeMissionControlForTab();
+  }, true);
+  if (window.unifiAPI.onActiveTabChanged) {
+    window.unifiAPI.onActiveTabChanged(() => closeMissionControlForTab());
+  }
+
+  // 2. Auto-expand any collapsed Settings card when clicking a Test / Test & Connect button
+  document.getElementById('settings-modal')?.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest('button');
+    if (!btn) return;
+    const txt = (btn.textContent || '').trim().toLowerCase();
+    if (txt.includes('test')) {
+      const card = btn.closest('.section-card');
+      if (card) card.classList.remove('collapsed');
+    }
+  }, true);
+
+  // 3. Add Active Streams (Tautulli) card to Mission Control + Fix Nightscout doubled text
+  const mcGrid = mc && mc.querySelector('.v1140-mc-grid');
+  if (mcGrid && !document.getElementById('mc-tautulli-card')) {
+    const tCard = document.createElement('div');
+    tCard.id = 'mc-tautulli-card';
+    tCard.className = 'v1140-mc-card';
+    tCard.innerHTML = '<h4><span>Active Streams (Tautulli)</span><span id="mc-taut-meta"></span></h4><div id="mc-taut-list" class="v1140-mc-sub">Loading...</div>';
+    const recentCard = document.getElementById('mc-events')?.closest('.v1140-mc-card');
+    if (recentCard) mcGrid.insertBefore(tCard, recentCard);
+    else mcGrid.appendChild(tCard);
+  }
+
+  async function refreshTautulliAndCleanNs() {
+    if (!mc || !mc.classList.contains('open')) return;
+
+    // Remove doubled-up Nightscout subtitle (keep only the large reading)
+    const nsEl = document.getElementById('mc-ns');
+    if (nsEl) {
+      const children = Array.from(nsEl.children);
+      if (children.length > 1) children.slice(1).forEach((el) => el.remove());
+    }
+
+    // Populate Tautulli Active Streams (Who, What, IP, Player)
+    const listEl = document.getElementById('mc-taut-list');
+    const metaEl = document.getElementById('mc-taut-meta');
+    if (listEl && window.unifiAPI.getTautulliActivity) {
+      const res = await window.unifiAPI.getTautulliActivity();
+      if (!res || !res.configured) {
+        listEl.textContent = 'Tautulli API key not configured.';
+        if (metaEl) metaEl.textContent = '';
+      } else if (!res.sessions || !res.sessions.length) {
+        listEl.textContent = 'No active Plex streams.';
+        if (metaEl) metaEl.textContent = '0 streams';
+      } else {
+        if (metaEl) metaEl.textContent = `${res.streamCount} • ${res.totalMbps} Mbps`;
+        listEl.innerHTML = res.sessions.map((s) =>
+          `<div style="padding:5px 0;border-bottom:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <strong style="color:var(--text-primary);">${String(s.user).replace(/</g,'&lt;')}</strong>
+              <span style="font-size:10.5px;color:var(--accent-hover);">${String(s.ip).replace(/</g,'&lt;')}</span>
+            </div>
+            <div style="color:var(--text-primary);font-size:12px;">${String(s.title).replace(/</g,'&lt;')}</div>
+            <div style="font-size:10.5px;color:var(--text-muted);">${String(s.player).replace(/</g,'&lt;')} • ${String(s.transcode).replace(/</g,'&lt;')}${s.bandwidthMbps ? ' • ' + s.bandwidthMbps + ' Mbps' : ''}</div>
+          </div>`
+        ).join('');
+      }
+    }
+  }
+
+  document.getElementById('v1140-mc-refresh')?.addEventListener('click', () => setTimeout(refreshTautulliAndCleanNs, 150));
+  document.getElementById('v1140-mc-btn')?.addEventListener('click', () => setTimeout(refreshTautulliAndCleanNs, 180));
+  if (mc) {
+    new MutationObserver(() => setTimeout(refreshTautulliAndCleanNs, 180))
+      .observe(mc, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  // 4. Dedicated Bambu Lab Live Camera Modal (fixes Live Video button in Mission Control)
+  const camModal = document.getElementById('v1142-bambu-cam-modal');
+  const camStage = document.getElementById('v1142-bambu-cam-stage');
+  const camTitle = document.getElementById('v1142-bambu-cam-title');
+  let activeCamPrinterId = null;
+
+  async function openBambuCamModal(printerName) {
+    if (!camModal || !window.unifiAPI.startBambuCamera) return;
+    camTitle.textContent = `${printerName} — Live Camera`;
+    camStage.innerHTML = '<span>Connecting to printer camera...</span>';
+    camModal.classList.add('open');
+    window.unifiAPI.setModalOpen(true);
+    const res = await window.unifiAPI.startBambuCamera(printerName);
+    if (!res || !res.ok) {
+      camStage.innerHTML = `<span style="color:#fda4af;">${String((res && res.error) || 'Failed to start camera').replace(/</g,'&lt;')}</span>`;
+    } else {
+      activeCamPrinterId = res.printerId;
+    }
+  }
+
+  async function closeBambuCamModal() {
+    if (!camModal) return;
+    camModal.classList.remove('open');
+    if (activeCamPrinterId && window.unifiAPI.stopBambuCamera) {
+      await window.unifiAPI.stopBambuCamera(activeCamPrinterId);
+      activeCamPrinterId = null;
+    }
+    if (!mc || !mc.classList.contains('open')) window.unifiAPI.setModalOpen(false);
+  }
+
+  document.getElementById('v1142-bambu-cam-close')?.addEventListener('click', closeBambuCamModal);
+  camModal?.addEventListener('click', (e) => { if (e.target === camModal) closeBambuCamModal(); });
+
+  if (window.unifiAPI.onBambuCamFrame) {
+    window.unifiAPI.onBambuCamFrame((d) => {
+      if (!camModal || !camModal.classList.contains('open') || !d || !d.dataUrl) return;
+      let img = camStage.querySelector('img');
+      if (!img) { camStage.innerHTML = ''; img = document.createElement('img'); camStage.appendChild(img); }
+      img.src = d.dataUrl;
+    });
+  }
+  if (window.unifiAPI.onBambuCamError) {
+    window.unifiAPI.onBambuCamError((d) => {
+      if (!camModal || !camModal.classList.contains('open')) return;
+      camStage.innerHTML = `<span style="color:#fda4af;">${String((d && d.error) || 'Camera error').replace(/</g,'&lt;')}</span>`;
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest('.v1141-mc-bambu-cam');
+    if (!btn) return;
+    e.stopImmediatePropagation();
+    const row = btn.closest('div');
+    const name = row && row.querySelector('strong') ? row.querySelector('strong').textContent.trim() : '';
+    if (name) openBambuCamModal(name);
+  }, true);
+
+  // 5. Add Active Hours (Quiet Hours) pickers to IFTTT rules
+  function attachTimeWindowsToIfttt() {
+    const wrap = document.getElementById('v1140-ifttt-list');
+    if (!wrap) return;
+    window.unifiAPI.getIftttRules().then((savedRules) => {
+      const cards = wrap.querySelectorAll('.v1141-ifttt-card');
+      cards.forEach((card, idx) => {
+        if (card.querySelector('.v1142-time-row')) return;
+        const r = (savedRules && savedRules[idx]) || {};
+        const row = document.createElement('div');
+        row.className = 'v1142-time-row';
+        row.innerHTML = `
+          <span>Active Hours (Quiet Hours protection):</span>
+          <input type="time" class="v1142-time-inp ir-start" value="${r.startTime || '07:00'}" title="Start time" />
+          <span>to</span>
+          <input type="time" class="v1142-time-inp ir-end" value="${r.endTime || '22:00'}" title="End time" />
+          <span style="opacity:0.7;">(Clear both for 24/7)</span>
+        `;
+        card.appendChild(row);
+      });
+    });
+  }
+
+  const iftttList = document.getElementById('v1140-ifttt-list');
+  if (iftttList) {
+    new MutationObserver(() => attachTimeWindowsToIfttt()).observe(iftttList, { childList: true });
+    setTimeout(attachTimeWindowsToIfttt, 1400);
+  }
+  document.getElementById('btn-save')?.addEventListener('click', async () => {
+    const wrap = document.getElementById('v1140-ifttt-list');
+    if (!wrap) return;
+    const cards = Array.from(wrap.querySelectorAll('.v1141-ifttt-card'));
+    if (!cards.length) return;
+    setTimeout(async () => {
+      const cur = (await window.unifiAPI.getIftttRules()) || [];
+      cards.forEach((card, idx) => {
+        if (!cur[idx]) return;
+        cur[idx].startTime = card.querySelector('.ir-start')?.value || '';
+        cur[idx].endTime = card.querySelector('.ir-end')?.value || '';
+      });
+      await window.unifiAPI.saveIftttRules(cur);
+    }, 250);
+  });
+
+  // 6. Hide UI Elements (Settings -> Appearance & Profiles)
+  const UI_TOGGLES = [
+    { key: 'cameras', label: 'Hide Cameras Pill & Camera Wall (Ring / Nest)', selectors: '#v1132-cameras-pill, #v1136-cam-wall-btn, [id*="cam-wall-btn"]' },
+    { key: 'quickActions', label: 'Hide Quick Actions Button', selectors: '#v1110-qa-fab' },
+    { key: 'bell', label: 'Hide Notification Timeline Bell', selectors: '#v1140-bell-btn' },
+    { key: 'missionControl', label: 'Hide Mission Control Sidebar Button', selectors: '#v1140-mc-btn' },
+    { key: 'agenda', label: 'Hide Sidebar Calendar Agenda', selectors: '#v1130-sidebar-agenda' },
+    { key: 'dakboard', label: 'Hide Top-Left DAKboard Calendar Button', selectors: '#btn-dakboard' }
+  ];
+
+  function applyHiddenUi() {
+    let prefs = {};
+    try { prefs = JSON.parse(localStorage.getItem('mace.hiddenUi') || '{}'); } catch (_) {}
+    let stEl = document.getElementById('v1142-hidden-ui-style');
+    if (!stEl) { stEl = document.createElement('style'); stEl.id = 'v1142-hidden-ui-style'; document.head.appendChild(stEl); }
+    const cssRules = [];
+    UI_TOGGLES.forEach((t) => {
+      if (prefs[t.key]) cssRules.push(`${t.selectors} { display: none !important; }`);
+    });
+    stEl.textContent = cssRules.join('\n');
+  }
+
+  function injectUiVisibilityCard() {
+    const modalBody = document.querySelector('#settings-modal .modal-body');
+    if (!modalBody || document.getElementById('v1142-ui-vis-card')) return;
+    let prefs = {};
+    try { prefs = JSON.parse(localStorage.getItem('mace.hiddenUi') || '{}'); } catch (_) {}
+
+    const card = document.createElement('div');
+    card.id = 'v1142-ui-vis-card';
+    card.className = 'section-card';
+    card.dataset.settingsTab = 'appearance';
+    card.innerHTML = `
+      <div class="section-head">
+        <div>
+          <span class="section-title">Hide UI Elements</span>
+          <span class="section-sub">Hide unused buttons, pills, or panels to keep your workspace clean</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        ${UI_TOGGLES.map((t) => `<label class="toggle-row" style="cursor:pointer;"><span class="toggle-title">${t.label}</span><input type="checkbox" data-ui-key="${t.key}" ${prefs[t.key] ? 'checked' : ''} /></label>`).join('')}
+      </div>
+    `;
+    card.querySelectorAll('input[data-ui-key]').forEach((chk) => {
+      chk.addEventListener('change', () => {
+        let cur = {};
+        try { cur = JSON.parse(localStorage.getItem('mace.hiddenUi') || '{}'); } catch (_) {}
+        cur[chk.dataset.uiKey] = chk.checked;
+        localStorage.setItem('mace.hiddenUi', JSON.stringify(cur));
+        applyHiddenUi();
+      });
+    });
+    modalBody.appendChild(card);
+  }
+
+  applyHiddenUi();
+  setTimeout(injectUiVisibilityCard, 900);
+})();
+</script>
+<!-- v1142-mc-and-ui-visibility-end -->
+<!-- v1143-mc-tautulli-inlinecam-start -->
+<style id="v1143-style">
+  /* Tautulli-style stream card inside Mission Control */
+  .v1143-taut-card {
+    background: #1b1d24; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    display: flex; flex-direction: column; margin-bottom: 10px;
+  }
+  .v1143-taut-main {
+    display: flex; gap: 12px; padding: 10px; position: relative;
+    background: linear-gradient(135deg, rgba(35,38,48,0.92), rgba(20,22,29,0.96));
+  }
+  .v1143-taut-poster {
+    width: 96px; height: 144px; border-radius: 5px; object-fit: cover; flex-shrink: 0;
+    background: #0f1117; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .v1143-taut-meta {
+    flex: 1; min-width: 0; display: grid; grid-template-columns: 78px 1fr; row-gap: 2px; column-gap: 8px;
+    font-size: 11px; align-content: start;
+  }
+  .v1143-taut-k { text-align: right; color: #9ca3af; font-size: 9.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; align-self: center; }
+  .v1143-taut-v { color: #f3f4f6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v1143-taut-ends {
+    position: absolute; right: 10px; bottom: 8px; text-align: right; font-size: 10px; color: #d1d5db; line-height: 1.3;
+  }
+  .v1143-taut-prog { width: 100%; height: 4px; background: rgba(255,255,255,0.12); }
+  .v1143-taut-prog-fill { height: 100%; background: var(--accent, #8b5cf6); }
+  .v1143-taut-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; background: #15171e;
+  }
+  .v1143-taut-avatar {
+    width: 28px; height: 28px; border-radius: 50%; background: #e16b6b; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0;
+  }
+  /* Embedded Bambu Camera inside Mission Control */
+  .v1143-inline-cam {
+    margin-top: 8px; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border);
+    background: #07080c; display: flex; flex-direction: column;
+  }
+  .v1143-inline-cam img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; display: block; background: #000; }
+  /* Mission Control Camera Alert Snapshot */
+  #v1143-cam-alert-img {
+    width: 220px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 7px;
+    border: 1px solid rgba(244,63,94,0.5); display: none; background: #000;
+  }
+</style>
+
+<script id="v1143-script">
+(function initV1143Upgrades() {
+  if (!window.unifiAPI) return;
+  const mc = document.getElementById('v1140-mission-control');
+
+  // 1. Remove duplicate Nightscout, Bambu, and Bosch blocks from Cross-Device Automations card
+  function pruneDuplicateAutoBlocks() {
+    const card = document.getElementById('v1131-automations-card');
+    if (!card) return;
+    ['#auto-ns-en', '#auto-bambu-en', '#auto-bosch-en'].forEach((sel) => {
+      const blk = card.querySelector(sel)?.closest('.v1131-auto-block');
+      if (blk) blk.remove();
+    });
+  }
+  setTimeout(pruneDuplicateAutoBlocks, 1200);
+  document.getElementById('settings-modal')?.addEventListener('click', () => setTimeout(pruneDuplicateAutoBlocks, 100));
+
+  // 2. Ensure IFTTT Active Hours (From / To) time pickers ALWAYS render on every rule card
+  function ensureIftttTimePickers() {
+    const wrap = document.getElementById('v1140-ifttt-list');
+    if (!wrap) return;
+    const cards = wrap.querySelectorAll('.v1141-ifttt-card');
+    if (!cards.length) return;
+    window.unifiAPI.getIftttRules().then((saved) => {
+      cards.forEach((card, idx) => {
+        if (card.querySelector('.v1142-time-row')) return;
+        const r = (saved && saved[idx]) || {};
+        const row = document.createElement('div');
+        row.className = 'v1142-time-row';
+        row.innerHTML = `
+          <span>Active Hours:</span>
+          <input type="time" class="v1142-time-inp ir-start" value="${r.startTime || '07:00'}" />
+          <span>to</span>
+          <input type="time" class="v1142-time-inp ir-end" value="${r.endTime || '22:00'}" />
+          <span style="opacity:0.7;">(Clear both for 24/7)</span>
+        `;
+        card.appendChild(row);
+      });
+    });
+  }
+  setInterval(ensureIftttTimePickers, 1200);
+
+  // 3. Upgrade Mission Control Tautulli Card to match official Tautulli Activity UI
+  function fmtMs(ms) {
+    const tot = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+    const h = Math.floor(tot / 3600);
+    const m = Math.floor((tot % 3600) / 60);
+    const s = tot % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+    return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+  }
+
+  async function renderRichTautulliCard() {
+    if (!mc || !mc.classList.contains('open')) return;
+    const listEl = document.getElementById('mc-taut-list');
+    const metaEl = document.getElementById('mc-taut-meta');
+    if (!listEl || !window.unifiAPI.getTautulliActivity) return;
+
+    const res = await window.unifiAPI.getTautulliActivity();
+    if (!res || !res.configured) { listEl.textContent = 'Tautulli API key not configured.'; return; }
+    if (!res.sessions || !res.sessions.length) {
+      if (metaEl) metaEl.textContent = '0 streams';
+      listEl.textContent = 'No active Plex streams.';
+      return;
+    }
+
+    if (metaEl) {
+      metaEl.textContent = `Sessions: ${res.streamCount} (${res.transcodeCount} trans) | ${res.totalMbps} Mbps`;
+    }
+
+    const esc = (v) => String(v || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    listEl.innerHTML = res.sessions.map((s) => {
+      const remMs = Math.max(0, (s.duration || 0) - (s.viewOffset || 0));
+      const endsAt = new Date(Date.now() + remMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      const initial = (s.user || 'U').trim().charAt(0).toUpperCase();
+      const posterHtml = s.posterDataUrl
+        ? `<img class="v1143-taut-poster" src="${s.posterDataUrl}" alt="" />`
+        : `<div class="v1143-taut-poster"></div>`;
+      return `
+        <div class="v1143-taut-card">
+          <div class="v1143-taut-main">
+            ${posterHtml}
+            <div class="v1143-taut-meta">
+              <span class="v1143-taut-k">Product</span><span class="v1143-taut-v">${esc(s.product)}</span>
+              <span class="v1143-taut-k">Player</span><span class="v1143-taut-v">${esc(s.player)}</span>
+              <span class="v1143-taut-k">Quality</span><span class="v1143-taut-v">${esc(s.quality)}</span>
+              <span class="v1143-taut-k">Stream</span><span class="v1143-taut-v">${esc(s.stream)}</span>
+              <span class="v1143-taut-k">Container</span><span class="v1143-taut-v">${esc(s.container)}</span>
+              <span class="v1143-taut-k">Video</span><span class="v1143-taut-v">${esc(s.video)}</span>
+              <span class="v1143-taut-k">Audio</span><span class="v1143-taut-v">${esc(s.audio)}</span>
+              <span class="v1143-taut-k">Subtitle</span><span class="v1143-taut-v">${esc(s.subtitle)}</span>
+              <span class="v1143-taut-k">Location</span><span class="v1143-taut-v">${esc(s.location)}: ${esc(s.ip)}</span>
+              <span class="v1143-taut-k">Bandwidth</span><span class="v1143-taut-v">${esc(s.bandwidthMbps)} Mbps</span>
+            </div>
+            <div class="v1143-taut-ends">Ends At: ${endsAt}<br>${fmtMs(s.viewOffset)} / ${fmtMs(s.duration)}</div>
+          </div>
+          <div class="v1143-taut-prog"><div class="v1143-taut-prog-fill" style="width:${s.progressPercent}%;"></div></div>
+          <div class="v1143-taut-foot">
+            <div style="min-width:0;">
+              <div style="color:#818cf8;font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">▶ ${esc(s.title)}</div>
+              <div style="color:#9ca3af;font-size:11px;">${esc(s.seasonEp)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <span style="color:#818cf8;font-size:11.5px;font-weight:600;">${esc(s.user)}</span>
+              <span class="v1143-taut-avatar">${esc(initial)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('v1140-mc-refresh')?.addEventListener('click', () => setTimeout(renderRichTautulliCard, 250));
+  document.getElementById('v1140-mc-btn')?.addEventListener('click', () => setTimeout(renderRichTautulliCard, 250));
+  setInterval(renderRichTautulliCard, 15000);
+
+  // 4. Embed Bambu Live Camera inline inside the 3D Printers Mission Control card (no popup)
+  const inlineCamMap = new Map(); // printerId -> img element
+  document.addEventListener('click', async (e) => {
+    const btn = e.target && e.target.closest('.v1141-mc-bambu-cam');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const row = btn.closest('div');
+    const name = row && row.querySelector('strong') ? row.querySelector('strong').textContent.trim() : '';
+    if (!name) return;
+
+    const existing = row.querySelector('.v1143-inline-cam');
+    if (existing) {
+      const pid = existing.dataset.printerId;
+      existing.remove();
+      inlineCamMap.delete(pid);
+      if (pid && window.unifiAPI.stopBambuCamera) await window.unifiAPI.stopBambuCamera(pid);
+      btn.textContent = '📹 Live Video';
+      return;
+    }
+
+    const box = document.createElement('div');
+    box.className = 'v1143-inline-cam';
+    box.innerHTML = '<div style="padding:18px;text-align:center;font-size:11.5px;color:var(--text-secondary);">Connecting to printer camera...</div>';
+    row.appendChild(box);
+    btn.textContent = '⏹ Stop Video';
+
+    const res = await window.unifiAPI.startBambuCamera(name);
+    if (!res || !res.ok) {
+      box.innerHTML = `<div style="padding:12px;color:#fda4af;font-size:11.5px;">${String((res && res.error) || 'Camera error').replace(/</g,'&lt;')}</div>`;
+      btn.textContent = '📹 Live Video';
+    } else {
+      box.dataset.printerId = res.printerId;
+      const img = document.createElement('img');
+      box.innerHTML = '';
+      box.appendChild(img);
+      inlineCamMap.set(res.printerId, img);
+    }
+  }, true);
+
+  if (window.unifiAPI.onBambuCamFrame) {
+    window.unifiAPI.onBambuCamFrame((d) => {
+      if (!d || !d.printerId || !d.dataUrl) return;
+      const img = inlineCamMap.get(d.printerId);
+      if (img) img.src = d.dataUrl;
+    });
+  }
+
+  // 5. Show live Protect/Ring snapshot inside Mission Control Camera Alert Banner
+  const banner = document.getElementById('v1141-mc-cam-banner');
+  if (banner && !document.getElementById('v1143-cam-alert-img')) {
+    const img = document.createElement('img');
+    img.id = 'v1143-cam-alert-img';
+    banner.insertBefore(img, banner.firstChild);
+  }
+  if (window.unifiAPI.onCameraAlert) {
+    window.unifiAPI.onCameraAlert((ev) => {
+      const img = document.getElementById('v1143-cam-alert-img');
+      if (!img) return;
+      if (ev && ev.snapshotUrl) {
+        img.src = ev.snapshotUrl;
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+    });
+  }
+})();
+</script>
+<!-- v1143-mc-tautulli-inlinecam-end -->
+<!-- v1144-layout-start -->
+<style id="v1144-layout-style">
+  /* Dynamic content-hugging Mission Control grid (no forced equal-height rows) */
+  #v1140-mission-control .v1140-mc-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+    grid-auto-flow: dense !important;
+    align-items: start !important;
+    gap: 14px !important;
+  }
+  @media (min-width: 740px) {
+    #v1140-mission-control .v1140-mc-card.mc-wide {
+      grid-column: span 2 !important;
+    }
+  }
+  .v1144-mc-span-btn {
+    height: 20px; padding: 0 6px; margin-left: 6px; border-radius: 4px;
+    border: 1px solid var(--border-strong); background: var(--bg-elevated);
+    color: var(--text-secondary); font-size: 10px; font-weight: 600; cursor: pointer;
+  }
+  .v1144-mc-span-btn:hover { color: var(--text-primary); border-color: var(--accent); }
+
+  /* Give Tautulli stream metadata full room so nothing truncates or overlaps Ends At */
+  #mc-tautulli-card .v1143-taut-meta {
+    grid-template-columns: 82px 1fr !important;
+    padding-right: 92px !important;
+  }
+  #mc-tautulli-card .v1143-taut-v {
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  /* Fix IFTTT Active Hours time input width & dark-mode clock icon */
+  .v1142-time-inp {
+    width: 124px !important;
+    min-width: 124px !important;
+    height: 28px !important;
+    padding: 0 8px !important;
+    color-scheme: dark;
+  }
+</style>
+
+<script id="v1144-layout-script">
+(function initV1144DynamicMissionControl() {
+  const mc = document.getElementById('v1140-mission-control');
+  if (!mc) return;
+
+  let savedSpans = {};
+  try { savedSpans = JSON.parse(localStorage.getItem('mace.mcCardSpans') || '{}'); } catch (_) {}
+
+  function wireDynamicCards() {
+    const cards = mc.querySelectorAll('.v1140-mc-card');
+    cards.forEach((card, idx) => {
+      const h4 = card.querySelector('h4');
+      if (!h4) return;
+      const key = card.id || ('mc-card-' + idx);
+      const defaultWide = (card.id === 'mc-tautulli-card');
+      const isWide = (key in savedSpans) ? Boolean(savedSpans[key]) : defaultWide;
+      card.classList.toggle('mc-wide', isWide);
+
+      if (h4.querySelector('.v1144-mc-span-btn')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'v1144-mc-span-btn';
+      btn.title = 'Toggle card width (1× / 2×)';
+      btn.textContent = isWide ? '2×' : '1×';
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextWide = !card.classList.contains('mc-wide');
+        card.classList.toggle('mc-wide', nextWide);
+        btn.textContent = nextWide ? '2×' : '1×';
+        savedSpans[key] = nextWide;
+        localStorage.setItem('mace.mcCardSpans', JSON.stringify(savedSpans));
+      });
+      h4.appendChild(btn);
+    });
+  }
+
+  new MutationObserver(() => wireDynamicCards()).observe(mc, { childList: true, subtree: true });
+  setTimeout(wireDynamicCards, 300);
+})();
+</script>
+<!-- v1144-layout-end -->
+<!-- v1145-canvas-start -->
+<style id="v1145-canvas-style">
+  /* 1. OneNote-style freeform Mission Control canvas (no rows) */
+  #v1140-mission-control .v1140-mc-grid {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    min-height: 920px !important;
+    flex: 1 0 auto !important;
+  }
+  #v1140-mission-control .v1140-mc-card {
+    position: absolute !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  #v1140-mission-control .v1140-mc-card.is-dragging,
+  #v1140-mission-control .v1140-mc-card.is-resizing {
+    border-color: var(--accent) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+    user-select: none !important;
+  }
+  #v1140-mission-control .v1140-mc-card > h4 {
+    cursor: grab !important;
+    user-select: none !important;
+  }
+  #v1140-mission-control .v1140-mc-card.is-dragging > h4 {
+    cursor: grabbing !important;
+  }
+  #v1140-mission-control .v1140-mc-card > div {
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .v1144-mc-span-btn { display: none !important; }
+
+  /* Bottom-right corner resize arrow handle */
+  .v1145-resize-handle {
+    position: absolute;
+    right: 3px;
+    bottom: 2px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: nwse-resize;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1;
+    border-radius: 4px;
+    z-index: 5;
+    user-select: none;
+  }
+  .v1145-resize-handle:hover {
+    color: var(--accent-hover);
+    background: var(--accent-soft);
+  }
+
+  /* 2. Clean 3D Printers card rows */
+  .v1145-printer-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .v1145-printer-row:last-child { border-bottom: none; }
+  .v1145-printer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .v1145-printer-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .v1145-printer-state {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-left: 6px;
+    font-weight: 500;
+  }
+  .v1145-printer-temps {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* 3. Tautulli Player Icon Badge (top-right of stream card) */
+  .v1145-taut-player-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  }
+  #mc-tautulli-card .v1143-taut-meta {
+    padding-right: 96px !important;
+  }
+
+  /* 4. Embedded Nightscout CGM Graph inside Mission Control */
+  .v1145-ns-graph-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .v1145-ns-chart-stage {
+    width: 100%;
+    height: 148px;
+    border-radius: 8px;
+    background: var(--bg-bar);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+</style>
+
+<script id="v1145-canvas-script">
+(function initV1145FreeformMissionControl() {
+  if (!window.unifiAPI) return;
+  const mc = document.getElementById('v1140-mission-control');
+  const grid = mc && mc.querySelector('.v1140-mc-grid');
+  if (!mc || !grid) return;
+
+  const STORAGE_KEY = 'mace.mcCanvasLayout.v2';
+  let zCounter = 10;
+  let isInteracting = false;
+  let layoutAppliedOnce = false;
+
+  function getCardKey(card, idx) {
+    if (card.id) return card.id;
+    const titleSpan = card.querySelector('h4 > span');
+    const raw = titleSpan ? titleSpan.textContent : (card.querySelector('h4')?.textContent || '');
+    const slug = raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return slug || ('mc-card-' + idx);
+  }
+
+  function getDefaultLayout() {
+    const availW = Math.max(960, (grid.clientWidth || window.innerWidth - 280));
+    const colW = Math.min(330, Math.floor((availW - 42) / 4));
+    const tautW = Math.min(600, Math.max(460, availW - (colW * 2) - 28));
+    return {
+      'homelab-services':      { x: 0,                y: 0,   w: colW,  h: 220 },
+      '3d-printers-bambu-lab': { x: colW + 14,        y: 0,   w: colW,  h: 220 },
+      'climate-appliances':    { x: 0,                y: 234, w: colW,  h: 155 },
+      'govee-lighting':        { x: colW + 14,        y: 234, w: colW,  h: 265 },
+      'nightscout-cgm':        { x: 0,                y: 403, w: colW,  h: 325 },
+      'mc-tautulli-card':      { x: (colW + 14) * 2,  y: 0,   w: tautW, h: 480 },
+      'recent-events':         { x: (colW + 14) * 2,  y: 494, w: tautW, h: 234 }
+    };
+  }
+
+  function loadLayout() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) { return {}; }
+  }
+  function saveLayout(map) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
+  }
+
+  function updateCanvasHeight() {
+    let maxBottom = 760;
+    grid.querySelectorAll('.v1140-mc-card').forEach((c) => {
+      const top = parseFloat(c.style.top) || 0;
+      const h = c.offsetHeight || parseFloat(c.style.height) || 200;
+      if (top + h + 40 > maxBottom) maxBottom = top + h + 40;
+    });
+    grid.style.minHeight = maxBottom + 'px';
+  }
+
+  function applyCardLayouts(forceReset = false) {
+    if (isInteracting && !forceReset) return;
+    const saved = forceReset ? {} : loadLayout();
+    const defaults = getDefaultLayout();
+    const cards = Array.from(grid.querySelectorAll('.v1140-mc-card'));
+
+    cards.forEach((card, idx) => {
+      const key = getCardKey(card, idx);
+      card.dataset.mcKey = key;
+      const def = defaults[key] || { x: (idx % 3) * 340, y: Math.floor(idx / 3) * 260, w: 320, h: 240 };
+      const pos = saved[key] || def;
+
+      card.style.left = Math.max(0, Math.round(pos.x)) + 'px';
+      card.style.top = Math.max(0, Math.round(pos.y)) + 'px';
+      card.style.width = Math.max(240, Math.round(pos.w)) + 'px';
+      if (pos.h) card.style.height = Math.max(110, Math.round(pos.h)) + 'px';
+
+      wireDragAndResize(card);
+    });
+    if (forceReset) saveLayout({});
+    layoutAppliedOnce = true;
+    updateCanvasHeight();
+  }
+
+  function wireDragAndResize(card) {
+    if (card.dataset.v1145Wired) return;
+    card.dataset.v1145Wired = '1';
+
+    const h4 = card.querySelector('h4');
+    if (h4) {
+      h4.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || (e.target && e.target.closest('button, input, select'))) return;
+        e.preventDefault();
+        isInteracting = true;
+        card.style.zIndex = String(++zCounter);
+        card.classList.add('is-dragging');
+
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const origL = parseFloat(card.style.left) || 0;
+        const origT = parseFloat(card.style.top) || 0;
+
+        const onMove = (ev) => {
+          const nx = Math.max(0, Math.round((origL + (ev.clientX - startX)) / 8) * 8);
+          const ny = Math.max(0, Math.round((origT + (ev.clientY - startY)) / 8) * 8);
+          card.style.left = nx + 'px';
+          card.style.top = ny + 'px';
+        };
+        const onUp = () => {
+          document.removeEventListener('mousemove', onMove);
+          document.removeEventListener('mouseup', onUp);
+          card.classList.remove('is-dragging');
+          persistCard(card);
+          isInteracting = false;
+          updateCanvasHeight();
+        };
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+      });
+    }
+
+    if (!card.querySelector('.v1145-resize-handle')) {
+      const handle = document.createElement('div');
+      handle.className = 'v1145-resize-handle';
+      handle.title = 'Drag to resize';
+      handle.textContent = '↘';
+      handle.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        isInteracting = true;
+        card.style.zIndex = String(++zCounter);
+        card.classList.add('is-resizing');
+
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const origW = card.offsetWidth;
+        const origH = card.offsetHeight;
+
+        const onMove = (ev) => {
+          const nw = Math.max(240, Math.round((origW + (ev.clientX - startX)) / 8) * 8);
+          const nh = Math.max(110, Math.round((origH + (ev.clientY - startY)) / 8) * 8);
+          card.style.width = nw + 'px';
+          card.style.height = nh + 'px';
+        };
+        const onUp = () => {
+          document.removeEventListener('mousemove', onMove);
+          document.removeEventListener('mouseup', onUp);
+          card.classList.remove('is-resizing');
+          persistCard(card);
+          isInteracting = false;
+          updateCanvasHeight();
+        };
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+      });
+      card.appendChild(handle);
+    }
+  }
+
+  function persistCard(card) {
+    const key = card.dataset.mcKey;
+    if (!key) return;
+    const saved = loadLayout();
+    saved[key] = {
+      x: parseFloat(card.style.left) || 0,
+      y: parseFloat(card.style.top) || 0,
+      w: card.offsetWidth,
+      h: card.offsetHeight
+    };
+    saveLayout(saved);
+  }
+
+  // Add Reset Layout button in Mission Control header
+  const mcRefresh = document.getElementById('v1140-mc-refresh');
+  if (mcRefresh && !document.getElementById('v1145-mc-reset-layout')) {
+    const rst = document.createElement('button');
+    rst.id = 'v1145-mc-reset-layout';
+    rst.type = 'button';
+    rst.className = 'btn btn-secondary';
+    rst.textContent = '↺ Reset Layout';
+    rst.addEventListener('click', () => applyCardLayouts(true));
+    mcRefresh.insertAdjacentElement('afterend', rst);
+  }
+
+  // 2. Fix 3D Printers (Bambu Lab) row layout
+  function cleanBambuCardRows() {
+    const bEl = document.getElementById('mc-bambu');
+    if (!bEl) return;
+    Array.from(bEl.children).forEach((row) => {
+      if (row.classList.contains('v1145-printer-row')) return;
+      const strong = row.querySelector('strong');
+      const camBtn = row.querySelector('.v1141-mc-bambu-cam');
+      if (!strong) return;
+
+      const name = strong.textContent.trim();
+      const rawTxt = row.textContent || '';
+      const statusMatch = rawTxt.match(/:\s*([^\n]+?)(?=Nozzle|$)/i);
+      const tempsMatch = rawTxt.match(/(Nozzle[^\n]+)/i);
+      const inlineCam = row.querySelector('.v1143-inline-cam');
+
+      row.className = 'v1145-printer-row';
+      row.style.cssText = '';
+      row.innerHTML = '';
+
+      const top = document.createElement('div');
+      top.className = 'v1145-printer-top';
+      const left = document.createElement('div');
+      left.innerHTML = `<strong class="v1145-printer-name">${name}</strong><span class="v1145-printer-state">${statusMatch ? statusMatch[1].trim() : ''}</span>`;
+      top.appendChild(left);
+      if (camBtn) {
+        camBtn.style.marginLeft = '0';
+        top.appendChild(camBtn);
+      }
+      row.appendChild(top);
+
+      if (tempsMatch) {
+        const temps = document.createElement('div');
+        temps.className = 'v1145-printer-temps';
+        temps.textContent = tempsMatch[1].trim();
+        row.appendChild(temps);
+      }
+      if (inlineCam) row.appendChild(inlineCam);
+    });
+  }
+
+  // 3. Inject Player Icon Badge into each Tautulli stream card
+  function getPlayerBadgeMeta(product, player) {
+    const s = `${product || ''} ${player || ''}`.toLowerCase();
+    if (s.includes('edge'))        return { bg: '#0078d7', label: 'Edge' };
+    if (s.includes('chrome'))      return { bg: '#1a73e8', label: 'Chr' };
+    if (s.includes('firefox'))     return { bg: '#e66000', label: 'FF' };
+    if (s.includes('safari'))      return { bg: '#0fb5ee', label: 'Saf' };
+    if (s.includes('apple tv') || s.includes('tvos')) return { bg: '#111827', label: 'tv' };
+    if (s.includes('ios') || s.includes('iphone') || s.includes('ipad')) return { bg: '#27272a', label: 'iOS' };
+    if (s.includes('shield') || s.includes('android')) return { bg: '#3ddc84', label: 'AND' };
+    if (s.includes('roku'))        return { bg: '#662d91', label: 'Roku' };
+    if (s.includes('fire'))        return { bg: '#ff9900', label: 'Fire' };
+    if (s.includes('xbox'))        return { bg: '#107c10', label: 'Xbox' };
+    if (s.includes('playstation') || s.includes('ps4') || s.includes('ps5')) return { bg: '#003791', label: 'PS' };
+    if (s.includes('lg') || s.includes('webos')) return { bg: '#a50034', label: 'LG' };
+    if (s.includes('samsung') || s.includes('tizen')) return { bg: '#1428a0', label: 'TV' };
+    return { bg: '#e5a00d', label: 'Plex' };
+  }
+
+  function injectTautulliPlayerIcons() {
+    document.querySelectorAll('#mc-taut-list .v1143-taut-card').forEach((card) => {
+      const main = card.querySelector('.v1143-taut-main');
+      if (!main || main.querySelector('.v1145-taut-player-icon')) return;
+      const vals = Array.from(main.querySelectorAll('.v1143-taut-v')).map((el) => el.textContent || '');
+      const meta = getPlayerBadgeMeta(vals[0], vals[1]);
+      const badge = document.createElement('div');
+      badge.className = 'v1145-taut-player-icon';
+      badge.style.background = meta.bg;
+      badge.textContent = meta.label;
+      badge.title = `${vals[0] || ''} • ${vals[1] || ''}`;
+      main.appendChild(badge);
+    });
+  }
+
+  // 4. Embed Nightscout CGM Graph inside Mission Control Nightscout Card
+  let mcNsHours = Number(localStorage.getItem('mace.mcNsHours')) || 3;
+  async function loadMcNightscoutGraph(hours) {
+    mcNsHours = hours || mcNsHours;
+    localStorage.setItem('mace.mcNsHours', String(mcNsHours));
+    const stage = document.getElementById('v1145-mc-ns-stage');
+    if (!stage || !window.unifiAPI.getNightscoutHistory) return;
+
+    document.querySelectorAll('#v1145-mc-ns-ranges button').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.h) === mcNsHours);
+    });
+
+    const res = await window.unifiAPI.getNightscoutHistory(mcNsHours);
+    if (!res || !res.ok || !res.points || !res.points.length) {
+      stage.innerHTML = '<span style="font-size:11px;color:var(--text-secondary);">No CGM history available</span>';
+      return;
+    }
+
+    const pts = res.points;
+    const low = res.low || 70;
+    const high = res.high || 250;
+    const W = 320, H = 144, padL = 30, padR = 10, padT = 10, padB = 20;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const nowMs = Date.now();
+    const minT = nowMs - (res.hours * 3600 * 1000);
+    const maxT = Math.max(nowMs, pts[pts.length - 1].date);
+    const sgvs = pts.map((p) => p.sgv);
+    const yMin = Math.max(40, Math.min(low - 15, Math.min(...sgvs) - 10));
+    const yMax = Math.max(high + 15, Math.max(...sgvs) + 10);
+    const xOf = (t) => padL + ((t - minT) / Math.max(1, maxT - minT)) * plotW;
+    const yOf = (v) => padT + (1 - (v - yMin) / Math.max(1, yMax - yMin)) * plotH;
+
+    const poly = pts.map((p) => `${xOf(p.date).toFixed(1)},${yOf(p.sgv).toFixed(1)}`).join(' ');
+    const dots = pts.map((p) => {
+      const col = (p.sgv <= low || p.sgv >= high) ? '#f43f5e' : ((p.sgv <= low + 15 || p.sgv >= high - 30) ? '#f59e0b' : '#22c55e');
+      return `<circle cx="${xOf(p.date).toFixed(1)}" cy="${yOf(p.sgv).toFixed(1)}" r="${pts.length > 80 ? 1.6 : 2.3}" fill="${col}"/>`;
+    }).join('');
+    const midTicks = [low, 100, 150, 200, high].filter((v, i, a) => v >= yMin && v <= yMax && a.indexOf(v) === i).sort((a, b) => a - b);
+    const yGrid = midTicks.map((v) => {
+      const y = yOf(v).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.35)" stroke-dasharray="3,3"/><text x="${padL - 4}" y="${Number(y) + 3}" text-anchor="end" fill="var(--text-secondary)" font-size="9">${v}</text>`;
+    }).join('');
+    const xLabels = [0, 0.5, 1].map((f) => {
+      const t = minT + f * (maxT - minT);
+      const lbl = new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      return `<text x="${xOf(t).toFixed(1)}" y="${H - 5}" text-anchor="${f === 0 ? 'start' : (f === 1 ? 'end' : 'middle')}" fill="var(--text-secondary)" font-size="9">${lbl}</text>`;
+    }).join('');
+
+    stage.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" style="display:block;">
+      <rect x="${padL}" y="${yOf(high).toFixed(1)}" width="${plotW}" height="${Math.max(1, yOf(low) - yOf(high)).toFixed(1)}" fill="rgba(34,197,94,0.08)"/>
+      ${yGrid}
+      <polyline fill="none" stroke="rgba(167,139,250,0.55)" stroke-width="1.4" points="${poly}"/>
+      ${dots}
+      ${xLabels}
+    </svg>`;
+  }
+
+  function ensureMcNightscoutGraph() {
+    const nsCard = document.getElementById('mc-ns')?.closest('.v1140-mc-card');
+    if (!nsCard || document.getElementById('v1145-mc-ns-graph')) return;
+    const box = document.createElement('div');
+    box.id = 'v1145-mc-ns-graph';
+    box.className = 'v1145-ns-graph-box';
+    box.innerHTML = `
+      <div id="v1145-mc-ns-ranges" class="v1141-mc-btn-row" style="margin-top:0;">
+        <button type="button" class="v1141-mc-mini" data-h="1">1h</button>
+        <button type="button" class="v1141-mc-mini" data-h="3">3h</button>
+        <button type="button" class="v1141-mc-mini" data-h="6">6h</button>
+        <button type="button" class="v1141-mc-mini" data-h="12">12h</button>
+        <button type="button" class="v1141-mc-mini" data-h="24">24h</button>
+      </div>
+      <div id="v1145-mc-ns-stage" class="v1145-ns-chart-stage"><span style="font-size:11px;color:var(--text-secondary);">Loading graph...</span></div>
+    `;
+    box.querySelectorAll('button[data-h]').forEach((b) => {
+      b.addEventListener('click', () => loadMcNightscoutGraph(Number(b.dataset.h)));
+    });
+    const snoozeBar = document.getElementById('v1141-mc-ns-controls');
+    if (snoozeBar) nsCard.insertBefore(box, snoozeBar);
+    else nsCard.appendChild(box);
+    loadMcNightscoutGraph(mcNsHours);
+  }
+
+  function refreshCardContentOnly() {
+    if (!mc.classList.contains('open')) return;
+    cleanBambuCardRows();
+    injectTautulliPlayerIcons();
+    ensureMcNightscoutGraph();
+  }
+
+  // Only apply layout when Mission Control opens (never while dragging/resizing)
+  new MutationObserver(() => {
+    if (mc.classList.contains('open')) {
+      if (!layoutAppliedOnce) applyCardLayouts(false);
+      setTimeout(refreshCardContentOnly, 160);
+    }
+  }).observe(mc, { attributes: true, attributeFilter: ['class'] });
+
+  // Watch childList only (not style/class attributes) to polish newly rendered rows
+  let contentTimer = null;
+  new MutationObserver(() => {
+    if (isInteracting || !mc.classList.contains('open')) return;
+    if (contentTimer) clearTimeout(contentTimer);
+    contentTimer = setTimeout(refreshCardContentOnly, 160);
+  }).observe(grid, { childList: true, subtree: true });
+
+  document.getElementById('v1140-mc-refresh')?.addEventListener('click', () => {
+    setTimeout(() => { refreshCardContentOnly(); loadMcNightscoutGraph(mcNsHours); }, 300);
+  });
+  setInterval(() => { if (mc.classList.contains('open')) loadMcNightscoutGraph(mcNsHours); }, 60000);
+})();
+</script>
+<!-- v1145-canvas-end -->
+<!-- v1146-mc-fixes-start -->
+<style id="v1146-style">
+  /* 1. Nightscout card flex scaling so graph grows/shrinks with the card */
+  #v1140-mission-control .v1140-mc-card[data-mc-key="nightscout-cgm"] {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #v1145-mc-ns-graph {
+    flex: 1 1 auto !important;
+    min-height: 110px !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #v1145-mc-ns-stage {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 90px !important;
+  }
+  #v1145-mc-ns-stage svg {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* 2. UniFi Gateway Summary sub-panel inside Homelab Services */
+  #v1146-unifi-gw-box {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+    font-size: 11px;
+  }
+  .v1146-gw-kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .v1146-gw-k { color: var(--text-muted); }
+  .v1146-gw-v { color: var(--text-primary); font-weight: 600; text-align: right; }
+
+  /* 3. Tautulli auto-scaling container (no scrollbars when 3-4 streams are active) */
+  #mc-tautulli-card {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #mc-taut-list {
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+    position: relative;
+  }
+  #v1146-taut-inner {
+    transform-origin: top left;
+    width: 100%;
+  }
+</style>
+
+<script id="v1146-script">
+(function initV1146MissionControlFixes() {
+  if (!window.unifiAPI) return;
+  const mc = document.getElementById('v1140-mission-control');
+
+  // 1. Add "Test" button inside Bell Notification Timeline drawer
+  const tlClear = document.getElementById('v1140-tl-clear');
+  if (tlClear && !document.getElementById('v1146-tl-test') && window.unifiAPI.testTimelineEvent) {
+    const tBtn = document.createElement('button');
+    tBtn.id = 'v1146-tl-test';
+    tBtn.type = 'button';
+    tBtn.className = 'v1110-btn';
+    tBtn.textContent = 'Test';
+    tBtn.addEventListener('click', () => window.unifiAPI.testTimelineEvent());
+    tlClear.insertAdjacentElement('beforebegin', tBtn);
+  }
+
+  // 2. Fix 3D Printers card (never show "No Bambu printers connected" when printers exist + true inline video)
+  const inlineCamImgMap = new Map();
+  let lastBambuLiveMap = {};
+
+  async function renderFixedBambuCard(liveMap) {
+    if (liveMap) lastBambuLiveMap = liveMap;
+    const bEl = document.getElementById('mc-bambu');
+    if (!bEl) return;
+
+    const cfg = (typeof currentConfig !== 'undefined' && currentConfig) ? currentConfig : await window.unifiAPI.getConfig();
+    const cfgPrinters = Array.isArray(cfg && cfg.bambuPrinters) ? cfg.bambuPrinters : [];
+    const liveList = Object.values(lastBambuLiveMap || {});
+    const merged = cfgPrinters.length
+      ? cfgPrinters.map((cp) => {
+          const live = liveList.find((l) => l && (l.id === cp.id || l.serial === cp.serial || l.name === cp.name));
+          return live || { id: cp.id || cp.serial || cp.name, name: cp.name || 'Bambu', gcodeState: 'CONNECTING', percent: 0, nozzleTemp: 0, bedTemp: 0 };
+        })
+      : liveList;
+
+    if (!merged.length) {
+      bEl.innerHTML = 'No Bambu printers configured.';
+      return;
+    }
+
+    // Preserve any open inline camera boxes across re-renders
+    const openCams = new Map();
+    bEl.querySelectorAll('.v1143-inline-cam').forEach((box) => {
+      if (box.dataset.printerName) openCams.set(box.dataset.printerName, box);
+    });
+
+    bEl.innerHTML = '';
+    merged.forEach((p) => {
+      const name = String(p.name || 'Bambu');
+      const row = document.createElement('div');
+      row.className = 'v1145-printer-row';
+
+      const top = document.createElement('div');
+      top.className = 'v1145-printer-top';
+
+      const left = document.createElement('div');
+      const stTxt = `${p.gcodeState || 'IDLE'} (${p.percent || 0}%${p.remainingText ? ' • ' + p.remainingText : ''})`;
+      left.innerHTML = `<strong class="v1145-printer-name">${name.replace(/</g,'&lt;')}</strong><span class="v1145-printer-state">${stTxt}</span>`;
+
+      const camBtn = document.createElement('button');
+      camBtn.type = 'button';
+      camBtn.className = 'v1141-mc-mini v1146-bambu-cam-btn';
+      camBtn.textContent = openCams.has(name) ? '⏹ Stop Video' : '📹 Live Video';
+      camBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const existing = row.querySelector('.v1143-inline-cam');
+        if (existing) {
+          const pid = existing.dataset.printerId;
+          existing.remove();
+          inlineCamImgMap.delete(pid);
+          if (pid && window.unifiAPI.stopBambuCamera) await window.unifiAPI.stopBambuCamera(pid);
+          camBtn.textContent = '📹 Live Video';
+          return;
+        }
+        const box = document.createElement('div');
+        box.className = 'v1143-inline-cam';
+        box.dataset.printerName = name;
+        box.innerHTML = '<div style="padding:16px;text-align:center;font-size:11px;color:var(--text-secondary);">Connecting to printer camera...</div>';
+        row.appendChild(box);
+        camBtn.textContent = '⏹ Stop Video';
+
+        const res = await window.unifiAPI.startBambuCamera(name);
+        if (!res || !res.ok) {
+          box.innerHTML = `<div style="padding:10px;color:#fda4af;font-size:11px;">${String((res && res.error) || 'Camera error').replace(/</g,'&lt;')}</div>`;
+          camBtn.textContent = '📹 Live Video';
+        } else {
+          box.dataset.printerId = res.printerId;
+          const img = document.createElement('img');
+          box.innerHTML = '';
+          box.appendChild(img);
+          inlineCamImgMap.set(res.printerId, img);
+        }
+      });
+
+      top.append(left, camBtn);
+      row.appendChild(top);
+
+      const temps = document.createElement('div');
+      temps.className = 'v1145-printer-temps';
+      temps.textContent = `Nozzle ${p.nozzleTemp || 0}°C • Bed ${p.bedTemp || 0}°C`;
+      row.appendChild(temps);
+
+      if (openCams.has(name)) row.appendChild(openCams.get(name));
+      bEl.appendChild(row);
+    });
+  }
+
+  if (window.unifiAPI.onBambuCamFrame) {
+    window.unifiAPI.onBambuCamFrame((d) => {
+      if (!d || !d.printerId || !d.dataUrl) return;
+      const img = inlineCamImgMap.get(d.printerId);
+      if (img) img.src = d.dataUrl;
+    });
+  }
+  if (window.unifiAPI.onBambuUpdated) {
+    window.unifiAPI.onBambuUpdated((map) => renderFixedBambuCard(map));
+  }
+  if (window.unifiAPI.getBambuState) {
+    window.unifiAPI.getBambuState().then((map) => renderFixedBambuCard(map));
+  }
+
+  // 3. UniFi Gateway Details inside Homelab Services card
+  async function renderUnifiGatewayInHomelab() {
+    if (!mc || !mc.classList.contains('open') || !window.unifiAPI.getUnifiGatewaySummary) return;
+    const svcCard = document.getElementById('mc-services')?.closest('.v1140-mc-card');
+    if (!svcCard) return;
+
+    const gw = await window.unifiAPI.getUnifiGatewaySummary();
+    if (!gw || !gw.ok) return;
+
+    let box = document.getElementById('v1146-unifi-gw-box');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'v1146-unifi-gw-box';
+      svcCard.appendChild(box);
+    }
+
+    const rows = [
+      ['Gateway', gw.gatewayIp || gw.hostname],
+      ['Uptime', gw.uptime || '—'],
+      ['ISP', gw.ispName ? gw.ispName.slice(0, 18) : 'WAN'],
+      ['WAN IP', gw.wanIp || '—'],
+      ['Down / Up', `${gw.downRate || '0'} / ${gw.upRate || '0'}`],
+      ['Latency', gw.latencyMs !== null ? `${gw.latencyMs} ms` : '—']
+    ];
+    if (gw.networkVersion) rows.push(['Network', gw.networkVersion]);
+    box.innerHTML = rows.map(([k, v]) => `<div class="v1146-gw-kv"><span class="v1146-gw-k">${k}</span><span class="v1146-gw-v">${String(v).replace(/</g,'&lt;')}</span></div>`).join('');
+  }
+
+  // 4. Live 3-Second Flicker-Free Tautulli Updater + Auto-Scale for 3-4+ Streams
+  let lastTautSig = '';
+  let lastTautSessions = [];
+
+  function fmtMsLive(ms) {
+    const tot = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+    const h = Math.floor(tot / 3600), m = Math.floor((tot % 3600) / 60), s = tot % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+    return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+  }
+
+  function autoScaleTautulliList() {
+    const listEl = document.getElementById('mc-taut-list');
+    const inner = document.getElementById('v1146-taut-inner');
+    if (!listEl || !inner) return;
+    inner.style.zoom = '1';
+    const availH = listEl.clientHeight;
+    const contentH = inner.scrollHeight;
+    if (availH > 80 && contentH > availH) {
+      const scale = Math.max(0.55, Math.min(1, (availH - 4) / contentH));
+      inner.style.zoom = scale.toFixed(3);
+    }
+  }
+
+  function getBadge(product, player) {
+    const s = `${product || ''} ${player || ''}`.toLowerCase();
+    if (s.includes('edge')) return { bg: '#0078d7', label: 'Edge' };
+    if (s.includes('chrome')) return { bg: '#1a73e8', label: 'Chr' };
+    if (s.includes('firefox')) return { bg: '#e66000', label: 'FF' };
+    if (s.includes('safari')) return { bg: '#0fb5ee', label: 'Saf' };
+    if (s.includes('apple tv') || s.includes('tvos')) return { bg: '#111827', label: 'tv' };
+    if (s.includes('ios') || s.includes('iphone') || s.includes('ipad')) return { bg: '#27272a', label: 'iOS' };
+    if (s.includes('shield') || s.includes('android')) return { bg: '#3ddc84', label: 'AND' };
+    if (s.includes('roku')) return { bg: '#662d91', label: 'Roku' };
+    if (s.includes('lg') || s.includes('webos')) return { bg: '#a50034', label: 'LG' };
+    if (s.includes('samsung') || s.includes('tizen')) return { bg: '#1428a0', label: 'TV' };
+    return { bg: '#e5a00d', label: 'Plex' };
+  }
+
+  async function pollTautulliLiveNoFlash() {
+    if (!mc || !mc.classList.contains('open') || !window.unifiAPI.getTautulliActivity) return;
+    const listEl = document.getElementById('mc-taut-list');
+    const metaEl = document.getElementById('mc-taut-meta');
+    if (!listEl) return;
+
+    const res = await window.unifiAPI.getTautulliActivity();
+    if (!res || !res.configured) return;
+    const sessions = Array.isArray(res.sessions) ? res.sessions : [];
+    lastTautSessions = sessions;
+
+    if (metaEl) {
+      metaEl.textContent = sessions.length
+        ? `Sessions: ${res.streamCount} (${res.transcodeCount} trans) | ${res.totalMbps} Mbps`
+        : '0 streams';
+    }
+
+    if (!sessions.length) {
+      if (lastTautSig !== 'EMPTY') {
+        lastTautSig = 'EMPTY';
+        listEl.innerHTML = '<div id="v1146-taut-inner">No active Plex streams.</div>';
+      }
+      return;
+    }
+
+    const sig = sessions.map((s) => `${s.user}|${s.title}|${s.player}|${s.ip}`).join(';;');
+    const esc = (v) => String(v || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    if (sig !== lastTautSig || !document.getElementById('v1146-taut-inner')) {
+      lastTautSig = sig;
+      const html = sessions.map((s, idx) => {
+        const b = getBadge(s.product, s.player);
+        const initial = (s.user || 'U').trim().charAt(0).toUpperCase();
+        const posterHtml = s.posterDataUrl
+          ? `<img class="v1143-taut-poster" src="${s.posterDataUrl}" alt="" />`
+          : `<div class="v1143-taut-poster"></div>`;
+        return `
+          <div class="v1143-taut-card" data-sidx="${idx}">
+            <div class="v1143-taut-main">
+              ${posterHtml}
+              <div class="v1143-taut-meta">
+                <span class="v1143-taut-k">Product</span><span class="v1143-taut-v">${esc(s.product)}</span>
+                <span class="v1143-taut-k">Player</span><span class="v1143-taut-v">${esc(s.player)}</span>
+                <span class="v1143-taut-k">Quality</span><span class="v1143-taut-v">${esc(s.quality)}</span>
+                <span class="v1143-taut-k">Stream</span><span class="v1143-taut-v" data-f="stream">${esc(s.stream)}</span>
+                <span class="v1143-taut-k">Container</span><span class="v1143-taut-v">${esc(s.container)}</span>
+                <span class="v1143-taut-k">Video</span><span class="v1143-taut-v">${esc(s.video)}</span>
+                <span class="v1143-taut-k">Audio</span><span class="v1143-taut-v">${esc(s.audio)}</span>
+                <span class="v1143-taut-k">Subtitle</span><span class="v1143-taut-v">${esc(s.subtitle)}</span>
+                <span class="v1143-taut-k">Location</span><span class="v1143-taut-v">${esc(s.location)}: ${esc(s.ip)}</span>
+                <span class="v1143-taut-k">Bandwidth</span><span class="v1143-taut-v" data-f="bw">${esc(s.bandwidthMbps)} Mbps</span>
+              </div>
+              <div class="v1145-taut-player-icon" style="background:${b.bg};">${esc(b.label)}</div>
+              <div class="v1143-taut-ends" data-f="ends"></div>
+            </div>
+            <div class="v1143-taut-prog"><div class="v1143-taut-prog-fill" data-f="prog" style="width:${s.progressPercent}%;"></div></div>
+            <div class="v1143-taut-foot">
+              <div style="min-width:0;">
+                <div style="color:#818cf8;font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">▶ ${esc(s.title)}</div>
+                <div style="color:#9ca3af;font-size:11px;">${esc(s.seasonEp)}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                <span style="color:#818cf8;font-size:11.5px;font-weight:600;">${esc(s.user)}</span>
+                <span class="v1143-taut-avatar">${esc(initial)}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      listEl.innerHTML = `<div id="v1146-taut-inner">${html}</div>`;
+    }
+
+    // Update live changing fields in-place (zero flash)
+    sessions.forEach((s, idx) => {
+      const card = listEl.querySelector(`.v1143-taut-card[data-sidx="${idx}"]`);
+      if (!card) return;
+      const remMs = Math.max(0, (s.duration || 0) - (s.viewOffset || 0));
+      const endsAt = new Date(Date.now() + remMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      const endsEl = card.querySelector('[data-f="ends"]');
+      if (endsEl) endsEl.innerHTML = `Ends At: ${endsAt}<br>${fmtMsLive(s.viewOffset)} / ${fmtMsLive(s.duration)}`;
+      const bwEl = card.querySelector('[data-f="bw"]');
+      if (bwEl) bwEl.textContent = `${s.bandwidthMbps} Mbps`;
+      const progEl = card.querySelector('[data-f="prog"]');
+      if (progEl) progEl.style.width = `${s.progressPercent}%`;
+    });
+
+    autoScaleTautulliList();
+  }
+
+  // Smooth 1-second local timer tick between 3s polls
+  setInterval(() => {
+    if (!mc || !mc.classList.contains('open') || !lastTautSessions.length) return;
+    const listEl = document.getElementById('mc-taut-list');
+    if (!listEl) return;
+    lastTautSessions.forEach((s, idx) => {
+      if (s.state !== 'playing') return;
+      s.viewOffset = Math.min(s.duration || s.viewOffset, (s.viewOffset || 0) + 1000);
+      const card = listEl.querySelector(`.v1143-taut-card[data-sidx="${idx}"]`);
+      if (!card) return;
+      const remMs = Math.max(0, (s.duration || 0) - (s.viewOffset || 0));
+      const endsAt = new Date(Date.now() + remMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      const endsEl = card.querySelector('[data-f="ends"]');
+      if (endsEl) endsEl.innerHTML = `Ends At: ${endsAt}<br>${fmtMsLive(s.viewOffset)} / ${fmtMsLive(s.duration)}`;
+    });
+  }, 1000);
+
+  const tautCard = document.getElementById('mc-tautulli-card');
+  if (tautCard && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => autoScaleTautulliList()).observe(tautCard);
+  }
+
+  setInterval(() => {
+    if (mc && mc.classList.contains('open')) {
+      pollTautulliLiveNoFlash();
+      renderUnifiGatewayInHomelab();
+    }
+  }, 3000);
+
+  document.getElementById('v1140-mc-btn')?.addEventListener('click', () => {
+    setTimeout(() => {
+      renderFixedBambuCard();
+      renderUnifiGatewayInHomelab();
+      pollTautulliLiveNoFlash();
+    }, 250);
+  });
+  document.getElementById('v1140-mc-refresh')?.addEventListener('click', () => {
+    setTimeout(() => {
+      renderFixedBambuCard();
+      renderUnifiGatewayInHomelab();
+      pollTautulliLiveNoFlash();
+    }, 250);
+  });
+})();
+</script>
+<!-- v1146-mc-fixes-end -->
+<!-- v1147-mc-polish-start -->
+<style id="v1147-style">
+  /* Kill duplicate Live Video button injected by v1141 */
+  .v1141-mc-bambu-cam { display: none !important; }
+
+  /* Hide legacy v1146 UniFi GW box (replaced by unified Homelab Services layout) */
+  #v1146-unifi-gw-box { display: none !important; }
+
+  /* Clean Homelab Services sections */
+  .v1147-hl-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 4px 0; border-bottom: 1px solid var(--border); font-size: 11.5px;
+  }
+  .v1147-hl-row:last-child { border-bottom: none; }
+  .v1147-hl-sec-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 10px; padding-bottom: 5px; border-bottom: 1px solid var(--border-strong);
+    font-size: 11.5px; font-weight: 700; color: var(--text-primary);
+  }
+  .v1147-hl-brand {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .v1147-hl-brand svg { width: 15px; height: 15px; flex-shrink: 0; color: #006fff; }
+  .v1147-hl-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px;
+    padding-top: 6px; font-size: 11px;
+  }
+  .v1147-hl-kv { display: flex; justify-content: space-between; gap: 6px; }
+  .v1147-hl-k { color: var(--text-muted); }
+  .v1147-hl-v { color: var(--text-primary); font-weight: 600; text-align: right; }
+  .v1147-hl-mini-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-top: 5px; font-size: 11.5px; color: var(--text-secondary);
+  }
+</style>
+
+<script id="v1147-script">
+(function initV1147MissionControlPolish() {
+  if (!window.unifiAPI) return;
+  const mc = document.getElementById('v1140-mission-control');
+  if (!mc) return;
+
+  const UNIFI_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h3v9.5c0 2.5 1.8 4.3 4 4.3s4-1.8 4-4.3V4h3v9.5c0 4.2-3 7.3-7 7.3s-7-3.1-7-7.3V4zm3-2h2v2H8V2zm6 0h2v2h-2V2z"/></svg>';
+  const PROTECT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2.5"/></svg>';
+  const SAB_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>';
+
+  const SERVICE_LABELS = {
+    unraid: 'unRAID',
+    pihole: 'Pi-hole',
+    sonarr: 'Sonarr',
+    radarr: 'Radarr',
+    seerr: 'Seerr',
+    plex: 'Plex'
+  };
+
+  // 1. Proportional content scaling for all Mission Control cards (except Tautulli & Nightscout)
+  function applyCardScale(card) { if (!card) return; Array.from(card.children).forEach((c) => { c.style.zoom = ""; }); }
+
+  function wireScalingObservers() {
+    if (typeof ResizeObserver === 'undefined') return;
+    mc.querySelectorAll('.v1140-mc-card').forEach((card) => {
+      if (card.dataset.v1147ScaleWired) return;
+      card.dataset.v1147ScaleWired = '1';
+      new ResizeObserver(() => applyCardScale(card)).observe(card);
+      applyCardScale(card);
+    });
+  }
+
+  // 2. Add Test & Clear buttons to Recent Events card header
+  function wireRecentEventsButtons() {
+    const evCard = document.getElementById('mc-events')?.closest('.v1140-mc-card');
+    const h4 = evCard && evCard.querySelector('h4');
+    if (!h4 || document.getElementById('v1147-mc-ev-actions')) return;
+
+    const wrap = document.createElement('span');
+    wrap.id = 'v1147-mc-ev-actions';
+    wrap.style.cssText = 'display:inline-flex; gap:5px; align-items:center;';
+
+    const testBtn = document.createElement('button');
+    testBtn.type = 'button';
+    testBtn.className = 'btn btn-secondary';
+    testBtn.style.cssText = 'height:21px; padding:0 7px; font-size:10px;';
+    testBtn.textContent = 'Test';
+    testBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (window.unifiAPI.testTimelineEvent) window.unifiAPI.testTimelineEvent();
+    });
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'btn btn-secondary';
+    clearBtn.style.cssText = 'height:21px; padding:0 7px; font-size:10px;';
+    clearBtn.textContent = 'Clear';
+    clearBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (window.unifiAPI.clearEventTimeline) await window.unifiAPI.clearEventTimeline();
+      const evEl = document.getElementById('mc-events');
+      if (evEl) evEl.textContent = 'No recent events.';
+    });
+
+    wrap.append(testBtn, clearBtn);
+    h4.appendChild(wrap);
+  }
+
+  // 3. Rebuilt Homelab Services Card (unRAID / Pi-hole, UniFi Logo + Router + Clients, Protect, SABnzbd)
+  let lastGwCache = null;
+  let lastHomelabSig = '';
+
+  async function renderRebuiltHomelabCard() {
+    if (!mc.classList.contains('open')) return;
+    const svcEl = document.getElementById('mc-services');
+    if (!svcEl) return;
+
+    if (window.unifiAPI.getUnifiGatewaySummary) {
+      const gw = await window.unifiAPI.getUnifiGatewaySummary();
+      if (gw && gw.ok) lastGwCache = gw;
+    }
+
+    const telem = (typeof tabTelemetry !== 'undefined' && tabTelemetry) ? tabTelemetry : {};
+    const esc = (v) => String(v || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    // Top rows: unRAID, Pi-hole, Sonarr, Radarr, Seerr, Plex (no Tautulli, Network, Nightscout, Protect, SABnzbd)
+    const skip = new Set(['tautulli', 'network', 'nightscout', 'protect', 'sabnzbd']);
+    const topOrder = ['unraid', 'pihole', 'sonarr', 'radarr', 'seerr', 'plex'];
+    const keys = Object.keys(telem).filter((k) => !skip.has(k) && telem[k] && telem[k].text);
+    keys.sort((a, b) => {
+      const ia = topOrder.indexOf(a), ib = topOrder.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+
+    const topHtml = keys.map((k) =>
+      `<div class="v1147-hl-row"><strong>${esc(SERVICE_LABELS[k] || k)}</strong><span>${esc(telem[k].text)}</span></div>`
+    ).join('');
+
+    // UniFi Network section (Logo + Router Name above divider bar + Clients included)
+    const gw = lastGwCache || {};
+    const routerName = gw.hostname || gw.gatewayIp || 'UniFi Gateway';
+    const netText = (telem.network && telem.network.text) || '';
+    const clientMatch = netText.match(/(\d+\s*Clients(?:\s*\([^)]+\))?)/i);
+    const clientsVal = clientMatch ? clientMatch[1] : (netText || '—');
+
+    const netRows = [
+      ['Clients', clientsVal],
+      ['Uptime', gw.uptime || '—'],
+      ['ISP', gw.ispName ? gw.ispName.slice(0, 18) : 'WAN'],
+      ['WAN IP', gw.wanIp || '—'],
+      ['Down / Up', `${gw.downRate || '0'} / ${gw.upRate || '0'}`],
+      ['Latency', gw.latencyMs !== null && gw.latencyMs !== undefined ? `${gw.latencyMs} ms` : '—']
+    ];
+    if (gw.networkVersion) netRows.push(['Network', gw.networkVersion]);
+
+    const netHtml = `
+      <div class="v1147-hl-sec-hdr">
+        <span class="v1147-hl-brand">${UNIFI_SVG}<span>${esc(routerName)}</span></span>
+        <span style="font-size:10px;color:var(--online);font-weight:600;">${esc(gw.gatewayIp || '')}</span>
+      </div>
+      <div class="v1147-hl-grid">
+        ${netRows.map(([k, v]) => `<div class="v1147-hl-kv"><span class="v1147-hl-k">${k}</span><span class="v1147-hl-v">${esc(v)}</span></div>`).join('')}
+      </div>
+    `;
+
+    // UniFi Protect mini-section
+    const protText = (telem.protect && telem.protect.text) || 'Connected';
+    const protHtml = `
+      <div class="v1147-hl-sec-hdr">
+        <span class="v1147-hl-brand">${PROTECT_SVG}<span>UniFi Protect</span></span>
+        <button type="button" class="v1141-mc-mini" data-hl-act="pip" style="height:20px;font-size:10px;">Pop-Out PiP</button>
+      </div>
+      <div class="v1147-hl-mini-bar"><span>Status</span><strong style="color:var(--text-primary);">${esc(protText)}</strong></div>
+    `;
+
+    // SABnzbd mini-section
+    const sabText = (telem.sabnzbd && telem.sabnzbd.text) || 'Idle';
+    const sabHtml = `
+      <div class="v1147-hl-sec-hdr">
+        <span class="v1147-hl-brand">${SAB_SVG}<span>SABnzbd</span></span>
+        <button type="button" class="v1141-mc-mini" data-hl-act="sab" style="height:20px;font-size:10px;">Pause / Resume</button>
+      </div>
+      <div class="v1147-hl-mini-bar"><span>Queue</span><strong style="color:var(--text-primary);">${esc(sabText)}</strong></div>
+    `;
+
+    const fullHtml = (topHtml || '') + netHtml + protHtml + sabHtml;
+    if (fullHtml === lastHomelabSig) return;
+    lastHomelabSig = fullHtml;
+    svcEl.innerHTML = fullHtml;
+
+    svcEl.querySelector('[data-hl-act="pip"]')?.addEventListener('click', () => window.unifiAPI.openPip());
+    svcEl.querySelector('[data-hl-act="sab"]')?.addEventListener('click', () => window.unifiAPI.sabTogglePause());
+  }
+
+  // 4. Prevent 3D Printers card flashing by deduplicating live video buttons & silencing redundant rebuilds
+  setInterval(() => {
+    if (!mc.classList.contains('open')) return;
+    wireScalingObservers();
+    wireRecentEventsButtons();
+    renderRebuiltHomelabCard();
+    document.querySelectorAll('.v1141-mc-bambu-cam').forEach((el) => el.remove());
+  }, 3000);
+
+  new MutationObserver(() => {
+    if (mc.classList.contains('open')) {
+      setTimeout(() => {
+        wireScalingObservers();
+        wireRecentEventsButtons();
+        renderRebuiltHomelabCard();
+        document.querySelectorAll('.v1141-mc-bambu-cam').forEach((el) => el.remove());
+      }, 150);
+    }
+  }).observe(mc, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<!-- v1147-mc-polish-end -->
+<!-- v1148-mc-customize-start -->
+<style id="v1148-style">
+  /* Hide stray scrollbars inside Nightscout card */
+  #mc-ns, #v1141-mc-ns-controls { overflow: visible !important; }
+  /* Customize Mission Control popover */
+  #v1148-mc-cust-pop {
+    position: fixed; top: 96px; right: 24px; z-index: 9850;
+    width: 310px; max-height: 75vh; overflow-y: auto;
+    padding: 14px; border-radius: 12px;
+    background: var(--bg-surface); border: 1px solid var(--accent-border);
+    box-shadow: 0 18px 42px rgba(0,0,0,0.6);
+    display: none; flex-direction: column; gap: 10px;
+  }
+  #v1148-mc-cust-pop.open { display: flex; }
+  .v1148-cust-sec {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--accent-hover); padding-top: 6px; border-top: 1px solid var(--border);
+  }
+  .v1148-cust-chk {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--text-primary); cursor: pointer; padding: 2px 0;
+  }
+  #v1148-notes-area {
+    width: 100%; height: 100%; min-height: 120px; resize: none;
+    background: var(--bg-bar); border: 1px solid var(--border); border-radius: 7px;
+    color: var(--text-primary); font-family: var(--font); font-size: 12px;
+    padding: 8px; outline: none; user-select: text;
+  }
+</style>
+
+<div id="v1148-mc-cust-pop" role="dialog" aria-label="Customize Mission Control">
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <strong style="font-size:13px;color:var(--text-primary);">Customize Mission Control</strong>
+    <button id="v1148-cust-close" type="button" class="icon-btn" style="width:24px;height:24px;">✕</button>
+  </div>
+  <div class="v1148-cust-sec">Visible Cards</div>
+  <div id="v1148-cust-cards" style="display:flex;flex-direction:column;gap:4px;"></div>
+  <div class="v1148-cust-sec">Homelab Services Sections</div>
+  <div id="v1148-cust-hl" style="display:flex;flex-direction:column;gap:4px;"></div>
+</div>
+
+<script id="v1148-script">
+(function initV1148MissionControlUpgrade() {
+  const mc = document.getElementById('v1140-mission-control');
+  const grid = mc && mc.querySelector('.v1140-mc-grid');
+  if (!mc || !grid) return;
+
+  const PREFS_KEY = 'mace.mcCustomize.v1';
+  function loadPrefs() {
+    try { return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); } catch (_) { return {}; }
+  }
+  function savePrefs(p) {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch (_) {}
+  }
+
+  // 1. Add optional "Quick Notes" card to Mission Control
+  if (!document.getElementById('mc-notes-card')) {
+    const nCard = document.createElement('div');
+    nCard.id = 'mc-notes-card';
+    nCard.className = 'v1140-mc-card';
+    nCard.dataset.mcKey = 'mc-notes-card';
+    nCard.innerHTML = '<h4><span>Quick Notes</span></h4><div style="flex:1;display:flex;"><textarea id="v1148-notes-area" placeholder="Scratchpad notes (auto-saved)..."></textarea></div>';
+    grid.appendChild(nCard);
+    const ta = nCard.querySelector('#v1148-notes-area');
+    ta.value = localStorage.getItem('mace.mcNotes') || '';
+    ta.addEventListener('input', () => localStorage.setItem('mace.mcNotes', ta.value));
+  }
+
+  // 2. Customize Button & Popover (toggle cards & Homelab Services items)
+  const resetBtn = document.getElementById('v1145-mc-reset-layout') || document.getElementById('v1140-mc-refresh');
+  const pop = document.getElementById('v1148-mc-cust-pop');
+  if (resetBtn && !document.getElementById('v1148-mc-cust-btn')) {
+    const btn = document.createElement('button');
+    btn.id = 'v1148-mc-cust-btn';
+    btn.type = 'button';
+    btn.className = 'btn btn-secondary';
+    btn.textContent = '⚙ Customize';
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      renderCustomizePop();
+      pop.classList.toggle('open');
+    });
+    resetBtn.insertAdjacentElement('afterend', btn);
+  }
+  document.getElementById('v1148-cust-close')?.addEventListener('click', () => pop.classList.remove('open'));
+  document.addEventListener('click', (e) => {
+    if (pop && pop.classList.contains('open') && !pop.contains(e.target) && e.target.id !== 'v1148-mc-cust-btn') {
+      pop.classList.remove('open');
+    }
+  });
+
+  const HL_ITEMS = [
+    { key: 'unraid', label: 'unRAID' },
+    { key: 'pihole', label: 'Pi-hole' },
+    { key: 'network', label: 'UniFi Gateway / Network' },
+    { key: 'protect', label: 'UniFi Protect' },
+    { key: 'sabnzbd', label: 'SABnzbd' }
+  ];
+
+  function applyCustomizePrefs() {
+    const p = loadPrefs();
+    const hiddenCards = p.hiddenCards || { 'mc-notes-card': true };
+    const hiddenHl = p.hiddenHl || {};
+
+    grid.querySelectorAll('.v1140-mc-card').forEach((card) => {
+      const k = card.dataset.mcKey || card.id || '';
+      if (!k) return;
+      card.classList.toggle('v1148-mc-hidden', Boolean(hiddenCards[k]));
+    });
+
+    // Hide toggled sections inside Homelab Services
+    const svcEl = document.getElementById('mc-services');
+    if (svcEl) {
+      svcEl.querySelectorAll('.v1147-hl-row').forEach((r) => {
+        const t = (r.querySelector('strong')?.textContent || '').toLowerCase();
+        if (t === 'unraid') r.style.display = hiddenHl.unraid ? 'none' : '';
+        if (t === 'pi-hole') r.style.display = hiddenHl.pihole ? 'none' : '';
+      });
+      svcEl.querySelectorAll('.v1147-hl-sec-hdr').forEach((hdr) => {
+        const t = (hdr.textContent || '').toLowerCase();
+        const next = hdr.nextElementSibling;
+        let hide = false;
+        if (t.includes('protect')) hide = Boolean(hiddenHl.protect);
+        else if (t.includes('sabnzbd')) hide = Boolean(hiddenHl.sabnzbd);
+        else hide = Boolean(hiddenHl.network);
+        hdr.style.display = hide ? 'none' : '';
+        if (next) next.style.display = hide ? 'none' : '';
+      });
+    }
+  }
+
+  function renderCustomizePop() {
+    const p = loadPrefs();
+    const hiddenCards = p.hiddenCards || { 'mc-notes-card': true };
+    const hiddenHl = p.hiddenHl || {};
+    const cWrap = document.getElementById('v1148-cust-cards');
+    const hWrap = document.getElementById('v1148-cust-hl');
+    if (!cWrap || !hWrap) return;
+
+    cWrap.innerHTML = '';
+    grid.querySelectorAll('.v1140-mc-card').forEach((card) => {
+      const k = card.dataset.mcKey || card.id || '';
+      const label = (card.querySelector('h4 > span')?.textContent || card.querySelector('h4')?.textContent || k).trim();
+      const lbl = document.createElement('label');
+      lbl.className = 'v1148-cust-chk';
+      lbl.innerHTML = `<span>${label}</span><input type="checkbox" ${!hiddenCards[k] ? 'checked' : ''} />`;
+      lbl.querySelector('input').addEventListener('change', (e) => {
+        const cur = loadPrefs();
+        cur.hiddenCards = cur.hiddenCards || { 'mc-notes-card': true };
+        cur.hiddenCards[k] = !e.target.checked;
+        savePrefs(cur);
+        applyCustomizePrefs();
+      });
+      cWrap.appendChild(lbl);
+    });
+
+    hWrap.innerHTML = '';
+    HL_ITEMS.forEach((it) => {
+      const lbl = document.createElement('label');
+      lbl.className = 'v1148-cust-chk';
+      lbl.innerHTML = `<span>${it.label}</span><input type="checkbox" ${!hiddenHl[it.key] ? 'checked' : ''} />`;
+      lbl.querySelector('input').addEventListener('change', (e) => {
+        const cur = loadPrefs();
+        cur.hiddenHl = cur.hiddenHl || {};
+        cur.hiddenHl[it.key] = !e.target.checked;
+        savePrefs(cur);
+        applyCustomizePrefs();
+      });
+      hWrap.appendChild(lbl);
+    });
+  }
+
+  // v1.14.12: printer sizing handled by unified collision engine
+
+  // 4. Apply customize prefs when Homelab Services updates (debounced, no refresh loop)
+  const svcEl = document.getElementById('mc-services');
+  if (svcEl) {
+    let hlTimer = null;
+    new MutationObserver(() => {
+      if (hlTimer) return;
+      hlTimer = setTimeout(() => { hlTimer = null; applyCustomizePrefs(); }, 100);
+    }).observe(svcEl, { childList: true });
+  }
+
+  setTimeout(applyCustomizePrefs, 500);
+  setInterval(applyCustomizePrefs, 3000);
+})();
+</script>
+<!-- v1148-mc-customize-end -->
+<!-- v11410-unified-layout-start -->
+<style id="v11410-style">
+  /* Unified consistent typography across all Mission Control cards */
+  #v1140-mission-control .v1140-mc-card {
+    display: flex !important;
+    flex-direction: column !important;
+    font-size: 12px !important;
+  }
+  #v1140-mission-control .v1140-mc-card > h4 {
+    font-size: 11.5px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Homelab Services stretches cleanly to fill both width AND height */
+  #mc-services {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    min-height: 0 !important;
+  }
+
+  /* 3D Printers card cleanly fits content whether Live Video is open or closed */
+  #mc-bambu {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+</style>
+
+<!-- v1.14.12: v11410-script replaced by unified collision engine -->
+<!-- v11410-unified-layout-end -->
+<style id="v11411-hide-fix">#v1140-mission-control .v1140-mc-card.v1148-mc-hidden { display: none !important; }</style>
+<!-- v11412-collision-engine-start -->
+<style id="v11412-collision-style">
+  /* Smooth push-down transitions when cards above grow/shrink */
+  #v1140-mission-control .v1140-mc-card:not(.is-dragging):not(.is-resizing) {
+    transition: top 0.16s ease, box-shadow 0.15s ease, border-color 0.15s ease !important;
+  }
+  /* Auto-grow cards hug their content cleanly without runaway empty space */
+  #v1140-mission-control .v1140-mc-card[data-mc-key="3d-printers-bambu-lab"],
+  #v1140-mission-control .v1140-mc-card[data-mc-key="homelab-services"],
+  #v1140-mission-control .v1140-mc-card[data-mc-key="recent-events"],
+  #v1140-mission-control .v1140-mc-card[data-mc-key="climate-appliances"],
+  #v1140-mission-control .v1140-mc-card[data-mc-key="govee-lighting"] {
+    height: auto !important;
+  }
+  #v1140-mission-control .v1140-mc-card[data-mc-key="3d-printers-bambu-lab"] .v1143-inline-cam img {
+    width: 100%;
+    height: auto;
+    max-height: 62vh;
+    object-fit: contain;
+    display: block;
+  }
+</style>
+
+<script id="v11412-collision-script">
+(function initV11412CollisionEngine() {
+  const mc = document.getElementById('v1140-mission-control');
+  const grid = mc && mc.querySelector('.v1140-mc-grid');
+  if (!mc || !grid) return;
+
+  const STORAGE_KEY = 'mace.mcCanvasLayout.v2';
+  const GAP = 14;
+  let resolveTimer = null;
+
+  function loadBaseLayout() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) { return {}; }
+  }
+
+  function getVisibleCards() {
+    return Array.from(grid.querySelectorAll('.v1140-mc-card')).filter((c) => {
+      if (c.classList.contains('v1148-mc-hidden')) return false;
+      return window.getComputedStyle(c).display !== 'none';
+    });
+  }
+
+  function resolveCollisions() {
+    if (!mc.classList.contains('open')) return;
+    if (grid.querySelector('.is-dragging, .is-resizing')) return;
+
+    const saved = loadBaseLayout();
+    const cards = getVisibleCards();
+    if (!cards.length) return;
+
+    // Build working rect list using each card's preferred base Y
+    const items = cards.map((card) => {
+      const key = card.dataset.mcKey || card.id || '';
+      const baseTop = (saved[key] && typeof saved[key].y === 'number')
+        ? saved[key].y
+        : (parseFloat(card.dataset.baseY) || parseFloat(card.style.top) || 0);
+      card.dataset.baseY = String(baseTop);
+      const left = parseFloat(card.style.left) || 0;
+      const width = card.offsetWidth || parseFloat(card.style.width) || 300;
+      const height = card.offsetHeight || 160;
+      return { card, key, left, right: left + width, width, height, baseY: baseTop, y: baseTop };
+    });
+
+    // Sort top-to-bottom by preferred baseY so upper cards push lower cards down cleanly
+    items.sort((a, b) => a.baseY - b.baseY || a.left - b.left);
+
+    for (let i = 0; i < items.length; i++) {
+      const lower = items[i];
+      let highestBottom = null;
+      for (let j = 0; j < i; j++) {
+        const upper = items[j];
+        const horizOverlap = (upper.left < lower.right - 8) && (lower.left < upper.right - 8);
+        if (!horizOverlap) continue;
+        const bottom = upper.y + upper.height + GAP;
+        if (highestBottom === null || bottom > highestBottom) highestBottom = bottom;
+      }
+      if (highestBottom !== null) {
+        // Snap tightly below the upper card (both pushing down on growth AND pulling up on shrink)
+        lower.y = highestBottom;
+      }
+    }
+
+    let maxBottom = 760;
+    items.forEach((it) => {
+      const targetTop = Math.round(it.y) + 'px';
+      if (it.card.style.top !== targetTop) it.card.style.top = targetTop;
+      if (it.y + it.height + 40 > maxBottom) maxBottom = it.y + it.height + 40;
+    });
+    grid.style.minHeight = Math.round(maxBottom) + 'px';
+  }
+
+  function scheduleResolve(delay = 40) {
+    if (resolveTimer) clearTimeout(resolveTimer);
+    resolveTimer = setTimeout(() => { resolveTimer = null; resolveCollisions(); }, delay);
+  }
+
+  // Watch every card's actual rendered size so content growth immediately pushes cards below it
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => scheduleResolve(30));
+    const attachAll = () => {
+      grid.querySelectorAll('.v1140-mc-card').forEach((c) => {
+        if (c.dataset.v11412Ro) return;
+        c.dataset.v11412Ro = '1';
+        ro.observe(c);
+      });
+    };
+    attachAll();
+    new MutationObserver(() => { attachAll(); scheduleResolve(60); }).observe(grid, { childList: true });
+  }
+
+  // Re-run right after finishing a drag or resize
+  document.addEventListener('mouseup', () => scheduleResolve(80));
+  window.addEventListener('resize', () => scheduleResolve(80));
+  new MutationObserver(() => {
+    if (mc.classList.contains('open')) scheduleResolve(120);
+  }).observe(mc, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<!-- v11412-collision-engine-end -->
+<!-- v11413-taut-sab-protect-start -->
+<style id="v11414-taut-autoheight-style">
+  /* Allow Tautulli card to hug its active stream count so Recent Events glides up/down */
+  #v1140-mission-control .v1140-mc-card[data-mc-key*="tautulli"],
+  #v1140-mission-control .v1140-mc-card:has(#mc-taut-list) {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #v1140-mission-control #mc-taut-list {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #v1140-mission-control #v1146-taut-inner {
+    zoom: 1 !important;
+  }
+</style>
+<script id="v11413-script">
+(function initV11414Fixes() {
+  if (!window.unifiAPI) return;
+  const mc = document.getElementById('v1140-mission-control');
+
+  // 1. Keep Tautulli at natural scale (1.0) so card hugs streams and collision engine shifts Recent Events
+  function syncTautulliCard() {
+    const inner = document.getElementById('v1146-taut-inner');
+    if (inner) inner.style.zoom = '1';
+    const tautList = document.getElementById('mc-taut-list');
+    const card = tautList && tautList.closest('.v1140-mc-card');
+    if (card && card.style.height && card.style.height !== 'auto') {
+      card.style.height = 'auto';
+    }
+  }
+  const tautList = document.getElementById('mc-taut-list');
+  if (tautList) {
+    new MutationObserver(syncTautulliCard).observe(tautList, { childList: true, subtree: true });
+  }
+  syncTautulliCard();
+
+  // 2. Cached state for synchronous, flicker-free Homelab Services injection
+  let lastProtectCameraMotion = 'None yet';
+  let lastSabItems = [];
+  let isInjecting = false;
+
+  if (window.unifiAPI.onCameraAlert) {
+    window.unifiAPI.onCameraAlert((ev) => {
+      if (ev && ev.name) {
+        const t = new Date(ev.ts || Date.now()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        lastProtectCameraMotion = `${ev.name} (${t})`;
+        renderInjectedRowsSync();
+      }
+    });
+  }
+
+  function renderInjectedRowsSync() {
+    if (isInjecting) return;
+    const svcEl = document.getElementById('mc-services');
+    if (!svcEl) return;
+    isInjecting = true;
+    try {
+      // Protect last-motion camera line
+      const protHdr = Array.from(svcEl.querySelectorAll('.v1147-hl-sec-hdr')).find((h) => (h.textContent || '').includes('UniFi Protect'));
+      if (protHdr && protHdr.nextElementSibling) {
+        let motRow = svcEl.querySelector('#v11413-prot-motion-row');
+        if (!motRow) {
+          motRow = document.createElement('div');
+          motRow.id = 'v11413-prot-motion-row';
+          motRow.className = 'v1147-hl-mini-bar';
+          protHdr.nextElementSibling.insertAdjacentElement('afterend', motRow);
+        }
+        const curMot = window.__maceLastProtectMotion || lastProtectCameraMotion;
+        const motHtml = `<span>Last Motion</span><strong style="color:var(--accent-hover);">${curMot.replace(/</g,'&lt;')}</strong>`;
+        if (motRow.innerHTML !== motHtml) motRow.innerHTML = motHtml;
+      }
+
+      // SABnzbd full queue list
+      const sabHdr = Array.from(svcEl.querySelectorAll('.v1147-hl-sec-hdr')).find((h) => (h.textContent || '').includes('SABnzbd'));
+      if (sabHdr && sabHdr.nextElementSibling) {
+        let listBox = svcEl.querySelector('#v11413-sab-item-row');
+        if (!listBox) {
+          listBox = document.createElement('div');
+          listBox.id = 'v11413-sab-item-row';
+          listBox.style.cssText = 'display:flex; flex-direction:column; gap:3px; margin-top:4px;';
+          sabHdr.nextElementSibling.insertAdjacentElement('afterend', listBox);
+        }
+        const rowsHtml = lastSabItems.length
+          ? lastSabItems.map((it) => {
+              const safeName = String(it.name || '').replace(/</g, '&lt;');
+              const safeTitle = String(it.name || '').replace(/"/g, '&quot;');
+              const meta = [it.pct && it.pct !== '0' ? `${it.pct}%` : '', it.sizeLeft].filter(Boolean).join(' • ');
+              return `<div class="v1147-hl-mini-bar" style="gap:8px;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;" title="${safeTitle}">${safeName}</span>${meta ? `<span style="opacity:0.75;white-space:nowrap;font-size:10.5px;">${meta.replace(/</g,'&lt;')}</span>` : ''}</div>`;
+            }).join('')
+          : `<div class="v1147-hl-mini-bar"><span style="opacity:0.7;">Queue empty</span></div>`;
+        if (listBox.innerHTML !== rowsHtml) listBox.innerHTML = rowsHtml;
+      }
+    } finally {
+      isInjecting = false;
+    }
+  }
+
+  async function pollSabQueueCache() {
+    if (!mc || !mc.classList.contains('open') || !window.unifiAPI.getSabQueueDetails) return;
+    try {
+      const q = await window.unifiAPI.getSabQueueDetails();
+      lastSabItems = (q && q.ok && Array.isArray(q.items)) ? q.items : [];
+      renderInjectedRowsSync();
+    } catch (_) {}
+  }
+
+  // Re-inject synchronously the instant #mc-services re-renders
+  const svcEl = document.getElementById('mc-services');
+  if (svcEl) {
+    new MutationObserver(() => renderInjectedRowsSync()).observe(svcEl, { childList: true, subtree: true });
+  }
+
+  setInterval(pollSabQueueCache, 3000);
+  document.getElementById('v1140-mc-btn')?.addEventListener('click', () => {
+    setTimeout(() => { syncTautulliCard(); renderInjectedRowsSync(); pollSabQueueCache(); }, 250);
+  });
+})();
+</script>
+<!-- v11413-taut-sab-protect-end -->
+<!-- v11419-events-art-start -->
+<style id="v11419-events-art-style">
+  /* Hide Notification Bell & Recent Events Test button */
+  #v1140-bell-btn,
+  #v1140-notif-btn,
+  #mc-events-test,
+  #v1140-mc-test-event {
+    display: none !important;
+  }
+  .v11419-ev-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .v11419-ev-row:last-child { border-bottom: none; }
+  .v11419-ev-thumb.is-cam {
+    width: 72px;
+    height: 42px;
+  }
+  .v11419-ev-thumb {
+    width: 34px;
+    height: 50px;
+    border-radius: 5px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--bg-bar);
+  }
+  .v11419-ev-text {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .v11419-ev-top {
+    font-size: 12.5px;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+  .v11419-ev-time {
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+  .v11419-ev-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>
+<script id="v11419-events-art-script">
+(function initV11419EventsArtworkAndCleanup() {
+  if (!window.unifiAPI) return;
+
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function hideBellAndTestBtn() {
+    // Remove Notification Bell button in header/toolbar
+    document.querySelectorAll('header.titlebar button, .toolbar-actions button').forEach((btn) => {
+      const t = ((btn.title || '') + ' ' + (btn.id || '') + ' ' + (btn.textContent || '')).toLowerCase();
+      if (t.includes('bell') || t.includes('notification') || t.includes('timeline') || t.includes('🔔')) {
+        btn.style.display = 'none';
+      }
+    });
+    // Remove Test button inside Recent Events card
+    const evCard = document.querySelector('#v1140-mission-control .v1140-mc-card[data-mc-key="recent-events"]');
+    if (evCard) {
+      evCard.querySelectorAll('button').forEach((btn) => {
+        if ((btn.textContent || '').trim().toLowerCase() === 'test') {
+          btn.style.display = 'none';
+        }
+      });
+    }
+  }
+
+  let latestTimeline = [];
+  let isRendering = false;
+
+  function renderRichEvents(list) {
+    if (Array.isArray(list)) latestTimeline = list;
+    if (isRendering) return;
+    const evCard = document.querySelector('#v1140-mission-control .v1140-mc-card[data-mc-key="recent-events"]');
+    const listEl = evCard && (evCard.querySelector('#mc-events') || evCard.querySelector('.v1140-mc-list') || evCard.lastElementChild);
+    if (!listEl) return;
+
+    isRendering = true;
+    try {
+      if (!latestTimeline.length) {
+        listEl.innerHTML = '<div style="font-size:12px; color:var(--text-secondary); padding:4px 0;">No recent events.</div>';
+        return;
+      }
+      listEl.innerHTML = latestTimeline.slice(0, 15).map((ev) => {
+        const tStr = ev.ts ? new Date(ev.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+        const isCam = ev.category === 'protect' || ev.category === 'ring';
+        const imgHtml = ev.iconDataUrl ? `<img class="v11419-ev-thumb${isCam ? ' is-cam' : ''}" src="${ev.iconDataUrl}" alt="" />` : '';
+        const subHtml = ev.body ? `<div class="v11419-ev-sub" title="${esc(ev.body)}">${esc(ev.body)}</div>` : '';
+        return `<div class="v11419-ev-row">${imgHtml}<div class="v11419-ev-text"><div class="v11419-ev-top"><strong>${esc(ev.title)}</strong>${tStr ? ` <span class="v11419-ev-time">— ${esc(tStr)}</span>` : ''}</div>${subHtml}</div></div>`;
+      }).join('');
+    } finally {
+      isRendering = false;
+    }
+  }
+
+  if (window.unifiAPI.onTimelineUpdated) {
+    window.unifiAPI.onTimelineUpdated((list) => setTimeout(() => renderRichEvents(list), 20));
+  }
+
+  function refreshFromMain() {
+    hideBellAndTestBtn();
+    if (window.unifiAPI.getEventTimeline) {
+      window.unifiAPI.getEventTimeline().then((list) => renderRichEvents(list));
+    }
+  }
+
+  document.getElementById('v1140-mc-btn')?.addEventListener('click', () => setTimeout(refreshFromMain, 200));
+  setTimeout(refreshFromMain, 600);
+})();
+</script>
+<!-- v11419-events-art-end -->
+<!-- v11421-protect-live-start -->
+<style id="v11421-protect-live-style">
+  .v11421-upd-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    margin-left: 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(245, 158, 11, 0.22);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: #fcd34d;
+  }
+  #v11421-motion-popup {
+    position: fixed;
+    right: 18px;
+    bottom: 195px;
+    width: 360px;
+    max-width: calc(100vw - 36px);
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-border);
+    border-radius: 12px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    z-index: 9950;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #v11421-motion-popup.open { display: flex; }
+  .v11421-mp-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: var(--bg-bar);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .v11421-mp-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #090b10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 11.5px;
+  }
+  .v11421-mp-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .v11421-mp-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+</style>
+
+<div id="v11421-motion-popup" role="dialog" aria-label="Protect Motion Live Preview">
+  <div class="v11421-mp-hdr">
+    <span id="v11421-mp-title">Protect Motion</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button id="v11421-mp-open" type="button" class="btn btn-primary" style="height:22px; padding:0 8px; font-size:10.5px;">Open Protect</button>
+      <button id="v11421-mp-close" type="button" class="icon-btn" style="width:22px; height:22px;" title="Close">✕</button>
+    </div>
+  </div>
+  <div id="v11421-mp-media" class="v11421-mp-media">Loading live feed...</div>
+  <div class="v11421-mp-foot">
+    <span id="v11421-mp-sub">Live snapshot preview</span>
+    <span id="v11421-mp-live" style="color:#4ade80; font-weight:700;">● LIVE</span>
+  </div>
+</div>
+
+<script id="v11421-protect-live-script">
+(function initV11421ProtectLiveAndVersions() {
+  if (!window.unifiAPI) return;
+
+  const pop = document.getElementById('v11421-motion-popup');
+  const titleEl = document.getElementById('v11421-mp-title');
+  const mediaEl = document.getElementById('v11421-mp-media');
+  const subEl = document.getElementById('v11421-mp-sub');
+  let dismissTimer = null;
+  let refreshTimer = null;
+
+  function closeMotionPopup() {
+    if (dismissTimer) { clearTimeout(dismissTimer); dismissTimer = null; }
+    if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+    if (pop) pop.classList.remove('open');
+  }
+
+  document.getElementById('v11421-mp-close')?.addEventListener('click', closeMotionPopup);
+  document.getElementById('v11421-mp-open')?.addEventListener('click', () => {
+    closeMotionPopup();
+    if (window.unifiAPI.switchTab) window.unifiAPI.switchTab('protect');
+  });
+
+  function showMotionPopup(ev) {
+    if (!pop || !ev) return;
+    closeMotionPopup();
+    const isRing = ev.kind === 'doorbell';
+    const tStr = new Date(ev.ts || Date.now()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    if (titleEl) titleEl.textContent = `${isRing ? 'Doorbell' : 'Motion'}: ${ev.name || 'Protect Camera'}`;
+    if (subEl) subEl.textContent = `Detected at ${tStr}`;
+    if (mediaEl) {
+      mediaEl.innerHTML = ev.snapshotUrl
+        ? `<img src="${ev.snapshotUrl}" alt="" />`
+        : '<span>Loading live feed...</span>';
+    }
+    pop.classList.add('open');
+
+    // Refresh live snapshot every 1.2s for 12s
+    if (ev.cameraId && window.unifiAPI.getProtectSnapshot) {
+      refreshTimer = setInterval(async () => {
+        if (!pop.classList.contains('open')) return closeMotionPopup();
+        const r = await window.unifiAPI.getProtectSnapshot(ev.cameraId);
+        if (r && r.ok && r.dataUrl && mediaEl) {
+          let img = mediaEl.querySelector('img');
+          if (!img) {
+            mediaEl.innerHTML = '';
+            img = document.createElement('img');
+            mediaEl.appendChild(img);
+          }
+          img.src = r.dataUrl;
+        }
+      }, 1200);
+    }
+    dismissTimer = setTimeout(closeMotionPopup, 15000);
+    if (!pop.dataset.hoverWired) {
+      pop.dataset.hoverWired = '1';
+      pop.addEventListener('mouseenter', () => {
+        if (dismissTimer) { clearTimeout(dismissTimer); dismissTimer = null; }
+      });
+      pop.addEventListener('mouseleave', () => {
+        if (pop.classList.contains('open') && !dismissTimer) {
+          dismissTimer = setTimeout(closeMotionPopup, 6000);
+        }
+      });
+    }
+  }
+
+  // Inject Protect Version + Update Available badges & seed Last Motion
+  let protectSummary = { version: '', protectUpdate: false, networkUpdate: false, lastMotion: null };
+  let isApplyingMeta = false;
+
+  function applyProtectMetaSync() {
+    if (isApplyingMeta) return;
+    const svcEl = document.getElementById('mc-services');
+    if (!svcEl) return;
+    isApplyingMeta = true;
+    try {
+      // 1. Protect Version + Update Available row
+      const protHdr = Array.from(svcEl.querySelectorAll('.v1147-hl-sec-hdr')).find((h) => (h.textContent || '').includes('UniFi Protect'));
+      if (protHdr && protHdr.nextElementSibling) {
+        if (protectSummary.version || protectSummary.protectUpdate) {
+          let verRow = svcEl.querySelector('#v11421-prot-ver-row');
+          if (!verRow) {
+            verRow = document.createElement('div');
+            verRow.id = 'v11421-prot-ver-row';
+            verRow.className = 'v1147-hl-mini-bar';
+            protHdr.nextElementSibling.insertAdjacentElement('afterend', verRow);
+          }
+          const badge = protectSummary.protectUpdate ? '<span class="v11421-upd-badge">Update Available</span>' : '';
+          const verHtml = `<span>Protect</span><strong>${(protectSummary.version || 'Installed').replace(/</g,'&lt;')}${badge}</strong>`;
+          if (verRow.innerHTML !== verHtml) verRow.innerHTML = verHtml;
+        }
+        // Seed Last Motion if it still says "None yet" and backend has a recent event
+        const motRow = svcEl.querySelector('#v11413-prot-motion-row');
+        if (protectSummary.lastMotion && protectSummary.lastMotion.name) {
+          const t = new Date(protectSummary.lastMotion.ts || Date.now()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+          window.__maceLastProtectMotion = `${protectSummary.lastMotion.name} (${t})`;
+        }
+        if (motRow && window.__maceLastProtectMotion && motRow.textContent.includes('None yet')) {
+          const t = new Date(protectSummary.lastMotion.ts || Date.now()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+          const label = `${protectSummary.lastMotion.name} (${t})`.replace(/</g,'&lt;');
+          motRow.innerHTML = `<span>Last Motion</span><strong style="color:var(--accent-hover);">${label}</strong>`;
+        }
+      }
+
+      // 2. Network Update Available badge next to Network version
+      if (protectSummary.networkUpdate) {
+        const netRows = Array.from(svcEl.querySelectorAll('div, span')).filter((el) => el.childElementCount === 0 && (el.textContent || '').trim() === 'Network');
+        const netLabel = netRows[0];
+        if (netLabel && netLabel.nextElementSibling && !netLabel.nextElementSibling.querySelector('.v11421-upd-badge')) {
+          netLabel.nextElementSibling.insertAdjacentHTML('beforeend', '<span class="v11421-upd-badge">Update Available</span>');
+        }
+      }
+    } finally {
+      isApplyingMeta = false;
+    }
+  }
+
+  async function pollProtectSummary() {
+    if (!window.unifiAPI.getProtectSummary) return;
+    const res = await window.unifiAPI.getProtectSummary();
+    if (res) {
+      protectSummary = res;
+      applyProtectMetaSync();
+    }
+  }
+
+  if (window.unifiAPI.onCameraAlert) {
+    window.unifiAPI.onCameraAlert((ev) => {
+      if (ev && ev.source === 'protect') {
+        protectSummary.lastMotion = { name: ev.name, ts: ev.ts || Date.now(), cameraId: ev.cameraId };
+        if (ev.livePopup) showMotionPopup(ev);
+      }
+    });
+  }
+
+  const svcEl = document.getElementById('mc-services');
+  if (svcEl) {
+    new MutationObserver(() => applyProtectMetaSync()).observe(svcEl, { childList: true, subtree: true });
+  }
+
+  setInterval(pollProtectSummary, 60000);
+  document.getElementById('v1140-mc-btn')?.addEventListener('click', () => setTimeout(pollProtectSummary, 300));
+  setTimeout(pollProtectSummary, 2500);
+})();
+</script>
+<!-- v11421-protect-live-end -->
 </body>
 </html>

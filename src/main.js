@@ -854,7 +854,8 @@ function layoutViews() {
 
   const useSplit = Boolean(splitId && splitId !== activeId && !modalOpen && !viewErrors.get(activeId));
   const gap = 2;
-  const leftW = useSplit ? Math.floor((bounds.width - gap) / 2) : bounds.width;
+  const splitRatio = Number.isFinite(Number(config.splitRatio)) ? Math.min(0.75, Math.max(0.25, Number(config.splitRatio))) : 0.5;
+  const leftW = useSplit ? Math.floor((bounds.width - gap) * splitRatio) : bounds.width;
   const rightW = useSplit ? Math.max(0, bounds.width - leftW - gap) : 0;
 
   for (const [id, view] of views.entries()) {
@@ -1654,13 +1655,26 @@ async function togglePiholeBlocking(seconds) {
 
 async function pollStatusesAndTelemetry() {
   if (!mainWindow || mainWindow.isDestroyed()) return;
+  const _nowPoll = Date.now();
+  if (global.__maceLastStatusPoll && (_nowPoll - global.__maceLastStatusPoll) < 3000) return;
+  global.__maceLastStatusPoll = _nowPoll;
   const enabled = getEnabledTabs();
 
   if (config.statusDotsEnabled !== false) {
     const statusMap = {};
     await Promise.all(
       enabled.map(async (t) => {
-        statusMap[t.id] = await probeTabUrl(t.url);
+        const probe = await probeTabUrl(t.url);
+        statusMap[t.id] = probe;
+        if (!global.__maceLastHealthState) global.__maceLastHealthState = new Map();
+        const isUp = Boolean(probe && probe.status === 'online');
+        const prevUp = global.__maceLastHealthState.get(t.id);
+        global.__maceLastHealthState.set(t.id, isUp);
+        if (prevUp === true && !isUp && typeof sendDesktopNotification === 'function') {
+          sendDesktopNotification(`${t.label} Offline`, `Service stopped responding (${t.url})`, t.id);
+        } else if (prevUp === false && isUp && typeof sendDesktopNotification === 'function') {
+          sendDesktopNotification(`${t.label} Recovered`, `Back online (${probe.latencyMs || 0}ms)`, t.id);
+        }
       })
     );
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('tab-statuses', statusMap);
@@ -2254,7 +2268,7 @@ async function pollStatusesAndTelemetry() {
     // mace-v1119-telem-diag
     await Promise.allSettled(tasks).then((results) => {
       const failed = results.filter((x) => x.status === 'rejected').length;
-      console.log('[telemetry] keys:', Object.keys(telemetryMap), 'failedTasks:', failed);
+      console.log('[telemetry] ' + Object.keys(telemetryMap).join(', ') + ' | failed=' + failed);
     });
     alertState.initialized = true;
     if (typeof lastTelemetry === 'object' && lastTelemetry !== null) {
@@ -2683,6 +2697,8 @@ function createMainWindow() {
     layoutViews();
     mainWindow.webContents.send('window-maximized', false);
   });
+  mainWindow.on('show', () => pollStatusesAndTelemetry());
+  mainWindow.on('restore', () => pollStatusesAndTelemetry());
 
   mainWindow.on('close', (e) => {
     if (!mainWindow.isMaximized()) {
@@ -2709,8 +2725,19 @@ ipcMain.handle('get-app-info', () => ({
   readme: readReadmeText()
 }));
 
+let _saveTelemetryDebounce = null;
+function schedulePostSaveTelemetryPoll() {
+  if (_saveTelemetryDebounce) clearTimeout(_saveTelemetryDebounce);
+  _saveTelemetryDebounce = setTimeout(() => {
+    _saveTelemetryDebounce = null;
+    pollStatusesAndTelemetry();
+    if (typeof pollNightscoutTelemetryOnce === 'function') pollNightscoutTelemetryOnce();
+  }, 600);
+}
+
 ipcMain.handle('save-config', (_, partial) => {
-  config = {
+  const prev = config;
+  const next = {
     ...config,
     ...partial,
     theme: { ...DEFAULT_THEME, ...(partial && partial.theme ? partial.theme : config.theme) },
@@ -2718,13 +2745,27 @@ ipcMain.handle('save-config', (_, partial) => {
     apiKeys: { ...DEFAULT_CONFIG.apiKeys, ...(partial && partial.apiKeys ? partial.apiKeys : config.apiKeys) },
     telemetryPrefs: mergeTelemetryPrefs(partial && partial.telemetryPrefs ? partial.telemetryPrefs : config.telemetryPrefs)
   };
+
+  const changed = (key) => JSON.stringify(prev[key]) !== JSON.stringify(next[key]);
+  const tabsOrThemeChanged = changed('tabs') || changed('theme');
+  const loginChanged = changed('launchAtLogin');
+  const hotkeyChanged = changed('globalShortcutEnabled');
+  const bambuChanged = partial && Object.prototype.hasOwnProperty.call(partial, 'bambuPrinters') && changed('bambuPrinters');
+  const telemetryChanged =
+    changed('tabs') ||
+    changed('apiKeys') ||
+    changed('telemetryEnabled') ||
+    changed('telemetryPrefs') ||
+    changed('statusDotsEnabled') ||
+    changed('nightscoutSiteUrl');
+
+  config = next;
   saveConfig();
-  applyLoginItemSetting();
-  registerGlobalHotkey();
-  ensureAllConfiguredViews();
-  pollStatusesAndTelemetry();
-  if (typeof pollNightscoutTelemetryOnce === 'function') pollNightscoutTelemetryOnce();
-  if (partial && Object.prototype.hasOwnProperty.call(partial, 'bambuPrinters') && typeof restartBambuClients === 'function') restartBambuClients();
+  if (loginChanged) applyLoginItemSetting();
+  if (hotkeyChanged) registerGlobalHotkey();
+  if (tabsOrThemeChanged) ensureAllConfiguredViews();
+  if (telemetryChanged) schedulePostSaveTelemetryPoll();
+  if (bambuChanged && typeof restartBambuClients === 'function') restartBambuClients();
   return config;
 });
 
@@ -3097,7 +3138,13 @@ app.whenReady().then(async () => {
   createMainWindow();
   registerGlobalHotkey();
 
-  statusTimer = setInterval(pollStatusesAndTelemetry, 15000);
+  let _statusPollTick = 0;
+  statusTimer = setInterval(() => {
+    _statusPollTick++;
+    const hidden = !mainWindow || mainWindow.isDestroyed() || !mainWindow.isVisible() || mainWindow.isMinimized();
+    if (hidden && (_statusPollTick % 4 !== 0)) return;
+    pollStatusesAndTelemetry();
+  }, 15000);
   const runBackgroundUpdateCheck = async (trigger) => {
     if (config.autoCheckUpdates === false) return;
     try {
@@ -3701,20 +3748,20 @@ const v1110Crypto = require('crypto');
 
 // 1. Split-View Swap & Ratio Persistence
 ipcMain.handle('swap-split-panes', () => {
-  if (!config.splitMode || !config.splitTabId || !config.activeTabId) {
+  if (!config.splitMode || !config.splitTab || !config.activeTab) {
     return { ok: false, message: 'Split-View is not active.' };
   }
-  const prevActive = config.activeTabId;
-  config.activeTabId = config.splitTabId;
-  config.splitTabId = prevActive;
+  const prevActive = config.activeTab;
+  config.activeTab = config.splitTab;
+  config.splitTab = prevActive;
   saveConfig();
   if (typeof layoutViews === 'function') layoutViews();
   if (typeof sendSplitState === 'function') sendSplitState();
   if (mainWindow && !mainWindow.isDestroyed()) {
-    mainWindow.webContents.send('active-tab-changed', config.activeTabId);
+    mainWindow.webContents.send('active-tab-changed', config.activeTab);
     mainWindow.webContents.send('toast', 'Swapped Split-View panes');
   }
-  return { ok: true, activeTabId: config.activeTabId, splitTabId: config.splitTabId };
+  return { ok: true, activeTab: config.activeTab, splitTab: config.splitTab };
 });
 
 ipcMain.handle('set-split-ratio', (_, ratio) => {
@@ -3731,7 +3778,7 @@ ipcMain.handle('set-split-ratio', (_, ratio) => {
 
 // 2. Per-Service Auto-Refresh Interval Control
 ipcMain.handle('set-tab-reload', (_, payload) => {
-  const tabId = (payload && payload.tabId) || config.activeTabId;
+  const tabId = (payload && payload.tabId) || config.activeTab;
   const sec = Math.max(0, Number(payload && payload.reloadSec) || 0);
   const tab = (config.tabs || []).find((t) => t.id === tabId);
   if (!tab) return { ok: false, message: 'Tab not found.' };
@@ -3900,31 +3947,7 @@ ipcMain.handle('import-encrypted-bundle', async (_, passphrase) => {
   }
 });
 
-// 6. Live Service Health Transition Alerts (Online <-> Offline)
-const v1110LastHealthState = new Map();
-setInterval(async () => {
-  try {
-    const enabled = (config.tabs || []).filter((t) => t && t.enabled && t.url);
-    for (const tab of enabled) {
-      if (typeof probeTabUrl !== 'function') break;
-      const start = Date.now();
-      const res = await probeTabUrl(tab.url, 2500);
-      const isUp = Boolean(res && (res.ok || res.online || res === true));
-      const ms = Date.now() - start;
-      const prev = v1110LastHealthState.get(tab.id);
-      v1110LastHealthState.set(tab.id, isUp);
-      if (prev === true && !isUp) {
-        if (typeof sendDesktopNotification === 'function') {
-          sendDesktopNotification(`${tab.label} Offline`, `Service stopped responding (${tab.url})`, tab.id);
-        }
-      } else if (prev === false && isUp) {
-        if (typeof sendDesktopNotification === 'function') {
-          sendDesktopNotification(`${tab.label} Recovered`, `Back online (${ms}ms)`, tab.id);
-        }
-      }
-    }
-  } catch (_) {}
-}, 45000);
+// 6. Live Service Health Transition Alerts merged into pollStatusesAndTelemetry() in v1.14
 // === v1110-enhancements-end ===
 // === v1113-nightscout-start ===
 (function ensureV1113OptionalTabs() {
@@ -4615,8 +4638,7 @@ ipcMain.handle('nest-command', async (_, payload) => {
   }
 });
 
-setTimeout(() => { pollIcalAgendaOnce(); pollNestStateOnce(); }, 8000);
-setInterval(pollIcalAgendaOnce, 10 * 60 * 1000);
+setTimeout(() => { pollNestStateOnce(); }, 8000);
 setInterval(() => pollNestStateOnce(), 60 * 1000);
 // === v1130-ical-nest-end ===
 
@@ -4889,8 +4911,7 @@ ipcMain.handle('clear-bosch-rinse-aid', async () => {
   return pollBoschStateOnce();
 });
 
-setTimeout(() => { pollAllCalendarsOnce(); pollBoschStateSafe(); }, 9500);
-setInterval(pollAllCalendarsOnce, 10 * 60 * 1000);
+setTimeout(() => { pollBoschStateSafe(); }, 9500);
 setInterval(() => pollBoschStateSafe(), 5 * 60 * 1000);
 // === v1130-multical-bosch-end ===
 
@@ -5561,77 +5582,6 @@ connectBambuPrinter = function(printer) {
   socket.on('close', scheduleReconnect);
 };
 
-const _origTestBambuHandler = ipcMain.rawListeners('test-bambu-printer');
-
-ipcMain.removeHandler('test-bambu-printer');
-ipcMain.handle('test-bambu-printer', (_, payload) => {
-  const mode = String((payload && payload.mode) || 'local').toLowerCase();
-  if (mode !== 'cloud') {
-    return new Promise((resolve) => {
-      const ip = String(payload && payload.ip || '').trim();
-      const serial = String(payload && payload.serial || '').trim();
-      const accessCode = String(payload && payload.accessCode || '').trim();
-      if (!ip || !serial || !accessCode) {
-        return resolve({ ok: false, error: 'Enter IP, Serial Number, and Access Code.' });
-      }
-      let settled = false;
-      const finish = (res) => {
-        if (settled) return;
-        settled = true;
-        try { sock.destroy(); } catch (_) {}
-        resolve(res);
-      };
-      const timer = setTimeout(() => finish({ ok: false, error: 'Timed out connecting to port 8883.' }), 5000);
-      const sock = bambuTls.connect({ host: ip, port: 8883, rejectUnauthorized: false }, () => {
-        sock.write(mqttBuildConnect(`mace-test-${Date.now().toString(36)}`, 'bblp', accessCode));
-      });
-      sock.on('data', (chunk) => {
-        if (chunk.length >= 4 && (chunk[0] >> 4) === 2) {
-          clearTimeout(timer);
-          if (chunk[3] === 0) finish({ ok: true, message: `Connected to ${ip}:8883 (MQTT OK)` });
-          else finish({ ok: false, error: `Auth rejected (CONNACK code ${chunk[3]}) — check Access Code.` });
-        }
-      });
-      sock.on('error', (err) => {
-        clearTimeout(timer);
-        finish({ ok: false, error: err && err.message ? err.message : 'TLS connection failed.' });
-      });
-    });
-  }
-
-  return new Promise((resolve) => {
-    const serial = String(payload && payload.serial || '').trim();
-    const cloudUser = String(payload && payload.cloudUser || '').trim();
-    const cloudToken = String(payload && payload.cloudToken || '').trim();
-    const host = getBambuCloudHost(payload && payload.cloudRegion);
-    if (!serial || !cloudUser || !cloudToken) {
-      return resolve({ ok: false, error: 'Enter Serial Number, Cloud User (u_...), and Cloud Access Token.' });
-    }
-    let settled = false;
-    const finish = (res) => {
-      if (settled) return;
-      settled = true;
-      try { sock.destroy(); } catch (_) {}
-      resolve(res);
-    };
-    const timer = setTimeout(() => finish({ ok: false, error: `Timed out connecting to ${host}:8883.` }), 6000);
-    const sock = bambuTls.connect({ host, port: 8883, servername: host, rejectUnauthorized: false }, () => {
-      sock.write(mqttBuildConnect(`mace-cloud-test-${Date.now().toString(36)}`, cloudUser, cloudToken));
-    });
-    sock.on('data', (chunk) => {
-      if (chunk.length >= 4 && (chunk[0] >> 4) === 2) {
-        clearTimeout(timer);
-        if (chunk[3] === 0) finish({ ok: true, message: `Connected to ${host}:8883 (Cloud MQTT OK)` });
-        else finish({ ok: false, error: `Cloud auth rejected (CONNACK code ${chunk[3]}) — check u_... ID and Access Token.` });
-      }
-    });
-    sock.on('error', (err) => {
-      clearTimeout(timer);
-      finish({ ok: false, error: err && err.message ? err.message : 'Cloud TLS connection failed.' });
-    });
-  });
-});
-
 ipcMain.handle('bambu-cloud-login', async (_, payload) => {
   try {
     const account = String(payload && payload.account || '').trim();
@@ -6220,8 +6170,12 @@ async function restoreGoveeSnapshots(snaps, powerOnly = false) {
   if (!apiKey || !Array.isArray(snaps) || !snaps.length) return;
   const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
 
-  for (const s of snaps) {
+  await Promise.all(snaps.map(async (s) => {
     if (!s.on) {
+      await sendGoveeCapability(headers, s.sku, s.id, {
+        type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
+      }).catch(() => {});
+      await sleepMs(350);
       await sendGoveeCapability(headers, s.sku, s.id, {
         type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
       }).catch(() => {});
@@ -6251,7 +6205,7 @@ async function restoreGoveeSnapshots(snaps, powerOnly = false) {
       live.colorHex = s.colorHex;
       live.colorTempK = s.colorTempK;
     }
-  }
+  }));
   if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
 }
 
@@ -6267,7 +6221,7 @@ async function flashGoveeDevices(deviceIds, colorHex, flashCount = 3) {
   const count = Math.max(1, Math.min(5, Number(flashCount) || 3));
 
   for (let i = 0; i < count; i++) {
-    for (const d of devs) {
+    await Promise.all(devs.map(async (d) => {
       await sendGoveeCapability(headers, d.sku, d.id, {
         type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 1
       }).catch(() => {});
@@ -6276,17 +6230,17 @@ async function flashGoveeDevices(deviceIds, colorHex, flashCount = 3) {
           type: 'devices.capabilities.color_setting', instance: 'colorRgb', value: rgbInt
         }).catch(() => {});
       }
-    }
-    await sleepMs(1200);
-    for (const d of devs) {
+    }));
+    await sleepMs(1100);
+    await Promise.all(devs.map(async (d) => {
       await sendGoveeCapability(headers, d.sku, d.id, {
         type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: 0
       }).catch(() => {});
-    }
-    if (i < count - 1) await sleepMs(900);
+    }));
+    if (i < count - 1) await sleepMs(750);
   }
 
-  await sleepMs(600);
+  await sleepMs(500);
   await restoreGoveeSnapshots(snaps, false);
 }
 
@@ -6628,19 +6582,7 @@ async function handleMultiTautulliGoveeAutomation(data) {
 // === v1132-multitaut-end ===
 
 // === v1132-watermark-start ===
-// Inject MACE AUDIO watermark into every loaded service WebContentsView
-function injectWatermarkIntoView(view) {
-  if (!view || !view.webContents || view.webContents.isDestroyed()) return;
-  view.webContents.on('did-finish-load', () => {
-    view.webContents.executeJavaScript(`
-      (function() {
-        if (document.getElementById('mace-audio-global-watermark')) return;
-        const wm = document.createElement('div');
-        /* v1133: disabled duplicate webview watermark; using shell.html footer */
-      })();
-    `).catch(() => {});
-  });
-}
+function injectWatermarkIntoView() {}
 // === v1132-watermark-end ===
 
 // === v1132-rolling-agenda-start ===
@@ -7001,6 +6943,91 @@ async function discoverNestCameras() {
   }
 }
 
+// === v11417-binary-data-shim ===
+(() => {
+  const Module = require('module');
+  const origResolve = Module._resolveFilename;
+  Module._resolveFilename = function(request, parent, isMain, options) {
+    if (
+      typeof request === 'string' &&
+      request.startsWith('lib/') &&
+      parent &&
+      typeof parent.filename === 'string' &&
+      parent.filename.includes('binary-data')
+    ) {
+      const idx = parent.filename.indexOf('binary-data');
+      const pkgRoot = parent.filename.slice(0, idx + 'binary-data'.length);
+      const sub = request.slice(4); // e.g. 'binary-stream'
+      const candidates = [
+        path.join(pkgRoot, 'src', sub),
+        path.join(pkgRoot, 'dist', sub),
+        path.join(pkgRoot, 'lib', sub),
+        path.join(pkgRoot, 'src', request),
+        path.join(pkgRoot, 'dist', request),
+        path.join(pkgRoot, request)
+      ];
+      for (const c of candidates) {
+        try { return origResolve.call(this, c, parent, isMain, options); } catch (_) {}
+      }
+    }
+    return origResolve.call(this, request, parent, isMain, options);
+  };
+})();
+// === v11417-binary-data-shim-end ===
+const { pathToFileURL: _ringPathToFileURL } = require('url');
+let cachedRingMod = null;
+
+async function loadRingModule() {
+  if (cachedRingMod && cachedRingMod.RingApi && cachedRingMod.RingRestClient) return cachedRingMod;
+
+  const appPath = app.getAppPath();
+  const base = appPath.includes('app.asar')
+    ? appPath.replace('app.asar', 'app.asar.unpacked')
+    : appPath;
+  const pkgRoots = [
+    path.join(base, 'node_modules', 'ring-client-api'),
+    path.join(appPath, 'node_modules', 'ring-client-api')
+  ];
+
+  const errors = [];
+  async function tryImportFirst(relPaths) {
+    for (const rootDir of pkgRoots) {
+      for (const rel of relPaths) {
+        const full = path.join(rootDir, rel);
+        if (fs.existsSync(full)) {
+          try {
+            return await import(_ringPathToFileURL(full).href);
+          } catch (e) {
+            errors.push(`${rel}: ${(e && e.message) || e}`);
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  let mod = await tryImportFirst(['lib/index.js', 'index.js']);
+  if (!mod) {
+    try { mod = await import('ring-client-api'); } catch (e) { errors.push(`pkg: ${(e && e.message) || e}`); }
+  }
+
+  const resolved = { ...(cachedRingMod || {}), ...(mod && mod.default ? mod.default : {}), ...(mod || {}) };
+
+  if (!resolved.RingApi) {
+    const apiMod = await tryImportFirst(['lib/api.js', 'lib/ring-api.js', 'lib/api/api.js', 'lib/api/ring-api.js']);
+    if (apiMod && apiMod.RingApi) resolved.RingApi = apiMod.RingApi;
+  }
+  if (!resolved.RingRestClient) {
+    const rcMod = await tryImportFirst(['lib/rest-client.js', 'lib/api/rest-client.js']);
+    if (rcMod && rcMod.RingRestClient) resolved.RingRestClient = rcMod.RingRestClient;
+  }
+
+  if (errors.length) resolved._loadErrors = errors.join(' | ');
+  if (resolved.RingApi || resolved.RingRestClient) {
+    cachedRingMod = resolved;
+  }
+  return resolved;
+}
 async function initRingCameras(overrideToken) {
   const token = getDecryptedRingToken(overrideToken);
   if (!token) {
@@ -7010,20 +7037,10 @@ async function initRingCameras(overrideToken) {
 
   let RingApi;
   try {
-    let ringMod;
-    try {
-      ringMod = require('ring-client-api');
-    } catch (reqErr) {
-      try {
-        const resolvedEntry = require.resolve('ring-client-api');
-        ringMod = require(resolvedEntry);
-      } catch (_resErr) {
-        ringMod = await import('ring-client-api');
-      }
-    }
+    const ringMod = await loadRingModule();
     RingApi = (ringMod && (ringMod.RingApi || (ringMod.default && ringMod.default.RingApi))) || null;
     if (!RingApi) {
-      throw new Error('RingApi export not found in ring-client-api');
+      throw new Error((ringMod && ringMod._loadErrors) ? ringMod._loadErrors : 'RingApi export not found in ring-client-api');
     }
   } catch (loadErr) {
     const detail = loadErr && loadErr.message ? loadErr.message : String(loadErr);
@@ -7345,7 +7362,12 @@ ipcMain.handle('ring-cloud-login', async (_, payload) => {
     return { ok: false, error: 'Enter your Ring email and password.' };
   }
 
-  let RingRestClient = loadRingRestClientClass(); if (!RingRestClient) { try { const rm = await import('ring-client-api'); RingRestClient = rm.RingRestClient; } catch (_) {} }
+  let RingRestClient = null;
+  try {
+    const rm = await loadRingModule();
+    RingRestClient = (rm && (rm.RingRestClient || (rm.default && rm.default.RingRestClient))) || null;
+  } catch (_) {}
+  
   if (!RingRestClient) {
     return { ok: false, error: 'Could not locate RingRestClient inside ring-client-api.' };
   }
@@ -7381,30 +7403,7 @@ ipcMain.handle('ring-cloud-login', async (_, payload) => {
 });
 // === v1132-ring-login-end ===
 
-// === v1132-ring-live-start ===
-const activeRingCalls = new Map(); // cameraId -> { call, keepAliveTimer }
 
-async function stopRingCallSession(cameraId) {
-  const key = String(cameraId || '');
-  const entry = activeRingCalls.get(key);
-  if (!entry) return;
-  if (entry.keepAliveTimer) clearInterval(entry.keepAliveTimer);
-  try {
-    if (entry.call && typeof entry.call.stop === 'function') {
-      await entry.call.stop();
-    }
-  } catch (_) {}
-  activeRingCalls.delete(key);
-}
-
-
-
-app.on('before-quit', () => {
-  for (const id of Array.from(activeRingCalls.keys())) {
-    stopRingCallSession(id);
-  }
-});
-// === v1132-ring-live-end ===
 
 // === v1133-config-export-start ===
 function v1133WalkDecrypt(val) {
@@ -7557,3 +7556,1044 @@ ipcMain.handle('clear-ring-token', async () => {
   }
 });
 // === v1133-clear-ring-token-end ===
+
+// === v1140-diagnostics-log-start ===
+(() => {
+  const MAX_LOG_BYTES = 512 * 1024;
+  const origLog = console.log.bind(console);
+  const origErr = console.error.bind(console);
+
+  function getDiagLogPath() {
+    return path.join(app.getPath('userData'), 'mace-command.log');
+  }
+
+  function appendDiagLine(level, args) {
+    try {
+      const logPath = getDiagLogPath();
+      const msg = args.map((a) => {
+        if (a instanceof Error) return a.stack || a.message;
+        if (typeof a === 'object' && a !== null) {
+          try { return JSON.stringify(a); } catch (_) { return String(a); }
+        }
+        return String(a);
+      }).join(' ');
+      const line = `[${new Date().toISOString()}] [${level}] ${msg}\n`;
+      if (fs.existsSync(logPath) && fs.statSync(logPath).size > MAX_LOG_BYTES) {
+        const tail = fs.readFileSync(logPath, 'utf8').slice(-Math.floor(MAX_LOG_BYTES / 2));
+        fs.writeFileSync(logPath, tail + line, 'utf8');
+      } else {
+        fs.appendFileSync(logPath, line, 'utf8');
+      }
+    } catch (_) {}
+  }
+
+  console.log = (...args) => { origLog(...args); appendDiagLine('INFO', args); };
+  console.error = (...args) => { origErr(...args); appendDiagLine('ERROR', args); };
+  process.on('uncaughtException', (err) => appendDiagLine('UNCAUGHT', [err]));
+  process.on('unhandledRejection', (reason) => appendDiagLine('REJECTION', [reason]));
+
+  ipcMain.handle('export-diagnostics-log', async () => {
+    try {
+      const logPath = getDiagLogPath();
+      const header = `Mace Command Diagnostics\nVersion: v${app.getVersion()}\nPlatform: ${process.platform} (${process.arch})\nElectron: ${process.versions.electron}\nExported: ${new Date().toISOString()}\n${'='.repeat(60)}\n`;
+      const body = fs.existsSync(logPath) ? fs.readFileSync(logPath, 'utf8') : '(No log entries yet)\n';
+      const saveRes = await dialog.showSaveDialog(mainWindow || undefined, {
+        title: 'Export Mace Command Diagnostics Log',
+        defaultPath: path.join(app.getPath('desktop'), `mace-command-diagnostics-v${app.getVersion()}.log`),
+        filters: [{ name: 'Log Files', extensions: ['log', 'txt'] }]
+      });
+      if (saveRes.canceled || !saveRes.filePath) return { ok: false, canceled: true };
+      fs.writeFileSync(saveRes.filePath, header + body, 'utf8');
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('toast', 'Diagnostics log exported');
+      }
+      return { ok: true, filePath: saveRes.filePath };
+    } catch (err) {
+      return { ok: false, error: (err && err.message) || String(err) };
+    }
+  });
+})();
+// === v1140-diagnostics-log-end ===
+
+// === v1140-major-upgrades-start ===
+(() => {
+  // 1. Unified Notification & Event Timeline
+  const eventHistory = [];
+  const MAX_EVENTS = 150;
+
+  function recordTimelineEvent(title, body, tabId, category = 'system', iconPath = '') {
+    let iconDataUrl = '';
+    if (iconPath && typeof iconPath === 'string') {
+      if (iconPath.startsWith('data:image/')) {
+        iconDataUrl = iconPath;
+      } else if (fs.existsSync(iconPath)) {
+        try {
+          iconDataUrl = 'data:image/jpeg;base64,' + fs.readFileSync(iconPath).toString('base64');
+        } catch (_) {}
+      }
+    }
+    const entry = {
+      id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
+      ts: Date.now(),
+      title: String(title || 'Mace Command'),
+      body: String(body || ''),
+      tabId: tabId || '',
+      category,
+      iconDataUrl
+    };
+    eventHistory.unshift(entry);
+    if (eventHistory.length > MAX_EVENTS) eventHistory.length = MAX_EVENTS;
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('timeline-updated', eventHistory.slice(0, 80));
+    }
+    evaluateIftttRulesFromEvent(entry);
+  }
+
+  // Wrap sendDesktopNotification so every alert is logged & triggers IFTTT rules
+  if (typeof sendDesktopNotification === 'function') {
+    const _origNotify = sendDesktopNotification;
+    sendDesktopNotification = function(title, body, tabId, iconPath) {
+      const tLow = String(title || '').toLowerCase();
+      let cat = 'system';
+      if (tLow.includes('ring')) cat = 'ring';
+      else if (tLow.includes('protect')) cat = 'protect';
+      else if (tLow.includes('nightscout')) cat = 'nightscout';
+      else if (tLow.includes('bambu') || tLow.includes('print')) cat = 'bambu';
+      else if (tLow.includes('bosch') || tLow.includes('dishwasher')) cat = 'bosch';
+      else if (tLow.includes('sabnzbd') || tLow.includes('downloaded')) cat = 'sabnzbd';
+      else if (tLow.includes('offline') || tLow.includes('recovered')) cat = 'health';
+      recordTimelineEvent(title, body, tabId, cat, iconPath);
+      return _origNotify(title, body, tabId, (iconPath && String(iconPath).startsWith('data:')) ? null : iconPath);
+    };
+  }
+
+  ipcMain.handle('get-event-timeline', () => eventHistory.slice(0, 80));
+  global.__maceRecordEvent = recordTimelineEvent;
+  ipcMain.handle('test-timeline-event', () => {
+    recordTimelineEvent('Test Event', 'Notification timeline & Mission Control Recent Events are working.', '', 'system');
+    return { ok: true };
+  });
+  setTimeout(() => {
+    recordTimelineEvent(`Mace Command v${app.getVersion()} Ready`, 'Mission Control & background telemetry active.', '', 'system');
+  }, 4000);
+  ipcMain.handle('clear-event-timeline', () => {
+    eventHistory.length = 0;
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('timeline-updated', []);
+    return { ok: true };
+  });
+
+  // 2. Visual IFTTT Automation Rule Engine
+  function getIftttRules() {
+    return Array.isArray(config && config.iftttRules) ? config.iftttRules : [];
+  }
+
+  async function executeIftttAction(rule, ev) {
+    try {
+      const act = String(rule.action || '');
+      if (act === 'govee-flash' && typeof flashGoveeDevices === 'function') {
+        const ids = (Array.isArray(rule.deviceIds) && rule.deviceIds.length) ? rule.deviceIds : (rule.targetId ? [rule.targetId] : (lastGoveeState.devices || []).filter((d) => !rule.room || d.room === rule.room).map((d) => d.id));
+        await flashGoveeDevices(ids, rule.color || '#ef4444', 3);
+      } else if (act === 'govee-room-off' || act === 'govee-room-on') {
+        const apiKey = typeof getDecryptedGoveeKey === 'function' ? getDecryptedGoveeKey() : '';
+        if (apiKey) {
+          const headers = { 'Govee-API-Key': apiKey, Accept: 'application/json' };
+          const onVal = act === 'govee-room-on' ? 1 : 0;
+          const devs = (lastGoveeState.devices || []).filter((d) => d && (!rule.room || d.room === rule.room));
+          for (const d of devs) {
+            await sendGoveeCapability(headers, d.sku, d.id, {
+              type: 'devices.capabilities.on_off', instance: 'powerSwitch', value: onVal
+            }).catch(() => {});
+            d.on = Boolean(onVal);
+          }
+          if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('govee-updated', { ...lastGoveeState });
+        }
+      } else if (act === 'nest-eco' && lastNestState && lastNestState.deviceName) {
+        const nc = getDecryptedNestConfig();
+        const token = await ensureNestToken(nc);
+        await httpPostJson(`https://smartdevicemanagement.googleapis.com/v1/${lastNestState.deviceName}:executeCommand`, {
+          command: 'sdm.devices.commands.ThermostatEco.SetMode',
+          params: { mode: 'MANUAL_ECO' }
+        }, 5000, { Authorization: `Bearer ${token}` }).catch(() => {});
+      } else if (act === 'sab-throttle') {
+        const sabTab = (config.tabs || []).find((t) => t.id === 'sabnzbd');
+        const rawKey = (config.apiKeys && config.apiKeys.sabnzbd) || '';
+        const sabKey = typeof decryptSecret === 'function' ? (decryptSecret(rawKey) || rawKey) : rawKey;
+        if (sabTab && sabKey) {
+          const base = String(sabTab.url || '').replace(/\/+$/, '');
+          await httpGetJson(`${base}/api?mode=config&name=speedlimit&value=25&output=json&apikey=${encodeURIComponent(sabKey)}`, 3500).catch(() => {});
+        }
+      } else if (act === 'pop-protect' && typeof openProtectPip === 'function') {
+        openProtectPip();
+      } else if (act === 'webhook' && rule.webhookUrl) {
+        await httpPostJson(rule.webhookUrl, { rule: rule.name, event: ev }, 4000).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  function isWithinIftttTimeWindow(rule) {
+    const startStr = String((rule && rule.startTime) || '').trim();
+    const endStr = String((rule && rule.endTime) || '').trim();
+    if (!startStr || !endStr) return true;
+    const toMins = (s) => {
+      const m = s.match(/^(\d{1,2}):(\d{2})$/);
+      return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : null;
+    };
+    const sMin = toMins(startStr);
+    const eMin = toMins(endStr);
+    if (sMin === null || eMin === null || sMin === eMin) return true;
+    const now = new Date();
+    const cur = now.getHours() * 60 + now.getMinutes();
+    return sMin < eMin ? (cur >= sMin && cur <= eMin) : (cur >= sMin || cur <= eMin);
+  }
+
+  function evaluateIftttRulesFromEvent(ev) {
+    const t = (ev.title + ' ' + ev.body).toLowerCase();
+    for (const rule of getIftttRules()) {
+      if (!rule || !rule.enabled || !isWithinIftttTimeWindow(rule)) continue;
+      let matched = false;
+      if (rule.trigger === 'ring-doorbell' && t.includes('ring doorbell')) matched = true;
+      else if (rule.trigger === 'ring-motion' && t.includes('ring motion')) matched = true;
+      else if (rule.trigger === 'ns-low' && t.includes('nightscout low')) matched = true;
+      else if (rule.trigger === 'ns-high' && t.includes('nightscout high')) matched = true;
+      else if (rule.trigger === 'bambu-finish' && t.includes('print finished')) matched = true;
+      else if (rule.trigger === 'bambu-fail' && t.includes('print failed')) matched = true;
+      else if (rule.trigger === 'bosch-done' && t.includes('dishwasher finished')) matched = true;
+      else if (rule.trigger === 'protect-motion' && t.includes('protect motion')) matched = true;
+      else if (rule.trigger === 'protect-doorbell' && t.includes('protect doorbell')) matched = true;
+      else if (rule.trigger === 'service-offline' && t.includes('offline')) matched = true;
+      if (matched) executeIftttAction(rule, ev);
+    }
+  }
+
+  ipcMain.handle('get-ifttt-rules', () => getIftttRules());
+  ipcMain.handle('save-ifttt-rules', (_, rules) => {
+    config.iftttRules = Array.isArray(rules) ? rules : [];
+    saveConfig();
+    return { ok: true, rules: config.iftttRules };
+  });
+  ipcMain.handle('test-ifttt-rule', async (_, rule) => {
+    await executeIftttAction(rule || {}, { title: 'Test Trigger', body: 'Manual test', ts: Date.now() });
+    return { ok: true };
+  });
+
+  // 3. Local LAN Telemetry & Control API Server (Port 3742)
+  let lanApiServer = null;
+  let lanApiPort = 3742;
+
+  function buildUnifiedLanState() {
+    return {
+      version: app.getVersion(),
+      ts: Date.now(),
+      telemetry: (typeof lastTelemetry === 'object' && lastTelemetry) ? lastTelemetry : {},
+      bambu: (typeof bambuStates === 'object' && bambuStates) ? bambuStates : {},
+      nest: (typeof lastNestState === 'object' && lastNestState) ? lastNestState : null,
+      bosch: (typeof lastBoschState === 'object' && lastBoschState) ? lastBoschState : null,
+      govee: (typeof lastGoveeState === 'object' && lastGoveeState) ? {
+        ok: lastGoveeState.ok,
+        onCount: (lastGoveeState.devices || []).filter((d) => d && d.on).length,
+        total: (lastGoveeState.devices || []).length,
+        devices: (lastGoveeState.devices || []).map((d) => ({ id: d.id, name: d.name, room: d.room, on: d.on, brightness: d.brightness }))
+      } : null,
+      cameras: (typeof lastCamerasState === 'object' && lastCamerasState) ? {
+        nestCount: (lastCamerasState.nest || []).length,
+        ringCount: (lastCamerasState.ring || []).length
+      } : null,
+      recentEvents: eventHistory.slice(0, 15)
+    };
+  }
+
+  function startOrStopLanApi() {
+    const enabled = Boolean(config && config.lanApiEnabled);
+    lanApiPort = Math.max(1024, Math.min(65535, Number(config && config.lanApiPort) || 3742));
+    if (lanApiServer) {
+      try { lanApiServer.close(); } catch (_) {}
+      lanApiServer = null;
+    }
+    if (!enabled) return;
+
+    lanApiServer = http.createServer((req, res) => {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Api-Key');
+      if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+
+      const reqToken = String((config && config.lanApiToken) || '').trim();
+      if (reqToken) {
+        const provided = String(req.headers['x-api-key'] || '').trim();
+        if (provided !== reqToken) {
+          res.writeHead(401, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+        }
+      }
+
+      if (req.method === 'GET' && req.url === '/api/state') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify(buildUnifiedLanState()));
+      }
+      if (req.method === 'GET' && req.url === '/api/events') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ ok: true, events: eventHistory.slice(0, 50) }));
+      }
+      if (req.method === 'POST' && req.url === '/api/action') {
+        let body = '';
+        req.on('data', (c) => { body += c.toString('utf8'); if (body.length > 32768) req.destroy(); });
+        req.on('end', async () => {
+          try {
+            const p = JSON.parse(body || '{}');
+            if (p.action === 'switch-tab' && p.tabId) switchToTab(p.tabId);
+            else if (p.action === 'sab-toggle') ipcMain.emit('sab-toggle-pause');
+            else if (p.action === 'pihole-pause') togglePiholeBlocking(Number(p.seconds) || 300);
+            else if (p.action === 'govee-room' && p.room) {
+              await executeIftttAction({ action: p.on ? 'govee-room-on' : 'govee-room-off', room: p.room }, {});
+            } else if (p.action === 'refresh') {
+              pollStatusesAndTelemetry();
+            }
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: true }));
+          } catch (e) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: e.message }));
+          }
+        });
+        return;
+      }
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: false, error: 'Not found. Use GET /api/state, GET /api/events, or POST /api/action' }));
+    });
+    lanApiServer.on('error', (err) => console.error('[LAN API] Error:', err.message));
+    lanApiServer.listen(lanApiPort, '0.0.0.0', () => {
+      console.log(`[LAN API] Listening on http://0.0.0.0:${lanApiPort}/api/state`);
+    });
+  }
+
+  ipcMain.handle('get-lan-api-config', () => {
+    const os = require('os');
+    const nets = os.networkInterfaces();
+    let lanIp = '127.0.0.1';
+    for (const list of Object.values(nets)) {
+      for (const iface of (list || [])) {
+        if (iface.family === 'IPv4' && !iface.internal) { lanIp = iface.address; break; }
+      }
+    }
+    return {
+      enabled: Boolean(config && config.lanApiEnabled),
+      port: Number(config && config.lanApiPort) || 3742,
+      token: String((config && config.lanApiToken) || ''),
+      url: `http://${lanIp}:${Number(config && config.lanApiPort) || 3742}/api/state`
+    };
+  });
+
+  ipcMain.handle('save-lan-api-config', (_, payload) => {
+    config.lanApiEnabled = Boolean(payload && payload.enabled);
+    config.lanApiPort = Math.max(1024, Math.min(65535, Number(payload && payload.port) || 3742));
+    config.lanApiToken = String((payload && payload.token) || '').trim();
+    saveConfig();
+    startOrStopLanApi();
+    return { ok: true };
+  });
+
+  app.whenReady().then(() => setTimeout(startOrStopLanApi, 3000));
+  app.on('before-quit', () => { if (lanApiServer) try { lanApiServer.close(); } catch (_) {} });
+})();
+// === v1140-major-upgrades-end ===
+
+// === v1141-event-and-protect-enhancements-start ===
+(() => {
+  // Reliable SABnzbd completed-download detector (catches fast fiber downloads)
+  const seenCompletedNzoIds = new Set();
+  let sabHistInit = false;
+
+  async function checkSabHistoryForEvents() {
+    try {
+      const sabTab = (config.tabs || []).find((t) => t && t.id === 'sabnzbd' && t.enabled);
+      const rawKey = (config.apiKeys && config.apiKeys.sabnzbd) || '';
+      const sabKey = rawKey && typeof decryptSecret === 'function' ? (decryptSecret(rawKey) || rawKey) : rawKey;
+      if (!sabTab || !sabKey) return;
+      const base = String(sabTab.url || '').replace(/\/+$/, '');
+      const hist = await httpGetJson(`${base}/api?mode=history&limit=10&output=json&apikey=${encodeURIComponent(sabKey)}`, 3500);
+      const slots = (hist && hist.history && Array.isArray(hist.history.slots)) ? hist.history.slots : [];
+      if (!slots.length) return;
+      if (!sabHistInit) {
+        sabHistInit = true;
+        for (const s of slots) {
+          if (String(s.status || '').toLowerCase() === 'completed' && s.nzo_id) {
+            seenCompletedNzoIds.add(String(s.nzo_id));
+          }
+        }
+        return;
+      }
+      const newSlots = [];
+      for (const s of slots) {
+        const id = String(s.nzo_id || '');
+        if (!id) continue;
+        if (String(s.status || '').toLowerCase() === 'completed' && !seenCompletedNzoIds.has(id)) {
+          seenCompletedNzoIds.add(id);
+          newSlots.push(s);
+        }
+      }
+      if (seenCompletedNzoIds.size > 200) {
+        const keep = Array.from(seenCompletedNzoIds).slice(-100);
+        seenCompletedNzoIds.clear();
+        keep.forEach((k) => seenCompletedNzoIds.add(k));
+      }
+      const seerrTabRef = (config.tabs || []).find((t) => t && t.id === 'seerr');
+      const rawSeerrKey = (config.apiKeys && config.apiKeys.seerr) || '';
+      const seerrKey = rawSeerrKey && typeof decryptSecret === 'function' ? (decryptSecret(rawSeerrKey) || rawSeerrKey) : rawSeerrKey;
+
+      for (const s of newSlots.reverse()) {
+        const clean = typeof cleanMediaTitle === 'function' ? (cleanMediaTitle(s.name) || s.name) : s.name;
+        const catStr = (s.category && s.category !== '*') ? String(s.category) : '';
+        const sizeStr = s.size ? String(s.size) : '';
+        let speedStr = '';
+        const bytes = Number(s.bytes) || 0;
+        const dlSec = Number(s.download_time) || 0;
+        if (bytes > 0 && dlSec > 0) {
+          const bps = bytes / dlSec;
+          if (bps >= 1024 * 1024 * 1024) speedStr = `${(bps / (1024 * 1024 * 1024)).toFixed(2)} GB/s`;
+          else if (bps >= 1024 * 1024) speedStr = `${(bps / (1024 * 1024)).toFixed(1)} MB/s`;
+          else if (bps >= 1024) speedStr = `${Math.round(bps / 1024)} KB/s`;
+        }
+        const metaParts = [catStr, sizeStr, speedStr].filter(Boolean).join(' • ');
+        const bodyText = metaParts ? `${metaParts} — ${s.name}` : String(s.name || '');
+
+        let iconPath = null;
+        if (seerrTabRef && seerrTabRef.url && seerrKey && clean && typeof downloadArtworkTemp === 'function') {
+          try {
+            const seerrBase = String(seerrTabRef.url).replace(/\/+$/, '');
+            const searchRes = await httpGetJson(
+              `${seerrBase}/api/v1/search?query=${encodeURIComponent(clean)}&page=1`,
+              3500,
+              { 'X-Api-Key': seerrKey }
+            );
+            const first = searchRes && Array.isArray(searchRes.results)
+              ? searchRes.results.find((r) => r && r.posterPath)
+              : null;
+            if (first && first.posterPath) {
+              iconPath = await downloadArtworkTemp(`https://image.tmdb.org/t/p/w185${first.posterPath}`, first.id || clean);
+            }
+          } catch (_) {}
+        }
+        sendDesktopNotification(`Downloaded: ${clean}`, bodyText, 'sabnzbd', iconPath);
+      }
+    } catch (_) {}
+  }
+
+  // UniFi Protect Motion & Doorbell Ring detector for Timeline + IFTTT + Mission Control
+  const lastProtectMotion = new Map();
+  const lastProtectRing = new Map();
+
+  async function checkProtectEvents() {
+    try {
+      const protectTab = (config.tabs || []).find((t) => t && t.id === 'protect' && t.enabled);
+      const rawKey = (config.apiKeys && config.apiKeys.protect) || '';
+      const apiKey = rawKey && typeof decryptSecret === 'function' ? (decryptSecret(rawKey) || rawKey) : rawKey;
+      if (!protectTab || !apiKey) return;
+      const origin = new URL(protectTab.url).origin;
+      const cams = await httpGetJson(`${origin}/proxy/protect/integration/v1/cameras`, 3500, { 'X-API-Key': apiKey, Accept: 'application/json' });
+      const list = Array.isArray(cams) ? cams : (Array.isArray(cams && cams.data) ? cams.data : []);
+      const now = Date.now();
+      for (const c of list) {
+        if (!c) continue;
+        const cid = String(c.id || c.name || '');
+        const cname = String(c.name || 'Protect Camera');
+        if (c.isMotionDetected || c.isMotionCurrentlyDetected) {
+          if (now - (lastProtectMotion.get(cid) || 0) > 45000) {
+            lastProtectMotion.set(cid, now);
+            sendDesktopNotification(`Protect Motion: ${cname}`, `Motion detected on ${cname}.`, 'protect');
+            if (mainWindow && !mainWindow.isDestroyed()) {
+              mainWindow.webContents.send('camera-alert', { source: 'protect', kind: 'motion', cameraId: cid, name: cname, ts: now });
+            }
+          }
+        }
+        const ringTs = Number(c.lastRing || 0);
+        if (ringTs > 0 && (now - ringTs) < 25000 && ringTs !== lastProtectRing.get(cid)) {
+          lastProtectRing.set(cid, ringTs);
+          sendDesktopNotification(`Protect Doorbell: ${cname}`, `Someone rang ${cname}!`, 'protect');
+          if (mainWindow && !mainWindow.isDestroyed()) {
+            mainWindow.webContents.send('camera-alert', { source: 'protect', kind: 'doorbell', cameraId: cid, name: cname, ts: now });
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  setInterval(() => { checkSabHistoryForEvents(); checkProtectEvents(); }, 15000);
+  setTimeout(() => { checkSabHistoryForEvents(); checkProtectEvents(); }, 8000);
+})();
+// === v1141-event-and-protect-enhancements-end ===
+
+// === v1142-tautulli-activity-start ===
+function httpGetBuffer(rawUrl, timeoutMs = 4500, extraHeaders = {}) {
+  return new Promise((resolve) => {
+    try {
+      const parsed = new URL(rawUrl);
+      const client = parsed.protocol === 'https:' ? https : http;
+      const req = client.get({
+        hostname: parsed.hostname,
+        port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+        path: `${parsed.pathname}${parsed.search}`,
+        headers: { 'User-Agent': 'Mace-Command', ...extraHeaders },
+        family: 4,
+        rejectUnauthorized: false,
+        timeout: timeoutMs
+      }, (res) => {
+        if (res.statusCode !== 200) { res.resume(); return resolve(null); }
+        const chunks = [];
+        res.on('data', (c) => chunks.push(c));
+        res.on('end', () => resolve(Buffer.concat(chunks)));
+      });
+      req.on('timeout', () => { req.destroy(); resolve(null); });
+      req.on('error', () => resolve(null));
+    } catch (_) { resolve(null); }
+  });
+}
+
+ipcMain.handle('get-tautulli-activity', async () => {
+  try {
+    const tautTab = (config.tabs || []).find((t) => t && t.id === 'tautulli');
+    const rawKey = (config.apiKeys && config.apiKeys.tautulli) || '';
+    const apiKey = rawKey && typeof decryptSecret === 'function' ? (decryptSecret(rawKey) || rawKey) : rawKey;
+    if (!tautTab || !tautTab.url || !apiKey) return { ok: false, configured: false, sessions: [] };
+    const base = String(tautTab.url).replace(/\/+$/, '');
+    const res = await httpGetJson(`${base}/api/v2?apikey=${encodeURIComponent(apiKey)}&cmd=get_activity`, 4500);
+    const data = res && res.response && res.response.data;
+    const rawSessions = Array.isArray(data && data.sessions) ? data.sessions : [];
+
+    const sessions = await Promise.all(rawSessions.map(async (s) => {
+      const thumbPath = s.grandparent_thumb || s.parent_thumb || s.thumb || '';
+      let posterDataUrl = '';
+      if (thumbPath) {
+        const imgUrl = `${base}/api/v2?apikey=${encodeURIComponent(apiKey)}&cmd=pms_image_proxy&img=${encodeURIComponent(thumbPath)}&width=240&height=360&fallback=poster`;
+        if (global.__tautPosterCache && global.__tautPosterCache.has(thumbPath)) {
+          posterDataUrl = global.__tautPosterCache.get(thumbPath);
+        } else {
+          const buf = await httpGetBuffer(imgUrl, 3500);
+          if (buf && buf.length > 100) {
+            posterDataUrl = 'data:image/jpeg;base64,' + buf.toString('base64');
+            if (global.__tautPosterCache) global.__tautPosterCache.set(thumbPath, posterDataUrl);
+          }
+        }
+      }
+      const cap = (v) => v ? String(v).replace(/\b\w/g, (c) => c.toUpperCase()) : '';
+      const vDec = cap(s.stream_video_decision || s.video_decision || 'direct play');
+      const aDec = cap(s.stream_audio_decision || s.audio_decision || 'direct play');
+      const cDec = cap(s.stream_container_decision || s.container_decision || 'direct play');
+      const tDec = cap(s.transcode_decision || 'direct play');
+
+      const srcCont = String(s.container || '').toUpperCase();
+      const dstCont = String(s.stream_container || srcCont).toUpperCase();
+      const containerText = cDec.toLowerCase().includes('transcode') || cDec.toLowerCase().includes('copy')
+        ? `Converting (${srcCont} → ${dstCont})`
+        : `${cDec} (${srcCont || 'MP4'})`;
+
+      const vCodec = String(s.stream_video_codec || s.video_codec || '').toUpperCase();
+      const vRes = String(s.stream_video_full_resolution || s.video_full_resolution || '');
+      const videoText = `${vDec} (${[vCodec, vRes].filter(Boolean).join(' ')})`;
+
+      const aLang = s.audio_language ? `${s.audio_language} - ` : '';
+      const aSrc = `${String(s.audio_codec || '').toUpperCase()} ${s.audio_channel_layout || s.audio_channels || ''}`.trim();
+      const aDst = `${String(s.stream_audio_codec || '').toUpperCase()} ${s.stream_audio_channel_layout || s.stream_audio_channels || ''}`.trim();
+      const audioText = aDec.toLowerCase().includes('transcode') && aSrc && aDst
+        ? `${aDec} (${aLang}${aSrc} → ${aDst})`
+        : `${aDec} (${aLang}${aDst || aSrc})`;
+
+      const subText = (s.subtitles === 1 || s.subtitles === '1' || s.stream_subtitle_decision)
+        ? `${cap(s.stream_subtitle_decision || 'On')} (${String(s.stream_subtitle_codec || s.subtitle_codec || '').toUpperCase()})`
+        : 'None';
+
+      return {
+        user: String(s.friendly_name || s.user || 'Unknown'),
+        product: String(s.product || 'Plex'),
+        player: String(s.player || ''),
+        quality: `${s.quality_profile || 'Original'}${s.stream_bitrate ? ' (' + (Number(s.stream_bitrate) / 1000).toFixed(1) + ' Mbps)' : ''}`,
+        stream: `${tDec}${s.transcode_throttled ? ' (Throttled)' : ''}`,
+        container: containerText,
+        video: videoText,
+        audio: audioText,
+        subtitle: subText,
+        location: String(s.location || 'wan').toUpperCase(),
+        ip: String(s.ip_address_public || s.ip_address || 'Local'),
+        bandwidthMbps: s.bandwidth ? (Number(s.bandwidth) / 1000).toFixed(1) : '0.0',
+        progressPercent: Math.max(0, Math.min(100, Number(s.progress_percent) || 0)),
+        viewOffset: Number(s.view_offset) || 0,
+        duration: Number(s.duration) || 0,
+        state: String(s.state || 'playing').toLowerCase(),
+        mediaType: String(s.media_type || ''),
+        title: String(s.full_title || s.title || 'Unknown Title'),
+        seasonEp: (s.parent_media_index && s.media_index) ? `S${s.parent_media_index} • E${s.media_index}` : (s.year ? String(s.year) : ''),
+        posterDataUrl
+      };
+    }));
+
+    return {
+      ok: true,
+      configured: true,
+      streamCount: Number(data && data.stream_count) || sessions.length,
+      transcodeCount: Number(data && data.stream_count_transcode) || 0,
+      totalMbps: data && data.total_bandwidth ? (Number(data.total_bandwidth) / 1000).toFixed(1) : '0.0',
+      wanMbps: data && data.wan_bandwidth ? (Number(data.wan_bandwidth) / 1000).toFixed(1) : '0.0',
+      sessions
+    };
+  } catch (err) {
+    return { ok: false, configured: true, sessions: [], error: (err && err.message) || 'Tautulli error' };
+  }
+});
+// === v1142-tautulli-activity-end ===
+// === v1143-protect-events-start ===
+(() => {
+  const seenProtectEventIds = new Set();
+  let protectEventsBootstrapped = false;
+  const lastCamMotionTs = new Map();
+  const lastCamRingTs = new Map();
+  const lastCamMotionFlag = new Map();
+  let latestProtectMotion = { name: '', ts: 0, cameraId: '' };
+
+  function getProtectCtx() {
+    const protectTab = (config.tabs || []).find((t) => t && t.id === 'protect' && t.enabled);
+    if (!protectTab || !protectTab.url) return null;
+    const origin = new URL(protectTab.url).origin;
+    const rawKey = (config.apiKeys && config.apiKeys.protect) || '';
+    const apiKey = rawKey && typeof decryptSecret === 'function' ? (decryptSecret(rawKey) || rawKey) : rawKey;
+    return { origin, apiKey };
+  }
+
+  async function fetchProtectSnapshotDataUrl(origin, camId, apiKey) {
+    if (!origin || !camId) return '';
+    try {
+      const protectSes = session.fromPartition('persist:protect');
+      const r = await protectSes.fetch(`${origin}/proxy/protect/api/cameras/${encodeURIComponent(camId)}/snapshot?w=640&h=360&ts=${Date.now()}`);
+      if (r && r.ok) {
+        const ab = await r.arrayBuffer();
+        if (ab && ab.byteLength > 200) return 'data:image/jpeg;base64,' + Buffer.from(ab).toString('base64');
+      }
+    } catch (_) {}
+    if (apiKey) {
+      const buf = await httpGetBuffer(`${origin}/proxy/protect/integration/v1/cameras/${encodeURIComponent(camId)}/snapshot`, 3500, { 'X-API-Key': apiKey });
+      if (buf && buf.length > 200) return 'data:image/jpeg;base64,' + buf.toString('base64');
+    }
+    return '';
+  }
+
+  ipcMain.handle('get-protect-snapshot', async (_, cameraId) => {
+    try {
+      const ctx = getProtectCtx();
+      if (!ctx || !cameraId) return { ok: false };
+      const dataUrl = await fetchProtectSnapshotDataUrl(ctx.origin, String(cameraId), ctx.apiKey);
+      return dataUrl ? { ok: true, dataUrl } : { ok: false };
+    } catch (_) {
+      return { ok: false };
+    }
+  });
+
+  ipcMain.handle('get-protect-summary', async () => {
+    try {
+      const ctx = getProtectCtx();
+      if (!ctx) return { ok: false, version: '', protectUpdate: false, networkUpdate: false, lastMotion: latestProtectMotion };
+      let version = '';
+      let protectUpdate = false;
+      let networkUpdate = false;
+
+      // 1. Protect version via Integration API /meta/info
+      if (ctx.apiKey) {
+        try {
+          const info = await httpGetJson(`${ctx.origin}/proxy/protect/integration/v1/meta/info`, 3000, { 'X-API-Key': ctx.apiKey, Accept: 'application/json' });
+          if (info && info.applicationVersion) version = String(info.applicationVersion);
+        } catch (_) {}
+      }
+
+      // 2. Check UniFi OS /api/system for Protect & Network update availability (plus version fallback)
+      for (const part of ['persist:protect', 'persist:network']) {
+        try {
+          const ses = session.fromPartition(part);
+          const r = await ses.fetch(`${ctx.origin}/api/system`, { headers: { Accept: 'application/json' } });
+          if (r && r.ok) {
+            const sys = await r.json();
+            const apps = Array.isArray(sys && sys.apps) ? sys.apps : (Array.isArray(sys && sys.applications) ? sys.applications : []);
+            for (const a of apps) {
+              const nm = String((a && (a.name || a.id)) || '').toLowerCase();
+              const hasUpd = Boolean(a && (a.updateAvailable || a.isUpdateAvailable || (a.availableVersion && a.version && a.availableVersion !== a.version)));
+              if (nm === 'protect') {
+                if (!version && a.version) version = String(a.version);
+                if (hasUpd) protectUpdate = true;
+              } else if (nm === 'network') {
+                if (hasUpd) networkUpdate = true;
+              }
+            }
+            if (version || protectUpdate || networkUpdate) break;
+          }
+        } catch (_) {}
+      }
+
+      // 3. Fallback Network update check via stat/sysinfo
+      if (!networkUpdate) {
+        try {
+          const netSes = session.fromPartition('persist:network');
+          const r = await netSes.fetch(`${ctx.origin}/proxy/network/api/s/default/stat/sysinfo`, { headers: { Accept: 'application/json' } });
+          if (r && r.ok) {
+            const j = await r.json();
+            const d0 = Array.isArray(j && j.data) && j.data[0];
+            if (d0 && d0.update_available) networkUpdate = true;
+          }
+        } catch (_) {}
+      }
+
+      return { ok: true, version, protectUpdate, networkUpdate, lastMotion: latestProtectMotion };
+    } catch (_) {
+      return { ok: false, version: '', protectUpdate: false, networkUpdate: false, lastMotion: latestProtectMotion };
+    }
+  });
+
+  async function emitProtectAlert(ctx, { kind, cameraId, name, ts }) {
+    latestProtectMotion = { name, ts: ts || Date.now(), cameraId };
+    const isRing = kind === 'doorbell';
+    const title = isRing ? `Protect Doorbell: ${name}` : `Protect Motion: ${name}`;
+    const body = isRing ? `Someone rang ${name}!` : `Motion detected on ${name}.`;
+    const snapshotUrl = cameraId ? await fetchProtectSnapshotDataUrl(ctx.origin, cameraId, ctx.apiKey) : '';
+
+    sendDesktopNotification(title, body, 'protect', snapshotUrl);
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('camera-alert', {
+        source: 'protect',
+        kind,
+        cameraId,
+        name,
+        snapshotUrl,
+        ts: ts || Date.now(),
+        livePopup: true
+      });
+    }
+  }
+
+  async function pollProtectDoorbellAndMotion() {
+    try {
+      const ctx = getProtectCtx();
+      if (!ctx) return;
+
+      // Method A: Logged-in Protect session /api/events
+      let usedSessionEvents = false;
+      try {
+        const protectSes = session.fromPartition('persist:protect');
+        const resp = await protectSes.fetch(`${ctx.origin}/proxy/protect/api/events?limit=8&orderDirection=DESC`, { headers: { Accept: 'application/json' } });
+        if (resp && resp.ok) {
+          const evs = await resp.json();
+          if (Array.isArray(evs)) {
+            usedSessionEvents = true;
+            if (!protectEventsBootstrapped) {
+              evs.forEach((e) => { if (e && e.id) seenProtectEventIds.add(String(e.id)); });
+              const firstMot = evs.find((e) => e && ['motion', 'ring', 'smartdetectzone', 'smartdetectline'].includes(String(e.type || '').toLowerCase()));
+              if (firstMot) {
+                latestProtectMotion = {
+                  name: String((firstMot.metadata && firstMot.metadata.cameraName) || firstMot.cameraName || 'Protect Camera'),
+                  ts: Number(firstMot.start || firstMot.timestamp || Date.now()),
+                  cameraId: String(firstMot.camera || '')
+                };
+              }
+              protectEventsBootstrapped = true;
+              console.log('[Protect] bootstrap session /api/events count=' + evs.length + ' lastMotion=' + (latestProtectMotion.name || 'none'));
+            } else {
+              for (const ev of evs.reverse()) {
+                if (!ev || !ev.id) continue;
+                const eid = String(ev.id);
+                if (seenProtectEventIds.has(eid)) continue;
+                seenProtectEventIds.add(eid);
+                if (seenProtectEventIds.size > 200) seenProtectEventIds.clear();
+
+                const typ = String(ev.type || '').toLowerCase();
+                if (!['ring', 'motion', 'smartdetectzone', 'smartdetectline'].includes(typ)) continue;
+                const isRing = typ === 'ring';
+                const camId = String(ev.camera || '');
+                const camName = String((ev.metadata && ev.metadata.cameraName) || ev.cameraName || (isRing ? 'Doorbell' : 'Protect Camera'));
+                await emitProtectAlert(ctx, { kind: isRing ? 'doorbell' : 'motion', cameraId: camId, name: camName, ts: Date.now() });
+              }
+            }
+          }
+        }
+      } catch (_) {}
+
+      // Method B: Integration API (checks isMotionDetected, lastMotion, motionDetectedAt, lastRing)
+      if (!usedSessionEvents && ctx.apiKey) {
+        const cams = await httpGetJson(`${ctx.origin}/proxy/protect/integration/v1/cameras`, 3500, { 'X-API-Key': ctx.apiKey, Accept: 'application/json' });
+        const list = Array.isArray(cams) ? cams : (Array.isArray(cams && cams.data) ? cams.data : []);
+        for (const c of list) {
+          if (!c) continue;
+          const cid = String(c.id || c.name || '');
+          const cname = String(c.name || 'Protect Camera');
+          const rTs = Number(c.lastRing || 0);
+          const mTs = Number(c.lastMotion || c.motionDetectedAt || 0);
+          const mNow = Boolean(c.isMotionDetected || c.isMotionCurrentlyDetected);
+
+          if (lastCamRingTs.size === 0) console.log('[Protect] bootstrap integration cams=' + list.length + ' sampleKeys=' + Object.keys(c).join(','));
+          if (!lastCamRingTs.has(cid)) {
+            lastCamRingTs.set(cid, rTs);
+            lastCamMotionTs.set(cid, mTs);
+            lastCamMotionFlag.set(cid, mNow);
+            if (mTs > (latestProtectMotion.ts || 0)) {
+              latestProtectMotion = { name: cname, ts: mTs, cameraId: cid };
+            }
+            continue;
+          }
+
+          const prevFlag = Boolean(lastCamMotionFlag.get(cid));
+          lastCamMotionFlag.set(cid, mNow);
+
+          if (rTs > (lastCamRingTs.get(cid) || 0)) {
+            lastCamRingTs.set(cid, rTs);
+            await emitProtectAlert(ctx, { kind: 'doorbell', cameraId: cid, name: cname, ts: Date.now() });
+          } else if (mTs > (lastCamMotionTs.get(cid) || 0) || (mNow && !prevFlag)) {
+            if (mTs > 0) lastCamMotionTs.set(cid, mTs);
+            await emitProtectAlert(ctx, { kind: 'motion', cameraId: cid, name: cname, ts: Date.now() });
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  // Method C: UniFi Protect Integration API v1 Real-Time Events WebSocket (zero-dependency native HTTPS)
+  let protectWs = null;
+  let protectWsTimer = null;
+  const protectCamNames = new Map();
+  const lastWsAlertAt = new Map();
+
+  async function startProtectIntegrationWs() {
+    if (protectWs) return;
+    const ctx = getProtectCtx();
+    if (!ctx || !ctx.apiKey) return;
+
+    try {
+      const cams = await httpGetJson(`${ctx.origin}/proxy/protect/integration/v1/cameras`, 3500, { 'X-API-Key': ctx.apiKey, Accept: 'application/json' });
+      const list = Array.isArray(cams) ? cams : (Array.isArray(cams && cams.data) ? cams.data : []);
+      list.forEach((c) => {
+        if (c && c.id) protectCamNames.set(String(c.id), String(c.name || 'Protect Camera'));
+      });
+    } catch (_) {}
+
+    const scheduleReconnect = (reason) => {
+      if (reason) console.log('[Protect] WS disconnected:', reason);
+      if (protectWs) {
+        try { protectWs.destroy(); } catch (_) {}
+        protectWs = null;
+      }
+      if (!protectWsTimer) {
+        protectWsTimer = setTimeout(() => {
+          protectWsTimer = null;
+          startProtectIntegrationWs();
+        }, 15000);
+      }
+    };
+
+    try {
+      const u = new URL(ctx.origin);
+      const isHttps = u.protocol === 'https:';
+      const client = isHttps ? https : http;
+      const wsKey = crypto.randomBytes(16).toString('base64');
+      const req = client.request({
+        hostname: u.hostname,
+        port: u.port || (isHttps ? 443 : 80),
+        path: '/proxy/protect/integration/v1/subscribe/events',
+        method: 'GET',
+        headers: {
+          'X-API-Key': ctx.apiKey,
+          'Connection': 'Upgrade',
+          'Upgrade': 'websocket',
+          'Sec-WebSocket-Version': '13',
+          'Sec-WebSocket-Key': wsKey
+        },
+        family: 4,
+        rejectUnauthorized: false
+      });
+
+      req.on('upgrade', (res, socket, head) => {
+        protectWs = socket;
+        console.log('[Protect] Integration WebSocket connected (' + protectCamNames.size + ' cams)');
+        let buf = head && head.length ? Buffer.from(head) : Buffer.alloc(0);
+
+        const handleJson = async (text) => {
+          try {
+            const msg = JSON.parse(text);
+            const ev = msg && msg.item;
+            if (!ev) return;
+            const evType = String(ev.type || '').toLowerCase();
+            if (!['motion', 'ring', 'smartdetectzone', 'smartdetectline'].includes(evType)) return;
+
+            const camId = String(ev.device || ev.camera || '');
+            const camName = protectCamNames.get(camId) || 'Protect Camera';
+            const isRing = evType === 'ring';
+            const now = Date.now();
+            const cooldownKey = `${camId}:${isRing ? 'ring' : 'motion'}`;
+            if (!isRing && (now - (lastWsAlertAt.get(cooldownKey) || 0)) < 25000) return;
+            lastWsAlertAt.set(cooldownKey, now);
+
+            await emitProtectAlert(ctx, {
+              kind: isRing ? 'doorbell' : 'motion',
+              cameraId: camId,
+              name: camName,
+              ts: Number(ev.start) || now
+            });
+          } catch (_) {}
+        };
+
+        socket.on('data', (chunk) => {
+          buf = Buffer.concat([buf, chunk]);
+          while (buf.length >= 2) {
+            const opcode = buf[0] & 0x0f;
+            const masked = (buf[1] & 0x80) !== 0;
+            let len = buf[1] & 0x7f;
+            let offset = 2;
+            if (len === 126) {
+              if (buf.length < 4) return;
+              len = buf.readUInt16BE(2);
+              offset = 4;
+            } else if (len === 127) {
+              if (buf.length < 10) return;
+              len = Number(buf.readBigUInt64BE(2));
+              offset = 10;
+            }
+            const maskLen = masked ? 4 : 0;
+            if (buf.length < offset + maskLen + len) return;
+            let payload = buf.subarray(offset + maskLen, offset + maskLen + len);
+            if (masked) {
+              const mask = buf.subarray(offset, offset + 4);
+              const unmasked = Buffer.alloc(len);
+              for (let i = 0; i < len; i++) unmasked[i] = payload[i] ^ mask[i % 4];
+              payload = unmasked;
+            }
+            buf = buf.subarray(offset + maskLen + len);
+
+            if (opcode === 0x1) {
+              handleJson(payload.toString('utf8'));
+            } else if (opcode === 0x9) {
+              // Respond to server Ping with Pong
+              const pong = Buffer.alloc(2 + Math.min(payload.length, 125));
+              pong[0] = 0x8a;
+              pong[1] = Math.min(payload.length, 125);
+              payload.copy(pong, 2, 0, Math.min(payload.length, 125));
+              try { socket.write(pong); } catch (_) {}
+            } else if (opcode === 0x8) {
+              scheduleReconnect('server closed');
+              return;
+            }
+          }
+        });
+
+        socket.on('close', () => scheduleReconnect('socket closed'));
+        socket.on('error', (err) => scheduleReconnect(err && err.message));
+      });
+
+      req.on('response', (res) => {
+        res.resume();
+        scheduleReconnect('HTTP ' + res.statusCode + ' (expected 101 Upgrade)');
+      });
+      req.on('error', (err) => scheduleReconnect(err && err.message));
+      req.end();
+    } catch (err) {
+      scheduleReconnect(err && err.message);
+    }
+  }
+
+  setTimeout(startProtectIntegrationWs, 4500);
+  setInterval(pollProtectDoorbellAndMotion, 4000);
+  setTimeout(pollProtectDoorbellAndMotion, 5000);
+})();
+// === v1143-protect-events-end ===
+
+// === v1146-unifi-gw-start ===
+(() => {
+  const tautPosterCache = new Map();
+  global.__tautPosterCache = tautPosterCache;
+
+  function fmtUptime(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    return d > 0 ? `${d}d ${h}h ${m}m` : `${h}h ${m}m`;
+  }
+
+  ipcMain.handle('get-unifi-gateway-summary', async () => {
+    try {
+      const netTab = (config.tabs || []).find((t) => t && t.id === 'network');
+      if (!netTab || !netTab.url) return { ok: false, configured: false };
+      const origin = new URL(netTab.url).origin;
+      const rawKey = (config.apiKeys && config.apiKeys.network) || '';
+      const apiKey = rawKey && typeof decryptSecret === 'function' ? (decryptSecret(rawKey) || rawKey) : rawKey;
+
+      const fetchUniFi = async (apiPath) => {
+        try {
+          const ses = session.fromPartition(`persist:${netTab.id}`);
+          const r = await ses.fetch(`${origin}${apiPath}`, { headers: { Accept: 'application/json' } });
+          if (r && r.ok) return await r.json();
+        } catch (_) {}
+        if (apiKey) {
+          try {
+            return await httpGetJson(`${origin}${apiPath}`, 3500, { 'X-API-KEY': apiKey, Accept: 'application/json' });
+          } catch (_) {}
+        }
+        return null;
+      };
+
+      const [healthRes, sysRes] = await Promise.all([
+        fetchUniFi('/proxy/network/api/s/default/stat/health'),
+        fetchUniFi('/proxy/network/api/s/default/stat/sysinfo')
+      ]);
+
+      const subs = Array.isArray(healthRes && healthRes.data) ? healthRes.data : [];
+      const wan = subs.find((s) => s && s.subsystem === 'wan') || {};
+      const www = subs.find((s) => s && s.subsystem === 'www') || {};
+      const sys = (Array.isArray(sysRes && sysRes.data) && sysRes.data[0]) || {};
+
+      const rxBps = Number(wan['rx_bytes-r']) || 0;
+      const txBps = Number(wan['tx_bytes-r']) || 0;
+      const uptimeSec = Number(wan.gw_uptime || sys.uptime || 0);
+
+      return {
+        ok: Boolean(subs.length || sys.version),
+        configured: true,
+        hostname: String(sys.hostname || wan.gw_name || 'UniFi Gateway'),
+        gatewayIp: String(wan.gw_ip || new URL(netTab.url).hostname || ''),
+        wanIp: String(wan.wan_ip || ''),
+        ispName: String(wan.isp_name || ''),
+        uptime: uptimeSec > 0 ? fmtUptime(uptimeSec) : '',
+        networkVersion: String(sys.version || ''),
+        unifiOsVersion: String(sys.ubnt_device_type || sys.unifi_os_version || ''),
+        downRate: typeof formatThroughputBps === 'function' ? formatThroughputBps(rxBps) : '',
+        upRate: typeof formatThroughputBps === 'function' ? formatThroughputBps(txBps) : '',
+        latencyMs: typeof www.latency === 'number' ? Math.round(www.latency) : (typeof wan.latency === 'number' ? Math.round(wan.latency) : null),
+        status: String(wan.status || 'ok')
+      };
+    } catch (err) {
+      return { ok: false, configured: true, error: (err && err.message) || 'UniFi query failed' };
+    }
+  });
+})();
+// === v1146-unifi-gw-end ===
+
+// === v11413-sab-details-start ===
+ipcMain.handle('get-sab-queue-details', async () => {
+  try {
+    const sabTab = (config.tabs || []).find((t) => t && t.id === 'sabnzbd');
+    const rawKey = (config.apiKeys && config.apiKeys.sabnzbd) || '';
+    const sabKey = rawKey && typeof decryptSecret === 'function' ? (decryptSecret(rawKey) || rawKey) : rawKey;
+    if (!sabTab || !sabTab.url || !sabKey) return { ok: false, items: [] };
+    const base = String(sabTab.url).replace(/\/+$/, '');
+    const q = await httpGetJson(`${base}/api?mode=queue&output=json&apikey=${encodeURIComponent(sabKey)}`, 3000);
+    const qo = (q && q.queue) || q || {};
+    const slots = Array.isArray(qo.slots) ? qo.slots : [];
+    const items = slots.map((s) => ({
+      name: String(s.filename || ''),
+      sizeLeft: String(s.sizeleft || ''),
+      pct: String(s.percentage || '0')
+    })).filter((x) => x.name);
+    return {
+      ok: true,
+      paused: Boolean(qo.paused),
+      speed: String(qo.speed || ''),
+      sizeLeft: String(qo.sizeleft || ''),
+      count: items.length,
+      topItem: items[0] ? items[0].name : '',
+      items
+    };
+  } catch (_) {
+    return { ok: false, items: [] };
+  }
+});
+// === v11413-sab-details-end ===
