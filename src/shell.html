@@ -13832,6 +13832,15 @@ setTimeout(attachEyeButtons, 600);
   .v11505-seerr-select:hover, .v11505-seerr-select:focus {
     border-color: var(--accent);
   }
+  .v11506-seerr-search-wrap { position: relative; margin-bottom: 10px; }
+  .v11506-seerr-search-in { width: 100%; height: 28px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg-bar); color: var(--text-primary); font-size: 11.5px; box-sizing: border-box; user-select: text; }
+  .v11506-seerr-search-in:focus { outline: none; border-color: var(--accent); }
+  .v11506-seerr-results { margin-top: 6px; max-height: 210px; overflow-y: auto; border: 1px solid var(--border); border-radius: 7px; background: var(--bg-bar); padding: 4px; display: flex; flex-direction: column; gap: 4px; }
+  .v11506-seerr-res-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 5px; background: var(--bg-surface); }
+  .v11506-seerr-prog-track { width: 100%; height: 5px; border-radius: 999px; background: rgba(148,163,184,0.2); overflow: hidden; margin-top: 4px; }
+  .v11506-seerr-prog-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); transition: width 0.3s ease; }
+  .v11506-seerr-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+  .v11506-seerr-thumb { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); background: var(--bg-bar); display: block; }
 </style>
 
 <div id="v11500-cam-mute-pop" role="dialog" aria-label="Protect Camera Motion Alerts">
@@ -14083,11 +14092,80 @@ setTimeout(attachEyeButtons, 600);
       }).join('');
     };
 
+        // Persistent quick-search bar above #mc-seerr-body so 30s polls never interrupt searching/clicking
+    let searchWrap = document.getElementById('v11506-seerr-search-wrap');
+    if (!searchWrap && body.parentElement) {
+      searchWrap = document.createElement('div');
+      searchWrap.id = 'v11506-seerr-search-wrap';
+      searchWrap.className = 'v11506-seerr-search-wrap';
+      searchWrap.innerHTML = `
+        <div style="position:relative; display:flex; align-items:center;">
+          <input id="v11506-seerr-q" class="v11506-seerr-search-in" style="padding-right:26px;" type="text" placeholder="Quick search movies &amp; TV to request..." autocomplete="off" />
+          <button id="v11506-seerr-clear" type="button" title="Clear search" style="display:none; position:absolute; right:4px; background:none; border:none; color:var(--text-secondary); cursor:pointer; font-size:13px; padding:2px 5px;">&times;</button>
+        </div>
+        <div id="v11506-seerr-results" style="display:none;"></div>
+      `;
+      body.parentElement.insertBefore(searchWrap, body);
+
+      const qInput = document.getElementById('v11506-seerr-q');
+      const resBox = document.getElementById('v11506-seerr-results');
+      const clrBtn = document.getElementById('v11506-seerr-clear');
+      let searchTimer = null;
+
+      clrBtn?.addEventListener('click', () => {
+        if (qInput) qInput.value = '';
+        if (resBox) { resBox.innerHTML = ''; resBox.style.display = 'none'; }
+        if (clrBtn) clrBtn.style.display = 'none';
+      });
+
+      qInput?.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        const term = qInput.value.trim();
+        if (clrBtn) clrBtn.style.display = term ? 'block' : 'none';
+        if (!term) {
+          if (resBox) { resBox.innerHTML = ''; resBox.style.display = 'none'; }
+          return;
+        }
+        searchTimer = setTimeout(async () => {
+          if (!window.unifiAPI || !window.unifiAPI.seerrSearch) return;
+          const sr = await window.unifiAPI.seerrSearch(term);
+          if (!resBox) return;
+          if (!sr || !sr.ok || !Array.isArray(sr.results) || !sr.results.length) {
+            resBox.className = 'v11506-seerr-results';
+            resBox.innerHTML = '<div style="font-size:11px;opacity:0.7;padding:4px;">No matches found.</div>';
+            resBox.style.display = 'flex';
+            return;
+          }
+          resBox.className = 'v11506-seerr-results';
+          resBox.innerHTML = sr.results.map((item) => {
+            const thumb = item.posterUrl ? `<img src="${esc(item.posterUrl)}" style="width:28px;height:42px;object-fit:cover;border-radius:4px;flex-shrink:0;" alt="" />` : '';
+            const badge = item.statusCode === 5
+              ? '<span style="font-size:10px;color:#86efac;font-weight:700;">Available</span>'
+              : `<button type="button" class="v11500-seerr-btn approve" data-seerr-req="1" data-media-id="${item.id}" data-media-type="${esc(item.mediaType)}" data-4k="0">Request</button><button type="button" class="v11500-seerr-btn modify" data-seerr-req="1" data-media-id="${item.id}" data-media-type="${esc(item.mediaType)}" data-4k="1">4K</button>`;
+            return `<div class="v11506-seerr-res-row">${thumb}<div style="flex:1;min-width:0;"><div style="font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(item.title)} ${item.year ? '(' + esc(item.year) + ')' : ''}</div><div style="font-size:10.5px;opacity:0.72;">${item.mediaType === 'tv' ? 'TV Series' : 'Movie'}${item.statusLabel && item.statusLabel !== 'Request' ? ' • ' + esc(item.statusLabel) : ''}</div></div><div style="display:flex;gap:4px;flex-shrink:0;">${badge}</div></div>`;
+          }).join('');
+          resBox.style.display = 'flex';
+        }, 260);
+      });
+    }
+
+    const availItems = Array.isArray(res.recentAvailable) ? res.recentAvailable : [];
+    const availableHtml = availItems.length
+      ? `<div class="v11506-seerr-strip">${availItems.map((a) => {
+          const tip = `${a.title}${a.year ? ' (' + a.year + ')' : ''} • ${a.mediaType === 'tv' ? 'TV' : 'Movie'}${a.is4k ? ' 4K' : ''}`;
+          return a.posterUrl
+            ? `<img class="v11506-seerr-thumb" src="${esc(a.posterUrl)}" title="${esc(tip)}" alt="${esc(a.title)}" />`
+            : `<div class="v11506-seerr-thumb" title="${esc(tip)}"></div>`;
+        }).join('')}</div>`
+      : '<div style="font-size:11.5px; opacity:0.65; padding:2px 0;">No recent additions found.</div>';
+
     body.innerHTML = `
       <div class="v11500-seerr-sec">Pending (${res.pending.length})</div>
       ${renderList(res.pending, true)}
-      <div class="v11500-seerr-sec">Last 5 Approved</div>
+      <div class="v11500-seerr-sec" style="margin-top:8px;">Last 5 Approved</div>
       ${renderList(res.approved, false)}
+      <div class="v11500-seerr-sec" style="margin-top:8px;">Recently Available</div>
+      ${availableHtml}
     `;
   }
 
@@ -14111,6 +14189,44 @@ setTimeout(attachEyeButtons, 600);
     pollSeerrCard();
   });
   document.addEventListener('click', async (e) => {
+    const reqBtn = e.target.closest('button[data-seerr-req]');
+    if (reqBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!window.unifiAPI || !window.unifiAPI.seerrCreateRequest) {
+        if (typeof showToast === 'function') showToast('Seerr request API not loaded (restart app)');
+        return;
+      }
+      const mediaId = Number(reqBtn.getAttribute('data-media-id'));
+      const mediaType = reqBtn.getAttribute('data-media-type') || 'movie';
+      const is4k = reqBtn.getAttribute('data-4k') === '1';
+      reqBtn.disabled = true;
+      const origTxt = reqBtn.textContent;
+      reqBtn.textContent = '...';
+      try {
+        const r = await window.unifiAPI.seerrCreateRequest({ mediaId, mediaType, is4k });
+        if (typeof showToast === 'function') {
+          showToast(r && r.ok ? `Requested (${is4k ? '4K' : 'HD'})` : `Seerr: ${(r && r.error) || 'Request failed'}`);
+        }
+        if (r && r.ok) {
+          const rowActions = reqBtn.parentElement;
+          if (rowActions) {
+            rowActions.innerHTML = `<span style="font-size:10px;color:#86efac;font-weight:700;">Requested (${is4k ? '4K' : 'HD'}) ✓</span>`;
+          } else {
+            reqBtn.textContent = 'Sent ✓';
+          }
+          setTimeout(pollSeerrCard, 450);
+        } else {
+          reqBtn.disabled = false;
+          reqBtn.textContent = origTxt;
+        }
+      } catch (err) {
+        reqBtn.disabled = false;
+        reqBtn.textContent = origTxt;
+        if (typeof showToast === 'function') showToast(`Seerr error: ${(err && err.message) || 'Failed'}`);
+      }
+      return;
+    }
     const btn = e.target.closest('button[data-seerr-act]');
     if (!btn || !window.unifiAPI.seerrRequestAction) return;
     btn.disabled = true;
@@ -15302,9 +15418,7 @@ setTimeout(attachEyeButtons, 600);
 
     const zoomBtn = Array.from(mc.querySelectorAll('button')).find((b) => (b.textContent || '').trim() === '100%');
     const rightGroup = zoomBtn ? zoomBtn.parentElement : null;
-    const headerRow = (titleEl && rightGroup)
-      ? (titleEl.closest('div[style*="flex"], header, .v1140-mc-hdr, .v1140-mc-header') || rightGroup.parentElement)
-      : null;
+    const headerRow = rightGroup ? rightGroup.parentElement : null;
 
     if (!headerRow || !rightGroup) return false;
 

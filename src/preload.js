@@ -160,6 +160,8 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   setProtectCameraMuted: (payload) => ipcRenderer.invoke('set-protect-camera-muted', payload),
   getSeerrRequests: () => ipcRenderer.invoke('get-seerr-requests'),
   seerrRequestAction: (payload) => ipcRenderer.invoke('seerr-request-action', payload),
+  seerrSearch: (query) => ipcRenderer.invoke('seerr-search', query),
+  seerrCreateRequest: (payload) => ipcRenderer.invoke('seerr-create-request', payload),
   getNightscoutBasals: (hours) => ipcRenderer.invoke('get-nightscout-basals', hours),
   alexaGetStatus: () => ipcRenderer.invoke('alexa-get-status'),
   alexaLogin: () => ipcRenderer.invoke('alexa-login'),

@@ -762,6 +762,8 @@ function getAppIcon() {
 
 function applyLoginItemSetting() {
   try {
+    // Only register/update Windows Startup in packaged builds (never dev node_modules\electron.exe)
+    if (!app.isPackaged) return;
     app.setLoginItemSettings({
       openAtLogin: Boolean(config.launchAtLogin),
       path: process.execPath
@@ -5217,6 +5219,7 @@ function restartBambuClients() {
 
 // === v1136-bambu-cam-start ===
 const bambuCamStreams = new Map();
+const bambuNet = require('net');
 const { spawn: spawnBambuFfmpeg } = require('child_process');
 
 function resolveBambuFfmpegPath() {
@@ -5239,11 +5242,29 @@ function resolveBambuFfmpegPath() {
   return 'ffmpeg';
 }
 
+function probeTcpPortOpen(host, port, timeoutMs = 700) {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (ok) => {
+      if (done) return;
+      done = true;
+      try { sock.destroy(); } catch (_) {}
+      resolve(ok);
+    };
+    const sock = bambuNet.createConnection({ host, port });
+    sock.setTimeout(timeoutMs);
+    sock.once('connect', () => finish(true));
+    sock.once('timeout', () => finish(false));
+    sock.once('error', () => finish(false));
+  });
+}
+
 function stopBambuCamStream(printerId) {
   const key = String(printerId || '');
   const entry = bambuCamStreams.get(key);
   if (!entry) return;
   bambuCamStreams.delete(key);
+  try { if (entry.timer) clearTimeout(entry.timer); } catch (_) {}
   try { if (entry.socket) entry.socket.destroy(); } catch (_) {}
   try { if (entry.proc) entry.proc.kill('SIGKILL'); } catch (_) {}
 }
@@ -5266,19 +5287,25 @@ function buildBambuCamAuthPacket(accessCode) {
 function startBambuRtspsStream(printerId, ip, accessCode, webContents) {
   const url = `rtsps://bblp:${encodeURIComponent(accessCode)}@${ip}:322/streaming/live/1`;
   const ffBin = resolveBambuFfmpegPath();
+  console.log(`[BambuCam] Starting RTSPS (322) for ${printerId} via ${ffBin}`);
   const proc = spawnBambuFfmpeg(ffBin, [
     '-hide_banner',
     '-loglevel', 'warning',
     '-rtsp_transport', 'tcp',
+    '-fflags', 'nobuffer',
+    '-flags', 'low_delay',
     '-i', url,
+    '-an', '-sn', '-dn',
+    '-vf', 'format=yuvj420p',
     '-f', 'image2pipe',
     '-vcodec', 'mjpeg',
-    '-q:v', '2',
+    '-strict', '-1',
+    '-q:v', '3',
     '-r', '10',
     '-'
   ], { windowsHide: true });
 
-  const entry = { proc, mode: 'rtsps' };
+  const entry = { proc, mode: 'rtsps', wc: webContents, lastFrame: null, timer: null };
   bambuCamStreams.set(printerId, entry);
 
   let buf = Buffer.alloc(0);
@@ -5287,15 +5314,16 @@ function startBambuRtspsStream(printerId, ip, accessCode, webContents) {
   let gotFrame = false;
   let errLog = '';
 
-  const firstFrameTimer = setTimeout(() => {
+  entry.timer = setTimeout(() => {
     if (!gotFrame && bambuCamStreams.get(printerId) === entry) {
       stopBambuCamStream(printerId);
       const lastLine = errLog.trim().split(/\r?\n/).filter(Boolean).slice(-2).join(' | ');
       const msg = lastLine
-        ? ('H2C RTSPS timeout: ' + lastLine)
-        : 'H2C RTSPS timed out after 12s. Verify LAN IP, Access Code, and that LAN Liveview is enabled on the H2C.';
-      if (webContents && !webContents.isDestroyed()) {
-        webContents.send('bambu-cam-error', { printerId, error: msg });
+        ? ('RTSPS timeout: ' + lastLine)
+        : 'RTSPS timed out after 12s. Verify LAN IP, Access Code, and LAN Liveview.';
+      console.error(`[BambuCam] ${printerId} ${msg}`);
+      if (entry.wc && !entry.wc.isDestroyed()) {
+        entry.wc.send('bambu-cam-error', { printerId, error: msg });
       }
     }
   }, 12000);
@@ -5320,13 +5348,19 @@ function startBambuRtspsStream(printerId, ip, accessCode, webContents) {
       }
       const frame = buf.subarray(start, end + 2);
       buf = buf.subarray(end + 2);
-      if (!gotFrame) { gotFrame = true; clearTimeout(firstFrameTimer); }
-      if (webContents && !webContents.isDestroyed()) {
-        webContents.send('bambu-cam-frame', {
-          printerId,
-          source: 'RTSPS (322)',
-          dataUrl: 'data:image/jpeg;base64,' + frame.toString('base64')
-        });
+      if (!gotFrame) {
+        gotFrame = true;
+        if (entry.timer) { clearTimeout(entry.timer); entry.timer = null; }
+        console.log(`[BambuCam] First RTSPS frame received for ${printerId} (${frame.length} bytes)`);
+      }
+      const payload = {
+        printerId,
+        source: 'RTSPS (322)',
+        dataUrl: 'data:image/jpeg;base64,' + frame.toString('base64')
+      };
+      entry.lastFrame = payload;
+      if (entry.wc && !entry.wc.isDestroyed()) {
+        entry.wc.send('bambu-cam-frame', payload);
       }
     }
   });
@@ -5335,22 +5369,100 @@ function startBambuRtspsStream(printerId, ip, accessCode, webContents) {
     if (bambuCamStreams.get(printerId) !== entry) return;
     stopBambuCamStream(printerId);
     const msg = (err && err.code === 'ENOENT')
-      ? 'H2C/X1C RTSPS stream requires ffmpeg. Run: winget install Gyan.FFmpeg (Windows) or brew install ffmpeg (macOS), then restart Mace Command.'
+      ? 'RTSPS stream requires ffmpeg. Run: winget install Gyan.FFmpeg (Windows) or brew install ffmpeg (macOS).'
       : ('RTSPS stream error: ' + (err && err.message ? err.message : String(err)));
-    if (webContents && !webContents.isDestroyed()) {
-      webContents.send('bambu-cam-error', { printerId, error: msg });
+    console.error(`[BambuCam] ${printerId} ${msg}`);
+    if (entry.wc && !entry.wc.isDestroyed()) {
+      entry.wc.send('bambu-cam-error', { printerId, error: msg });
     }
   });
 
   proc.on('close', (code) => {
     if (bambuCamStreams.get(printerId) !== entry) return;
     bambuCamStreams.delete(printerId);
-    clearTimeout(firstFrameTimer);
-    if (!gotFrame && code !== 0 && webContents && !webContents.isDestroyed()) {
-      webContents.send('bambu-cam-error', {
-        printerId,
-        error: (errLog.trim().split(/\r?\n/).filter(Boolean).slice(-2).join(' | ') || 'RTSPS stream closed before first frame. Check printer LAN IP, Access Code, and LAN Liveview setting.')
-      });
+    if (entry.timer) { clearTimeout(entry.timer); entry.timer = null; }
+    if (!gotFrame && code !== 0) {
+      const msg = errLog.trim().split(/\r?\n/).filter(Boolean).slice(-2).join(' | ')
+        || `RTSPS stream closed (code ${code}) before first frame.`;
+      console.error(`[BambuCam] ${printerId} ${msg}`);
+      if (entry.wc && !entry.wc.isDestroyed()) {
+        entry.wc.send('bambu-cam-error', { printerId, error: msg });
+      }
+    }
+  });
+}
+
+function startBambuTls6000Stream(printerId, ip, accessCode, webContents, allowRtspsFallback) {
+  console.log(`[BambuCam] Starting LAN TLS (6000) for ${printerId} at ${ip}`);
+  const socket = bambuTls.connect({ host: ip, port: 6000, rejectUnauthorized: false });
+  const entry = { socket, mode: 'tls-6000', wc: webContents, lastFrame: null, timer: null };
+  bambuCamStreams.set(printerId, entry);
+
+  let buf = Buffer.alloc(0);
+  let expectedLen = 0;
+  let gotFirstFrame = false;
+
+  entry.timer = setTimeout(() => {
+    if (!gotFirstFrame && bambuCamStreams.get(printerId) === entry) {
+      stopBambuCamStream(printerId);
+      if (allowRtspsFallback) {
+        startBambuRtspsStream(printerId, ip, accessCode, entry.wc);
+      } else if (entry.wc && !entry.wc.isDestroyed()) {
+        entry.wc.send('bambu-cam-error', { printerId, error: 'LAN TLS (6000) timed out before first frame.' });
+      }
+    }
+  }, 4000);
+
+  socket.on('secureConnect', () => {
+    try { socket.write(buildBambuCamAuthPacket(accessCode)); } catch (_) {}
+  });
+
+  socket.on('data', (chunk) => {
+    if (bambuCamStreams.get(printerId) !== entry) return;
+    buf = Buffer.concat([buf, chunk]);
+    while (true) {
+      if (expectedLen === 0) {
+        if (buf.length < 16) break;
+        const payloadLen = buf.readUInt32LE(0);
+        if (payloadLen <= 0 || payloadLen > 5 * 1024 * 1024) {
+          buf = Buffer.alloc(0);
+          break;
+        }
+        expectedLen = payloadLen;
+        buf = buf.subarray(16);
+      }
+      if (buf.length < expectedLen) break;
+      const frame = buf.subarray(0, expectedLen);
+      buf = buf.subarray(expectedLen);
+      expectedLen = 0;
+      if (frame.length > 2 && frame[0] === 0xFF && frame[1] === 0xD8) {
+        if (!gotFirstFrame) {
+          gotFirstFrame = true;
+          if (entry.timer) { clearTimeout(entry.timer); entry.timer = null; }
+          console.log(`[BambuCam] First LAN TLS frame received for ${printerId} (${frame.length} bytes)`);
+        }
+        const payload = {
+          printerId,
+          source: 'LAN TLS (6000)',
+          dataUrl: 'data:image/jpeg;base64,' + frame.toString('base64')
+        };
+        entry.lastFrame = payload;
+        if (entry.wc && !entry.wc.isDestroyed()) {
+          entry.wc.send('bambu-cam-frame', payload);
+        }
+      }
+    }
+  });
+
+  socket.on('error', (err) => {
+    if (entry.timer) { clearTimeout(entry.timer); entry.timer = null; }
+    if (!gotFirstFrame && bambuCamStreams.get(printerId) === entry) {
+      stopBambuCamStream(printerId);
+      if (allowRtspsFallback) {
+        startBambuRtspsStream(printerId, ip, accessCode, entry.wc);
+      } else if (entry.wc && !entry.wc.isDestroyed()) {
+        entry.wc.send('bambu-cam-error', { printerId, error: (err && err.message) || 'LAN TLS camera error' });
+      }
     }
   });
 }
@@ -5380,68 +5492,26 @@ ipcMain.handle('start-bambu-camera', async (event, printerIdOrName) => {
     const accessCode = rawCode ? (typeof decryptSecret === 'function' ? (decryptSecret(rawCode) || rawCode) : rawCode) : '';
     if (!ip || !accessCode) return { ok: false, error: 'Missing Bambu printer LAN IP or Access Code.' };
 
-    stopBambuCamStream(printerId);
-
-    // Try native TLS port 6000 first (P1S/A1); auto-fallback to RTSPS port 322 (H2C/X1C)
-    const wc = event.sender;
-    const socket = bambuTls.connect({ host: ip, port: 6000, rejectUnauthorized: false });
-    const entry = { socket, mode: 'tls-6000' };
-    bambuCamStreams.set(printerId, entry);
-
-    let buf = Buffer.alloc(0);
-    let expectedLen = 0;
-    let gotFirstFrame = false;
-
-    const fallbackTimer = setTimeout(() => {
-      if (!gotFirstFrame && bambuCamStreams.get(printerId) === entry) {
-        stopBambuCamStream(printerId);
-        startBambuRtspsStream(printerId, ip, accessCode, wc);
-      }
-    }, 3500);
-
-    socket.on('secureConnect', () => {
-      try { socket.write(buildBambuCamAuthPacket(accessCode)); } catch (_) {}
-    });
-
-    socket.on('data', (chunk) => {
-      if (bambuCamStreams.get(printerId) !== entry) return;
-      buf = Buffer.concat([buf, chunk]);
-      while (true) {
-        if (expectedLen === 0) {
-          if (buf.length < 16) break;
-          const payloadLen = buf.readUInt32LE(0);
-          if (payloadLen <= 0 || payloadLen > 5 * 1024 * 1024) {
-            buf = Buffer.alloc(0);
-            break;
+    // Reuse already-running stream so mini-preview + Live Video modal don't tear each other down
+    const existing = bambuCamStreams.get(printerId);
+    if (existing && (existing.proc || existing.socket)) {
+      existing.wc = event.sender;
+      if (existing.lastFrame && event.sender && !event.sender.isDestroyed()) {
+        setTimeout(() => {
+          if (event.sender && !event.sender.isDestroyed()) {
+            event.sender.send('bambu-cam-frame', existing.lastFrame);
           }
-          expectedLen = payloadLen;
-          buf = buf.subarray(16);
-        }
-        if (buf.length < expectedLen) break;
-        const frame = buf.subarray(0, expectedLen);
-        buf = buf.subarray(expectedLen);
-        expectedLen = 0;
-        if (frame.length > 2 && frame[0] === 0xFF && frame[1] === 0xD8) {
-          gotFirstFrame = true;
-          clearTimeout(fallbackTimer);
-          if (wc && !wc.isDestroyed()) {
-            wc.send('bambu-cam-frame', {
-              printerId,
-              source: 'LAN TLS (6000)',
-              dataUrl: 'data:image/jpeg;base64,' + frame.toString('base64')
-            });
-          }
-        }
+        }, 20);
       }
-    });
+      return { ok: true, printerId, name: printer.name || printerId };
+    }
 
-    socket.on('error', () => {
-      clearTimeout(fallbackTimer);
-      if (!gotFirstFrame && bambuCamStreams.get(printerId) === entry) {
-        stopBambuCamStream(printerId);
-        startBambuRtspsStream(printerId, ip, accessCode, wc);
-      }
-    });
+    const hasRtsps = await probeTcpPortOpen(ip, 322, 700);
+    if (hasRtsps) {
+      startBambuRtspsStream(printerId, ip, accessCode, event.sender);
+    } else {
+      startBambuTls6000Stream(printerId, ip, accessCode, event.sender, true);
+    }
 
     return { ok: true, printerId, name: printer.name || printerId };
   } catch (err) {
@@ -8984,9 +9054,196 @@ ipcMain.handle('get-seerr-requests', async () => {
       normalize(pendRes && pendRes.results),
       normalize(apprRes && apprRes.results)
     ]);
-    return { ok: true, configured: true, pending, approved };
+    const availMediaRes = await httpGetJson(`${ctx.base}/api/v1/media?take=6&filter=available&sort=mediaAdded`, 4500, headers).catch(() => null);
+
+    const recentAvailable = await Promise.all(
+      ((availMediaRes && Array.isArray(availMediaRes.results)) ? availMediaRes.results : []).slice(0, 6).map(async (m) => {
+        const mediaType = String(m.mediaType || 'movie').toLowerCase();
+        const tmdbId = m.tmdbId || m.id || '';
+        const meta = tmdbId ? await fetchSeerrMediaMeta(ctx, mediaType, tmdbId) : { title: 'Unknown', year: '', posterUrl: '' };
+        return {
+          id: m.id,
+          tmdbId,
+          mediaType,
+          title: meta.title,
+          year: meta.year,
+          posterUrl: meta.posterUrl,
+          is4k: Boolean(m.ratingKey4k || m.mediaType4k)
+        };
+      })
+    );
+
+    return { ok: true, configured: true, pending, approved, recentAvailable };
   } catch (err) {
     return { ok: false, configured: true, pending: [], approved: [], error: (err && err.message) || 'Seerr error' };
+  }
+});
+
+ipcMain.handle('seerr-search', async (_, rawQuery) => {
+  try {
+    const ctx = getSeerrCtx();
+    if (!ctx) return { ok: false, results: [], error: 'Seerr not configured' };
+    const q = String(rawQuery || '').trim();
+    if (!q) return { ok: true, results: [] };
+    const headers = { 'X-Api-Key': ctx.apiKey };
+    const res = await httpGetJson(`${ctx.base}/api/v1/search?query=${encodeURIComponent(q)}&page=1`, 4500, headers);
+    const raw = (res && Array.isArray(res.results)) ? res.results : [];
+    const filtered = raw.filter((item) => item && (item.mediaType === 'movie' || item.mediaType === 'tv')).slice(0, 8);
+    const results = filtered.map((item) => {
+      const isTv = item.mediaType === 'tv';
+      const title = isTv ? (item.name || item.originalName || 'Unknown') : (item.title || item.originalTitle || 'Unknown');
+      const dateStr = isTv ? (item.firstAirDate || '') : (item.releaseDate || '');
+      const year = dateStr ? dateStr.slice(0, 4) : '';
+      const posterUrl = item.posterPath ? `https://image.tmdb.org/t/p/w185${item.posterPath}` : '';
+      const mi = item.mediaInfo || {};
+      const statusCode = Number(mi.status || 0);
+      let statusLabel = 'Request';
+      if (statusCode === 5) statusLabel = 'Available';
+      else if (statusCode === 4) statusLabel = 'Partial';
+      else if (statusCode === 3) statusLabel = 'Processing';
+      else if (statusCode === 2) statusLabel = 'Pending';
+      return {
+        id: item.id,
+        mediaType: item.mediaType,
+        title,
+        year,
+        posterUrl,
+        statusCode,
+        statusLabel
+      };
+    });
+    return { ok: true, results };
+  } catch (err) {
+    return { ok: false, results: [], error: (err && err.message) || 'Seerr search failed' };
+  }
+});
+
+ipcMain.handle('seerr-create-request', async (_, payload) => {
+  try {
+    const ctx = getSeerrCtx();
+    if (!ctx) return { ok: false, error: 'Seerr not configured' };
+    const mediaId = Number(payload && payload.mediaId);
+    const mediaType = String((payload && payload.mediaType) || 'movie').toLowerCase() === 'tv' ? 'tv' : 'movie';
+    const want4k = Boolean(payload && payload.is4k);
+    if (!mediaId) return { ok: false, error: 'Invalid media ID' };
+    const headers = { 'X-Api-Key': ctx.apiKey };
+
+    const body = { mediaType, mediaId, is4k: want4k };
+
+    // Resolve Radarr/Sonarr serverId, profileId, and rootFolder from Seerr
+    try {
+      const svc = mediaType === 'tv' ? 'sonarr' : 'radarr';
+      const servers = await httpGetJson(`${ctx.base}/api/v1/service/${svc}`, 4000, headers);
+      const list = Array.isArray(servers) ? servers : [];
+      if (list.length) {
+        let srv = list.find((s) => Boolean(s.is4k) === want4k && s.isDefault)
+          || list.find((s) => Boolean(s.is4k) === want4k);
+
+        // If 4K requested without a separate 4K server, use default server + 4K profile if present
+        if (!srv && want4k) {
+          srv = list.find((s) => s.isDefault) || list[0];
+          if (srv) {
+            body.is4k = false;
+            try {
+              const det = await httpGetJson(`${ctx.base}/api/v1/service/${svc}/${srv.id}`, 4000, headers);
+              const profs = Array.isArray(det && det.profiles) ? det.profiles : [];
+              const p4k = profs.find((p) => /4k|2160|uhd/i.test(String(p.name || '')));
+              if (p4k && p4k.id != null) body.profileId = Number(p4k.id);
+            } catch (_) {}
+          }
+        }
+
+        if (srv) {
+          body.serverId = Number(srv.id);
+          if (body.profileId == null && srv.activeProfileId != null) {
+            body.profileId = Number(srv.activeProfileId);
+          }
+          if (srv.activeDirectory) {
+            body.rootFolder = String(srv.activeDirectory);
+          }
+        }
+      }
+    } catch (_) {}
+
+    // For TV shows, only request seasons not already available/processing/requested
+    if (mediaType === 'tv') {
+      try {
+        const tvInfo = await httpGetJson(`${ctx.base}/api/v1/tv/${mediaId}`, 4500, headers);
+        const allSeasons = Array.isArray(tvInfo && tvInfo.seasons)
+          ? tvInfo.seasons.map((s) => Number(s.seasonNumber)).filter((n) => Number.isFinite(n) && n > 0)
+          : [];
+        const taken = new Set();
+        const mi = tvInfo && tvInfo.mediaInfo;
+        if (mi && Array.isArray(mi.seasons)) {
+          for (const ms of mi.seasons) {
+            const st = Number(body.is4k ? ms.status4k : ms.status) || 0;
+            if (st >= 2 && Number.isFinite(Number(ms.seasonNumber))) {
+              taken.add(Number(ms.seasonNumber));
+            }
+          }
+        }
+        if (mi && Array.isArray(mi.requests)) {
+          for (const req of mi.requests) {
+            if (Boolean(req.is4k) === Boolean(body.is4k) && Number(req.status) !== 3 && Array.isArray(req.seasons)) {
+              for (const rs of req.seasons) {
+                if (Number.isFinite(Number(rs.seasonNumber))) taken.add(Number(rs.seasonNumber));
+              }
+            }
+          }
+        }
+        const requestable = allSeasons.filter((n) => !taken.has(n));
+        if (allSeasons.length && !requestable.length) {
+          return { ok: false, error: 'All seasons are already available or requested in Seerr' };
+        }
+        body.seasons = requestable.length ? requestable : 'all';
+      } catch (_) {
+        body.seasons = 'all';
+      }
+    }
+
+    const parsed = new URL(`${ctx.base}/api/v1/request`);
+    const bodyStr = JSON.stringify(body);
+    const client = parsed.protocol === 'https:' ? https : http;
+    const postRes = await new Promise((resolve, reject) => {
+      const req = client.request({
+        hostname: parsed.hostname,
+        port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+        path: parsed.pathname,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(bodyStr),
+          'X-Api-Key': ctx.apiKey
+        },
+        family: 4,
+        rejectUnauthorized: false,
+        timeout: 8000
+      }, (res) => {
+        let raw = '';
+        res.on('data', (c) => { raw += c.toString('utf8'); });
+        res.on('end', () => resolve({ status: res.statusCode || 0, raw }));
+      });
+      req.on('timeout', () => { req.destroy(); reject(new Error('Request timed out')); });
+      req.on('error', reject);
+      req.write(bodyStr);
+      req.end();
+    });
+
+    console.log('[Seerr] POST /api/v1/request', JSON.stringify(body), '-> HTTP', postRes.status, postRes.raw.slice(0, 240));
+
+    let parsedJson = null;
+    try { parsedJson = JSON.parse(postRes.raw); } catch (_) {}
+
+    if (postRes.status >= 400 || postRes.status === 202 || (parsedJson && parsedJson.message && !parsedJson.id)) {
+      const errMsg = (parsedJson && parsedJson.message)
+        ? String(parsedJson.message)
+        : (postRes.raw ? postRes.raw.slice(0, 120) : `HTTP ${postRes.status}`);
+      return { ok: false, error: errMsg };
+    }
+    return { ok: true, id: parsedJson && parsedJson.id };
+  } catch (err) {
+    console.error('[Seerr] create-request error:', err);
+    return { ok: false, error: (err && err.message) || 'Failed to submit request' };
   }
 });
 

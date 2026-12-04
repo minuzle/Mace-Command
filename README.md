@@ -1,7 +1,21 @@
-# Mace Command (v1.15.5)
+# Mace Command (v1.15.6)
 
 ---
 
+## What's New in v1.15.6
+
+#### Seerr Mission Control Card Upgrades
+- **Persistent Inline Quick-Search Bar (`src\shell.html`, `src\main.js`, `src\preload.js`):** Added a debounced quick-search input with a clear button pinned above `#mc-seerr-body` so 30-second background refreshes never interrupt typing or clicks. Queries `/api/v1/search` via the new `seerr-search` IPC handler and renders poster thumbnails, release years, media type, and current library status (`Available`, `Partial`, `Processing`, `Pending`).
+- **1-Click HD & 4K Request Submission (`seerr-create-request`):** Added inline **Request** (HD) and **4K** buttons on search results that automatically resolve your configured Radarr/Sonarr `serverId`, quality `profileId`, and `rootFolder` (falling back to a matching 4K quality profile on single-server setups). Filters out already-available or already-requested TV seasons prior to submission, surfaces Seerr HTTP `202`/rejection messages in toasts, and replaces row buttons with a **Requested (HD/4K) ✓** badge to prevent duplicate requests.
+- **Recently Available Poster Strip:** Fetches the 6 most recently added available movies and shows (`/api/v1/media?filter=available&sort=mediaAdded`) and displays a 6-column poster strip at the bottom of the card with hover tooltips for title, year, media type, and 4K status.
+- **Inline Pending Triage Retained:** Preserves 1-click Approve/Deny actions and quality profile selectors alongside the **Last 5 Approved** list.
+
+#### Mission Control & Windows Startup Fixes
+- **Alexa Header Dock Fix (`dockIntoHeader`):** Fixed a recurring `NotFoundError` during `insertBefore` by anchoring `#v1152-mc-alexa-dock` directly to `rightGroup.parentElement`.
+- **Bambu Lab RTSPS Camera Stream Fix (`src\main.js`):** Probes port `322` first for H2C/X1C printers before falling back to LAN TLS `6000`, adds `-vf format=yuvj420p -strict -1 -an` for reliable FFmpeg MJPEG framing, and reuses active camera streams so mini-previews and the **Live Video** modal don't tear each other down.
+- **Packaged-Only Windows Startup Guard (`applyLoginItemSetting`):** Added an `app.isPackaged` check in `src\main.js` so running `npm start` in development never registers `node_modules\electron\dist\electron.exe` in Windows Startup.
+
+---
 ## What's New in v1.15.5
 
 - **Release v1.15.5:** Updated Mace Command build, release notes, and cross-platform packaging.
@@ -21,22 +35,9 @@
 - **Ring-Aware Camera Wall Sidebar Button:** Updated `mountSidebarBtn()` so `#v1136-sb-camwall-btn` stays hidden when no Ring credentials/cameras are active and automatically reappears via `MutationObserver` once Ring is signed in, while also fixing the **Hide Cameras Pill & Camera Wall** selector in Settings (`UI_TOGGLES`).
 
 ---
-## What's New in v1.15.3
-
-#### Mace's House O' Deals (Native Deal Aggregator & Alert Engine)
-- **Native House O' Deals Console:** Replaced the external RSS bookmark extension and Camera Wall sidebar slot with a built-in **House O' Deals** tab and overlay powered by main-process RSS aggregation (`src\deals-main.js`), a dedicated preload bridge, and local persistence in `userData\house-o-deals.json`.
-- **Multi-Feed Sync, Caching & Expiration Pruning:** Polls active deal feeds (**Slickdeals Frontpage/Popular**, **DealNews**, **9to5Toys**, **Spoofee**, and **Hip2Save**) with rolling 50-item caching, OG image/metadata hydration with thumbnail fallbacks, posted timestamps, and automatic expired-deal detection with `EXPIRED` badges.
-- **View Modes, Store Filtering & Keyword Alerts:** Supports **Grid**, **List**, and **Simple** layouts, global **"All Deals"** and per-site store filters, live search, and customizable keyword highlighting with both desktop and in-app popup alerts.
-- **Quick View & Top-Bar Pinned Deal Pills:** Added a 2-second hover Quick View popover, a dedicated Quick View window that auto-closes when opening a deal externally, and Top Bar pinned deal alert pills that group matching keyword deals by site.
-- **MACE AUDIO Header Banner & Support Links:** Added a centered header banner featuring `assets\logo.png` (**Brought to you by MACE AUDIO**) alongside inline **Buy me a Coffee or Beer** links for **PayPal** (`paypal.me/jtmace`) and **Venmo** (`@jtmace`) that open directly in your default browser.
-
-#### Nightscout Pro Twiist Basal Accuracy & Startup Tab Polish
-- **Twiist Live Basal & Net Delta Support:** Updated `src\main.js` to read `st.twiist.basalRateUnitsPerHour` and `st.twiist.netBasalUnitsPerHour` directly from `devicestatus.json`, ensuring closed-loop suspends (`0u/hr`) and exact `+/-` net basal deltas display accurately instead of falling back to the scheduled profile rate.
-- **Unified Blue Basal Delta Styling:** Standardized stepped basal delta indicators (`+` and `-`) to blue (`#38bdf8`) across both the Top Bar Nightscout pill and the Mission Control **NIGHTSCOUT PRO** card.
-- **Mission Control Startup Tab Highlight:** Synced sidebar active-state detection on initial launch so **Mission Control** immediately highlights as selected when Mace Command opens.
-
----
 ## Key Features
+
+* **Seerr Mission Control Hub:** Persistent inline quick-search across movies and TV shows, 1-click HD and 4K request submission with automatic Radarr/Sonarr server, profile, root folder, and season resolution, inline Pending Approve/Deny triage with quality profile selectors, and a 6-poster Recently Available strip.
 
 * **Bambu Lab Fleet & AMS Mission Control:** Real-time local MQTT telemetry for multiple Bambu Lab printers with progress bars, layer counters, ETA, nozzle/bed/chamber temperatures, visual AMS & AMS HT filament swatches with `%` RH humidity, auto-streaming mini live previews, and instant 16:9 pop-out camera modals.
 
