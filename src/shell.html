@@ -9627,9 +9627,9 @@ setTimeout(attachEyeButtons, 600);
   #palette-modal.modal-backdrop {
     z-index: 9900 !important;
   }
-  #v1136-cam-wall { z-index: 5 !important; }
-  #v1136-theater { z-index: 6 !important; }
-  #v1136-bambu-modal { z-index: 7 !important; }
+  #v1136-cam-wall { z-index: 45 !important; }
+  #v1136-theater { z-index: 46 !important; }
+  #v1136-bambu-modal { z-index: 47 !important; }
 </style>
 <div id="v1136-cam-wall" role="dialog" aria-label="Camera Wall Dashboard">
   <div class="v1136-wall-rail">
@@ -9698,9 +9698,23 @@ setTimeout(attachEyeButtons, 600);
     btn.title = 'Open Camera Wall';
     btn.innerHTML = '<span>📹</span><span class="v1136-lbl">Camera Wall</span>';
     btn.addEventListener('click', openWall);
+    btn.style.display = 'none';
     const head = sb.querySelector('.v1130-sb-head');
     if (head && head.nextSibling) sb.insertBefore(btn, head.nextSibling);
     else sb.prepend(btn);
+
+    const syncCamWallBtn = () => {
+      const countEl = document.getElementById('v1136-cam-count');
+      const pillEl = document.getElementById('v1132-cameras-pill');
+      const hasCams = countEl && /^[1-9]\d*/.test((countEl.textContent || '').trim());
+      const pillVisible = pillEl && getComputedStyle(pillEl).display !== 'none';
+      btn.style.display = (hasCams || pillVisible) ? 'flex' : 'none';
+    };
+    syncCamWallBtn();
+    const countEl = document.getElementById('v1136-cam-count');
+    if (countEl) new MutationObserver(syncCamWallBtn).observe(countEl, { childList: true, characterData: true, subtree: true });
+    const pillEl = document.getElementById('v1132-cameras-pill');
+    if (pillEl) new MutationObserver(syncCamWallBtn).observe(pillEl, { attributes: true, attributeFilter: ['style', 'class'] });
   }
   setTimeout(mountSidebarBtn, 800);
   setTimeout(mountSidebarBtn, 2500);
@@ -9806,6 +9820,15 @@ setTimeout(attachEyeButtons, 600);
   }
 
   async function openWall() {
+    const mcEl = document.getElementById('v1140-mission-control');
+    if (mcEl) mcEl.classList.remove('open');
+    document.querySelectorAll('#hod-view, #hod-panel, #hod-overlay').forEach((el) => {
+      el.classList.remove('open');
+      el.style.display = 'none';
+    });
+    document.querySelectorAll('#v1130-sidebar .mace-top-sb-btn, #v1140-mc-btn, #hod-sidebar-btn').forEach((b) => b.classList.remove('active'));
+    const cwBtn = document.getElementById('v1136-sb-camwall-btn');
+    if (cwBtn) cwBtn.classList.add('active');
     wall.classList.add('open');
     if (window.unifiAPI && typeof window.unifiAPI.setModalOpen === 'function') {
       try { window.unifiAPI.setModalOpen(true); } catch (_) {}
@@ -10413,13 +10436,86 @@ setTimeout(attachEyeButtons, 600);
       nsEl.innerHTML = `<div class="v1140-mc-stat">${String(tabTelemetry.nightscout.text).replace(/</g,'&lt;')}</div><div>${String(tabTelemetry.nightscout.tooltip || '').replace(/</g,'&lt;')}</div>`;
     }
 
-    // Bambu
+    // Bambu Fleet & AMS Card (v1.15.4)
     const bEl = document.getElementById('mc-bambu');
     if (bEl && window.unifiAPI.getBambuState) {
       const bm = await window.unifiAPI.getBambuState();
       const list = Object.values(bm || {});
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const speedNames = { 1: 'Silent', 2: 'Standard', 3: 'Sport', 4: 'Ludicrous' };
+
       bEl.innerHTML = list.length
-        ? list.map((p) => `<div style="padding:4px 0;border-bottom:1px solid var(--border);"><strong>${p.name}</strong>: ${p.gcodeState} (${p.percent || 0}%${p.remainingText ? ' • ' + p.remainingText : ''})<br>Nozzle ${p.nozzleTemp || 0}°C • Bed ${p.bedTemp || 0}°C</div>`).join('')
+        ? list.map((p) => {
+            const state = String(p.gcodeState || (p.connected ? 'IDLE' : 'OFFLINE')).toUpperCase();
+            const isRunning = state === 'RUNNING' || state === 'PREPARE';
+            const isPaused = state === 'PAUSE';
+            const isFailed = state === 'FAILED';
+            const isFinish = state === 'FINISH';
+            const pct = Math.max(0, Math.min(100, Number(p.percent || 0)));
+
+            const badgeBg = isRunning ? 'rgba(34,197,94,0.18)' : isPaused ? 'rgba(245,158,11,0.2)' : isFailed ? 'rgba(244,63,94,0.2)' : isFinish ? 'rgba(56,189,248,0.18)' : 'rgba(148,163,184,0.16)';
+            const badgeColor = isRunning ? '#4ade80' : isPaused ? '#fbbf24' : isFailed ? '#fb7185' : isFinish ? '#38bdf8' : '#cbd5e1';
+            const barColor = isPaused ? '#f59e0b' : isFailed ? '#f43f5e' : isFinish ? '#38bdf8' : '#22c55e';
+
+            const etaStr = (isRunning && Number(p.remainingMin) > 0)
+              ? 'ETA ' + new Date(Date.now() + Number(p.remainingMin) * 60000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+              : '';
+            const layerStr = Number(p.totalLayers) > 0 ? `Layer ${p.layerNum || 0} / ${p.totalLayers}` : '';
+            const speedStr = (isRunning && speedNames[p.speedLvl]) ? speedNames[p.speedLvl] : '';
+
+            const nozTarget = Number(p.nozzleTarget) > 0 ? `/${p.nozzleTarget}°C` : '°C';
+            const bedTarget = Number(p.bedTarget) > 0 ? `/${p.bedTarget}°C` : '°C';
+            const chStr = (p.chamberTemp !== null && p.chamberTemp !== undefined) ? ` • Chamber <strong>${p.chamberTemp}°C</strong>` : '';
+
+            const trayNowNum = /^\d+$/.test(String(p.trayNow ?? '')) ? Number(p.trayNow) : -1;
+            const amsHtml = (Array.isArray(p.amsUnits) && p.amsUnits.length)
+              ? `<div style="display:flex;flex-direction:column;gap:5px;margin-top:7px;">` +
+                p.amsUnits.map((u, uIdx) => {
+                  const unitNum = /^\d+$/.test(u.id) ? Number(u.id) : uIdx;
+                  const traysHtml = (u.trays || []).map((t, tIdx) => {
+                    const trayIdx = /^\d+$/.test(t.id) ? Number(t.id) : tIdx;
+                    const globalSlot = unitNum * 4 + trayIdx;
+                    const isActive = trayNowNum === globalSlot;
+                    const empty = !t.type;
+                    const swatch = empty ? 'rgba(148,163,184,0.2)' : (t.color || '#94a3b8');
+                    const border = isActive ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.1)';
+                    const shadow = isActive ? '0 0 0 1px rgba(56,189,248,0.45)' : 'none';
+                    return `<div title="AMS ${unitNum + 1} Slot ${trayIdx + 1}: ${esc(t.type || 'Empty')}" style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:6px;background:rgba(15,23,42,0.55);border:${border};box-shadow:${shadow};font-size:10px;color:${empty ? '#64748b' : '#e2e8f0'};">` +
+                      `<span style="width:8px;height:8px;border-radius:50%;background:${swatch};border:1px solid rgba(255,255,255,0.25);flex-shrink:0;"></span>` +
+                      `<span>${esc(t.type || 'Empty')}</span>` +
+                    `</div>`;
+                  }).join('');
+                  const humBadge = u.humidity ? `<span style="font-size:9.5px;color:#94a3b8;margin-left:auto;">💧${esc(u.humidity)}</span>` : '';
+                  return `<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">` +
+                    `<span style="font-size:9.5px;font-weight:700;color:#94a3b8;min-width:36px;">AMS ${unitNum + 1}</span>` +
+                    traysHtml + humBadge +
+                  `</div>`;
+                }).join('') +
+                `</div>`
+              : '';
+
+            return `<div style="padding:8px 0;border-bottom:1px solid var(--border);">` +
+              `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">` +
+                `<strong style="font-size:12.5px;color:var(--text-primary);">${esc(p.name)}</strong>` +
+                `<div style="display:inline-flex;align-items:center;gap:5px;">` +
+                  (speedStr ? `<span style="font-size:9.5px;padding:1px 6px;border-radius:999px;background:rgba(56,189,248,0.14);color:#7dd3fc;font-weight:700;">${esc(speedStr)}</span>` : '') +
+                  `<span style="font-size:10px;padding:1px 7px;border-radius:999px;background:${badgeBg};color:${badgeColor};font-weight:700;">${esc(state)}</span>` +
+                `</div>` +
+              `</div>` +
+              (p.jobName ? `<div style="font-size:11px;color:var(--accent-hover);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px;" title="${esc(p.jobName)}">${esc(p.jobName)}</div>` : '') +
+              `<div style="height:6px;width:100%;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;margin-bottom:4px;">` +
+                `<div style="height:100%;width:${pct}%;background:${barColor};border-radius:999px;transition:width 0.35s ease;"></div>` +
+              `</div>` +
+              `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:10.5px;color:var(--text-secondary);margin-bottom:4px;">` +
+                `<span><strong>${pct}%</strong>${layerStr ? ' • ' + esc(layerStr) : ''}</span>` +
+                `<span>${p.remainingText ? esc(p.remainingText) + ' left' : ''}${etaStr ? (p.remainingText ? ' • ' : '') + esc(etaStr) : ''}</span>` +
+              `</div>` +
+              `<div style="font-size:10.5px;color:var(--text-secondary);">` +
+                `Nozzle <strong>${p.nozzleTemp || 0}${nozTarget}</strong> • Bed <strong>${p.bedTemp || 0}${bedTarget}</strong>${chStr}` +
+              `</div>` +
+              amsHtml +
+            `</div>`;
+          }).join('')
         : 'No Bambu printers connected.';
     }
 
@@ -11111,7 +11207,7 @@ setTimeout(attachEyeButtons, 600);
 
   // 6. Hide UI Elements (Settings -> Appearance & Profiles)
   const UI_TOGGLES = [
-    { key: 'cameras', label: 'Hide Cameras Pill & Camera Wall (Ring / Nest)', selectors: '#v1132-cameras-pill, #v1136-cam-wall-btn, [id*="cam-wall-btn"]' },
+    { key: 'cameras', label: 'Hide Cameras Pill & Camera Wall (Ring / Nest)', selectors: '#v1132-cameras-pill, #v1136-cam-wall-btn, #v1136-sb-camwall-btn, [id*="cam-wall-btn"]' },
     { key: 'quickActions', label: 'Hide Quick Actions Button', selectors: '#v1110-qa-fab' },
     { key: 'bell', label: 'Hide Notification Timeline Bell', selectors: '#v1140-bell-btn' },
     { key: 'missionControl', label: 'Hide Mission Control Sidebar Button', selectors: '#v1140-mc-btn' },
@@ -12087,9 +12183,29 @@ setTimeout(attachEyeButtons, 600);
       if (box.dataset.printerName) openCams.set(box.dataset.printerName, box);
     });
 
+    const escBambu = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const speedNames = { 1: 'Silent', 2: 'Standard', 3: 'Sport', 4: 'Ludicrous' };
+
     bEl.innerHTML = '';
     merged.forEach((p) => {
       const name = String(p.name || 'Bambu');
+      const state = String(p.gcodeState || (p.connected ? 'IDLE' : 'OFFLINE')).toUpperCase();
+      const isRunning = state === 'RUNNING' || state === 'PREPARE';
+      const isPaused = state === 'PAUSE';
+      const isFailed = state === 'FAILED';
+      const isFinish = state === 'FINISH';
+      const pct = Math.max(0, Math.min(100, Number(p.percent || 0)));
+
+      const badgeBg = isRunning ? 'rgba(34,197,94,0.18)' : isPaused ? 'rgba(245,158,11,0.2)' : isFailed ? 'rgba(244,63,94,0.2)' : isFinish ? 'rgba(56,189,248,0.18)' : 'rgba(148,163,184,0.16)';
+      const badgeColor = isRunning ? '#4ade80' : isPaused ? '#fbbf24' : isFailed ? '#fb7185' : isFinish ? '#38bdf8' : '#cbd5e1';
+      const barColor = isPaused ? '#f59e0b' : isFailed ? '#f43f5e' : isFinish ? '#38bdf8' : '#22c55e';
+
+      const etaStr = (isRunning && Number(p.remainingMin) > 0)
+        ? 'ETA ' + new Date(Date.now() + Number(p.remainingMin) * 60000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+        : '';
+      const layerStr = Number(p.totalLayers) > 0 ? `Layer ${p.layerNum || 0} / ${p.totalLayers}` : '';
+      const speedStr = (isRunning && speedNames[p.speedLvl]) ? speedNames[p.speedLvl] : '';
+
       const row = document.createElement('div');
       row.className = 'v1145-printer-row';
 
@@ -12097,8 +12213,11 @@ setTimeout(attachEyeButtons, 600);
       top.className = 'v1145-printer-top';
 
       const left = document.createElement('div');
-      const stTxt = `${p.gcodeState || 'IDLE'} (${p.percent || 0}%${p.remainingText ? ' • ' + p.remainingText : ''})`;
-      left.innerHTML = `<strong class="v1145-printer-name">${name.replace(/</g,'&lt;')}</strong><span class="v1145-printer-state">${stTxt}</span>`;
+      left.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:6px;';
+      left.innerHTML =
+        `<strong class="v1145-printer-name">${escBambu(name)}</strong>` +
+        `<span style="font-size:10px;padding:1px 7px;border-radius:999px;background:${badgeBg};color:${badgeColor};font-weight:700;">${escBambu(state)}</span>` +
+        (speedStr ? `<span style="font-size:9.5px;padding:1px 6px;border-radius:999px;background:rgba(56,189,248,0.14);color:#7dd3fc;font-weight:700;">${escBambu(speedStr)}</span>` : '');
 
       const camBtn = document.createElement('button');
       camBtn.type = 'button';
@@ -12139,10 +12258,177 @@ setTimeout(attachEyeButtons, 600);
       top.append(left, camBtn);
       row.appendChild(top);
 
+      if (p.jobName) {
+        const jobEl = document.createElement('div');
+        jobEl.style.cssText = 'font-size:11px;color:var(--accent-hover);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0 5px;';
+        jobEl.title = p.jobName;
+        jobEl.textContent = p.jobName;
+        row.appendChild(jobEl);
+      }
+
+      const progWrap = document.createElement('div');
+      progWrap.style.cssText = 'margin:4px 0;';
+      progWrap.innerHTML =
+        `<div style="height:6px;width:100%;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;margin-bottom:4px;">` +
+          `<div style="height:100%;width:${pct}%;background:${barColor};border-radius:999px;transition:width 0.35s ease;"></div>` +
+        `</div>` +
+        `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:10.5px;color:var(--text-secondary);">` +
+          `<span><strong>${pct}%</strong>${layerStr ? ' • ' + escBambu(layerStr) : ''}</span>` +
+          `<span>${p.remainingText ? escBambu(p.remainingText) + ' left' : ''}${etaStr ? (p.remainingText ? ' • ' : '') + escBambu(etaStr) : ''}</span>` +
+        `</div>`;
+      row.appendChild(progWrap);
+
+      const bodySplit = document.createElement('div');
+      bodySplit.style.cssText = 'display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-top:4px;';
+
+      const infoCol = document.createElement('div');
+      infoCol.style.cssText = 'flex:0 1 auto;min-width:240px;';
+
+      const nozTarget = Number(p.nozzleTarget) > 0 ? `/${p.nozzleTarget}°C` : '°C';
+      const bedTarget = Number(p.bedTarget) > 0 ? `/${p.bedTarget}°C` : '°C';
+      const chStr = (p.chamberTemp !== null && p.chamberTemp !== undefined) ? ` • Chamber <strong>${p.chamberTemp}°C</strong>` : '';
       const temps = document.createElement('div');
       temps.className = 'v1145-printer-temps';
-      temps.textContent = `Nozzle ${p.nozzleTemp || 0}°C • Bed ${p.bedTemp || 0}°C`;
-      row.appendChild(temps);
+      temps.innerHTML = `Nozzle <strong>${p.nozzleTemp || 0}${nozTarget}</strong> • Bed <strong>${p.bedTemp || 0}${bedTarget}</strong>${chStr}`;
+      infoCol.appendChild(temps);
+
+      const humLabels = { '5': 'Dry 5/5', '4': 'Good 4/5', '3': 'OK 3/5', '2': 'Humid 2/5', '1': 'Wet 1/5' };
+      const trayNowNum = /^\d+$/.test(String(p.trayNow ?? '')) ? Number(p.trayNow) : -1;
+      if (Array.isArray(p.amsUnits) && p.amsUnits.length) {
+        const amsWrap = document.createElement('div');
+        amsWrap.style.cssText = 'display:flex;flex-direction:column;gap:5px;margin-top:6px;';
+        amsWrap.innerHTML = p.amsUnits.map((u, uIdx) => {
+          const unitNum = /^\d+$/.test(u.id) ? Number(u.id) : uIdx;
+          const isHT = unitNum >= 128;
+          const unitLabel = isHT ? (unitNum === 128 ? 'AMS HT' : `AMS HT ${unitNum - 127}`) : `AMS ${unitNum + 1}`;
+          const traysHtml = (u.trays || []).map((t, tIdx) => {
+            const trayIdx = /^\d+$/.test(t.id) ? Number(t.id) : tIdx;
+            const globalSlot = unitNum * 4 + trayIdx;
+            const isActive = trayNowNum === globalSlot;
+            const empty = !t.type;
+            const swatch = empty ? 'rgba(148,163,184,0.2)' : (t.color || '#94a3b8');
+            const border = isActive ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.1)';
+            const shadow = isActive ? '0 0 0 1px rgba(56,189,248,0.45)' : 'none';
+            return `<div title="${unitLabel} Slot ${trayIdx + 1}: ${escBambu(t.type || 'Empty')}" style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:6px;background:rgba(15,23,42,0.55);border:${border};box-shadow:${shadow};font-size:10px;color:${empty ? '#64748b' : '#e2e8f0'};">` +
+              `<span style="width:8px;height:8px;border-radius:50%;background:${swatch};border:1px solid rgba(255,255,255,0.25);flex-shrink:0;"></span>` +
+              `<span>${escBambu(t.type || 'Empty')}</span>` +
+            `</div>`;
+          }).join('');
+          const humText = u.humidityRaw ? `${u.humidityRaw}%` : (humLabels[u.humidity] || (u.humidity ? `Lvl ${u.humidity}/5` : ''));
+          const humBadge = humText ? `<span title="AMS Humidity" style="font-size:9.5px;color:#94a3b8;margin-left:6px;white-space:nowrap;">💧${escBambu(humText)}</span>` : '';
+          return `<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">` +
+            `<span style="font-size:9.5px;font-weight:700;color:#94a3b8;min-width:44px;">${unitLabel}</span>` +
+            traysHtml + humBadge +
+          `</div>`;
+        }).join('');
+        infoCol.appendChild(amsWrap);
+      }
+
+      bodySplit.appendChild(infoCol);
+
+      // Compact auto-streaming live preview box while printer is actively running
+      if (!window.__maceMiniCamCache) window.__maceMiniCamCache = new Map();
+      const miniCache = window.__maceMiniCamCache;
+      if (isRunning && !openCams.has(name)) {
+        let miniEntry = miniCache.get(name);
+        if (!miniEntry) {
+          const miniBox = document.createElement('div');
+          miniBox.className = 'v1154-mini-cam';
+          miniBox.title = `${name} Live Preview (click to pop out)`;
+          miniBox.style.cssText = 'position:relative;width:185px;height:104px;border-radius:8px;overflow:hidden;background:#0b1020;border:1px solid rgba(56,189,248,0.35);box-shadow:0 4px 12px rgba(0,0,0,0.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+          miniBox.innerHTML = '<span style="font-size:10px;color:#94a3b8;">Connecting live feed...</span>';
+          miniBox.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const liveImg = miniBox.querySelector('img');
+            if (!liveImg) return;
+
+            let pop = document.getElementById('v1154-cam-popout');
+            if (pop) pop.remove();
+
+            pop = document.createElement('div');
+            pop.id = 'v1154-cam-popout';
+            pop.style.cssText = 'position:fixed;inset:0;z-index:9950;background:rgba(4,7,18,0.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:24px;';
+
+            const frame = document.createElement('div');
+            frame.style.cssText = 'width:min(92vw,980px);background:var(--bg-surface,#131826);border:1px solid rgba(56,189,248,0.4);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.65);display:flex;flex-direction:column;';
+
+            const hdr = document.createElement('div');
+            hdr.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border,rgba(255,255,255,0.08));';
+            hdr.innerHTML = `<div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;font-weight:800;letter-spacing:0.06em;padding:2px 6px;border-radius:4px;background:rgba(239,68,68,0.85);color:#fff;">LIVE</span><strong style="font-size:13.5px;color:var(--text-primary,#f8fafc);">${escBambu(name)} - Live Camera</strong></div>`;
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'btn btn-secondary';
+            closeBtn.style.cssText = 'height:26px;padding:0 10px;font-size:12px;cursor:pointer;';
+            closeBtn.textContent = '✕ Close';
+            hdr.appendChild(closeBtn);
+
+            const stage = document.createElement('div');
+            stage.style.cssText = 'width:100%;aspect-ratio:16/9;background:#050814;display:flex;align-items:center;justify-content:center;overflow:hidden;';
+
+            const placeholder = document.createElement('span');
+            placeholder.className = 'v1154-popout-ph';
+            placeholder.style.cssText = 'font-size:10px;color:#7dd3fc;';
+            placeholder.textContent = 'Viewing in pop-out...';
+
+            liveImg.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block;';
+            stage.appendChild(liveImg);
+            miniBox.appendChild(placeholder);
+
+            frame.append(hdr, stage);
+            pop.appendChild(frame);
+            document.body.appendChild(pop);
+
+            const closePopout = () => {
+              document.removeEventListener('keydown', onKey);
+              liveImg.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+              const ph = miniBox.querySelector('.v1154-popout-ph');
+              if (ph) ph.remove();
+              miniBox.prepend(liveImg);
+              pop.remove();
+            };
+            const onKey = (ev) => { if (ev.key === 'Escape') closePopout(); };
+            closeBtn.addEventListener('click', closePopout);
+            pop.addEventListener('click', (ev) => { if (ev.target === pop) closePopout(); });
+            document.addEventListener('keydown', onKey);
+          });
+
+          miniEntry = { box: miniBox, printerId: null, started: false };
+          miniCache.set(name, miniEntry);
+
+          if (window.unifiAPI.startBambuCamera) {
+            miniEntry.started = true;
+            window.unifiAPI.startBambuCamera(name).then((res) => {
+              if (res && res.ok) {
+                miniEntry.printerId = res.printerId;
+                const img = document.createElement('img');
+                img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+                const badge = document.createElement('span');
+                badge.textContent = 'LIVE';
+                badge.style.cssText = 'position:absolute;top:5px;left:6px;font-size:8.5px;font-weight:800;letter-spacing:0.06em;padding:1px 5px;border-radius:4px;background:rgba(239,68,68,0.85);color:#fff;';
+                miniBox.innerHTML = '';
+                miniBox.append(img, badge);
+                inlineCamImgMap.set(res.printerId, img);
+              } else {
+                miniBox.innerHTML = '<span style="font-size:10px;color:#fda4af;">Feed unavailable</span>';
+              }
+            }).catch(() => {
+              miniBox.innerHTML = '<span style="font-size:10px;color:#fda4af;">Feed unavailable</span>';
+            });
+          }
+        }
+        bodySplit.appendChild(miniEntry.box);
+      } else if (miniCache.has(name)) {
+        const oldMini = miniCache.get(name);
+        miniCache.delete(name);
+        if (!openCams.has(name) && oldMini.printerId) {
+          inlineCamImgMap.delete(oldMini.printerId);
+          if (window.unifiAPI.stopBambuCamera) window.unifiAPI.stopBambuCamera(oldMini.printerId).catch(() => {});
+        }
+      }
+
+      row.appendChild(bodySplit);
 
       if (openCams.has(name)) row.appendChild(openCams.get(name));
       bEl.appendChild(row);

@@ -5150,6 +5150,25 @@ function connectBambuPrinter(printer) {
             bedTemp: typeof p.bed_temper === 'number' ? Math.round(p.bed_temper) : (prev.bedTemp ?? 0),
             bedTarget: typeof p.bed_target_temper === 'number' ? Math.round(p.bed_target_temper) : (prev.bedTarget ?? 0),
             jobName: (p.subtask_name || p.gcode_file) ? String(p.subtask_name || p.gcode_file).replace(/^\/data\/Metadata\//i, '').replace(/\.gcode(\.3mf)?$/i, '') : (prev.jobName || ''),
+            chamberTemp: typeof p.chamber_temper === 'number' ? Math.round(p.chamber_temper) : (prev.chamberTemp ?? null),
+            speedLvl: typeof p.spd_lvl === 'number' ? p.spd_lvl : (prev.speedLvl ?? null),
+            trayNow: (p.ams && p.ams.tray_now !== undefined) ? String(p.ams.tray_now) : (prev.trayNow ?? ''),
+            amsUnits: (p.ams && Array.isArray(p.ams.ams))
+              ? p.ams.ams.map((u) => ({
+                  id: String(u.id ?? ''),
+                  humidity: u.humidity !== undefined ? String(u.humidity) : '',
+                  humidityRaw: (u.humidity_raw !== undefined && u.humidity_raw !== '') ? String(u.humidity_raw) : '',
+                  temp: u.temp !== undefined ? String(u.temp) : '',
+                  trays: Array.isArray(u.tray)
+                    ? u.tray.map((t) => ({
+                        id: String(t.id ?? ''),
+                        type: String(t.tray_type || ''),
+                        color: t.tray_color ? ('#' + String(t.tray_color).replace(/^#/, '').slice(0, 6)) : '',
+                        remain: typeof t.remain === 'number' ? t.remain : null
+                      }))
+                    : []
+                }))
+              : (prev.amsUnits || []),
             printError: typeof p.print_error === 'number' ? p.print_error : (prev.printError ?? 0),
             updatedAt: Date.now()
           };
@@ -5621,6 +5640,25 @@ connectBambuPrinter = function(printer) {
             bedTemp: typeof p.bed_temper === 'number' ? Math.round(p.bed_temper) : (prev.bedTemp ?? 0),
             bedTarget: typeof p.bed_target_temper === 'number' ? Math.round(p.bed_target_temper) : (prev.bedTarget ?? 0),
             jobName: (p.subtask_name || p.gcode_file) ? String(p.subtask_name || p.gcode_file).replace(/^\/data\/Metadata\//i, '').replace(/\.gcode(\.3mf)?$/i, '') : (prev.jobName || ''),
+            chamberTemp: typeof p.chamber_temper === 'number' ? Math.round(p.chamber_temper) : (prev.chamberTemp ?? null),
+            speedLvl: typeof p.spd_lvl === 'number' ? p.spd_lvl : (prev.speedLvl ?? null),
+            trayNow: (p.ams && p.ams.tray_now !== undefined) ? String(p.ams.tray_now) : (prev.trayNow ?? ''),
+            amsUnits: (p.ams && Array.isArray(p.ams.ams))
+              ? p.ams.ams.map((u) => ({
+                  id: String(u.id ?? ''),
+                  humidity: u.humidity !== undefined ? String(u.humidity) : '',
+                  humidityRaw: (u.humidity_raw !== undefined && u.humidity_raw !== '') ? String(u.humidity_raw) : '',
+                  temp: u.temp !== undefined ? String(u.temp) : '',
+                  trays: Array.isArray(u.tray)
+                    ? u.tray.map((t) => ({
+                        id: String(t.id ?? ''),
+                        type: String(t.tray_type || ''),
+                        color: t.tray_color ? ('#' + String(t.tray_color).replace(/^#/, '').slice(0, 6)) : '',
+                        remain: typeof t.remain === 'number' ? t.remain : null
+                      }))
+                    : []
+                }))
+              : (prev.amsUnits || []),
             printError: typeof p.print_error === 'number' ? p.print_error : (prev.printError ?? 0),
             updatedAt: Date.now()
           };

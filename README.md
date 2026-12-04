@@ -1,7 +1,21 @@
-# Mace Command (v1.15.3)
+# Mace Command (v1.15.4)
 
 ---
 
+## What's New in v1.15.4
+
+#### Bambu Lab Fleet & AMS Mission Control Card
+- **Expanded Bambu MQTT Telemetry (`src\main.js`):** Extended the local TLS MQTT `PUBLISH` parser to capture `chamberTemp` (`chamber_temper`), active print speed profile (`speedLvl` / `spd_lvl`), currently loaded filament slot (`trayNow` / `ams.tray_now`), and full per-unit AMS telemetry (`amsUnits`) including tray material types, exact filament hex colors, 1–5 dryness index, and native `%` RH (`humidity_raw`).
+- **Rich Printer Progress & Telemetry Layout (`renderFixedBambuCard`):** Upgraded the Mission Control **3D Printers (Bambu Lab)** card with state-colored status badges (`RUNNING`, `PREPARE`, `PAUSE`, `FAILED`, `FINISH`, `IDLE`), live speed profile pills (`Silent`, `Standard`, `Sport`, `Ludicrous`), full-width animated progress bars, `Layer X / Y` counters, remaining time with calculated local **ETA**, and `current/target°C` nozzle, bed, and chamber temperatures.
+- **Visual AMS & AMS HT Slot Strips:** Added compact color-coded filament swatches for every connected AMS unit with a blue active-slot highlight around the currently printing tray, automatic **AMS HT** labeling for single-slot units (`id >= 128`), and inline `%` RH humidity badges (with `Dry 5/5`–`Wet 1/5` fallback for standard AMS units).
+- **Auto-Streaming Mini Live Preview:** Displays a `185×104` **LIVE** camera preview directly beside the temps and AMS rows whenever a printer is actively running (`RUNNING` or `PREPARE`), automatically stopping the background stream when the print finishes or goes idle.
+- **Instant 16:9 Pop-Out Camera Modal:** Clicking a running printer's mini live preview moves the active live `<img>` feed directly into a centered 16:9 pop-out modal (`#v1154-cam-popout`) with zero stream restart or reconnect delay, and smoothly returns the feed to the mini preview on `Esc`, `✕ Close`, or backdrop click.
+
+#### Camera Wall Stacking & Ring-Aware Sidebar Fixes
+- **Mission Control & Camera Wall Handoff (`openWall`):** Fixed a z-index stacking conflict where Mission Control (`z-index: 40`) sat above `#v1136-cam-wall` (`z-index: 5`) on startup, preventing Camera Wall from appearing until another overlay closed Mission Control. Raised `#v1136-cam-wall` (`z-index: 45`), `#v1136-theater` (`46`), and `#v1136-bambu-modal` (`47`), and updated `openWall()` to close Mission Control and House O' Deals while syncing sidebar active states.
+- **Ring-Aware Camera Wall Sidebar Button:** Updated `mountSidebarBtn()` so `#v1136-sb-camwall-btn` stays hidden when no Ring credentials/cameras are active and automatically reappears via `MutationObserver` once Ring is signed in, while also fixing the **Hide Cameras Pill & Camera Wall** selector in Settings (`UI_TOGGLES`).
+
+---
 ## What's New in v1.15.3
 
 #### Mace's House O' Deals (Native Deal Aggregator & Alert Engine)
@@ -26,19 +40,9 @@
 - **Responsive Header & Layout Stability:** Kept the header dock responsive across window widths and stabilized Homelab/Nightscout layout updates.
 
 ---
-## What's New in v1.15.1
-
-#### Type-to-Alexa Integration & Local Govee Command Routing
-- **Amazon Alexa Session & Echo Device Picker:** Integrated `alexa-remote2` with an English (`en_US`) local proxy login window (`127.0.0.1`), encrypted cookie storage in `userData\alexa-auth.json`, **Sign In / Sign Out** actions, a default Echo device selector, and a **Test Echo** button under **Settings -> Connections & APIs**.
-- **Mission Control Type-to-Alexa Bar & Customizable Quick Chips:** Added a **Type to Alexa** bar in Mission Control with command history (`Up` / `Down`), live status feedback, and customizable quick-action chips (`Edit Chips`, add/rename/remove, and `Reset Defaults` persisted in `localStorage` under `mace.alexaPresets.v1`).
-- **Local Govee Range & Room Interceptor:** Intercepts Govee lighting commands locally first—including numeric bulb ranges (`turn off kitchen 1 through 6`, `turn on Kitchen1-Kitchen6`, and `dim kitchen 1 through 6 to 50%`), individual bulb names (`Living Room Fan`, `Dining Room`, `Lamp`, `Uplifter lamp`), and room groups—before falling back to Amazon Alexa for other commands.
-
-#### Nightscout Loop Ring Alignment & Govee Alert Restore Polish
-- **Centered Nightscout Loop Ring:** Centered the larger Insiight-style Loop status ring in the open space between the IOB/COB telemetry column and the T1D Warrior badge on the Mission Control **NIGHTSCOUT PRO** card, and refined Open Loop detection so active closed-loop ticks keep the full ring.
-- **Reliable Govee Flash & Restore Timing:** Sequenced alert flash color commands and increased post-power-on settle/restore delays in `src\main.js` (`flashGoveeDevices` and `restoreGoveeSnapshots`) so bulbs flash the configured alert color and reliably return to their previous white temperature or RGB color and brightness.
-
----
 ## Key Features
+
+* **Bambu Lab Fleet & AMS Mission Control:** Real-time local MQTT telemetry for multiple Bambu Lab printers with progress bars, layer counters, ETA, nozzle/bed/chamber temperatures, visual AMS & AMS HT filament swatches with `%` RH humidity, auto-streaming mini live previews, and instant 16:9 pop-out camera modals.
 
 * **Mace's House O' Deals:** Native multi-feed RSS deal aggregator with rolling 50 caching, expired deal pruning, Grid/List/Simple views, global and per-site store filters, Quick View popovers, keyword alert pills in the Top Bar, and desktop/in-app notifications.
 
