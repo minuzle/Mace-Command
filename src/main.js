@@ -4119,11 +4119,14 @@ async function pollNightscoutTelemetryOnce() {
         let batt = null;
         let rate = null;
 
-        // 1. Check devicestatus.json for uploader battery, live basal & Loop status
+                                                // 1. Check devicestatus.json FIRST (handles loop/insiight/twiist AND standalone pump entries)
+        const nowMs = Date.now();
         let loopTs = null;
         let loopFailed = false;
         let loopOpen = false;
-        const ds = await httpGetJson(`${base}/api/v1/devicestatus.json?count=50${tokenParam ? '&' + tokenParam : ''}`, 4500).catch(() => null);
+        let basalSource = 'none';
+        let twiistNetBasal = null;
+        const ds = await httpGetJson(`${base}/api/v1/devicestatus.json?count=30${tokenParam ? '&' + tokenParam : ''}`, 4500).catch(() => null);
         const list = Array.isArray(ds) ? ds : [];
         for (const st of list) {
           if (!st) continue;
@@ -4137,51 +4140,73 @@ async function pollNightscoutTelemetryOnce() {
             if (Number.isFinite(tsCand) && tsCand > 0) {
               loopTs = tsCand;
               if (loopObj.failureReason) loopFailed = true;
-              if (
-                loopObj.dosingEnabled === false ||
-                loopObj.closedLoop === false ||
-                loopObj.openLoop === true
-              ) {
+              if (loopObj.dosingEnabled === false || loopObj.closedLoop === false || loopObj.openLoop === true) {
                 loopOpen = true;
               }
             }
           }
           if (prefs.basal && rate === null) {
+            const pumpSt = st.pump && st.pump.status;
             const lObj = loopObj || {};
             const enacted = lObj.enacted || lObj.basal || st.basal || null;
-            const r = (enacted && (enacted.rate ?? enacted.absolute))
-              ?? (st.pump && st.pump.extended && (st.pump.extended.TempBasalAbsoluteRate ?? st.pump.extended.BaseBasalRate))
-              ?? (st.pump && st.pump.status && st.pump.status.basal)
-              ?? (st.pump && st.pump.basal)
-              ?? st.rate;
-            if (r !== undefined && r !== null && !Number.isNaN(Number(r))) rate = Number(r);
+            if (pumpSt && (pumpSt.suspended === true || String(pumpSt.status || '').toLowerCase() === 'suspended')) {
+              rate = 0;
+              basalSource = 'pump-suspended';
+            } else {
+              if (st.twiist && st.twiist.netBasalUnitsPerHour != null && Number.isFinite(Number(st.twiist.netBasalUnitsPerHour))) {
+                twiistNetBasal = Number(st.twiist.netBasalUnitsPerHour);
+              }
+              const r = (st.twiist && st.twiist.basalRateUnitsPerHour)
+                ?? (enacted && (enacted.rate ?? enacted.absolute))
+                ?? (st.pump && st.pump.extended && (st.pump.extended.TempBasalAbsoluteRate ?? st.pump.extended.BaseBasalRate))
+                ?? (pumpSt && pumpSt.basal)
+                ?? (st.pump && st.pump.basal)
+                ?? st.rate;
+              if (r !== undefined && r !== null && Number.isFinite(Number(r))) {
+                rate = Number(r);
+                basalSource = 'devicestatus';
+              }
+            }
           }
           if (batt !== null && loopTs !== null && (!prefs.basal || rate !== null)) break;
         }
 
-        // 2. Check latest basal treatment from treatments.json (matches graph / Insiight / Twiist)
+        // 2. Check latest basal treatment from treatments.json
         if (prefs.basal && rate === null) {
           const tr = await httpGetJson(`${base}/api/v1/treatments.json?count=25${tokenParam ? '&' + tokenParam : ''}`, 3500).catch(() => null);
           const tList = Array.isArray(tr) ? tr : [];
-          const tb = tList.find((t) => t && (t.rate != null || t.absolute != null));
+          const tb = tList.find((t) => {
+            if (!t || (t.rate == null && t.absolute == null)) return false;
+            const tMs = Number(t.mills) || Date.parse(t.created_at || t.timestamp || '');
+            const durMin = Number(t.duration);
+            if (Number.isFinite(tMs) && Number.isFinite(durMin) && durMin > 0 && nowMs > (tMs + durMin * 60000)) {
+              return false;
+            }
+            return true;
+          });
           if (tb) {
-            const trRate = tb.rate != null ? Number(tb.rate) : Number(tb.absolute);
-            if (Number.isFinite(trRate)) rate = trRate;
-            if (loopTs === null) {
-              const tMs = Number(tb.mills) || Date.parse(tb.created_at || tb.timestamp || '');
-              if (Number.isFinite(tMs) && tMs > 0) loopTs = tMs;
+            const r = tb.rate != null ? Number(tb.rate) : Number(tb.absolute);
+            if (Number.isFinite(r)) {
+              rate = r;
+              basalSource = 'treatment';
             }
           }
         }
 
-        // 3. Fallback to Nightscout's server-computed /api/v2/properties/basal
+        // 3. Fallback to Nightscout /api/v2/properties/basal
         if (prefs.basal && rate === null) {
           const prop = await httpGetJson(`${base}/api/v2/properties/basal${tokenParam ? '?' + tokenParam : ''}`, 3500).catch(() => null);
           const pb = prop && prop.basal;
-          const pr = (pb && pb.current && (pb.current.basal ?? pb.current.rate))
-            ?? (pb && pb.basal)
-            ?? (pb && typeof pb.display === 'string' ? parseFloat(pb.display) : null);
-          if (pr !== undefined && pr !== null && !Number.isNaN(Number(pr))) rate = Number(pr);
+          let pr = (pb && pb.current && (pb.current.tempbasal ?? pb.current.basal ?? pb.current.rate))
+            ?? (pb && pb.basal);
+          if ((pr === undefined || pr === null) && pb && typeof pb.display === 'string') {
+            const m = pb.display.match(/([\d.]+)/);
+            if (m) pr = Number(m[1]);
+          }
+          if (pr !== undefined && pr !== null && Number.isFinite(Number(pr))) {
+            rate = Number(pr);
+            basalSource = 'v2-properties';
+          }
         }
 
         // 4. Always resolve scheduled basal rate from active profile (cached 10m) to compute +/- delta
@@ -4221,7 +4246,8 @@ async function pollNightscoutTelemetryOnce() {
         if (prefs.battery && batt !== null) pillParts.push(`${Math.round(batt)}%`);
         if (prefs.basal && rate !== null) pillParts.push(`${rate.toFixed(2).replace(/\.?0+$/, '')}u/hr`);
         if (prefs.basal && rate !== null && scheduledRate !== null) {
-          global.__nsLastBasalDelta = Number((rate - scheduledRate).toFixed(2));
+          global.__nsLastCurrentBasal = rate;
+          global.__nsLastBasalDelta = twiistNetBasal !== null ? Number(twiistNetBasal.toFixed(2)) : Number((rate - scheduledRate).toFixed(2));
           global.__nsLastScheduledBasal = scheduledRate;
         } else {
           global.__nsLastBasalDelta = null;
@@ -9075,7 +9101,7 @@ ipcMain.handle('get-nightscout-basals', async (_, hoursArg) => {
       }
     }
 
-    return { ok: true, basals: segs, currentBasal };
+    const syncedBasal = (typeof global.__nsLastCurrentBasal === "number" && Number.isFinite(global.__nsLastCurrentBasal)) ? global.__nsLastCurrentBasal : currentBasal; return { ok: true, basals: segs, currentBasal: syncedBasal };
   } catch (err) {
     return { ok: false, basals: [], currentBasal: null, error: (err && err.message) || 'Failed to load basals' };
   }
@@ -9547,3 +9573,40 @@ function __maceNormalizeGoveeColorSnapshot(snap) {
   return out;
 }
 // v1152-govee-restore-fix-end
+
+// === mace-house-o-deals-start ===
+(() => {
+  const {
+    registerHouseODealsHandlers,
+    refreshHouseODeals
+  } = require("./deals/deals-main");
+
+  registerHouseODealsHandlers();
+
+  let houseODealsTimer = null;
+  const runHouseODealsPoll = () => {
+    refreshHouseODeals().catch(() => {});
+  };
+
+  if (app && typeof app.whenReady === "function") {
+    app.whenReady().then(() => {
+      setTimeout(runHouseODealsPoll, 4000);
+      if (!houseODealsTimer) {
+        houseODealsTimer = setInterval(runHouseODealsPoll, 30 * 60 * 1000);
+      }
+    });
+  } else {
+    runHouseODealsPoll();
+    houseODealsTimer = setInterval(runHouseODealsPoll, 30 * 60 * 1000);
+  }
+
+  if (app && typeof app.on === "function") {
+    app.on("before-quit", () => {
+      if (houseODealsTimer) {
+        clearInterval(houseODealsTimer);
+        houseODealsTimer = null;
+      }
+    });
+  }
+})();
+// === mace-house-o-deals-end ===

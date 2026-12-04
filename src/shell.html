@@ -5147,7 +5147,7 @@
       let formatted = rawEsc.replace(/^(\d{2,3})\s*/, `<span style="color:${zCol};margin-right:4px;">$1</span>`);
       if (typeof ns.basalDelta === 'number' && Number.isFinite(ns.basalDelta)) {
         const d = ns.basalDelta;
-        const dCol = d < -0.005 ? '#f59e0b' : (d > 0.005 ? '#38bdf8' : '#94a3b8');
+        const dCol = Math.abs(d) > 0.005 ? '#38bdf8' : '#94a3b8';
         const dPath = d < -0.005 ? 'M1 3 H5 V9 H13 V3 H17' : (d > 0.005 ? 'M1 9 H5 V3 H13 V9 H17' : 'M1 6 H17');
         const dSign = d > 0 ? '+' : '';
         const dTxt = `${dSign}${d.toFixed(2).replace(/\.?0+$/, '')}u/hr`;
@@ -14128,7 +14128,7 @@ setTimeout(attachEyeButtons, 600);
     const nsObj = (typeof tabTelemetry !== 'undefined' && tabTelemetry && tabTelemetry.nightscout) ? tabTelemetry.nightscout : null;
     const bDelta = (nsObj && typeof nsObj.basalDelta === 'number' && Number.isFinite(nsObj.basalDelta)) ? nsObj.basalDelta : null;
     if (bDelta !== null) {
-      const dCol = bDelta < -0.005 ? '#f59e0b' : (bDelta > 0.005 ? '#38bdf8' : '#94a3b8');
+      const dCol = Math.abs(bDelta) > 0.005 ? '#38bdf8' : '#94a3b8';
       const dPath = bDelta < -0.005 ? 'M1 3 H6 V10 H16 V3 H21' : (bDelta > 0.005 ? 'M1 10 H6 V3 H16 V10 H21' : 'M1 6.5 H21');
       const dSign = bDelta > 0 ? '+' : '';
       const dTxt = `${dSign}${bDelta.toFixed(2).replace(/\.?0+$/, '')} u/hr`;
@@ -15178,5 +15178,1194 @@ setTimeout(attachEyeButtons, 600);
 })();
 </script>
 <!-- v1152-alexa-dock-end -->
+<!-- [MACE_HOUSE_O_DEALS_SHELL_START] -->
+<style id="mace-house-o-deals-style">
+  #v1130-sidebar .mace-top-sb-btn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    width: calc(100% - 12px) !important;
+    margin: 0 6px 4px 6px !important;
+    padding: 7.5px 10px !important;
+    min-height: 34px !important;
+    border-radius: 7px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--bg-surface) !important;
+    color: var(--text-secondary) !important;
+    font-family: var(--font) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    flex-shrink: 0 !important;
+    box-shadow: none !important;
+    transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease !important;
+  }
+  #v1130-sidebar .mace-top-sb-btn:hover {
+    background: var(--bg-elevated) !important;
+    border-color: var(--border-strong) !important;
+    color: var(--text-primary) !important;
+  }
+  #v1130-sidebar .mace-top-sb-btn.active,
+  #v1130-sidebar #hod-sidebar-btn.active {
+    background: var(--accent-soft) !important;
+    border-color: transparent !important;
+    box-shadow: inset 0 0 0 1px var(--accent-border) !important;
+    color: var(--text-primary) !important;
+  }
+  #v1130-sidebar .mace-top-sb-btn.active svg,
+  #v1130-sidebar #hod-sidebar-btn.active svg {
+    color: var(--accent-hover) !important;
+  }
+  #v1130-sidebar .mace-top-sb-btn.active svg,
+  #v1130-sidebar .mace-top-sb-btn#mc-sidebar-btn.active svg,
+  #v1130-sidebar #hod-sidebar-btn.active svg {
+    color: #ffffff !important;
+  }
+  #v1130-sidebar.collapsed .mace-top-sb-btn {
+    justify-content: center !important;
+    padding: 8px 4px !important;
+    gap: 0 !important;
+  }
+  #v1130-sidebar.collapsed #hod-sidebar-btn .hod-sb-label { display: none; }
+
+  /* Top Bar Pinned Deal Alert Pills */
+  #hod-hud-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    -webkit-app-region: no-drag;
+  }
+  .hod-hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(250, 204, 21, 0.5);
+    background: rgba(250, 204, 21, 0.14);
+    color: #fde047;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hod-hud-pill:hover {
+    background: rgba(250, 204, 21, 0.24);
+    border-color: #facc15;
+  }
+
+  #hod-hud-popover {
+    position: fixed;
+    top: 48px;
+    left: 300px;
+    z-index: 9850;
+    width: 420px;
+    max-width: calc(100vw - 24px);
+    max-height: min(560px, calc(100vh - 70px));
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--bg-surface);
+    border: 1px solid #facc15;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #hod-hud-popover.open { display: flex; }
+  .hod-hud-pop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .hod-hud-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .hod-hud-group-title {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-hover);
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hod-hud-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    background: var(--bg-bar);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-primary);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .hod-hud-item:hover {
+    border-color: var(--accent-border);
+    background: var(--bg-elevated);
+  }
+
+  #hod-overlay {
+    display: none; position: fixed; top: var(--topbar-h, 44px);
+    left: var(--sidebar-w, 240px); right: 0; bottom: 22px; z-index: 9300;
+    background: var(--bg-bar); color: var(--text-primary); flex-direction: column; overflow: hidden;
+  }
+  #v1130-sidebar.collapsed ~ #hod-overlay { left: var(--sidebar-collapsed-w, 52px); }
+  body.theater #hod-overlay { top: 22px; left: 0; bottom: 0; }
+  #hod-overlay.open { display: flex; }
+
+  .hod-wrap {
+    flex: 1 1 auto; overflow-y: auto; padding: clamp(12px, 2.5vw, 24px) clamp(16px, 3.5vw, 28px) 36px;
+    background: radial-gradient(circle at top right, var(--accent-soft), transparent 55%);
+  }
+  .hod-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; margin-bottom: 12px;
+  }
+  .hod-header h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  .hod-subtitle { margin: 3px 0 0; font-size: 12px; color: var(--text-secondary); }
+  .hod-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hod-actions input[type="search"], .hod-select, .hod-kw-input {
+    background: var(--bg-elevated); color: var(--text-primary);
+    border: 1px solid var(--border-strong); border-radius: 6px;
+    padding: 6px 10px; font-size: 12.5px; user-select: text; outline: none;
+  }
+  .hod-view-group {
+    display: inline-flex; background: var(--bg-surface); border: 1px solid var(--border-strong);
+    border-radius: 6px; padding: 2px; gap: 2px;
+  }
+  .hod-view-btn {
+    background: transparent; color: var(--text-secondary); border: none; border-radius: 4px;
+    padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .hod-view-btn.is-active { background: var(--accent); color: #fff; }
+  .hod-toggle {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--text-secondary); cursor: pointer;
+  }
+  .hod-feed-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .hod-feed-tab {
+    background: var(--bg-surface); color: var(--text-secondary);
+    border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .hod-feed-tab:hover { color: var(--text-primary); border-color: var(--accent-border); }
+  .hod-feed-tab.is-active { background: var(--accent); border-color: var(--accent-hover); color: #fff; }
+
+  .hod-keywords-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; }
+  .hod-kw-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; padding: 3px 8px; border-radius: 999px;
+    background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.4);
+    color: #fde047; text-transform: uppercase; font-weight: 700;
+  }
+  .hod-kw-chip.has-alert { border-color: #f97316; box-shadow: 0 0 8px rgba(249, 115, 22, 0.35); }
+  .hod-kw-bell, .hod-kw-del {
+    background: none; border: none; color: inherit; cursor: pointer; font-size: 11px; padding: 0 2px; opacity: 0.75;
+  }
+  .hod-kw-bell:hover, .hod-kw-del:hover { opacity: 1; }
+  .hod-kw-bell.on { color: #fb923c; opacity: 1; }
+
+  .hod-hl-price { color: #4ade80; font-weight: 800; }
+  .hod-hl-pct { color: #38bdf8; font-weight: 800; }
+  .hod-hl-free { color: #f472b6; font-weight: 800; }
+
+  /* Grid View */
+  .hod-list.mode-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(200px, 16vw, 340px), 1fr)); gap: 13px;
+  }
+  .hod-list.mode-grid .hod-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 13px; border-radius: 11px;
+    background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-bar) 100%);
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .hod-list.mode-grid .hod-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-border);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+  .hod-list.mode-grid .hod-thumb-wrap {
+    width: 100%; height: clamp(100px, 12vh, 148px); border-radius: 8px; background: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; margin-bottom: 10px; cursor: pointer; position: relative;
+  }
+  .hod-list.mode-grid .hod-thumb-wrap.is-fallback {
+    flex-direction: column; gap: 4px; padding: 10px; text-align: center;
+  }
+  .hod-list.mode-grid .hod-thumb-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+  /* List View */
+  .hod-list.mode-list { display: flex; flex-direction: column; gap: 8px; }
+  .hod-list.mode-list .hod-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 13px; border-radius: 9px; background: var(--bg-surface); border: 1px solid var(--border);
+  }
+  .hod-list.mode-list .hod-thumb-wrap {
+    width: 58px; height: 58px; flex-shrink: 0; border-radius: 7px; background: #ffffff;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer;
+  }
+  .hod-list.mode-list .hod-thumb-wrap.is-fallback {
+    flex-direction: column; font-size: 10px; padding: 4px; text-align: center;
+  }
+  .hod-list.mode-list .hod-thumb-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+  /* Simple View */
+  .hod-list.mode-simple { display: flex; flex-direction: column; gap: 5px; }
+  .hod-list.mode-simple .hod-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 7px 12px; border-radius: 6px; background: var(--bg-surface); border: 1px solid var(--border);
+  }
+  .hod-list.mode-simple .hod-thumb-wrap { display: none; }
+
+  .hod-card.is-expired {
+    opacity: 0.62;
+    border: 1.5px dashed #ef4444 !important;
+    background: rgba(239, 68, 68, 0.08) !important;
+  }
+  .hod-card.is-expired .hod-title-btn {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+  }
+  .hod-expired-badge {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: #ef4444;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+  }
+  .hod-date-inline {
+    margin-left: 8px;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .hod-card.is-hit {
+    background: rgba(250, 204, 21, 0.1) !important;
+    border: 2px solid #facc15 !important;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.24) !important;
+  }
+
+  .hod-card-body { flex: 1 1 auto; min-width: 0; }
+  .hod-badge {
+    display: inline-block; margin-right: 6px; padding: 2px 6px; border-radius: 4px;
+    font-size: 10.5px; font-weight: 800; background: #facc15; color: #111827;
+  }
+  .hod-store-tag {
+    display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 4px;
+    font-size: 10.5px; font-weight: 700; border: 1px solid transparent;
+  }
+  .hod-source-tag {
+    display: inline-block; margin-left: 5px; padding: 2px 6px; border-radius: 4px;
+    font-size: 10px; font-weight: 600; background: var(--bg-elevated);
+    color: var(--text-muted); border: 1px solid var(--border);
+  }
+  .hod-title-btn {
+    background: none; border: none; padding: 0; color: var(--text-primary);
+    font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer;
+    line-height: 1.38; user-select: text;
+  }
+  .hod-title-btn:hover { text-decoration: underline; }
+  .hod-meta { margin-top: 6px; font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hod-open-btn {
+    background: var(--bg-elevated); color: var(--text-primary);
+    border: 1px solid var(--border-strong); border-radius: 6px;
+    padding: 6px 11px; font-size: 11.5px; font-weight: 600;
+    white-space: nowrap; cursor: pointer; margin-top: 10px;
+  }
+  .hod-list.mode-list .hod-open-btn, .hod-list.mode-simple .hod-open-btn { margin-top: 0; }
+  .hod-open-btn:hover { background: var(--accent); border-color: var(--accent-hover); color: #fff; }
+  .hod-empty {
+    padding: 18px; border-radius: 8px; background: var(--bg-surface);
+    border: 1px dashed var(--border-strong); color: var(--text-secondary); font-size: 13px;
+  }
+
+  /* Quickview 2s Hover Popover */
+  #hod-quickview {
+    position: fixed; z-index: 10095; width: 340px; max-width: 90vw;
+    background: var(--bg-surface); border: 1px solid var(--accent-border);
+    border-radius: 11px; padding: 13px; box-shadow: 0 18px 44px rgba(0,0,0,0.65);
+    display: none; flex-direction: column; gap: 8px;
+  }
+  #hod-quickview.show { display: flex; }
+  #hod-qv-img-wrap {
+    width: 100%; height: 155px; border-radius: 7px; background: #ffffff;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  #hod-qv-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #hod-qv-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; color: var(--text-primary); }
+  #hod-qv-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.4; max-height: 90px; overflow-y: auto; }
+
+  #hod-alert-popup {
+    position: fixed; right: 20px; bottom: 38px; z-index: 10090; width: 340px;
+    background: var(--bg-surface); border: 2px solid #facc15; border-radius: 10px;
+    padding: 12px 14px; box-shadow: 0 14px 34px rgba(0,0,0,0.6);
+    display: none; flex-direction: column; gap: 6px;
+  }
+  #hod-alert-popup.show { display: flex; }
+</style>
+
+<section id="hod-overlay" aria-label="Mace's House O' Deals">
+  <div class="hod-wrap">
+    <header class="hod-header" style="display:flex; align-items:center; justify-content:space-between; width:100%; gap:20px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:14px; margin-bottom:14px;">
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <h2 style="margin:0; font-size:24px; font-weight:850; letter-spacing:-0.02em; color:#ffffff; text-shadow:0 2px 4px rgba(0,0,0,0.15);">Mace's House O' Deals</h2>
+        <p class="hod-subtitle" id="hod-updated" style="margin:0; font-size:12px; color:var(--text-secondary);">Waiting for feed sync...</p>
+      </div>
+      <!-- Brand Identity Banner: MACE AUDIO + Inline PayPal & Venmo -->
+      <div id="hod-header-brand" style="display:inline-flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; margin:0 auto; background:rgba(20,19,34,0.58); border:1px solid rgba(255,255,255,0.12); padding:3px 16px; border-radius:999px; box-shadow:0 3px 12px rgba(0,0,0,0.25); flex-shrink:0;">
+        <span style="font-size:clamp(10px, 0.75vw, 11.5px); font-weight:800; color:var(--text-muted, #94a3b8); text-transform:uppercase; letter-spacing:0.1em; white-space:nowrap;">Brought to you by</span>
+        <img src="../assets/logo.png" alt="MACE AUDIO" style="height:clamp(48px, 6vh, 64px); width:auto; object-fit:contain; display:block; filter:drop-shadow(0 2px 5px rgba(0,0,0,0.45)); flex-shrink:0;" />
+        <span style="width:1px; height:22px; background:rgba(255,255,255,0.16); flex-shrink:0;"></span>
+        <span style="font-size:clamp(11px, 0.8vw, 12px); font-weight:700; color:#fde047; white-space:nowrap;">Buy me a Coffee or Beer</span>
+        <span style="width:1px; height:22px; background:rgba(255,255,255,0.16); flex-shrink:0;"></span>
+        <button id="hod-tip-paypal" type="button" title="https://paypal.me/jtmace" style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; border:1px solid rgba(96,165,250,0.35); background:rgba(96,165,250,0.12); color:#e2e8f0; font-family:var(--font, sans-serif); font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap;">
+          <svg viewBox="0 0 24 24" style="width:14px; height:14px; flex-shrink:0;" aria-hidden="true">
+            <path fill="#60a5fa" d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 2.24A.77.77 0 0 1 5.706 1.6h6.688c2.22 0 3.744.467 4.53 1.387.734.86.943 2.025.622 3.465l-.02.09v.79l.614.348c.517.284.922.642 1.203 1.064.356.535.565 1.186.622 1.934.062.813-.05 1.76-.334 2.815-.326 1.206-.8 2.185-1.414 2.91a5.36 5.36 0 0 1-2.067 1.48c-.795.335-1.716.505-2.737.505h-.65a1.1 1.1 0 0 0-1.086.925l-.045.252-.457 2.895-.021.11a.17.17 0 0 1-.044.098.16.16 0 0 1-.105.039H7.076z"/>
+            <path fill="#93c5fd" d="M18.926 7.595a6.6 6.6 0 0 1-.08.678c-.688 3.53-3.035 4.75-6.028 4.75h-1.525a.74.74 0 0 0-.73.624l-.78 4.94-.22 1.394a.39.39 0 0 0 .385.45h2.705a.65.65 0 0 0 .64-.546l.026-.136.508-3.22.033-.177a.65.65 0 0 1 .64-.546h.403c2.61 0 4.654-1.06 5.252-4.128.25-1.282.12-2.352-.542-3.105a2.58 2.58 0 0 0-.88-.542z"/>
+          </svg>
+          <span>PayPal</span>
+          <span style="font-size:10.5px; color:#93c5fd; font-weight:600;">paypal.me/jtmace</span>
+        </button>
+        <span style="width:1px; height:22px; background:rgba(255,255,255,0.16); flex-shrink:0;"></span>
+        <button id="hod-tip-venmo" type="button" title="https://venmo.com/u/jtmace" style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; border:1px solid rgba(0,140,255,0.4); background:rgba(0,140,255,0.14); color:#e2e8f0; font-family:var(--font, sans-serif); font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap;">
+          <svg viewBox="0 0 24 24" style="width:14px; height:14px; flex-shrink:0;" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#008cff"/>
+            <path fill="#ffffff" d="M16.9 5.5c.46.76.67 1.54.67 2.52 0 3.14-2.68 7.22-4.86 10.08H7.78L5.8 6.38l4.35-.41 1.07 8.62c1-1.63 2.23-4.2 2.23-5.95 0-.96-.16-1.61-.42-2.14l2.87-1z"/>
+          </svg>
+          <span>Venmo</span>
+          <span style="font-size:10.5px; color:#7dd3fc; font-weight:600;">@jtmace</span>
+        </button>
+      </div>
+      <div class="hod-actions" style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+        <div class="hod-view-group" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--border); border-radius:8px; padding:2px;">
+          <button type="button" class="hod-view-btn active" data-view="grid">Grid</button>
+          <button type="button" class="hod-view-btn" data-view="list">List</button>
+          <button type="button" class="hod-view-btn" data-view="simple">Simple</button>
+        </div>
+        <button id="hod-refresh-btn" type="button" class="hod-btn">Refresh</button>
+        <button id="hod-close-btn" type="button" class="hod-btn">Close</button>
+      </div>
+    </header>
+
+    <div id="hod-feed-tabs" class="hod-feed-tabs"></div>
+
+    <div id="hod-keywords-bar" class="hod-keywords-bar">
+      <input id="hod-kw-add-input" type="text" placeholder="+ Add keyword..." />
+      <button id="hod-kw-add-btn" type="button" class="hod-btn">Add</button>
+    </div>
+
+    <div class="hod-toolbar" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:10px 0 14px;">
+      <input id="hod-search" type="search" placeholder="Search deals..." style="flex:1; min-width:200px;" />
+      <select id="hod-store-filter">
+        <option value="">All Stores</option>
+      </select>
+      <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--text-secondary); cursor:pointer; white-space:nowrap;">
+        <input id="hod-matched-only" type="checkbox" />
+        <span>Matched keywords only</span>
+      </label>
+    </div>
+
+    <div id="hod-list" class="hod-list"></div>
+  </div>
+</section>
+
+<div id="hod-hud-popover" role="dialog" aria-label="Pinned Deal Alerts">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <span id="hod-hud-pop-title" style="font-size:13.5px; font-weight:800; color:#fde047;">Deal Alerts</span>
+    <button id="hod-hud-pop-close" type="button" class="icon-btn" style="width:22px; height:22px;">x</button>
+  </div>
+  <div id="hod-hud-pop-list" class="hod-hud-pop-list"></div>
+</div>
+
+<div id="hod-quickview" role="dialog" aria-label="Deal Quick View">
+  <div id="hod-qv-img-wrap"></div>
+  <div id="hod-qv-title"></div>
+  <div id="hod-qv-desc"></div>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+    <span id="hod-qv-store"></span>
+    <button id="hod-qv-open" type="button" class="btn btn-primary" style="height:26px; padding:0 10px; font-size:11.5px;">Open in Chrome</button>
+  </div>
+</div>
+
+<div id="hod-alert-popup" role="alert">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <span id="hod-alert-title" style="font-size:12px; font-weight:800; color:#facc15;">DEAL ALERT</span>
+    <button id="hod-alert-close" type="button" class="icon-btn" style="width:20px; height:20px;">x</button>
+  </div>
+  <div id="hod-alert-body" style="font-size:12.5px; color:var(--text-primary); line-height:1.35;"></div>
+  <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:4px;">
+    <button id="hod-alert-open" type="button" class="btn btn-primary" style="height:25px; padding:0 10px; font-size:11px;">Open in Chrome</button>
+  </div>
+</div>
+
+<script id="mace-house-o-deals-script">
+(() => {
+  const STORE_COLORS = {
+    "Amazon": { bg: "rgba(255, 153, 0, 0.18)", text: "#ffad33", border: "rgba(255, 153, 0, 0.45)" },
+    "Walmart": { bg: "rgba(0, 113, 220, 0.2)", text: "#60a5fa", border: "rgba(0, 113, 220, 0.5)" },
+    "Best Buy": { bg: "rgba(255, 224, 0, 0.16)", text: "#fde047", border: "rgba(255, 224, 0, 0.45)" },
+    "Target": { bg: "rgba(204, 0, 0, 0.2)", text: "#f87171", border: "rgba(204, 0, 0, 0.5)" },
+    "AliExpress": { bg: "rgba(230, 46, 4, 0.2)", text: "#fb7185", border: "rgba(230, 46, 4, 0.5)" },
+    "Walgreens": { bg: "rgba(227, 24, 55, 0.2)", text: "#fda4af", border: "rgba(227, 24, 55, 0.5)" },
+    "Home Depot": { bg: "rgba(249, 99, 2, 0.2)", text: "#fb923c", border: "rgba(249, 99, 2, 0.5)" },
+    "Costco": { bg: "rgba(227, 24, 55, 0.18)", text: "#f87171", border: "rgba(59, 130, 246, 0.5)" },
+    "eBay": { bg: "rgba(56, 189, 248, 0.18)", text: "#38bdf8", border: "rgba(56, 189, 248, 0.45)" },
+    "Newegg": { bg: "rgba(245, 158, 11, 0.18)", text: "#fbbf24", border: "rgba(245, 158, 11, 0.45)" },
+    "Samsung": { bg: "rgba(99, 102, 241, 0.2)", text: "#818cf8", border: "rgba(99, 102, 241, 0.5)" },
+    "Nike": { bg: "rgba(168, 85, 247, 0.2)", text: "#c084fc", border: "rgba(168, 85, 247, 0.5)" },
+    "Harbor Freight": { bg: "rgba(239, 68, 68, 0.2)", text: "#fca5a5", border: "rgba(239, 68, 68, 0.5)" }
+  };
+
+  function getStoreStyle(storeName) {
+    if (STORE_COLORS[storeName]) return STORE_COLORS[storeName];
+    let hash = 0;
+    for (let i = 0; i < storeName.length; i++) hash = (hash * 31 + storeName.charCodeAt(i)) % 360;
+    return {
+      bg: `hsla(${hash}, 65%, 50%, 0.16)`,
+      text: `hsl(${hash}, 80%, 75%)`,
+      border: `hsla(${hash}, 65%, 55%, 0.42)`
+    };
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function formatHighlightedTitleHtml(title) {
+    let html = escapeHtml(title);
+    html = html.replace(/(\d{1,3}%\s*off|\$\d[\d,]*(?:\.\d{2})?\s*off)/gi, '<span class="hod-hl-pct">$1</span>');
+    html = html.replace(/(\$\d[\d,]*(?:\.\d{2})?)/g, '<span class="hod-hl-price">$1</span>');
+    html = html.replace(/\b(free\s+(?:shipping|s&amp;h|delivery|pickup)|free)\b/gi, '<span class="hod-hl-free">$1</span>');
+    return html;
+  }
+
+  function formatRelativeTime(pubDate) {
+    const ms = Date.parse(pubDate || "");
+    if (!Number.isFinite(ms)) return pubDate || "";
+    const d = new Date(ms);
+    const datePart = d.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+    const timePart = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    const diffMin = Math.max(0, Math.round((Date.now() - ms) / 60000));
+    let rel = "";
+    if (diffMin < 1) rel = "Just now";
+    else if (diffMin < 60) rel = diffMin + "m ago";
+    else if (diffMin < 1440) rel = Math.round(diffMin / 60) + "h ago";
+    else rel = Math.floor(diffMin / 1440) + "d ago";
+    return datePart + ", " + timePart + " \u2022 " + rel;
+  }
+
+  function capWord(s) {
+    const str = String(s || "").trim();
+    return str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
+  }
+
+  const state = {
+    open: false,
+    activeFeedId: "all",
+    feedMeta: [
+      { id: "sd-frontpage", name: "Slickdeals Frontpage" },
+      { id: "sd-popular", name: "Slickdeals Popular" },
+      { id: "dealnews", name: "DealNews" },
+      { id: "9to5toys", name: "9to5Toys" },
+      { id: "spoofee", name: "Spoofee" },
+      { id: "hip2save", name: "Hip2Save" }
+    ],
+    viewMode: "grid",
+    storeFilter: "all",
+    matchedOnly: false,
+    searchQuery: "",
+    keywords: ["bambu", "sunlu", "dayton", "apache", "svs", "unifi"],
+    alertKeywords: ["bambu", "sunlu", "dayton"],
+    feeds: {},
+    updatedAt: null,
+    loading: false
+  };
+
+  const overlay = document.getElementById("hod-overlay");
+  const els = {
+    updated: document.getElementById("hod-updated"),
+    storeFilter: document.getElementById("hod-store-filter"),
+    search: document.getElementById("hod-search"),
+    matchedOnly: document.getElementById("hod-matched-only"),
+    refreshBtn: document.getElementById("hod-refresh-btn"),
+    closeBtn: document.getElementById("hod-close-btn"),
+    feedTabs: document.getElementById("hod-feed-tabs"),
+    keywordsBar: document.getElementById("hod-keywords-bar"),
+    kwAddInput: document.getElementById("hod-kw-add-input"),
+    kwAddBtn: document.getElementById("hod-kw-add-btn"),
+    list: document.getElementById("hod-list"),
+    hudPop: document.getElementById("hod-hud-popover"),
+    hudPopTitle: document.getElementById("hod-hud-pop-title"),
+    hudPopList: document.getElementById("hod-hud-pop-list"),
+    hudPopClose: document.getElementById("hod-hud-pop-close"),
+    qv: document.getElementById("hod-quickview"),
+    qvImg: document.getElementById("hod-qv-img-wrap"),
+    qvTitle: document.getElementById("hod-qv-title"),
+    qvDesc: document.getElementById("hod-qv-desc"),
+    qvStore: document.getElementById("hod-qv-store"),
+    qvOpen: document.getElementById("hod-qv-open"),
+    alertPopup: document.getElementById("hod-alert-popup"),
+    alertTitle: document.getElementById("hod-alert-title"),
+    alertBody: document.getElementById("hod-alert-body"),
+    alertOpen: document.getElementById("hod-alert-open"),
+    alertClose: document.getElementById("hod-alert-close")
+  };
+
+  if (!overlay || !els.list) return;
+
+  let activeAlertUrl = "";
+  let alertTimer = null;
+  let qvHoverTimer = null;
+  let qvHideTimer = null;
+  let qvActiveUrl = "";
+
+  function openDealUrl(url) {
+    if (!url || !/^https?:\/\//i.test(url)) return;
+    if (window.maceDeals && typeof window.maceDeals.openExternal === "function") {
+      window.maceDeals.openExternal(url);
+    }
+  }
+
+  function getAllDealsMerged() {
+    const out = [];
+    const seen = new Set();
+    state.feedMeta.forEach((f) => {
+      (state.feeds[f.id] || []).forEach((d) => {
+        if (!d || !d.url || seen.has(d.url)) return;
+        seen.add(d.url);
+        out.push({ ...d, sourceName: f.name });
+      });
+    });
+    return out;
+  }
+
+  function getActiveItems() {
+    if (state.activeFeedId === "all") return getAllDealsMerged();
+    const meta = state.feedMeta.find((f) => f.id === state.activeFeedId);
+    const sName = meta ? meta.name : "";
+    return (state.feeds[state.activeFeedId] || []).map((d) => ({ ...d, sourceName: sName }));
+  }
+
+  // --- Top Bar Pinned Deal Alert Pills ---
+  function closeHudPopover() {
+    if (!els.hudPop) return;
+    els.hudPop.classList.remove("open");
+    if (!state.open && typeof syncActiveState === "function") syncActiveState();
+  }
+
+  function openHudPopover(kw, anchorBtn) {
+    if (!els.hudPop || !els.hudPopList) return;
+    const lowerKw = kw.toLowerCase();
+    els.hudPopTitle.textContent = "\u2605 " + capWord(kw) + " Deals";
+    els.hudPopList.textContent = "";
+
+    let total = 0;
+    state.feedMeta.forEach((f) => {
+      const matches = (state.feeds[f.id] || []).filter((d) => d && d.title.toLowerCase().includes(lowerKw));
+      if (!matches.length) return;
+      total += matches.length;
+
+      const grp = document.createElement("div");
+      grp.className = "hod-hud-group";
+      const hdr = document.createElement("div");
+      hdr.className = "hod-hud-group-title";
+      hdr.textContent = f.name + " (" + matches.length + ")";
+      grp.appendChild(hdr);
+
+      matches.forEach((deal) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "hod-hud-item";
+        const st = deal.store && deal.store !== "Other" ? deal.store : "";
+        const col = st ? getStoreStyle(st) : null;
+        item.innerHTML =
+          '<span style="flex:1; min-width:0;">' + formatHighlightedTitleHtml(deal.title) + '</span>' +
+          (st ? `<span class="hod-store-tag" style="background:${col.bg}; color:${col.text}; border-color:${col.border}; flex-shrink:0;">${escapeHtml(st)}</span>` : "");
+        item.addEventListener("click", () => {
+          closeHudPopover();
+          openDealUrl(deal.url);
+        });
+        grp.appendChild(item);
+      });
+
+      els.hudPopList.appendChild(grp);
+    });
+
+    if (total === 0) {
+      els.hudPopList.innerHTML = '<div style="font-size:12px; color:var(--text-secondary);">No matching deals right now.</div>';
+    }
+
+    const r = anchorBtn.getBoundingClientRect();
+    els.hudPop.style.left = Math.max(12, Math.min(window.innerWidth - 436, r.left)) + "px";
+    els.hudPop.classList.add("open");
+    if (window.unifiAPI && typeof window.unifiAPI.setModalOpen === "function") {
+      window.unifiAPI.setModalOpen(true);
+    }
+  }
+
+  function renderTopBarAlertPills() {
+    const hud = document.getElementById("v1130-top-hud");
+    if (!hud) return;
+    let wrap = document.getElementById("hod-hud-pills");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "hod-hud-pills";
+      hud.appendChild(wrap);
+    }
+
+    const allDeals = getAllDealsMerged();
+    wrap.textContent = "";
+
+    (state.alertKeywords || []).forEach((kw) => {
+      const lower = String(kw || "").toLowerCase();
+      if (!lower) return;
+      const count = allDeals.filter((d) => d.title.toLowerCase().includes(lower)).length;
+      if (count <= 0) return;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hod-hud-pill";
+      btn.textContent = "\u2605 " + capWord(kw) + " Deals \u2022 " + count;
+      btn.title = "Click to view " + count + " matching " + capWord(kw) + " deal(s) grouped by website";
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (els.hudPop.classList.contains("open") && els.hudPop.dataset.kw === lower) {
+          closeHudPopover();
+        } else {
+          els.hudPop.dataset.kw = lower;
+          openHudPopover(kw, btn);
+        }
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  els.hudPopClose?.addEventListener("click", closeHudPopover);
+  document.addEventListener("click", (e) => {
+    if (els.hudPop && els.hudPop.classList.contains("open") && !els.hudPop.contains(e.target) && !e.target.closest(".hod-hud-pill")) {
+      closeHudPopover();
+    }
+  });
+
+  // --- Quickview ---
+  function hideQuickView() {
+    if (qvHoverTimer) { clearTimeout(qvHoverTimer); qvHoverTimer = null; }
+    if (els.qv) els.qv.classList.remove("show");
+  }
+
+  function showQuickView(deal, anchorEl) {
+    if (!els.qv || !deal) return;
+    qvActiveUrl = deal.url || "";
+    if (deal.image) {
+      els.qvImg.style.display = "flex";
+      els.qvImg.innerHTML = `<img src="${escapeHtml(deal.image)}" alt="" />`;
+    } else {
+      els.qvImg.style.display = "none";
+      els.qvImg.innerHTML = "";
+    }
+    els.qvTitle.innerHTML = formatHighlightedTitleHtml(deal.title);
+    els.qvDesc.textContent = deal.snippet || (deal.pubDate ? "Posted: " + deal.pubDate : "Click Open in Chrome to view full deal details.");
+    const st = deal.store || "Other";
+    const col = getStoreStyle(st);
+    els.qvStore.innerHTML = `<span class="hod-store-tag" style="margin-left:0; background:${col.bg}; color:${col.text}; border-color:${col.border};">${escapeHtml(st)}</span>`;
+
+    const rect = anchorEl.getBoundingClientRect();
+    const top = Math.max(54, Math.min(window.innerHeight - 340, rect.top));
+    const left = (rect.right + 360 < window.innerWidth) ? (rect.right + 12) : Math.max(16, rect.left - 352);
+    els.qv.style.top = top + "px";
+    els.qv.style.left = left + "px";
+    els.qv.classList.add("show");
+  }
+
+  els.qv?.addEventListener("mouseenter", () => { if (qvHideTimer) clearTimeout(qvHideTimer); });
+  els.qv?.addEventListener("mouseleave", () => { qvHideTimer = setTimeout(hideQuickView, 220); });
+  els.qvOpen?.addEventListener("click", () => { hideQuickView(); openDealUrl(qvActiveUrl); });
+
+  function showInAppAlert(deal, keyword) {
+    if (!els.alertPopup || !deal) return;
+    activeAlertUrl = deal.url || "";
+    els.alertTitle.textContent = "DEAL ALERT: [" + String(keyword || "").toUpperCase() + "]";
+    els.alertBody.textContent = deal.title + (deal.store && deal.store !== "Other" ? " (" + deal.store + ")" : "");
+    els.alertPopup.classList.add("show");
+    if (alertTimer) clearTimeout(alertTimer);
+    alertTimer = setTimeout(() => els.alertPopup.classList.remove("show"), 12000);
+  }
+
+  els.alertClose?.addEventListener("click", () => els.alertPopup.classList.remove("show"));
+  els.alertOpen?.addEventListener("click", () => {
+    els.alertPopup.classList.remove("show");
+    openDealUrl(activeAlertUrl);
+  });
+
+  // --- Sidebar Organization & Auto-Close on Mission Control / Ring Click ---
+  async function organizeSidebarButtons() {
+    const sidebar = document.getElementById("v1130-sidebar");
+    const switcher = document.getElementById("app-switcher");
+    if (!sidebar || !switcher) return;
+
+    let hodBtn = document.getElementById("hod-sidebar-btn");
+    if (!hodBtn) {
+      hodBtn = document.createElement("button");
+      hodBtn.id = "hod-sidebar-btn";
+      hodBtn.type = "button";
+      hodBtn.title = "Mace's House O' Deals";
+      hodBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;flex-shrink:0;color:var(--accent-hover);"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span class="hod-sb-label">House O\' Deals</span>';
+      hodBtn.addEventListener("click", () => setDealsOpen(!state.open));
+    }
+    hodBtn.classList.add("mace-top-sb-btn");
+
+    const buttons = Array.from(sidebar.querySelectorAll("button"));
+    const mcBtn = buttons.find((b) => b.id !== "hod-sidebar-btn" && /mission\s*control/i.test(b.textContent || ""));
+    const camBtn = buttons.find((b) => b.id !== "hod-sidebar-btn" && /(camera\s*wall|ring\s*camera)/i.test(b.textContent || ""));
+
+    if (mcBtn) {
+      mcBtn.classList.add("mace-top-sb-btn");
+      if (!mcBtn.dataset.hodCloseWired) {
+        mcBtn.dataset.hodCloseWired = "1";
+        mcBtn.addEventListener("click", () => { mcBtn.classList.add("active"); if (state.open) setDealsOpen(false, true); }, true);
+      }
+    }
+    if (camBtn) {
+      camBtn.classList.add("mace-top-sb-btn");
+      if (!camBtn.dataset.hodCloseWired) {
+        camBtn.dataset.hodCloseWired = "1";
+        camBtn.addEventListener("click", () => { if (state.open) setDealsOpen(false, true); }, true);
+      }
+      const walker = document.createTreeWalker(camBtn, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (/camera\s*wall/i.test(node.nodeValue || "")) {
+          node.nodeValue = node.nodeValue.replace(/camera\s*wall/i, "Ring Camera's");
+        }
+      }
+      try {
+        if (window.unifiAPI && typeof window.unifiAPI.getConfig === "function") {
+          const cfg = await window.unifiAPI.getConfig();
+          const hasRing = Boolean(cfg && cfg.ringConfig && String(cfg.ringConfig.refreshToken || "").trim());
+          camBtn.style.setProperty("display", hasRing ? "flex" : "none", "important");
+        }
+      } catch (_) {}
+    }
+
+        // Dynamic observer updates active button states inside the sidebar to prevent visual delay
+    const syncMcHighlight = () => {
+      const mcOpen = document.getElementById("v1140-mission-control")?.classList.contains("open");
+      const btn = Array.from(document.querySelectorAll("#v1130-sidebar button")).find((b) => b.id !== "hod-sidebar-btn" && /mission\s*control/i.test(b.textContent || ""));
+      if (btn) {
+        btn.classList.toggle("active", Boolean(mcOpen));
+        if (mcOpen) {
+          document.getElementById("hod-sidebar-btn")?.classList.remove("active");
+        }
+      }
+    };
+    const mcPanel = document.getElementById("v1140-mission-control");
+    if (mcPanel && !mcPanel.dataset.hodObsWired) {
+      mcPanel.dataset.hodObsWired = "1";
+      new MutationObserver(syncMcHighlight).observe(mcPanel, { attributes: true, attributeFilter: ["class"] });
+    }
+    syncMcHighlight();
+
+    if (mcBtn) sidebar.insertBefore(mcBtn, switcher);
+    sidebar.insertBefore(hodBtn, switcher);
+    if (camBtn) sidebar.insertBefore(camBtn, switcher);
+  }
+
+  function setDealsOpen(open, switchingToAnotherOverlay = false) {
+    state.open = Boolean(open);
+    overlay.classList.toggle("open", state.open);
+    const trig = document.getElementById("hod-sidebar-btn");
+    if (trig) trig.classList.toggle("active", state.open);
+
+    if (state.open) {
+      const mc = document.getElementById("v1140-mission-control");
+      if (mc) mc.classList.remove("open");
+      Array.from(document.querySelectorAll("#v1130-sidebar .mace-top-sb-btn")).forEach((b) => { if (b.id !== "hod-sidebar-btn") b.classList.remove("active"); });
+      const cw = document.getElementById("v1136-cam-wall");
+      if (cw) cw.classList.remove("open");
+      if (window.unifiAPI && typeof window.unifiAPI.setModalOpen === "function") {
+        window.unifiAPI.setModalOpen(true);
+      }
+      loadDealsState(false).then(() => loadDealsState(true));
+    } else {
+      hideQuickView();
+      if (!switchingToAnotherOverlay && window.unifiAPI && typeof window.unifiAPI.setModalOpen === "function") {
+        if (typeof syncActiveState === "function") syncActiveState();
+        else window.unifiAPI.setModalOpen(false);
+      }
+    }
+  }
+
+  function persistPrefs() {
+    if (window.maceDeals && typeof window.maceDeals.savePrefs === "function") {
+      window.maceDeals.savePrefs({
+        viewMode: state.viewMode,
+        keywords: state.keywords,
+        alertKeywords: state.alertKeywords
+      });
+    }
+  }
+
+  function syncViewButtons() {
+    els.list.className = "hod-list mode-" + state.viewMode;
+    document.querySelectorAll("[data-hod-view]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.hodView === state.viewMode);
+    });
+  }
+
+  function populateStoreFilter() {
+    if (!els.storeFilter) return;
+    const rawItems = getActiveItems();
+    const counts = new Map();
+    rawItems.forEach((d) => {
+      const st = d.store || "Other";
+      counts.set(st, (counts.get(st) || 0) + 1);
+    });
+    const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const prev = state.storeFilter;
+    const label = state.activeFeedId === "all" ? "All Stores (Global: " + rawItems.length + ")" : "All Stores (" + rawItems.length + ")";
+    els.storeFilter.innerHTML = '<option value="all">' + label + '</option>';
+    sorted.forEach(([store, cnt]) => {
+      const opt = document.createElement("option");
+      opt.value = store;
+      opt.textContent = store + " (" + cnt + ")";
+      els.storeFilter.appendChild(opt);
+    });
+    if (prev !== "all" && counts.has(prev)) {
+      els.storeFilter.value = prev;
+    } else {
+      state.storeFilter = "all";
+      els.storeFilter.value = "all";
+    }
+  }
+
+  function findMatchedKeyword(title, keywords) {
+    const lower = String(title || "").toLowerCase();
+    return (keywords || []).find((kw) => kw && lower.includes(String(kw).toLowerCase())) || null;
+  }
+
+  function renderKeywords() {
+    if (!els.keywordsBar) return;
+    els.keywordsBar.textContent = "";
+    const alertSet = new Set(state.alertKeywords.map((k) => k.toLowerCase()));
+
+    state.keywords.forEach((kw) => {
+      const hasAlert = alertSet.has(kw.toLowerCase());
+      const chip = document.createElement("span");
+      chip.className = "hod-kw-chip" + (hasAlert ? " has-alert" : "");
+
+      const txt = document.createElement("span");
+      txt.textContent = "\u2605 " + kw;
+
+      const bell = document.createElement("button");
+      bell.type = "button";
+      bell.className = "hod-kw-bell" + (hasAlert ? " on" : "");
+      bell.title = hasAlert ? "Pinned in Top Bar & Popup Alerts ON for " + kw : "Click to pin in Top Bar & enable popup alerts for " + kw;
+      bell.textContent = hasAlert ? "\uD83D\uDD14" : "\uD83D\uDD15";
+      bell.addEventListener("click", () => {
+        if (alertSet.has(kw.toLowerCase())) {
+          state.alertKeywords = state.alertKeywords.filter((x) => x.toLowerCase() !== kw.toLowerCase());
+        } else {
+          state.alertKeywords = [...state.alertKeywords, kw.toLowerCase()];
+        }
+        persistPrefs();
+        renderKeywords();
+        renderTopBarAlertPills();
+      });
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "hod-kw-del";
+      del.title = "Remove keyword";
+      del.textContent = "x";
+      del.addEventListener("click", () => {
+        state.keywords = state.keywords.filter((x) => x !== kw);
+        state.alertKeywords = state.alertKeywords.filter((x) => x !== kw);
+        persistPrefs();
+        renderKeywords();
+        renderDeals();
+        renderTopBarAlertPills();
+      });
+
+      chip.append(txt, bell, del);
+      els.keywordsBar.appendChild(chip);
+    });
+  }
+
+  function renderFeedTabs() {
+    if (!els.feedTabs) return;
+    els.feedTabs.textContent = "";
+    const allCount = getAllDealsMerged().length;
+
+    const tabs = [{ id: "all", name: "All Deals", count: allCount }].concat(
+      state.feedMeta.map((f) => ({ id: f.id, name: f.name, count: (state.feeds[f.id] || []).length }))
+    );
+
+    tabs.forEach((feed) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hod-feed-tab" + (state.activeFeedId === feed.id ? " is-active" : "");
+      btn.textContent = feed.name + " (" + feed.count + ")";
+      btn.addEventListener("click", () => {
+        state.activeFeedId = feed.id;
+        state.storeFilter = "all";
+        populateStoreFilter();
+        renderFeedTabs();
+        renderDeals();
+      });
+      els.feedTabs.appendChild(btn);
+    });
+  }
+
+  function buildFallbackThumb(thumbWrap, deal) {
+    const st = deal.store && deal.store !== "Other" ? deal.store : (deal.sourceName || "Deal");
+    const col = getStoreStyle(st);
+    thumbWrap.classList.add("is-fallback");
+    thumbWrap.style.background = `linear-gradient(135deg, ${col.bg} 0%, var(--bg-elevated) 100%)`;
+    thumbWrap.style.border = `1px solid ${col.border}`;
+    const priceHtml = deal.priceBadge
+      ? `<div style="font-size:18px; font-weight:800; color:#4ade80;">${escapeHtml(deal.priceBadge)}</div>`
+      : "";
+    thumbWrap.innerHTML = priceHtml + `<div style="font-size:12px; font-weight:700; color:${col.text};">${escapeHtml(st)}</div>`;
+  }
+
+  function renderDeals() {
+    syncViewButtons();
+    els.list.textContent = "";
+    const rawItems = getActiveItems();
+    const q = state.searchQuery.trim().toLowerCase();
+
+    const enriched = rawItems
+      .map((item) => ({
+        ...item,
+        matchedKeyword: findMatchedKeyword(item.title, state.keywords)
+      }))
+      .filter((item) => {
+        if (state.storeFilter !== "all" && (item.store || "Other") !== state.storeFilter) return false;
+        if (state.matchedOnly && !item.matchedKeyword) return false;
+        if (q && !item.title.toLowerCase().includes(q) && !(item.store || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+    if (enriched.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "hod-empty";
+      empty.textContent = state.loading ? "Refreshing deal feeds..." : "No matching deals in this view.";
+      els.list.appendChild(empty);
+      return;
+    }
+
+    enriched.forEach((deal) => {
+      const card = document.createElement("article");
+      const isExp = Boolean(deal.expired || /\[expired\]|\bexpired\b/i.test(deal.title || "")); card.className = "hod-card" + (deal.matchedKeyword ? " is-hit" : "") + (isExp ? " is-expired" : "");
+
+      const thumbWrap = document.createElement("div");
+      thumbWrap.className = "hod-thumb-wrap";
+      if (deal.image) {
+        const img = document.createElement("img");
+        img.src = deal.image;
+        img.alt = deal.title;
+        img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+        img.onerror = () => buildFallbackThumb(thumbWrap, deal);
+        thumbWrap.appendChild(img);
+      } else {
+        buildFallbackThumb(thumbWrap, deal);
+      }
+      thumbWrap.addEventListener("click", () => openDealUrl(deal.url));
+
+      const body = document.createElement("div");
+      body.className = "hod-card-body";
+
+      if (isExp) { const eb = document.createElement("span"); eb.className = "hod-expired-badge"; eb.textContent = "EXPIRED"; body.appendChild(eb); }
+      if (deal.matchedKeyword) {
+        const badge = document.createElement("span");
+        badge.className = "hod-badge";
+        badge.textContent = "\u2605 [" + String(deal.matchedKeyword).toUpperCase() + "]";
+        body.appendChild(badge);
+      }
+
+      const titleBtn = document.createElement("button");
+      titleBtn.type = "button";
+      titleBtn.className = "hod-title-btn";
+      titleBtn.innerHTML = formatHighlightedTitleHtml(deal.title);
+      titleBtn.addEventListener("click", () => openDealUrl(deal.url));
+      titleBtn.addEventListener("mouseenter", () => {
+        if (qvHideTimer) clearTimeout(qvHideTimer);
+        if (qvHoverTimer) clearTimeout(qvHoverTimer);
+        qvHoverTimer = setTimeout(() => showQuickView(deal, titleBtn), 2000);
+      });
+      titleBtn.addEventListener("mouseleave", () => {
+        if (qvHoverTimer) { clearTimeout(qvHoverTimer); qvHoverTimer = null; }
+        qvHideTimer = setTimeout(hideQuickView, 260);
+      });
+      body.appendChild(titleBtn);
+
+      if (deal.store && deal.store !== "Other") {
+        const col = getStoreStyle(deal.store);
+        const stTag = document.createElement("span");
+        stTag.className = "hod-store-tag";
+        stTag.style.background = col.bg;
+        stTag.style.color = col.text;
+        stTag.style.borderColor = col.border;
+        stTag.textContent = deal.store;
+        body.appendChild(stTag);
+      }
+
+      if (state.activeFeedId === "all" && deal.sourceName) {
+        const srcTag = document.createElement("span");
+        srcTag.className = "hod-source-tag";
+        srcTag.textContent = deal.sourceName;
+        body.appendChild(srcTag);
+      }
+
+      if (deal.pubDate) {
+        const meta = document.createElement(state.viewMode === "simple" ? "span" : "div");
+        meta.className = state.viewMode === "simple" ? "hod-date-inline" : "hod-meta";
+        meta.textContent = formatRelativeTime(deal.pubDate);
+        body.appendChild(meta);
+      }
+
+      const openBtn = document.createElement("button");
+      openBtn.type = "button";
+      openBtn.className = "hod-open-btn";
+      openBtn.textContent = "Quick View";
+      openBtn.addEventListener("click", () => { if (window.maceDeals && window.maceDeals.quickView) window.maceDeals.quickView(deal); });
+
+      card.append(thumbWrap, body, openBtn);
+      els.list.appendChild(card);
+    });
+  }
+
+  function applyState(nextState) {
+    if (!nextState) return;
+    state.feeds = nextState.feeds || {};
+    state.updatedAt = nextState.updatedAt || null;
+    if (Array.isArray(nextState.feedMeta) && nextState.feedMeta.length) state.feedMeta = nextState.feedMeta;
+    if (["grid", "list", "simple"].includes(nextState.viewMode)) state.viewMode = nextState.viewMode;
+    if (Array.isArray(nextState.keywords)) state.keywords = nextState.keywords;
+    if (Array.isArray(nextState.alertKeywords)) state.alertKeywords = nextState.alertKeywords;
+
+    if (els.updated) {
+      els.updated.textContent = state.updatedAt
+        ? "Last updated: " + new Date(state.updatedAt).toLocaleTimeString() + " \u2022 Rolling 50 \u2022 Hover any link 2s for Quickview"
+        : "Not synced yet";
+    }
+    populateStoreFilter();
+    renderKeywords();
+    renderFeedTabs();
+    renderDeals();
+    renderTopBarAlertPills();
+  }
+
+  async function loadDealsState(forceRefresh) {
+    if (!window.maceDeals) return;
+    state.loading = true;
+    try {
+      const fn = forceRefresh && typeof window.maceDeals.refresh === "function"
+        ? window.maceDeals.refresh
+        : window.maceDeals.getState;
+      applyState(await fn());
+    } finally {
+      state.loading = false;
+      renderDeals();
+    }
+  }
+
+  function handleAddKeyword() {
+    const raw = (els.kwAddInput?.value || "").trim().toLowerCase();
+    if (!raw) return;
+    if (!state.keywords.includes(raw)) {
+      state.keywords = [...state.keywords, raw];
+      persistPrefs();
+      renderKeywords();
+      renderDeals();
+    }
+    if (els.kwAddInput) els.kwAddInput.value = "";
+  }
+
+  document.querySelectorAll("[data-hod-view]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.viewMode = btn.dataset.hodView;
+      persistPrefs();
+      renderDeals();
+    });
+  });
+
+  els.storeFilter?.addEventListener("change", (e) => { state.storeFilter = e.target.value || "all"; renderDeals(); });
+  els.kwAddBtn?.addEventListener("click", handleAddKeyword);
+  els.kwAddInput?.addEventListener("keydown", (e) => { if (e.key === "Enter") handleAddKeyword(); });
+  els.search?.addEventListener("input", (e) => { state.searchQuery = e.target.value || ""; renderDeals(); });
+  els.matchedOnly?.addEventListener("change", (e) => { state.matchedOnly = Boolean(e.target.checked); renderDeals(); });
+  els.refreshBtn?.addEventListener("click", async () => {
+    if (els.refreshBtn) els.refreshBtn.disabled = true;
+    try { await loadDealsState(true); }
+    finally { if (els.refreshBtn) els.refreshBtn.disabled = false; }
+  });
+  els.closeBtn?.addEventListener("click", () => setDealsOpen(false));
+
+  if (window.maceDeals && typeof window.maceDeals.onUpdated === "function") {
+    window.maceDeals.onUpdated((nextState) => applyState(nextState));
+  }
+  if (window.maceDeals && typeof window.maceDeals.onAlert === "function") {
+    window.maceDeals.onAlert(({ deal, keyword }) => showInAppAlert(deal, keyword));
+  }
+  if (window.unifiAPI && typeof window.unifiAPI.onActiveTabChanged === "function") {
+    window.unifiAPI.onActiveTabChanged(() => { if (state.open) setDealsOpen(false); });
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      hideQuickView();
+      closeHudPopover();
+      if (state.open) setDealsOpen(false);
+    }
+  });
+
+  organizeSidebarButtons();
+  setTimeout(organizeSidebarButtons, 500);
+  setTimeout(organizeSidebarButtons, 1500);
+  setTimeout(() => loadDealsState(false), 1800);
+})();
+</script>
+<!-- [MACE_HOUSE_O_DEALS_SHELL_END] -->
+<script>
+(function wireInlineTipButtons() {
+  const openExt = (url) => {
+    if (window.maceDeals && typeof window.maceDeals.openExternal === "function") {
+      window.maceDeals.openExternal(url);
+    } else {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  };
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#hod-tip-paypal")) {
+      e.preventDefault();
+      openExt("https://paypal.me/jtmace");
+    } else if (e.target.closest("#hod-tip-venmo")) {
+      e.preventDefault();
+      openExt("https://venmo.com/u/jtmace");
+    }
+  });
+})();
+</script>
 </body>
 </html>

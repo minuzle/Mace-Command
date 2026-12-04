@@ -1,7 +1,22 @@
-# Mace Command (v1.15.2)
+# Mace Command (v1.15.3)
 
 ---
 
+## What's New in v1.15.3
+
+#### Mace's House O' Deals (Native Deal Aggregator & Alert Engine)
+- **Native House O' Deals Console:** Replaced the external RSS bookmark extension and Camera Wall sidebar slot with a built-in **House O' Deals** tab and overlay powered by main-process RSS aggregation (`src\deals-main.js`), a dedicated preload bridge, and local persistence in `userData\house-o-deals.json`.
+- **Multi-Feed Sync, Caching & Expiration Pruning:** Polls active deal feeds (**Slickdeals Frontpage/Popular**, **DealNews**, **9to5Toys**, **Spoofee**, and **Hip2Save**) with rolling 50-item caching, OG image/metadata hydration with thumbnail fallbacks, posted timestamps, and automatic expired-deal detection with `EXPIRED` badges.
+- **View Modes, Store Filtering & Keyword Alerts:** Supports **Grid**, **List**, and **Simple** layouts, global **"All Deals"** and per-site store filters, live search, and customizable keyword highlighting with both desktop and in-app popup alerts.
+- **Quick View & Top-Bar Pinned Deal Pills:** Added a 2-second hover Quick View popover, a dedicated Quick View window that auto-closes when opening a deal externally, and Top Bar pinned deal alert pills that group matching keyword deals by site.
+- **MACE AUDIO Header Banner & Support Links:** Added a centered header banner featuring `assets\logo.png` (**Brought to you by MACE AUDIO**) alongside inline **Buy me a Coffee or Beer** links for **PayPal** (`paypal.me/jtmace`) and **Venmo** (`@jtmace`) that open directly in your default browser.
+
+#### Nightscout Pro Twiist Basal Accuracy & Startup Tab Polish
+- **Twiist Live Basal & Net Delta Support:** Updated `src\main.js` to read `st.twiist.basalRateUnitsPerHour` and `st.twiist.netBasalUnitsPerHour` directly from `devicestatus.json`, ensuring closed-loop suspends (`0u/hr`) and exact `+/-` net basal deltas display accurately instead of falling back to the scheduled profile rate.
+- **Unified Blue Basal Delta Styling:** Standardized stepped basal delta indicators (`+` and `-`) to blue (`#38bdf8`) across both the Top Bar Nightscout pill and the Mission Control **NIGHTSCOUT PRO** card.
+- **Mission Control Startup Tab Highlight:** Synced sidebar active-state detection on initial launch so **Mission Control** immediately highlights as selected when Mace Command opens.
+
+---
 ## What's New in v1.15.2
 
 #### Header-Docked Alexa Command Bar, Quick Chips & Full ISP Display
@@ -23,24 +38,9 @@
 - **Reliable Govee Flash & Restore Timing:** Sequenced alert flash color commands and increased post-power-on settle/restore delays in `src\main.js` (`flashGoveeDevices` and `restoreGoveeSnapshots`) so bulbs flash the configured alert color and reliably return to their previous white temperature or RGB color and brightness.
 
 ---
-## What's New in v1.15.0
-
-#### Nightscout Pro Mission Control & Top-Bar Telemetry Overhaul
-- **NIGHTSCOUT PRO Card & T1D Warrior Emblem:** Upgraded the Mission Control Nightscout card to **NIGHTSCOUT PRO**, featuring a custom **T1D Warrior** corner emblem, a restored purple Profile Name header, a clean side-by-side live reading layout, and a built-in **CGM Color Thresholds** (`⚙`) popover to customize Low Red, Green Max, Yellow, and High Red glucose ranges.
-- **Live Pump-Delivered Basal & Scheduled Profile Delta (`u/hr`):** Rebuilt Nightscout basal polling in `main.js` (`pollNightscoutTelemetryOnce` and `get-nightscout-basals`) to pull live pump-delivered basal rates from `devicestatus.json` (supporting Loop, OpenAPS, Insiight, and Twiist payloads) and `treatments.json`, while caching the active scheduled profile (`profile.json`) to calculate the exact real-time `+/-` difference from the programmed basal rate. Standardized all basal units to `u/hr` across the top bar, Mission Control card, and graph tooltips.
-- **Insiight-Style Stepped Basal Indicator & Loop Status Ring:** Added an Insiight-inspired stepped-line SVG icon (amber dip for reduced basal, cyan step-up for increased basal, flat for scheduled) paired with the live `+/- u/hr` delta below `Basal` in Mission Control and inline on the top-bar pill. Added a live **Loop Status Ring** next to the profile name on both the top bar and Mission Control (green for active `<= 10m`, yellow for aging `11-15m`, red for stale/error, and a half-circle icon when Closed Loop is explicitly turned off / Open Loop).
-- **Bottom-Anchored Full-Timeframe Basal Graph & Hover Tooltips:** Anchored the blue stepped basal bars cleanly to the bottom of both the Mission Control and top-bar popover graphs, extending seamlessly edge-to-edge across the entire selected timeframe (`1h`, `3h`, `6h`, `12h`, `24h`). Added instant hover tooltips for both CGM readings and basal segments alongside color-coded **Avg**, **Range**, and **In Range %** statistics.
-- **High-Contrast Top-Bar Pill Typography:** Unified the font family, size (`11.5px`), and weight across the entire Nightscout top-bar pill (including `IOB` and `COB`), locked the profile name to purple (`var(--accent-hover)`) across all glucose zones, and kept supporting telemetry crisp white against the zone-colored pill background for easier reading.
-- **Telemetry Sync & Rendering Fixes:** Resolved a startup race condition that could leave the Mission Control Nightscout card stuck on `Not configured` before telemetry hydrated, and scoped the chart container selector so header SVG icons are never overwritten by duplicate graphs.
-
-#### Mission Control Startup, Seerr Requests & UniFi Protect Controls
-- **Always Launch to Mission Control:** Configured Mace Command to open directly to the **Mission Control** dashboard on startup regardless of which tab was active when the app was last closed.
-- **Seerr Requests Mission Control Card:** Added a draggable, resizable **Seerr Requests** card displaying pending requests and the last 5 approved movie/TV requests with TMDB poster artwork, requester details, inline Radarr/Sonarr quality profile dropdowns, and one-click **Approve** / **Deny** controls.
-- **UniFi Protect Per-Camera Motion Alert Muting:** Added an **Alerts** button and popover inside the Homelab Services UniFi Protect section to selectively mute or unmute motion notifications and live preview popups for individual cameras.
-- **Individual Event Dismissal:** Added per-item `x` dismiss buttons to the Recent Events timeline so individual entries can be cleared without wiping the entire log.
-
----
 ## Key Features
+
+* **Mace's House O' Deals:** Native multi-feed RSS deal aggregator with rolling 50 caching, expired deal pruning, Grid/List/Simple views, global and per-site store filters, Quick View popovers, keyword alert pills in the Top Bar, and desktop/in-app notifications.
 
 * **Bottom-Right In-App Toasts & Desktop Notifications:** Anchors the in-app toast badge to the bottom-right corner (`bottom: 16px; right: 16px;`) and dispatches an in-app toast alongside desktop notifications from `sendDesktopNotification` so updates stay visible even when Windows suppresses or queues OS banners.
 
@@ -58,7 +58,7 @@
 
 * **App Lock Screen & Inactivity Auto-Lock:** Protects local access with a SHA-256 hashed PIN or password, custom lock-screen branding, quick idle timeout presets (`Off` / `5m` / `15m` / `30m` / `60m` or custom minutes), immediate setting persistence, and background idle polling against `getSystemIdleTime()`.
 
-* **Live Telemetry & Background Polling:** Streams real-time SABnzbd queue updates alongside UniFi, unRAID, and Docker stack views, with 15-second startup and 5-minute background update checks and `update-check.log` diagnostics.
+* **Live Telemetry & Background Polling:** Streams real-time Nightscout Pro, SABnzbd, UniFi, unRAID, Govee, and Docker stack telemetry, with 15-second startup and 5-minute background update checks and `update-check.log` diagnostics.
 
 * **Cross-Platform Auto-Updates:**
 
@@ -74,7 +74,7 @@
 
   * Run `.\publish.ps1` to build and publish releases, update `README.md`, commit/push to `origin/main`, and prune GitHub Releases to the latest 5 builds:
 
-    ```
+    ```powershell
     Set-Location "C:\Users\Justin\Projects\Mace-Command"
     .\publish.ps1
     ```

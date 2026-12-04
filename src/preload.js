@@ -32,7 +32,7 @@ contextBridge.exposeInMainWorld('unifiAPI', {
       const w = document.getElementById('v1136-cam-wall');
       const b = document.getElementById('v1136-bambu-modal');
       const mc = document.getElementById('v1140-mission-control');
-      if ((w && w.classList.contains('open')) || (b && b.classList.contains('open')) || (mc && mc.classList.contains('open'))) return;
+      const hod = document.getElementById('hod-overlay'); if ((w && w.classList.contains('open')) || (b && b.classList.contains('open')) || (mc && mc.classList.contains('open')) || (hod && hod.classList.contains('open'))) return;
     }
     ipcRenderer.send('set-modal-open', open);
   },
@@ -169,3 +169,15 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   onAlexaUpdated: (cb) => onChannel('alexa-updated', cb),
   onCamerasUpdated: (cb) => onChannel('cameras-updated', cb)
 });
+
+// === mace-house-o-deals-preload-start ===
+contextBridge.exposeInMainWorld("maceDeals", {
+  getState: () => ipcRenderer.invoke("deals:getState"),
+  refresh: () => ipcRenderer.invoke("deals:refresh"),
+  savePrefs: (prefs) => ipcRenderer.invoke("deals:savePrefs", prefs),
+  openExternal: (url) => ipcRenderer.invoke("deals:openExternal", url),
+  quickView: (deal) => ipcRenderer.invoke("deals:quickView", deal),
+  onUpdated: (cb) => onChannel("deals:updated", cb),
+  onAlert: (cb) => onChannel("deals:alert", cb)
+});
+// === mace-house-o-deals-preload-end ===
