@@ -9824,7 +9824,7 @@ setTimeout(attachEyeButtons, 600);
     if (mcEl) mcEl.classList.remove('open');
     document.querySelectorAll('#hod-view, #hod-panel, #hod-overlay').forEach((el) => {
       el.classList.remove('open');
-      el.style.display = 'none';
+      
     });
     document.querySelectorAll('#v1130-sidebar .mace-top-sb-btn, #v1140-mc-btn, #hod-sidebar-btn').forEach((b) => b.classList.remove('active'));
     const cwBtn = document.getElementById('v1136-sb-camwall-btn');
@@ -16278,7 +16278,7 @@ setTimeout(attachEyeButtons, 600);
 
   function setDealsOpen(open, switchingToAnotherOverlay = false) {
     state.open = Boolean(open);
-    overlay.classList.toggle("open", state.open);
+    overlay.style.display = ""; overlay.classList.toggle("open", state.open);
     const trig = document.getElementById("hod-sidebar-btn");
     if (trig) trig.classList.toggle("active", state.open);
 
@@ -16291,7 +16291,7 @@ setTimeout(attachEyeButtons, 600);
       if (window.unifiAPI && typeof window.unifiAPI.setModalOpen === "function") {
         window.unifiAPI.setModalOpen(true);
       }
-      loadDealsState(false).then(() => loadDealsState(true));
+      loadDealsState(false);
     } else {
       hideQuickView();
       if (!switchingToAnotherOverlay && window.unifiAPI && typeof window.unifiAPI.setModalOpen === "function") {
@@ -16565,6 +16565,7 @@ setTimeout(attachEyeButtons, 600);
   async function loadDealsState(forceRefresh) {
     if (!window.maceDeals) return;
     state.loading = true;
+    renderDeals();
     try {
       const fn = forceRefresh && typeof window.maceDeals.refresh === "function"
         ? window.maceDeals.refresh

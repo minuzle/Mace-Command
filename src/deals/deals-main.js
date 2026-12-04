@@ -469,7 +469,16 @@ function openDealQuickViewWindow(deal) {
   return { ok: true };
 }
 
+let inFlightDealsRefresh = null;
 async function refreshHouseODeals() {
+  if (inFlightDealsRefresh) return inFlightDealsRefresh;
+  inFlightDealsRefresh = _refreshHouseODealsImpl().finally(() => {
+    inFlightDealsRefresh = null;
+  });
+  return inFlightDealsRefresh;
+}
+
+async function _refreshHouseODealsImpl() {
   const fetchFn = getFetchFn();
   const hadPriorData = cachedDealsState.seenUrls.length > 0;
   const seenSet = new Set(cachedDealsState.seenUrls);
