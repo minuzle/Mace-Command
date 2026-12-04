@@ -7,7 +7,6 @@
 - **Release v1.15.5:** Updated Mace Command build, release notes, and cross-platform packaging.
 
 ---
-
 ## What's New in v1.15.4
 
 #### Bambu Lab Fleet & AMS Mission Control Card
