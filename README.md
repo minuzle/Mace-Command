@@ -1,4 +1,10 @@
-# Mace Command (v1.15.4)
+# Mace Command (v1.15.5)
+
+---
+
+## What's New in v1.15.5
+
+- **Release v1.15.5:** Updated Mace Command build, release notes, and cross-platform packaging.
 
 ---
 
@@ -29,15 +35,6 @@
 - **Twiist Live Basal & Net Delta Support:** Updated `src\main.js` to read `st.twiist.basalRateUnitsPerHour` and `st.twiist.netBasalUnitsPerHour` directly from `devicestatus.json`, ensuring closed-loop suspends (`0u/hr`) and exact `+/-` net basal deltas display accurately instead of falling back to the scheduled profile rate.
 - **Unified Blue Basal Delta Styling:** Standardized stepped basal delta indicators (`+` and `-`) to blue (`#38bdf8`) across both the Top Bar Nightscout pill and the Mission Control **NIGHTSCOUT PRO** card.
 - **Mission Control Startup Tab Highlight:** Synced sidebar active-state detection on initial launch so **Mission Control** immediately highlights as selected when Mace Command opens.
-
----
-## What's New in v1.15.2
-
-#### Header-Docked Alexa Command Bar, Quick Chips & Full ISP Display
-- **Mission Control Header Placement:** Relocated the **Type to Alexa** input bar, target Echo status, command feedback, and customizable quick-action chips into the top Mission Control header strip next to the title and zoom/action controls, freeing vertical space across the dashboard canvas.
-- **Full ISP Name Rendering:** Removed the `.slice(0, 18)` character cap on `gw.ispName` in `src\shell.html` so full gateway ISP names (such as `Montana Sky Networks`) display without truncation.
-- **Govee Off-State Color/Temp Restore:** Updated `restoreGoveeSnapshots` in `src\main.js` so bulbs that started off restore their saved color (`colorRgb`), color temperature (`colorTemperatureK`), and brightness before powering back off—preventing bulbs from staying stuck on red when turned back on later.
-- **Responsive Header & Layout Stability:** Kept the header dock responsive across window widths and stabilized Homelab/Nightscout layout updates.
 
 ---
 ## Key Features
