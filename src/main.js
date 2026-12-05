@@ -1956,12 +1956,16 @@ async function pollStatusesAndTelemetry() {
             } catch (_) {}
           }
 
-          if (count !== null && count > 0) {
-            telemetryMap.plex = {
-              text: `${count} playing`,
-              tone: 'normal',
-              tooltip: `Plex active streams: ${count}`
-            };
+          if (count !== null) {
+            if (count > 0) {
+              telemetryMap.plex = {
+                text: `${count} playing`,
+                tone: 'normal',
+                tooltip: `Plex active streams: ${count}`
+              };
+            } else {
+              telemetryMap.plex = { text: '', tone: 'normal', tooltip: '' };
+            }
           }
         } catch (_) {}
       })());
@@ -2003,6 +2007,8 @@ async function pollStatusesAndTelemetry() {
                   tone: 'normal',
                   tooltip: `SABnzbd: ${rawSpeed} (${sizeLeft} remaining)`
                 };
+              } else {
+                telemetryMap.sabnzbd = { text: '', tone: 'normal', tooltip: '' };
               }
             } else if (p.showIdle) {
               telemetryMap.sabnzbd = {
@@ -2010,6 +2016,8 @@ async function pollStatusesAndTelemetry() {
                 tone: 'muted',
                 tooltip: 'SABnzbd queue is idle'
               };
+            } else {
+              telemetryMap.sabnzbd = { text: '', tone: 'normal', tooltip: '' };
             }
           }
         } catch (_) {}
@@ -2025,11 +2033,15 @@ async function pollStatusesAndTelemetry() {
           const base = tautTab.url.replace(/\/+$/, '');
           const res = await httpGetJson(`${base}/api/v2?apikey=${encodeURIComponent(keys.tautulli)}&cmd=get_activity`, 3500);
           const data = res && res.response && res.response.data;
+          if (!data || typeof data !== 'object') return;
           if (typeof handleTautulliGoveeAutomation === 'function') handleMultiTautulliGoveeAutomation(data);
-          const count = Number(data && data.stream_count) || 0;
+          const sessions = Array.isArray(data.sessions)
+            ? data.sessions.filter((s) => String((s && s.state) || '').toLowerCase() !== 'stopped')
+            : null;
+          const count = sessions ? sessions.length : (Number(data.stream_count) || 0);
           if (count > 0) {
-            const bwKbps = Number(data && data.total_bandwidth) || 0;
-            const transcodes = Number(data && data.stream_count_transcode) || 0;
+            const bwKbps = Number(data.total_bandwidth) || 0;
+            const transcodes = Number(data.stream_count_transcode) || 0;
             const parts = [];
             if (p.streams) parts.push(`${count} stream${count === 1 ? '' : 's'}`);
             if (p.bandwidth && bwKbps > 0) parts.push(`${(bwKbps / 1000).toFixed(1)} Mbps`);
@@ -2040,7 +2052,11 @@ async function pollStatusesAndTelemetry() {
                 tone: 'normal',
                 tooltip: `Tautulli: ${count} stream${count === 1 ? '' : 's'} | ${(bwKbps / 1000).toFixed(1)} Mbps | ${transcodes} transcoding`
               };
+            } else {
+              telemetryMap.tautulli = { text: '', tone: 'normal', tooltip: '' };
             }
+          } else {
+            telemetryMap.tautulli = { text: '', tone: 'normal', tooltip: '' };
           }
         } catch (_) {}
       })());
@@ -2056,10 +2072,12 @@ async function pollStatusesAndTelemetry() {
           const headers = { 'X-Api-Key': keys.sonarr };
           const parts = [];
           const tips = [];
+          let gotResponse = false;
 
           if (p.queue) {
             try {
               const res = await httpGetJson(`${base}/api/v3/queue?pageSize=1`, 3500, headers);
+              if (res && typeof res === 'object') gotResponse = true;
               const qCount = Number(res && res.totalRecords) || 0;
               if (qCount > 0) {
                 parts.push(`${qCount} queued`);
@@ -2070,6 +2088,7 @@ async function pollStatusesAndTelemetry() {
           if (p.missing) {
             try {
               const res = await httpGetJson(`${base}/api/v3/wanted/missing?pageSize=1`, 3500, headers);
+              if (res && typeof res === 'object') gotResponse = true;
               const mCount = Number(res && res.totalRecords) || 0;
               if (mCount > 0) {
                 parts.push(`${formatCompact(mCount)} miss`);
@@ -2084,6 +2103,8 @@ async function pollStatusesAndTelemetry() {
               tone: 'normal',
               tooltip: `Sonarr: ${tips.join(' | ')}`
             };
+          } else if (gotResponse) {
+            telemetryMap.sonarr = { text: '', tone: 'normal', tooltip: '' };
           }
         } catch (_) {}
       })());
@@ -2099,10 +2120,12 @@ async function pollStatusesAndTelemetry() {
           const headers = { 'X-Api-Key': keys.radarr };
           const parts = [];
           const tips = [];
+          let gotResponse = false;
 
           if (p.queue) {
             try {
               const res = await httpGetJson(`${base}/api/v3/queue?pageSize=1`, 3500, headers);
+              if (res && typeof res === 'object') gotResponse = true;
               const qCount = Number(res && res.totalRecords) || 0;
               if (qCount > 0) {
                 parts.push(`${qCount} queued`);
@@ -2113,6 +2136,7 @@ async function pollStatusesAndTelemetry() {
           if (p.missing) {
             try {
               const res = await httpGetJson(`${base}/api/v3/wanted/missing?pageSize=1`, 3500, headers);
+              if (res && typeof res === 'object') gotResponse = true;
               const mCount = Number(res && res.totalRecords) || 0;
               if (mCount > 0) {
                 parts.push(`${formatCompact(mCount)} miss`);
@@ -2127,6 +2151,8 @@ async function pollStatusesAndTelemetry() {
               tone: 'normal',
               tooltip: `Radarr: ${tips.join(' | ')}`
             };
+          } else if (gotResponse) {
+            telemetryMap.radarr = { text: '', tone: 'normal', tooltip: '' };
           }
         } catch (_) {}
       })());
@@ -2140,8 +2166,9 @@ async function pollStatusesAndTelemetry() {
           const p = prefs.seerr;
           const base = seerrTab.url.replace(/\/+$/, '');
           const res = await httpGetJson(`${base}/api/v1/request/count`, 3500, { 'X-Api-Key': keys.seerr });
-          const pending = Number(res && res.pending) || 0;
-          const processing = Number(res && res.processing) || 0;
+          if (!res || typeof res !== 'object') return;
+          const pending = Number(res.pending) || 0;
+          const processing = Number(res.processing) || 0;
 
           if (alertState.initialized && pending > alertState.seerrPending) {
             const diff = pending - alertState.seerrPending;
@@ -2162,6 +2189,8 @@ async function pollStatusesAndTelemetry() {
               tone: 'normal',
               tooltip: `Seerr: ${pending} pending | ${processing} processing`
             };
+          } else {
+            telemetryMap.seerr = { text: '', tone: 'normal', tooltip: '' };
           }
         } catch (_) {}
       })());
@@ -9905,3 +9934,66 @@ function __maceNormalizeGoveeColorSnapshot(snap) {
   }
 })();
 // === mace-house-o-deals-end ===
+
+// === v1157-legacy-install-cleanup-start ===
+(() => {
+  if (process.platform !== 'win32') return;
+  const { app: legacyApp, dialog: legacyDialog } = require('electron');
+  const { spawn: spawnLegacyPs } = require('child_process');
+  const legacyPath = require('path');
+  const legacyFs = require('fs');
+
+  function runLegacyCleanupScript(extraArgs) {
+    return new Promise((resolve) => {
+      const scriptPath = legacyPath.join(__dirname, 'cleanup-legacy-installs.ps1');
+      if (!legacyFs.existsSync(scriptPath)) return resolve({ code: 0, stdout: '' });
+      const installDir = legacyPath.dirname(process.execPath);
+      const args = [
+        '-NoProfile',
+        '-NonInteractive',
+        '-ExecutionPolicy', 'Bypass',
+        '-WindowStyle', 'Hidden',
+        '-File', scriptPath,
+        '-CurrentInstallDir', installDir,
+        ...(extraArgs || [])
+      ];
+      let out = '';
+      try {
+        const ps = spawnLegacyPs('powershell.exe', args, { windowsHide: true });
+        if (ps.stdout) ps.stdout.on('data', (d) => { out += d.toString('utf8'); });
+        ps.on('error', () => resolve({ code: -1, stdout: out }));
+        ps.on('close', (code) => resolve({ code: code || 0, stdout: out.trim() }));
+      } catch (_) {
+        resolve({ code: -1, stdout: '' });
+      }
+    });
+  }
+
+  legacyApp.whenReady().then(() => {
+    if (!legacyApp.isPackaged) return;
+    setTimeout(async () => {
+      try {
+        // 1. Always silently clear stale HKCU startup/uninstall entries (no UAC)
+        await runLegacyCleanupScript(['-SkipElevated']);
+
+        // 2. Check read-only if a legacy Program Files / HKLM install still exists
+        const chk = await runLegacyCleanupScript(['-CheckOnly']);
+        if (chk.code === 2 || chk.stdout.includes('LEGACY_ADMIN_NEEDED')) {
+          const resp = await legacyDialog.showMessageBox({
+            type: 'info',
+            buttons: ['Clean Up Old Version', 'Later'],
+            defaultId: 0,
+            cancelId: 1,
+            title: 'Old Mace Command Installation Detected',
+            message: 'An older Mace Command installation was found in Program Files / Windows Registry.',
+            detail: 'Removing it stops old versions from launching or showing duplicate entries in Installed Apps. Windows will ask for Administrator permission once to finish cleanup.'
+          });
+          if (resp.response === 0) {
+            await runLegacyCleanupScript([]);
+          }
+        }
+      } catch (_) {}
+    }, 4500);
+  });
+})();
+// === v1157-legacy-install-cleanup-end ===

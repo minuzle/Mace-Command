@@ -1972,6 +1972,8 @@
           }
         } else {
           pill.textContent = '';
+          pill.style.display = 'none';
+          pill.textContent = '';
           pill.style.display = '';
           if (btn.dataset.baseTitle) {
             btn.title = btn.dataset.baseTitle + ms;

@@ -1,7 +1,18 @@
-# Mace Command (v1.15.6)
+# Mace Command (v1.15.7)
 
 ---
 
+## What's New in v1.15.7
+
+#### Stale Sidebar Telemetry Pill Fixes
+- **Zero-Count Telemetry Clearing (`src\main.js`):** Fixed a `lastTelemetry` caching bug where sidebar pills stayed frozen on the last active value after playback or queues dropped to zero. Updated the **Tautulli** poller to ignore `stopped` sessions and explicitly emit an empty payload when idle, and applied the same zero-count clearing logic to **Plex**, **SABnzbd**, **Sonarr**, **Radarr**, and **Seerr** (clearing only on valid API responses so transient timeouts do not wipe active badges).
+- **Badge Visibility Reset (`src\shell.html`):** Updated `applyTelemetryBadges()` to clear text and reset `pill.style.display = 'none'` whenever a service badge is cleared.
+
+#### Automatic Legacy Windows Install & Registry Cleanup
+- **Pre-Install NSIS Cleanup Hook (`src\cleanup-legacy-installs.ps1`, `build\installer.nsh`, `package.json`):** Added a `customInit` pre-install hook that runs before installing updates to remove orphaned side-by-side installs and duplicate **Installed Apps** entries from older `appId` or per-machine builds. Silently cleans stale `HKCU` Uninstall keys, legacy `HKCU\...\Run` startup entries, and old shortcuts (repointing pinned taskbar icons to the active executable) with zero UAC prompts.
+- **Conditional Admin Prompt & Startup Safety Net (`src\main.js`):** Prompts for Windows Administrator approval **only** when legacy `HKLM` registry keys or `Program Files\Mace Command` directories are actually detected, paired with a packaged-only startup safety net in `src\main.js` that checks read-only and offers a one-time cleanup dialog if an old per-machine install remains.
+
+---
 ## What's New in v1.15.6
 
 #### Seerr Mission Control Card Upgrades
@@ -19,20 +30,6 @@
 ## What's New in v1.15.5
 
 - **Release v1.15.5:** Updated Mace Command build, release notes, and cross-platform packaging.
-
----
-## What's New in v1.15.4
-
-#### Bambu Lab Fleet & AMS Mission Control Card
-- **Expanded Bambu MQTT Telemetry (`src\main.js`):** Extended the local TLS MQTT `PUBLISH` parser to capture `chamberTemp` (`chamber_temper`), active print speed profile (`speedLvl` / `spd_lvl`), currently loaded filament slot (`trayNow` / `ams.tray_now`), and full per-unit AMS telemetry (`amsUnits`) including tray material types, exact filament hex colors, 1–5 dryness index, and native `%` RH (`humidity_raw`).
-- **Rich Printer Progress & Telemetry Layout (`renderFixedBambuCard`):** Upgraded the Mission Control **3D Printers (Bambu Lab)** card with state-colored status badges (`RUNNING`, `PREPARE`, `PAUSE`, `FAILED`, `FINISH`, `IDLE`), live speed profile pills (`Silent`, `Standard`, `Sport`, `Ludicrous`), full-width animated progress bars, `Layer X / Y` counters, remaining time with calculated local **ETA**, and `current/target°C` nozzle, bed, and chamber temperatures.
-- **Visual AMS & AMS HT Slot Strips:** Added compact color-coded filament swatches for every connected AMS unit with a blue active-slot highlight around the currently printing tray, automatic **AMS HT** labeling for single-slot units (`id >= 128`), and inline `%` RH humidity badges (with `Dry 5/5`–`Wet 1/5` fallback for standard AMS units).
-- **Auto-Streaming Mini Live Preview:** Displays a `185×104` **LIVE** camera preview directly beside the temps and AMS rows whenever a printer is actively running (`RUNNING` or `PREPARE`), automatically stopping the background stream when the print finishes or goes idle.
-- **Instant 16:9 Pop-Out Camera Modal:** Clicking a running printer's mini live preview moves the active live `<img>` feed directly into a centered 16:9 pop-out modal (`#v1154-cam-popout`) with zero stream restart or reconnect delay, and smoothly returns the feed to the mini preview on `Esc`, `✕ Close`, or backdrop click.
-
-#### Camera Wall Stacking & Ring-Aware Sidebar Fixes
-- **Mission Control & Camera Wall Handoff (`openWall`):** Fixed a z-index stacking conflict where Mission Control (`z-index: 40`) sat above `#v1136-cam-wall` (`z-index: 5`) on startup, preventing Camera Wall from appearing until another overlay closed Mission Control. Raised `#v1136-cam-wall` (`z-index: 45`), `#v1136-theater` (`46`), and `#v1136-bambu-modal` (`47`), and updated `openWall()` to close Mission Control and House O' Deals while syncing sidebar active states.
-- **Ring-Aware Camera Wall Sidebar Button:** Updated `mountSidebarBtn()` so `#v1136-sb-camwall-btn` stays hidden when no Ring credentials/cameras are active and automatically reappears via `MutationObserver` once Ring is signed in, while also fixing the **Hide Cameras Pill & Camera Wall** selector in Settings (`UI_TOGGLES`).
 
 ---
 ## Key Features
@@ -63,7 +60,7 @@
 
 * **Cross-Platform Auto-Updates:**
 
-  * **Windows:** Seamless in-place NSIS installer updates via `electron-updater`.
+  * **Windows:** Seamless in-place NSIS installer updates via `electron-updater`, with automatic pre-install cleanup of stale per-user/per-machine legacy installs, shortcuts, and registry entries (prompting for Administrator rights only when legacy `HKLM` / `Program Files` leftovers are detected).
 
   * **macOS (`arm64`):** Downloads `.dmg` releases into `~/Downloads` with live byte-level progress, hands off to a detached updater script that mounts the `.dmg`, replaces `/Applications/Mace Command.app`, clears quarantine attributes (`xattr -cr`), and relaunches automatically.
 
