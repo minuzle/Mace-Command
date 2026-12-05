@@ -12,7 +12,7 @@
   <Overview>Self-hosted Mission Control dashboard and mobile PWA for Unraid, UniFi, Seerr, Tautulli, SABnzbd, Sonarr, Radarr, Pi-hole, and Bambu Lab live 3D printer cameras.</Overview>
   <Category>Tools: Status:Stable</Category>
   <WebUI>http://[IP]:[PORT:3740]</WebUI>
-  <Icon>https://raw.githubusercontent.com/minuzle/Mace-Command/main/docker/public/icon.svg</Icon>
+  <Icon>https://raw.githubusercontent.com/minuzle/Mace-Command/main/docker/public/icon.png</Icon>
   <Config Name="Web UI Port" Target="3740" Default="3740" Mode="tcp" Description="HTTP port for Mace Command Web UI &amp; PWA" Type="Port" Display="always" Required="true" Mask="false">3740</Config>
   <Config Name="Appdata Directory" Target="/data" Default="/mnt/user/appdata/mace-command" Mode="rw" Description="Persists encrypted config.json and Tailscale state" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mace-command</Config>
   <Config Name="App Lock PIN (Optional)" Target="MACE_PIN" Default="" Mode="" Description="Optional PIN to lock dashboard access" Type="Variable" Display="always" Required="false" Mask="true"/>
