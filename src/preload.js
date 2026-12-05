@@ -169,7 +169,9 @@ contextBridge.exposeInMainWorld('unifiAPI', {
   alexaSetDevice: (serial) => ipcRenderer.invoke('alexa-set-device', serial),
   alexaSendCommand: (payload) => ipcRenderer.invoke('alexa-send-command', payload),
   onAlexaUpdated: (cb) => onChannel('alexa-updated', cb),
-  onCamerasUpdated: (cb) => onChannel('cameras-updated', cb)
+  onCamerasUpdated: (cb) => onChannel('cameras-updated', cb),
+  exportDockerConfig: () => ipcRenderer.invoke('export-docker-config'),
+  pushConfigToDocker: (payload) => ipcRenderer.invoke('push-config-to-docker', payload)
 });
 
 // === mace-house-o-deals-preload-start ===

@@ -1,0 +1,12 @@
+{
+  "name": "mace-command-docker",
+  "version": "1.16.0",
+  "description": "Self-hosted Unraid Docker server and mobile PWA for Mace Command",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "mqtt": "^5.10.1"
+  }
+}

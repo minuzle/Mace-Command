@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mace Command" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <title>Mace Command</title>
+  <style>
+    :root {
+      --bg: #0b0e17; --surface: #131826; --elev: #1a2135; --border: rgba(255,255,255,0.09);
+      --accent: #8b5cf6; --accent-soft: rgba(139,92,246,0.18); --online: #22c55e;
+      --warn: #f59e0b; --danger: #f43f5e; --text: #f1f5f9; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      padding-top: env(safe-area-inset-top); padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; background: rgba(11,14,23,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .brand-badge {
+      width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+      font-weight: 800; background: linear-gradient(135deg, #8b5cf6, #22c55e); color: #fff;
+    }
+    .hdr-actions { display: flex; gap: 8px; }
+    button {
+      font-family: inherit; cursor: pointer; border: 1px solid var(--border);
+      background: var(--elev); color: var(--text); border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 600;
+    }
+    button.primary { background: var(--accent); border-color: transparent; color: #fff; }
+    button.danger { background: rgba(244,63,94,0.16); color: #fda4af; border-color: rgba(244,63,94,0.35); }
+    button.sm { padding: 4px 9px; font-size: 11.5px; border-radius: 6px; }
+    button:disabled { opacity: 0.45; cursor: default; }
+
+    .console-strip {
+      display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px;
+      border-bottom: 1px solid var(--border); scrollbar-width: none;
+    }
+    .console-strip::-webkit-scrollbar { display: none; }
+    .console-pill {
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 500;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--online); }
+
+    main {
+      max-width: 1280px; margin: 0 auto; padding: 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
+    }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: #c4b5fd; text-transform: none; letter-spacing: 0;
+    }
+    .pill.green { background: rgba(34,197,94,0.16); color: #86efac; }
+    .pill.warn { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border-radius: 10px; background: var(--elev);
+    }
+    .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 6px; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--online)); }
+
+    .search-row { display: flex; gap: 8px; }
+    input[type="text"], input[type="password"], input[type="url"], textarea {
+      width: 100%; background: var(--elev); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 13.5px; font-family: inherit; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+
+    .media-item {
+      display: flex; align-items: center; gap: 10px; padding: 7px; border-radius: 10px; background: var(--elev);
+    }
+    .poster { width: 38px; height: 56px; border-radius: 6px; object-fit: cover; background: #0f172a; flex-shrink: 0; }
+    .poster-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .poster-strip img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; background: #0f172a; }
+
+    .ams-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .ams-chip {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px;
+      padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.06);
+    }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.25); }
+
+    .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kv { background: var(--elev); padding: 10px; border-radius: 10px; }
+    .kv .k { font-size: 11px; color: var(--muted); }
+    .kv .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
+
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .cam-frame { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 10px; object-fit: contain; }
+    .toast {
+      position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 90;
+      background: var(--elev); border: 1px solid var(--accent); color: var(--text);
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .lock-screen {
+      position: fixed; inset: 0; z-index: 80; background: var(--bg);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lock-screen.open { display: flex; }
+    .lock-box {
+      width: 100%; max-width: 320px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">M</div>
+      <span>Mace Command</span>
+    </div>
+    <div class="hdr-actions">
+      <button id="btn-refresh" type="button">Refresh</button>
+      <button id="btn-settings" type="button">Settings</button>
+    </div>
+  </header>
+
+  <nav id="console-strip" class="console-strip"></nav>
+
+  <main>
+    <section class="card">
+      <div class="card-hdr"><span>Tautulli • Now Playing</span><span id="taut-badge" class="pill">Idle</span></div>
+      <div id="taut-body" class="muted">Loading...</div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr"><span>Bambu Lab • 3D Printers</span><span id="bambu-badge" class="pill">0</span></div>
+      <div id="bambu-body" class="muted">Add printers in Settings.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr"><span>Seerr • Media Hub</span><span id="seerr-badge" class="pill">0 pending</span></div>
+      <div class="search-row">
+        <input id="seerr-search-input" type="text" placeholder="Search movies or TV shows to request..." />
+        <button id="seerr-search-clear" type="button" class="sm" style="display:none;">Clear</button>
+      </div>
+      <div id="seerr-search-results" style="display:flex;flex-direction:column;gap:6px;"></div>
+      <div id="seerr-body" class="muted">Loading...</div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr"><span>SABnzbd • Downloads</span><button id="sab-toggle" type="button" class="sm" style="display:none;">Pause</button></div>
+      <div id="sab-body" class="muted">Loading...</div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr"><span>Homelab Stack</span><span id="updated-at" class="muted" style="font-size:11px;"></span></div>
+      <div id="stack-body" class="kv-grid"></div>
+    </section>
+  </main>
+
+  <!-- Live Camera Modal -->
+  <div id="cam-modal" class="modal-bg">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="cam-title">Live Camera</strong>
+        <button id="cam-close" type="button" class="sm">Close</button>
+      </div>
+      <img id="cam-img" class="cam-frame" alt="Live printer feed" />
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-bg">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Mace Command Docker Settings</strong>
+        <button id="settings-close" type="button" class="sm">Close</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">Configure local LAN URLs and API keys. Secrets are encrypted with AES-256-GCM in <code>/data/config.json</code>.</div>
+      <div id="settings-services" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <hr style="border:none;border-top:1px solid var(--border);width:100%;" />
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Bambu Lab Printers</strong>
+        <button id="add-printer-btn" type="button" class="sm">+ Add Printer</button>
+      </div>
+      <div id="settings-printers" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <hr style="border:none;border-top:1px solid var(--border);width:100%;" />
+      <div>
+        <strong style="font-size:13px;">App Lock PIN (optional)</strong>
+        <input id="settings-pin" type="password" placeholder="Enter new PIN (leave blank to keep current)" style="margin-top:6px;" />
+      </div>
+      <div>
+        <strong style="font-size:13px;">Import Config JSON (optional)</strong>
+        <textarea id="settings-import" rows="3" placeholder="Paste decrypted unifi-config.json or Docker config JSON here, then click Import"></textarea>
+        <button id="btn-import-json" type="button" class="sm" style="margin-top:6px;">Import JSON</button>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+        <button id="settings-save" type="button" class="primary">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN Lock Screen -->
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-box">
+      <div class="brand-badge" style="margin:0 auto;width:44px;height:44px;font-size:22px;">M</div>
+      <strong style="font-size:18px;">Mace Command Locked</strong>
+      <input id="lock-pin" type="password" inputmode="numeric" placeholder="Enter PIN" />
+      <button id="lock-submit" type="button" class="primary">Unlock</button>
+      <div id="lock-err" style="color:#fda4af;font-size:12px;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let lastDash = null;
+    let currentCfg = null;
+    let searchTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, 3500);
+    }
+
+    async function api(url, opts = {}) {
+      const r = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        ...opts
+      });
+      if (r.status === 401) {
+        document.getElementById('lock-screen').classList.add('open');
+        throw new Error('Locked');
+      }
+      return r.json();
+    }
+
+    function renderDashboard(d) {
+      lastDash = d;
+      document.getElementById('updated-at').textContent = new Date(d.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      // Quick-launch console pills
+      const strip = document.getElementById('console-strip');
+      strip.innerHTML = (d.services || []).length
+        ? d.services.map((s) => `<a class="console-pill" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="dot"></span>${esc(s.name)}</a>`).join('')
+        : '<span class="muted">Tap Settings to add your homelab service URLs and API keys.</span>';
+
+      // Tautulli
+      const tautBadge = document.getElementById('taut-badge');
+      const tautBody = document.getElementById('taut-body');
+      if (!d.tautulli) {
+        tautBadge.textContent = 'Not set';
+        tautBody.innerHTML = '<span class="muted">Configure Tautulli URL & API key in Settings.</span>';
+      } else if (d.tautulli.count === 0) {
+        tautBadge.className = 'pill';
+        tautBadge.textContent = 'Idle';
+        tautBody.innerHTML = '<span class="muted">Nothing is currently playing.</span>';
+      } else {
+        tautBadge.className = 'pill green';
+        tautBadge.textContent = `${d.tautulli.count} stream${d.tautulli.count === 1 ? '' : 's'} • ${d.tautulli.bandwidthMbps} Mbps`;
+        tautBody.innerHTML = d.tautulli.sessions.map((s) => `
+          <div style="background:var(--elev);padding:9px 10px;border-radius:10px;margin-bottom:6px;">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;">
+              <span>${esc(s.title)}</span>
+              <span style="color:var(--muted);font-size:11.5px;">${esc(s.user)}</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">
+              ${esc(s.state.toUpperCase())} • ${esc(s.decision)} ${s.quality ? '• ' + esc(s.quality) : ''} • ${s.bandwidthMbps} Mbps
+            </div>
+            <div class="bar"><div style="width:${Math.min(100, Math.max(0, s.progress))}%"></div></div>
+          </div>
+        `).join('');
+      }
+
+      // Bambu Printers
+      const bBadge = document.getElementById('bambu-badge');
+      const bBody = document.getElementById('bambu-body');
+      const printers = d.bambuPrinters || [];
+      bBadge.textContent = `${printers.length} printer${printers.length === 1 ? '' : 's'}`;
+      if (!printers.length) {
+        bBody.innerHTML = '<span class="muted">Add your H2C or P1S in Settings for live video & MQTT status.</span>';
+      } else {
+        bBody.innerHTML = printers.map((p) => {
+          const state = String(p.state || 'READY').toUpperCase();
+          const pillCls = state === 'RUNNING' ? 'pill green' : (state === 'PAUSE' || state === 'FAILED' ? 'pill warn' : 'pill');
+          const temps = (p.nozzleTemp !== undefined)
+            ? `Nozzle ${p.nozzleTemp}/${p.nozzleTarget || 0}°C • Bed ${p.bedTemp || 0}/${p.bedTarget || 0}°C${p.chamberTemp !== undefined ? ` • Chamber ${p.chamberTemp}°C` : ''}`
+            : 'Camera ready (add Serial for MQTT telemetry)';
+          const amsHtml = (p.amsUnits || []).map((u) => `
+            <div class="ams-row">
+              <span class="ams-chip"><strong>${u.id >= 128 ? 'AMS HT' : 'AMS ' + (u.id + 1)}</strong> ${esc(u.humidity)}</span>
+              ${(u.trays || []).filter((t) => t.type).map((t) => `<span class="ams-chip"><span class="swatch" style="background:${esc(t.color || '#64748b')}"></span>${esc(t.type)}</span>`).join('')}
+            </div>
+          `).join('');
+          return `
+            <div style="background:var(--elev);padding:10px;border-radius:10px;margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div><strong>${esc(p.name)}</strong> <span class="${pillCls}">${esc(state)}</span></div>
+                ${p.hasCamera ? `<button type="button" class="sm primary" data-cam-id="${esc(p.id)}" data-cam-name="${esc(p.name)}">Live Video</button>` : ''}
+              </div>
+              ${p.job ? `<div style="font-size:12px;margin-top:4px;">${esc(p.job)} ${p.totalLayers ? `• Layer ${p.layer}/${p.totalLayers}` : ''} ${p.remainingMin ? `• ${p.remainingMin}m left` : ''}</div>` : ''}
+              ${state === 'RUNNING' || state === 'PREPARE' ? `<div class="bar"><div style="width:${Math.min(100, p.percent || 0)}%"></div></div>` : ''}
+              <div style="font-size:11.5px;color:var(--muted);margin-top:5px;">${esc(temps)}</div>
+              ${amsHtml}
+            </div>
+          `;
+        }).join('');
+        bBody.querySelectorAll('[data-cam-id]').forEach((btn) => {
+          btn.addEventListener('click', () => openCamera(btn.dataset.camId, btn.dataset.camName));
+        });
+      }
+
+      // Seerr
+      const sBadge = document.getElementById('seerr-badge');
+      const sBody = document.getElementById('seerr-body');
+      if (!d.seerr) {
+        sBadge.textContent = 'Not set';
+        sBody.innerHTML = '<span class="muted">Configure Seerr URL & API key in Settings.</span>';
+      } else {
+        sBadge.className = d.seerr.pendingCount > 0 ? 'pill warn' : 'pill';
+        sBadge.textContent = `${d.seerr.pendingCount} pending`;
+        let html = '';
+        if (d.seerr.pending.length) {
+          html += d.seerr.pending.map((r) => `
+            <div class="media-item" style="margin-bottom:6px;">
+              ${r.poster ? `<img class="poster" src="${esc(r.poster)}" alt="" />` : ''}
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.title)} ${r.year ? `(${esc(r.year)})` : ''}</div>
+                <div style="font-size:11.5px;color:var(--muted);">${esc(r.requestedBy)} ${r.is4k ? '• 4K' : ''}</div>
+              </div>
+              <button type="button" class="sm primary" data-seerr-act="approve" data-req-id="${r.id}">Approve</button>
+              <button type="button" class="sm danger" data-seerr-act="decline" data-req-id="${r.id}">Deny</button>
+            </div>
+          `).join('');
+        } else {
+          html += '<div class="muted" style="margin-bottom:8px;">No pending requests.</div>';
+        }
+        if (d.seerr.recent.length) {
+          html += `<div style="font-size:11px;color:var(--muted);margin:6px 0;">Recently Available</div>
+            <div class="poster-strip">${d.seerr.recent.map((m) => `<img src="${esc(m.poster)}" title="${esc(m.title)} (${esc(m.year)})" alt="${esc(m.title)}" />`).join('')}</div>`;
+        }
+        sBody.innerHTML = html;
+        sBody.querySelectorAll('[data-seerr-act]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            const r = await api(`/api/seerr/pending/${btn.dataset.reqId}/${btn.dataset.seerrAct}`, { method: 'POST' });
+            showToast(r.ok ? `Request ${btn.dataset.seerrAct}d` : (r.error || 'Failed'));
+            refresh();
+          });
+        });
+      }
+
+      // SABnzbd
+      const sabBody = document.getElementById('sab-body');
+      const sabBtn = document.getElementById('sab-toggle');
+      if (!d.sabnzbd) {
+        sabBtn.style.display = 'none';
+        sabBody.innerHTML = '<span class="muted">Configure SABnzbd URL & API key in Settings.</span>';
+      } else {
+        sabBtn.style.display = 'inline-block';
+        sabBtn.textContent = d.sabnzbd.paused ? 'Resume' : 'Pause';
+        sabBtn.dataset.pause = d.sabnzbd.paused ? '0' : '1';
+        let html = `<div class="row"><strong>${esc(d.sabnzbd.paused ? 'PAUSED' : d.sabnzbd.speed)}</strong><span class="muted">${esc(d.sabnzbd.sizeLeft)} left ${d.sabnzbd.timeLeft ? '• ' + esc(d.sabnzbd.timeLeft) : ''}</span></div>`;
+        if (d.sabnzbd.slots.length) {
+          html += d.sabnzbd.slots.map((s) => `
+            <div style="margin-top:6px;font-size:12px;">
+              <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.name)} (${s.pct}%)</div>
+              <div class="bar"><div style="width:${s.pct}%"></div></div>
+            </div>
+          `).join('');
+        }
+        sabBody.innerHTML = html;
+      }
+
+      // Homelab Stack
+      const stack = [];
+      if (d.network) stack.push({ k: 'UniFi Clients', v: `${d.network.clients} (${d.network.wanStatus})` });
+      if (d.pihole) stack.push({ k: 'Pi-hole Blocked', v: `${d.pihole.pct.toFixed(1)}% (${d.pihole.blocked.toLocaleString()})` });
+      if (d.plex) stack.push({ k: 'Plex Streams', v: String(d.plex.streams) });
+      if (d.sonarr) stack.push({ k: 'Sonarr', v: `${d.sonarr.queued} q • ${d.sonarr.missing} miss` });
+      if (d.radarr) stack.push({ k: 'Radarr', v: `${d.radarr.queued} q • ${d.radarr.missing} miss` });
+      document.getElementById('stack-body').innerHTML = stack.length
+        ? stack.map((i) => `<div class="kv"><div class="k">${esc(i.k)}</div><div class="v">${esc(i.v)}</div></div>`).join('')
+        : '<div class="muted">No telemetry services configured yet.</div>';
+    }
+
+    async function refresh() {
+      try {
+        const d = await api('/api/dashboard');
+        if (d.ok) renderDashboard(d);
+      } catch (_) {}
+    }
+
+    // Seerr Inline Search
+    const sInput = document.getElementById('seerr-search-input');
+    const sClear = document.getElementById('seerr-search-clear');
+    const sRes = document.getElementById('seerr-search-results');
+
+    sClear.addEventListener('click', () => {
+      sInput.value = '';
+      sClear.style.display = 'none';
+      sRes.innerHTML = '';
+    });
+
+    sInput.addEventListener('input', () => {
+      const q = sInput.value.trim();
+      sClear.style.display = q ? 'inline-block' : 'none';
+      clearTimeout(searchTimer);
+      if (!q) { sRes.innerHTML = ''; return; }
+      searchTimer = setTimeout(async () => {
+        try {
+          const data = await api('/api/seerr/search?q=' + encodeURIComponent(q));
+          const list = data.results || [];
+          sRes.innerHTML = list.length ? list.map((r) => `
+            <div class="media-item">
+              ${r.poster ? `<img class="poster" src="${esc(r.poster)}" alt="" />` : ''}
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.title)} ${r.year ? `(${esc(r.year)})` : ''}</div>
+                <div style="font-size:11px;color:var(--muted);">${r.mediaType.toUpperCase()} ${r.status === 5 ? '• Available' : r.status === 3 ? '• Processing' : r.status === 2 ? '• Pending' : ''}</div>
+              </div>
+              <button type="button" class="sm primary" data-req-type="${r.mediaType}" data-req-id="${r.id}" data-4k="0">HD</button>
+              <button type="button" class="sm" data-req-type="${r.mediaType}" data-req-id="${r.id}" data-4k="1">4K</button>
+            </div>
+          `).join('') : '<div class="muted">No matches found.</div>';
+
+          sRes.querySelectorAll('[data-req-id]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              btn.disabled = true;
+              const resp = await api('/api/seerr/request', {
+                method: 'POST',
+                body: JSON.stringify({ mediaType: btn.dataset.reqType, mediaId: Number(btn.dataset.reqId), is4k: btn.dataset['4k'] === '1' })
+              });
+              if (resp.ok) {
+                btn.textContent = '✓';
+                showToast('Request submitted to Seerr');
+                refresh();
+              } else {
+                btn.disabled = false;
+                showToast(resp.error || 'Request failed');
+              }
+            });
+          });
+        } catch (err) {
+          showToast(err.message);
+        }
+      }, 350);
+    });
+
+    // SABnzbd Pause/Resume
+    document.getElementById('sab-toggle').addEventListener('click', async (e) => {
+      const pause = e.target.dataset.pause === '1';
+      await api('/api/sabnzbd/toggle', { method: 'POST', body: JSON.stringify({ pause }) });
+      showToast(pause ? 'SABnzbd paused' : 'SABnzbd resumed');
+      refresh();
+    });
+
+    // Live Camera Modal
+    function openCamera(id, name) {
+      document.getElementById('cam-title').textContent = `${name} — Live Camera`;
+      document.getElementById('cam-img').src = `/api/bambu/camera/${encodeURIComponent(id)}/stream?t=${Date.now()}`;
+      document.getElementById('cam-modal').classList.add('open');
+    }
+    function closeCamera() {
+      document.getElementById('cam-modal').classList.remove('open');
+      document.getElementById('cam-img').src = '';
+    }
+    document.getElementById('cam-close').addEventListener('click', closeCamera);
+    document.getElementById('cam-modal').addEventListener('click', (e) => { if (e.target.id === 'cam-modal') closeCamera(); });
+
+    // Settings Modal
+    function renderPrinterRows(printers) {
+      const wrap = document.getElementById('settings-printers');
+      wrap.innerHTML = printers.map((p, idx) => `
+        <div class="bambu-edit-row" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--elev);padding:8px;border-radius:8px;" data-idx="${idx}">
+          <input type="text" class="bp-name" placeholder="Name (e.g. H2C)" value="${esc(p.name || '')}" />
+          <input type="text" class="bp-ip" placeholder="LAN IP (192.168.0.92)" value="${esc(p.ip || '')}" />
+          <input type="text" class="bp-serial" placeholder="Serial (for MQTT)" value="${esc(p.serial || '')}" />
+          <input type="password" class="bp-code" placeholder="Access Code" value="${p.hasAccessCode ? '********' : ''}" />
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('btn-settings').addEventListener('click', async () => {
+      const data = await api('/api/config');
+      if (!data.ok) return;
+      currentCfg = data.config;
+      const svcWrap = document.getElementById('settings-services');
+      svcWrap.innerHTML = currentCfg.services.map((s) => `
+        <div class="svc-edit-row" data-id="${esc(s.id)}" style="display:grid;grid-template-columns:110px 1fr 1fr;gap:6px;align-items:center;">
+          <span style="font-size:12.5px;font-weight:600;">${esc(s.name)}</span>
+          <input type="url" class="svc-url" placeholder="http://192.168.0.x:port" value="${esc(s.url || '')}" />
+          <input type="password" class="svc-key" placeholder="API Key / Password" value="${esc(currentCfg.apiKeys[s.id] || '')}" />
+        </div>
+      `).join('');
+      renderPrinterRows(currentCfg.bambuPrinters || []);
+      document.getElementById('settings-pin').value = '';
+      document.getElementById('settings-modal').classList.add('open');
+    });
+
+    document.getElementById('add-printer-btn').addEventListener('click', () => {
+      const list = (currentCfg && currentCfg.bambuPrinters) ? [...currentCfg.bambuPrinters] : [];
+      list.push({ id: 'bambu-' + Date.now(), name: '', ip: '', serial: '', hasAccessCode: false });
+      currentCfg.bambuPrinters = list;
+      renderPrinterRows(list);
+    });
+
+    document.getElementById('settings-close').addEventListener('click', () => {
+      document.getElementById('settings-modal').classList.remove('open');
+    });
+
+    document.getElementById('settings-save').addEventListener('click', async () => {
+      const services = Array.from(document.querySelectorAll('.svc-edit-row')).map((row) => ({
+        id: row.dataset.id,
+        name: row.querySelector('span').textContent,
+        url: row.querySelector('.svc-url').value.trim(),
+        enabled: true
+      }));
+      const apiKeys = {};
+      document.querySelectorAll('.svc-edit-row').forEach((row) => {
+        apiKeys[row.dataset.id] = row.querySelector('.svc-key').value.trim();
+      });
+      const bambuPrinters = Array.from(document.querySelectorAll('.bambu-edit-row')).map((row, i) => ({
+        id: (currentCfg.bambuPrinters[i] && currentCfg.bambuPrinters[i].id) || `bambu-${i + 1}`,
+        name: row.querySelector('.bp-name').value.trim(),
+        ip: row.querySelector('.bp-ip').value.trim(),
+        serial: row.querySelector('.bp-serial').value.trim(),
+        accessCode: row.querySelector('.bp-code').value.trim()
+      }));
+      const body = { services, apiKeys, bambuPrinters };
+      const pinVal = document.getElementById('settings-pin').value.trim();
+      if (pinVal) body.newPin = pinVal;
+
+      const r = await api('/api/config', { method: 'POST', body: JSON.stringify(body) });
+      if (r.ok) {
+        document.getElementById('settings-modal').classList.remove('open');
+        showToast('Settings saved');
+        refresh();
+      }
+    });
+
+    document.getElementById('btn-import-json').addEventListener('click', async () => {
+      const raw = document.getElementById('settings-import').value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        const r = await api('/api/config/import', { method: 'POST', body: JSON.stringify(parsed) });
+        if (r.ok) {
+          showToast(r.skippedEncrypted ? `Imported (re-enter ${r.skippedEncrypted} Windows-encrypted keys)` : 'Config imported');
+          document.getElementById('settings-import').value = '';
+          document.getElementById('settings-modal').classList.remove('open');
+          refresh();
+        }
+      } catch (e) {
+        showToast('Invalid JSON');
+      }
+    });
+
+    // Lock Screen
+    document.getElementById('lock-submit').addEventListener('click', async () => {
+      const pin = document.getElementById('lock-pin').value;
+      const r = await fetch('/api/auth/login', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin })
+      }).then((x) => x.json());
+      if (r.ok) {
+        document.getElementById('lock-screen').classList.remove('open');
+        document.getElementById('lock-err').textContent = '';
+        refresh();
+      } else {
+        document.getElementById('lock-err').textContent = r.error || 'Incorrect PIN';
+      }
+    });
+
+    document.getElementById('btn-refresh').addEventListener('click', refresh);
+
+    (async () => {
+      const auth = await fetch('/api/auth/status').then((r) => r.json()).catch(() => ({ authenticated: true }));
+      if (!auth.authenticated) {
+        document.getElementById('lock-screen').classList.add('open');
+      } else {
+        refresh();
+      }
+      setInterval(() => {
+        if (!document.hidden && !document.getElementById('lock-screen').classList.contains('open')) refresh();
+      }, 15000);
+    })();
+  </script>
+</body>
+</html>

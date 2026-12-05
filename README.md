@@ -1,7 +1,16 @@
-# Mace Command (v1.15.7)
+# Mace Command (v1.16.0)
 
 ---
 
+## What's New in v1.16.0
+
+#### Self-Hosted Unraid Docker Server & Mobile PWA
+- **Companion Docker Container (`Dockerfile`, `docker/server.js`, `docker-compose.yml`, `unraid/mace-command.xml`):** Added a lightweight Node 26 Alpine server with `ffmpeg` preinstalled and multi-arch GitHub Container Registry builds (`ghcr.io/minuzle/mace-command:latest` for `linux/amd64` and `linux/arm64`) via `.github/workflows/build-docker.yml`.
+- **Mobile-First iOS & Android PWA (`docker/public/`):** Added an installable dark-mode Progressive Web App with quick-launch console pills, live Tautulli stream tracking, Seerr inline search with 1-click HD/4K requests and Pending Approve/Deny triage, SABnzbd queue status with Pause/Resume, Pi-hole v6/v5, UniFi Network, Sonarr/Radarr, optional PIN lock (`MACE_PIN`), and AES-256-GCM at-rest secret encryption in `/data/config.json`.
+- **Bambu Lab MQTT & Live Video in Docker:** Streams real-time printer progress, nozzle/bed/chamber temps, AMS/AMS HT swatches, and shared MJPEG live camera feeds over RTSPS port `322` (with LAN TLS port `6000` fallback and automatic `ffmpeg-static` fallback for local Windows testing).
+- **1-Click Desktop "Sync to Docker" (`src\main.js`, `src\preload.js`, `src\shell.html`):** Added a **Sync to Docker** modal in Desktop Settings that decrypts service URLs, API keys, and Bambu printer access codes in memory and pushes them directly to your Unraid container (plus a **Copy Decrypted JSON** option), avoiding manual re-entry.
+
+---
 ## What's New in v1.15.7
 
 #### Stale Sidebar Telemetry Pill Fixes
@@ -27,12 +36,74 @@
 - **Packaged-Only Windows Startup Guard (`applyLoginItemSetting`):** Added an `app.isPackaged` check in `src\main.js` so running `npm start` in development never registers `node_modules\electron\dist\electron.exe` in Windows Startup.
 
 ---
-## What's New in v1.15.5
+## Self-Hosted Unraid Docker Setup
 
-- **Release v1.15.5:** Updated Mace Command build, release notes, and cross-platform packaging.
+Run Mace Command 24/7 on Unraid for mobile access from iPhone, Android, and desktop browsers.
+
+### 1. Install the Container on Unraid
+1. Open the Unraid WebGUI and go to the **Docker** tab.
+2. Click **Add Container** and configure the following fields:
+   - **Name:** `Mace-Command`
+   - **Repository:** `ghcr.io/minuzle/mace-command:latest`
+   - **Network Type:** `bridge`
+   - **WebUI:** `http://[IP]:[PORT:3740]`
+   - **Port Mapping:** Container Port `3740` -> Host Port `3740` (`TCP`)
+   - **Path Mapping:** Container Path `/data` -> Host Path `/mnt/user/appdata/mace-command` (`Read/Write`)
+   - *(Optional)* **Variable:** `MACE_PIN` = your desired dashboard lock PIN
+3. Click **Apply** and wait for the image to pull and start.
+4. Open `http://<unraid-ip>:3740` to verify the web dashboard loads.
+
+### 2. Sync Your Existing Desktop Config (1-Click)
+Instead of re-typing URLs, API keys, and Bambu printer access codes:
+1. Open **Mace Command Desktop** -> **Settings**.
+2. Click **Sync to Docker** in the bottom footer.
+3. Enter your container URL (e.g., `http://<unraid-ip>:3740`) and your Docker PIN (if set), then click **Push to Docker**.
+4. Refresh the Docker WebUI—all services, API keys, and Bambu printers are immediately re-encrypted with AES-256-GCM in `/mnt/user/appdata/mace-command/config.json`.
+
+*(Prefer Docker Compose? Run `docker compose up -d` using the included `docker-compose.yml`.)*
+
+---
+## Remote Mobile Access via Tailscale (Unraid 7+ Recommended)
+
+Pairing the Mace Command Unraid container with **Tailscale Serve** gives you a private `https://` address for iPhone and Android with **zero open router ports**, enabling full-screen PWA installation.
+
+### 1. Create a Tailscale Account & Enable HTTPS
+1. Sign up for a free personal account at [tailscale.com](https://tailscale.com) (free tier supports up to 3 users and 100 devices).
+2. In the [Tailscale Admin Console](https://login.tailscale.com/admin/dns), open the **DNS** tab:
+   - *(Optional)* Click **Rename tailnet** for a cleaner `.ts.net` domain.
+   - Confirm **MagicDNS** is enabled.
+   - Scroll to the bottom and click **Enable HTTPS**.
+
+### 2. Install Tailscale on Unraid
+1. In the Unraid WebGUI, open the **Apps** tab (Community Applications) and search for **Tailscale**.
+2. Install the official **Tailscale (Plugin)** *(do not use legacy Tailscale Docker containers)*.
+3. Go to **Settings -> Tailscale** (enable **Advanced View** if needed), click **Reauthenticate**, sign in, and click **Connect**.
+4. In the Tailscale Admin Console **Machines** page, click the `...` menu next to your Unraid server and choose **Disable key expiry** so your server stays connected past 180 days.
+
+### 3. Enable Tailscale Serve on the Mace Command Container
+1. In Unraid's **Docker** tab, click **Mace-Command -> Edit**.
+2. Toggle **Use Tailscale** to **ON**.
+3. Set **Tailscale Hostname** to `mace-command` (must be unique on your Tailnet).
+4. Enable **Serve** to generate a private HTTPS certificate for your Tailnet.
+   > **Security Note:** Leave **Funnel** **OFF**. **Serve** limits access strictly to devices signed into your Tailnet; **Funnel** exposes the dashboard to the public internet.
+5. Expand **Tailscale Show advanced settings**:
+   - Set **Tailscale State directory** to `/data/.tailscale_state` so your Tailscale login survives container updates.
+   - Set **Tailscale Userspace Networking** to **Enabled** so the container remains reachable on both its Tailscale HTTPS URL and your original LAN URL (`http://<unraid-ip>:3740`).
+6. Click **Apply**. On first startup, open the container log if prompted and visit the Tailscale login link to authorize the container, then **Disable key expiry** on the `mace-command` node in the Tailscale Admin Console.
+
+### 4. Add Mace Command to Your Phone (iOS & Android)
+1. Install the **Tailscale** app from the App Store (iOS) or Google Play (Android), sign in, and turn Tailscale **ON**.
+2. Open `https://mace-command.<your-tailnet>.ts.net` in **Safari** (iPhone) or **Chrome** (Android).
+3. Install it as a standalone app:
+   - **iPhone (Safari):** Tap **Share -> Add to Home Screen**.
+   - **Android (Chrome):** Tap the `⋮` menu -> **Install app** (or **Add to Home screen**).
+
+> **Using UniFi Teleport or another VPN instead?** Skip Tailscale and open `http://<unraid-ip>:3740` over your VPN. Inline dashboard controls and live Bambu cameras work over HTTP; HTTPS (via Tailscale Serve or a reverse proxy) is only required for full PWA Service Worker and Web Push features.
 
 ---
 ## Key Features
+
+* **Self-Hosted Unraid Docker & Mobile PWA:** Standalone `ghcr.io/minuzle/mace-command:latest` container and touch-friendly iOS/Android PWA with 1-click desktop config syncing, AES-256-GCM secret storage, Seerr search/requests, Tautulli streams, SABnzbd controls, and live Bambu camera streaming.
 
 * **Seerr Mission Control Hub:** Persistent inline quick-search across movies and TV shows, 1-click HD and 4K request submission with automatic Radarr/Sonarr server, profile, root folder, and season resolution, inline Pending Approve/Deny triage with quality profile selectors, and a 6-poster Recently Available strip.
 
@@ -68,13 +139,6 @@
 
   * `publish.ps1` runs pre-flight checks, updates `README.md` (retaining the 3 latest release blocks), builds and publishes Windows releases, and prunes GitHub Releases to keep the latest 5 builds.
 
-  * GitHub Actions (`.github/workflows/build-mac.yml`) builds and attaches `Mace.Command-<version>-arm64.dmg` on published releases.
-
-  * Run `.\publish.ps1` to build and publish releases, update `README.md`, commit/push to `origin/main`, and prune GitHub Releases to the latest 5 builds:
-
-    ```powershell
-    Set-Location "C:\Users\Justin\Projects\Mace-Command"
-    .\publish.ps1
-    ```
+  * GitHub Actions builds and attaches `Mace.Command-<version>-arm64.dmg` (`.github/workflows/build-mac.yml`) and publishes multi-arch Unraid Docker images to GHCR (`.github/workflows/build-docker.yml`).
 
 Copyright (c) 2026 Justin Mace / Mace Audio. All rights reserved.

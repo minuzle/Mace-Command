@@ -9997,3 +9997,156 @@ function __maceNormalizeGoveeColorSnapshot(snap) {
   });
 })();
 // === v1157-legacy-install-cleanup-end ===
+
+// === v1160-docker-sync-start ===
+(() => {
+  const syncHttp = require('http');
+  const syncHttps = require('https');
+  const { URL: SyncURL } = require('url');
+
+  function buildDecryptedDockerPayload() {
+    const safeDecrypt = (v) => {
+      const s = String(v || '').trim();
+      if (!s) return '';
+      return typeof decryptSecret === 'function' ? (decryptSecret(s) || '') : s;
+    };
+
+    const tabs = (Array.isArray(config && config.tabs) ? config.tabs : []).map((t) => ({
+      id: String(t.id || ''),
+      name: String(t.name || t.id || ''),
+      url: String(t.url || '').trim(),
+      enabled: t.enabled !== false
+    }));
+
+    const apiKeys = {};
+    const rawKeys = (config && config.apiKeys && typeof config.apiKeys === 'object') ? config.apiKeys : {};
+    for (const [k, v] of Object.entries(rawKeys)) {
+      const dec = safeDecrypt(v);
+      if (dec) apiKeys[k] = dec;
+    }
+
+    const bambuPrinters = (Array.isArray(config && config.bambuPrinters) ? config.bambuPrinters : []).map((p, idx) => {
+      const id = String(p.id || p.serial || `bambu-${idx + 1}`);
+      const serial = String(p.serial || p.deviceId || '').trim() || id.replace(/^bambu-/i, '').trim();
+      return {
+        id,
+        name: String(p.name || `Printer ${idx + 1}`),
+        ip: String(p.ip || p.host || '').trim(),
+        serial,
+        accessCode: safeDecrypt(p.accessCode || p.password || '')
+      };
+    });
+
+    return { tabs, apiKeys, bambuPrinters };
+  }
+
+  function dockerSyncRequest(urlStr, opts = {}) {
+    return new Promise((resolve, reject) => {
+      let parsed;
+      try { parsed = new SyncURL(urlStr); } catch (e) { return reject(new Error('Invalid Docker URL')); }
+      const isHttps = parsed.protocol === 'https:';
+      const lib = isHttps ? syncHttps : syncHttp;
+      const bodyStr = opts.body !== undefined ? JSON.stringify(opts.body) : null;
+      const headers = { Accept: 'application/json', ...(opts.headers || {}) };
+      if (bodyStr !== null) {
+        headers['Content-Type'] = 'application/json';
+        headers['Content-Length'] = Buffer.byteLength(bodyStr);
+      }
+
+      const req = lib.request(
+        {
+          hostname: parsed.hostname,
+          port: parsed.port || (isHttps ? 443 : 80),
+          path: parsed.pathname + parsed.search,
+          method: opts.method || 'GET',
+          headers,
+          rejectUnauthorized: false
+        },
+        (res) => {
+          const chunks = [];
+          res.on('data', (c) => chunks.push(c));
+          res.on('end', () => {
+            const text = Buffer.concat(chunks).toString('utf8');
+            let json = null;
+            try { json = JSON.parse(text); } catch (_) {}
+            resolve({ status: res.statusCode || 0, ok: res.statusCode >= 200 && res.statusCode < 300, json, text, headers: res.headers });
+          });
+        }
+      );
+
+      req.setTimeout(8000, () => req.destroy(new Error('Connection timed out (8s)')));
+      req.on('error', reject);
+      if (bodyStr !== null) req.write(bodyStr);
+      req.end();
+    });
+  }
+
+  ipcMain.removeHandler('export-docker-config');
+  ipcMain.handle('export-docker-config', async () => {
+    try {
+      const payload = buildDecryptedDockerPayload();
+      return {
+        ok: true,
+        json: JSON.stringify(payload, null, 2),
+        counts: {
+          services: payload.tabs.filter((t) => t.url).length,
+          apiKeys: Object.keys(payload.apiKeys).length,
+          printers: payload.bambuPrinters.length
+        }
+      };
+    } catch (err) {
+      return { ok: false, error: err && err.message ? err.message : 'Export failed' };
+    }
+  });
+
+  ipcMain.removeHandler('push-config-to-docker');
+  ipcMain.handle('push-config-to-docker', async (_, { dockerUrl, pin } = {}) => {
+    try {
+      let base = String(dockerUrl || '').trim().replace(/\/+$/, '');
+      if (!base) return { ok: false, error: 'Enter your Docker URL (e.g. http://localhost:3740 or http://192.168.0.x:3740).' };
+      if (!/^https?:\/\//i.test(base)) base = 'http://' + base;
+
+      let cookieHeader = '';
+      if (pin && String(pin).trim()) {
+        const login = await dockerSyncRequest(`${base}/api/auth/login`, {
+          method: 'POST',
+          body: { pin: String(pin).trim() }
+        });
+        if (!login.ok) {
+          return { ok: false, error: (login.json && login.json.error) || `PIN login failed (HTTP ${login.status})` };
+        }
+        const setCookies = login.headers && login.headers['set-cookie'];
+        if (Array.isArray(setCookies) && setCookies.length) {
+          cookieHeader = setCookies.map((c) => c.split(';')[0]).join('; ');
+        }
+      }
+
+      const payload = buildDecryptedDockerPayload();
+      const headers = cookieHeader ? { Cookie: cookieHeader } : {};
+      const resp = await dockerSyncRequest(`${base}/api/config/import`, {
+        method: 'POST',
+        headers,
+        body: payload
+      });
+
+      if (resp.status === 401) {
+        return { ok: false, error: 'Docker server is PIN-locked. Enter the Docker PIN and try again.' };
+      }
+      if (!resp.ok || !(resp.json && resp.json.ok)) {
+        return { ok: false, error: (resp.json && resp.json.error) || `Import failed (HTTP ${resp.status})` };
+      }
+
+      return {
+        ok: true,
+        counts: {
+          services: payload.tabs.filter((t) => t.url).length,
+          apiKeys: Object.keys(payload.apiKeys).length,
+          printers: payload.bambuPrinters.length
+        }
+      };
+    } catch (err) {
+      return { ok: false, error: err && err.message ? err.message : 'Could not reach Docker server' };
+    }
+  });
+})();
+// === v1160-docker-sync-end ===

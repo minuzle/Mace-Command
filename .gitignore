@@ -8,3 +8,14 @@ Mace-Command-*.zip
 Mace-Command-*/
 
 backups/
+
+# Docker local test data, secrets & backups
+docker-data/
+docker/docker-data/
+docker/node_modules/
+docker/package-lock.json
+.secret.key
+*.bak
+*.bak-*
+README_*.md
+

@@ -1,0 +1,15 @@
+services:
+  mace-command:
+    image: ghcr.io/minuzle/mace-command:latest
+    build: .
+    container_name: mace-command
+    restart: unless-stopped
+    ports:
+      - "3740:3740"
+    environment:
+      - TZ=America/Denver
+      - PORT=3740
+      # Optional: uncomment to enforce a PIN lock
+      # - MACE_PIN=1234
+    volumes:
+      - /mnt/user/appdata/mace-command:/data

@@ -1,0 +1,14 @@
+node_modules
+docker-data
+dist
+release
+out
+build
+assets
+src
+.git
+.github
+*.bak
+*.log
+*.exe
+*.dmg

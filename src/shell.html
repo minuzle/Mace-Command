@@ -16770,5 +16770,131 @@ setTimeout(attachEyeButtons, 600);
   });
 })();
 </script>
+<!-- v1160-docker-sync-ui-start -->
+<script id="v1160-docker-sync-script">
+(function initV1160DockerSync() {
+  if (!window.unifiAPI || typeof window.unifiAPI.pushConfigToDocker !== 'function') return;
+
+  function ensureModal() {
+    let bg = document.getElementById('v1160-docker-sync-modal');
+    if (bg) return bg;
+    bg = document.createElement('div');
+    bg.id = 'v1160-docker-sync-modal';
+    bg.style.cssText = 'position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.68);backdrop-filter:blur(6px);padding:16px;';
+    bg.innerHTML = `
+      <div style="width:100%;max-width:460px;background:var(--bg-surface,#131826);border:1px solid var(--border-strong,rgba(255,255,255,0.14));border-radius:12px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,0.55);color:var(--text-primary,#f1f5f9);display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <strong style="font-size:15px;">Sync Config to Unraid Docker</strong>
+          <button type="button" id="v1160-ds-close" class="btn btn-secondary" style="height:26px;padding:0 10px;font-size:12px;">Close</button>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary,#94a3b8);line-height:1.45;">
+          Decrypts your service URLs, API keys, and Bambu printer access codes in memory and sends them straight to your Mace Command Docker server (where they are re-encrypted with AES-256-GCM).
+        </div>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;">
+          Docker Server URL
+          <input id="v1160-ds-url" type="text" placeholder="http://192.168.0.x:3740" style="height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--border-strong,rgba(255,255,255,0.14));background:var(--bg-elevated,#1a2135);color:var(--text-primary,#f1f5f9);font-size:13px;" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;">
+          Docker PIN <span style="font-weight:400;color:var(--text-muted,#94a3b8);">(leave blank if no PIN is set)</span>
+          <input id="v1160-ds-pin" type="password" placeholder="Optional PIN" style="height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--border-strong,rgba(255,255,255,0.14));background:var(--bg-elevated,#1a2135);color:var(--text-primary,#f1f5f9);font-size:13px;" />
+        </label>
+        <div id="v1160-ds-status" style="font-size:12px;min-height:18px;color:var(--text-secondary,#94a3b8);"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;">
+          <button type="button" id="v1160-ds-copy" class="btn btn-secondary" style="height:32px;padding:0 12px;font-size:12px;">Copy Decrypted JSON</button>
+          <button type="button" id="v1160-ds-push" class="btn btn-primary" style="height:32px;padding:0 14px;font-size:12.5px;">Push to Docker</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(bg);
+
+    const urlInput = bg.querySelector('#v1160-ds-url');
+    const pinInput = bg.querySelector('#v1160-ds-pin');
+    const statusEl = bg.querySelector('#v1160-ds-status');
+    const pushBtn = bg.querySelector('#v1160-ds-push');
+    const copyBtn = bg.querySelector('#v1160-ds-copy');
+
+    urlInput.value = localStorage.getItem('mace_docker_sync_url') || 'http://localhost:3740';
+
+    const close = () => { bg.style.display = 'none'; };
+    bg.querySelector('#v1160-ds-close').addEventListener('click', close);
+    bg.addEventListener('click', (e) => { if (e.target === bg) close(); });
+
+    pushBtn.addEventListener('click', async () => {
+      const dockerUrl = urlInput.value.trim();
+      const pin = pinInput.value.trim();
+      if (dockerUrl) localStorage.setItem('mace_docker_sync_url', dockerUrl);
+      pushBtn.disabled = true;
+      statusEl.style.color = 'var(--text-secondary, #94a3b8)';
+      statusEl.textContent = 'Pushing config to Docker...';
+      try {
+        const res = await window.unifiAPI.pushConfigToDocker({ dockerUrl, pin });
+        if (res && res.ok) {
+          const c = res.counts || {};
+          statusEl.style.color = 'var(--online, #22c55e)';
+          statusEl.textContent = `Synced ${c.services || 0} services, ${c.apiKeys || 0} API keys, and ${c.printers || 0} Bambu printers!`;
+        } else {
+          statusEl.style.color = 'var(--offline, #f43f5e)';
+          statusEl.textContent = (res && res.error) || 'Failed to sync config.';
+        }
+      } catch (err) {
+        statusEl.style.color = 'var(--offline, #f43f5e)';
+        statusEl.textContent = err && err.message ? err.message : 'Sync failed.';
+      } finally {
+        pushBtn.disabled = false;
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      copyBtn.disabled = true;
+      try {
+        const res = await window.unifiAPI.exportDockerConfig();
+        if (res && res.ok && res.json) {
+          await navigator.clipboard.writeText(res.json);
+          const c = res.counts || {};
+          statusEl.style.color = 'var(--online, #22c55e)';
+          statusEl.textContent = `Copied JSON (${c.apiKeys || 0} API keys, ${c.printers || 0} printers) — paste into Docker Settings → Import JSON.`;
+        } else {
+          statusEl.style.color = 'var(--offline, #f43f5e)';
+          statusEl.textContent = (res && res.error) || 'Could not export config.';
+        }
+      } catch (err) {
+        statusEl.style.color = 'var(--offline, #f43f5e)';
+        statusEl.textContent = 'Clipboard copy failed.';
+      } finally {
+        copyBtn.disabled = false;
+      }
+    });
+
+    return bg;
+  }
+
+  function mountButton() {
+    const cancelBtn = document.getElementById('btn-cancel');
+    if (!cancelBtn || document.getElementById('v1160-open-docker-sync')) return;
+    const btn = document.createElement('button');
+    btn.id = 'v1160-open-docker-sync';
+    btn.type = 'button';
+    btn.className = 'btn btn-secondary';
+    btn.textContent = 'Sync to Docker';
+    btn.style.marginRight = 'auto';
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const modal = ensureModal();
+      const st = modal.querySelector('#v1160-ds-status');
+      if (st) st.textContent = '';
+      modal.style.display = 'flex';
+    });
+    cancelBtn.parentElement.insertBefore(btn, cancelBtn);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountButton);
+  } else {
+    mountButton();
+  }
+})();
+</script>
+<!-- v1160-docker-sync-ui-end -->
 </body>
 </html>
