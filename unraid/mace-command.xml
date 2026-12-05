@@ -6,6 +6,7 @@
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
+  <TemplateURL>https://raw.githubusercontent.com/minuzle/Mace-Command/main/unraid/mace-command.xml</TemplateURL>
   <Support>https://github.com/minuzle/Mace-Command/issues</Support>
   <Project>https://github.com/minuzle/Mace-Command</Project>
   <Overview>Self-hosted Mission Control dashboard and mobile PWA for Unraid, UniFi, Seerr, Tautulli, SABnzbd, Sonarr, Radarr, Pi-hole, and Bambu Lab live 3D printer cameras.</Overview>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Maintainer>
+  <Icon>https://raw.githubusercontent.com/minuzle/Mace-Command/main/docker/public/icon.svg</Icon>
+  <Profile>Self-hosted homelab Mission Control dashboard and mobile PWA for Unraid, UniFi, Seerr, Tautulli, SABnzbd, Sonarr, Radarr, Pi-hole, and Bambu Lab 3D printers.</Profile>
+  <WebPage>https://github.com/minuzle/Mace-Command</WebPage>
+  <Forum>https://github.com/minuzle/Mace-Command/issues</Forum>
+</Maintainer>
