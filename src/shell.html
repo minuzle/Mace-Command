@@ -943,7 +943,7 @@
 
         <div class="add-tab-bar">
           <input id="new-tab-name" type="text" placeholder="Docker name (e.g. NZBGet)" />
-          <input id="new-tab-url" type="text" placeholder="http://192.168.0.82:6789" />
+          <input id="new-tab-url" type="text" placeholder="http://fill.this.out.for.your.server:6789" />
           <button id="btn-add-tab" class="btn btn-secondary">+ Add Tab</button>
         </div>
 
@@ -1041,7 +1041,7 @@
             </div>
             <div class="api-field">
               <label for="url-nightscout">Nightscout Site URL (Telemetry)</label>
-              <input id="url-nightscout" class="field-input" type="text" placeholder="https://mace.nightscoutpro.com" />
+              <input id="url-nightscout" class="field-input" type="text" placeholder="https://fill.this.out.for.your.server" />
             </div>
             <div class="api-field">
               <label for="key-nightscout">Nightscout Access Token (Optional)</label>
@@ -2395,7 +2395,7 @@
         const nsKeyEl = document.getElementById('key-nightscout');
         if (nsKeyEl) nsKeyEl.value = keys.nightscout || '';
         const nsUrlEl = document.getElementById('url-nightscout');
-        if (nsUrlEl) nsUrlEl.value = currentConfig.nightscoutSiteUrl || 'https://mace.nightscoutpro.com';
+        if (nsUrlEl) nsUrlEl.value = currentConfig.nightscoutSiteUrl || '';
         document.getElementById('key-sonarr').value = keys.sonarr || '';
         document.getElementById('key-radarr').value = keys.radarr || '';
         document.getElementById('key-seerr').value = keys.seerr || '';
@@ -2596,7 +2596,7 @@
           radarr: document.getElementById('key-radarr').value,
           seerr: document.getElementById('key-seerr').value
         },
-        nightscoutSiteUrl: (document.getElementById('url-nightscout')?.value || '').trim() || 'https://mace.nightscoutpro.com',
+        nightscoutSiteUrl: (document.getElementById('url-nightscout')?.value || '').trim() || '',
         telemetryEnabled: document.getElementById('toggle-telemetry').checked,
         telemetryPrefs: window.__maceTelemPrefs || readTelemetryPrefsFromDom(),
         notificationsEnabled: document.getElementById('toggle-notifications').checked,
@@ -3864,7 +3864,7 @@
       <h4>Local Webhooks</h4>
       <div id="v1110-wh-list" class="v1110-qa-row" style="margin-bottom:8px;"></div>
       <input id="v1110-wh-name" class="v1110-input" type="text" placeholder="Webhook name (e.g. Restart Plex)" />
-      <input id="v1110-wh-url" class="v1110-input" type="text" placeholder="http://192.168.0.x:port/webhook" />
+      <input id="v1110-wh-url" class="v1110-input" type="text" placeholder="http://fill.this.out.for.your.server:port/webhook" />
       <button class="v1110-btn" id="v1110-wh-add">+ Add Webhook</button>
     </div>
   </div>
@@ -5994,7 +5994,7 @@
       row.className = 'v1130-bambu-row';
       row.innerHTML = `
         <input type="text" class="field-input bp-name" value="${String(p.name || '').replace(/"/g, '&quot;')}" placeholder="H2C / P1S" />
-        <input type="text" class="field-input bp-ip" value="${String(p.ip || '').replace(/"/g, '&quot;')}" placeholder="192.168.0.x" />
+        <input type="text" class="field-input bp-ip" value="${String(p.ip || '').replace(/"/g, '&quot;')}" placeholder="fill.this.out.for.your.server" />
         <input type="text" class="field-input bp-serial" value="${String(p.serial || '').replace(/"/g, '&quot;')}" placeholder="Serial Number" />
         <input type="password" class="field-input bp-code" value="${String(p.accessCode || '').replace(/"/g, '&quot;')}" placeholder="Access Code" />
         <button type="button" class="btn btn-secondary bp-test" style="height:28px; padding:0 8px; font-size:11px;">Test</button>
@@ -16792,7 +16792,7 @@ setTimeout(attachEyeButtons, 600);
         </div>
         <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;">
           Docker Server URL
-          <input id="v1160-ds-url" type="text" placeholder="http://192.168.0.x:3740" style="height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--border-strong,rgba(255,255,255,0.14));background:var(--bg-elevated,#1a2135);color:var(--text-primary,#f1f5f9);font-size:13px;" />
+          <input id="v1160-ds-url" type="text" placeholder="http://fill.this.out.for.your.server:3740" style="height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--border-strong,rgba(255,255,255,0.14));background:var(--bg-elevated,#1a2135);color:var(--text-primary,#f1f5f9);font-size:13px;" />
         </label>
         <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;">
           Docker PIN <span style="font-weight:400;color:var(--text-muted,#94a3b8);">(leave blank if no PIN is set)</span>

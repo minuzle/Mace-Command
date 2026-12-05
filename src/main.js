@@ -235,16 +235,16 @@ const DEFAULT_THEME = {
 };
 
 const DEFAULT_TABS = [
-  { id: 'network', label: 'UniFi Network', url: 'https://mace/network', group: 'core', enabled: true, reloadSec: 0, customCss: '' },
-  { id: 'protect', label: 'UniFi Protect', url: 'https://mace/protect', group: 'core', enabled: true, reloadSec: 0, customCss: '' },
-  { id: 'unraid', label: 'unRAID', url: 'http://mediasrv', group: 'core', enabled: true, reloadSec: 0, customCss: '' },
-  { id: 'plex', label: 'Plex', url: 'http://192.168.0.82:32400/web', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
-  { id: 'sonarr', label: 'Sonarr', url: 'http://192.168.0.82:8989', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
-  { id: 'radarr', label: 'Radarr', url: 'http://192.168.0.82:7878', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
-  { id: 'sabnzbd', label: 'SABnzbd', url: 'http://192.168.0.82:8080', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
-  { id: 'seerr', label: 'Seerr', url: 'http://192.168.0.82:5055', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
-  { id: 'tautulli', label: 'Tautulli', url: 'http://192.168.0.82:8181', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
-  { id: 'pihole', label: 'Pi-hole', url: 'http://192.168.0.82/admin', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'network', label: 'UniFi Network', url: 'https://fill.this.out.for.your.server/network', group: 'core', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'protect', label: 'UniFi Protect', url: 'https://fill.this.out.for.your.server/protect', group: 'core', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'unraid', label: 'unRAID', url: 'http://fill.this.out.for.your.server', group: 'core', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'plex', label: 'Plex', url: 'http://fill.this.out.for.your.server:32400/web', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'sonarr', label: 'Sonarr', url: 'http://fill.this.out.for.your.server:8989', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'radarr', label: 'Radarr', url: 'http://fill.this.out.for.your.server:7878', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'sabnzbd', label: 'SABnzbd', url: 'http://fill.this.out.for.your.server:8080', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'seerr', label: 'Seerr', url: 'http://fill.this.out.for.your.server:5055', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'tautulli', label: 'Tautulli', url: 'http://fill.this.out.for.your.server:8181', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
+  { id: 'pihole', label: 'Pi-hole', url: 'http://fill.this.out.for.your.server/admin', group: 'docker', enabled: true, reloadSec: 0, customCss: '' },
   { id: 'nightscout', label: 'Nightscout', url: 'https://my.nightscoutpro.com/', group: 'health', enabled: false, reloadSec: 0, customCss: '' },
   { id: 'tidepool', label: 'Tidepool', url: 'https://app.tidepool.org/login', group: 'health', enabled: false, reloadSec: 0, customCss: '' }
 ];
@@ -282,7 +282,7 @@ const DEFAULT_CONFIG = {
   firstSetupCompleted: false,
   lastSeenReadmeVersion: '',
   updateUrl: DEFAULT_UPDATE_URL,
-  nightscoutSiteUrl: 'https://mace.nightscoutpro.com',
+  nightscoutSiteUrl: '',
   dakboardUrl: '',
   icalUrl: '',
   calendars: [],
@@ -1051,7 +1051,7 @@ function createViewForTab(tab) {
       url === 'about:blank' ||
       /plex\.tv/i.test(url) ||
       /oauth|auth|login|signin|sso|account/i.test(url) ||
-      /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.|mace|mediasrv)/i.test(url);
+      /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.|[a-z0-9-]+(?:\.local)?(?::\d+)?(?:\/|$))/i.test(url);
 
     if (isAuthOrLocalPopup) {
       return {
@@ -10103,7 +10103,7 @@ function __maceNormalizeGoveeColorSnapshot(snap) {
   ipcMain.handle('push-config-to-docker', async (_, { dockerUrl, pin } = {}) => {
     try {
       let base = String(dockerUrl || '').trim().replace(/\/+$/, '');
-      if (!base) return { ok: false, error: 'Enter your Docker URL (e.g. http://localhost:3740 or http://192.168.0.x:3740).' };
+      if (!base) return { ok: false, error: 'Enter your Docker URL (e.g. http://localhost:3740 or http://fill.this.out.for.your.server:3740).' };
       if (!/^https?:\/\//i.test(base)) base = 'http://' + base;
 
       let cookieHeader = '';

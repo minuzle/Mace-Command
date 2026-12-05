@@ -505,7 +505,7 @@
       wrap.innerHTML = printers.map((p, idx) => `
         <div class="bambu-edit-row" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--elev);padding:8px;border-radius:8px;" data-idx="${idx}">
           <input type="text" class="bp-name" placeholder="Name (e.g. H2C)" value="${esc(p.name || '')}" />
-          <input type="text" class="bp-ip" placeholder="LAN IP (192.168.0.92)" value="${esc(p.ip || '')}" />
+          <input type="text" class="bp-ip" placeholder="LAN IP (fill.this.out.for.your.server)" value="${esc(p.ip || '')}" />
           <input type="text" class="bp-serial" placeholder="Serial (for MQTT)" value="${esc(p.serial || '')}" />
           <input type="password" class="bp-code" placeholder="Access Code" value="${p.hasAccessCode ? '********' : ''}" />
         </div>
@@ -520,7 +520,7 @@
       svcWrap.innerHTML = currentCfg.services.map((s) => `
         <div class="svc-edit-row" data-id="${esc(s.id)}" style="display:grid;grid-template-columns:110px 1fr 1fr;gap:6px;align-items:center;">
           <span style="font-size:12.5px;font-weight:600;">${esc(s.name)}</span>
-          <input type="url" class="svc-url" placeholder="http://192.168.0.x:port" value="${esc(s.url || '')}" />
+          <input type="url" class="svc-url" placeholder="http://fill.this.out.for.your.server:port" value="${esc(s.url || '')}" />
           <input type="password" class="svc-key" placeholder="API Key / Password" value="${esc(currentCfg.apiKeys[s.id] || '')}" />
         </div>
       `).join('');

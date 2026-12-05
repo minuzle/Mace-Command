@@ -36,6 +36,47 @@
 - **Packaged-Only Windows Startup Guard (`applyLoginItemSetting`):** Added an `app.isPackaged` check in `src\main.js` so running `npm start` in development never registers `node_modules\electron\dist\electron.exe` in Windows Startup.
 
 ---
+## Key Features
+
+* **Self-Hosted Unraid Docker & Mobile PWA:** Standalone `ghcr.io/minuzle/mace-command:latest` container and touch-friendly iOS/Android PWA with 1-click desktop config syncing, AES-256-GCM secret storage, Seerr search/requests, Tautulli streams, SABnzbd controls, and live Bambu camera streaming.
+
+* **Seerr Mission Control Hub:** Persistent inline quick-search across movies and TV shows, 1-click HD and 4K request submission with automatic Radarr/Sonarr server, profile, root folder, and season resolution, inline Pending Approve/Deny triage with quality profile selectors, and a 6-poster Recently Available strip.
+
+* **Bambu Lab Fleet & AMS Mission Control:** Real-time local MQTT telemetry for multiple Bambu Lab printers with progress bars, layer counters, ETA, nozzle/bed/chamber temperatures, visual AMS & AMS HT filament swatches with `%` RH humidity, auto-streaming mini live previews, and instant 16:9 pop-out camera modals.
+
+* **Mace's House O' Deals:** Native multi-feed RSS deal aggregator with rolling 50 caching, expired deal pruning, Grid/List/Simple views, global and per-site store filters, Quick View popovers, keyword alert pills in the Top Bar, and desktop/in-app notifications.
+
+* **Bottom-Right In-App Toasts & Desktop Notifications:** Anchors the in-app toast badge to the bottom-right corner (`bottom: 16px; right: 16px;`) and dispatches an in-app toast alongside desktop notifications from `sendDesktopNotification` so updates stay visible even when Windows suppresses or queues OS banners.
+
+* **macOS First-Install Gatekeeper Note:** When manually mounting or copying an unsigned `.dmg` on macOS, click **Done** if macOS blocks `"Mace Command.app"`, then run `xattr -cr "/Applications/Mace Command.app"` in Terminal (or click **Open Anyway** under **System Settings -> Privacy & Security**).
+
+* **Isolated Service Sessions (`WebContentsView`):** Runs each web service in its own isolated `persist:<id>` Electron session partition so logins, cookies, and local storage never collide.
+
+* **Encrypted Credential Vault & 1-Click Auto-Fill:**
+
+  * Stores credentials locally using native OS encryption (**Windows DPAPI** / **macOS Keychain**).
+
+  * Supports standard username + password logins as well as password-only portals (such as Pi-hole v6).
+
+  * Trigger autofill from the toolbar key icon or via global shortcut (`Ctrl + Shift + L` on Windows / `Cmd + Shift + L` on macOS).
+
+* **App Lock Screen & Inactivity Auto-Lock:** Protects local access with a SHA-256 hashed PIN or password, custom lock-screen branding, quick idle timeout presets (`Off` / `5m` / `15m` / `30m` / `60m` or custom minutes), immediate setting persistence, and background idle polling against `getSystemIdleTime()`.
+
+* **Live Telemetry & Background Polling:** Streams real-time Nightscout Pro, SABnzbd, UniFi, unRAID, Govee, and Docker stack telemetry, with 15-second startup and 5-minute background update checks and `update-check.log` diagnostics.
+
+* **Cross-Platform Auto-Updates:**
+
+  * **Windows:** Seamless in-place NSIS installer updates via `electron-updater`, with automatic pre-install cleanup of stale per-user/per-machine legacy installs, shortcuts, and registry entries (prompting for Administrator rights only when legacy `HKLM` / `Program Files` leftovers are detected).
+
+  * **macOS (`arm64`):** Downloads `.dmg` releases into `~/Downloads` with live byte-level progress, hands off to a detached updater script that mounts the `.dmg`, replaces `/Applications/Mace Command.app`, clears quarantine attributes (`xattr -cr`), and relaunches automatically.
+
+* **Automated Release Pipeline:**
+
+  * `publish.ps1` runs pre-flight checks, updates `README.md` (retaining the 3 latest release blocks), builds and publishes Windows releases, and prunes GitHub Releases to keep the latest 5 builds.
+
+  * GitHub Actions builds and attaches `Mace.Command-<version>-arm64.dmg` (`.github/workflows/build-mac.yml`) and publishes multi-arch Unraid Docker images to GHCR (`.github/workflows/build-docker.yml`).
+
+---
 ## Self-Hosted Unraid Docker Setup
 
 Run Mace Command 24/7 on Unraid for mobile access from iPhone, Android, and desktop browsers.
@@ -99,46 +140,5 @@ Pairing the Mace Command Unraid container with **Tailscale Serve** gives you a p
    - **Android (Chrome):** Tap the `⋮` menu -> **Install app** (or **Add to Home screen**).
 
 > **Using UniFi Teleport or another VPN instead?** Skip Tailscale and open `http://<unraid-ip>:3740` over your VPN. Inline dashboard controls and live Bambu cameras work over HTTP; HTTPS (via Tailscale Serve or a reverse proxy) is only required for full PWA Service Worker and Web Push features.
-
----
-## Key Features
-
-* **Self-Hosted Unraid Docker & Mobile PWA:** Standalone `ghcr.io/minuzle/mace-command:latest` container and touch-friendly iOS/Android PWA with 1-click desktop config syncing, AES-256-GCM secret storage, Seerr search/requests, Tautulli streams, SABnzbd controls, and live Bambu camera streaming.
-
-* **Seerr Mission Control Hub:** Persistent inline quick-search across movies and TV shows, 1-click HD and 4K request submission with automatic Radarr/Sonarr server, profile, root folder, and season resolution, inline Pending Approve/Deny triage with quality profile selectors, and a 6-poster Recently Available strip.
-
-* **Bambu Lab Fleet & AMS Mission Control:** Real-time local MQTT telemetry for multiple Bambu Lab printers with progress bars, layer counters, ETA, nozzle/bed/chamber temperatures, visual AMS & AMS HT filament swatches with `%` RH humidity, auto-streaming mini live previews, and instant 16:9 pop-out camera modals.
-
-* **Mace's House O' Deals:** Native multi-feed RSS deal aggregator with rolling 50 caching, expired deal pruning, Grid/List/Simple views, global and per-site store filters, Quick View popovers, keyword alert pills in the Top Bar, and desktop/in-app notifications.
-
-* **Bottom-Right In-App Toasts & Desktop Notifications:** Anchors the in-app toast badge to the bottom-right corner (`bottom: 16px; right: 16px;`) and dispatches an in-app toast alongside desktop notifications from `sendDesktopNotification` so updates stay visible even when Windows suppresses or queues OS banners.
-
-* **macOS First-Install Gatekeeper Note:** When manually mounting or copying an unsigned `.dmg` on macOS, click **Done** if macOS blocks `"Mace Command.app"`, then run `xattr -cr "/Applications/Mace Command.app"` in Terminal (or click **Open Anyway** under **System Settings -> Privacy & Security**).
-
-* **Isolated Service Sessions (`WebContentsView`):** Runs each web service in its own isolated `persist:<id>` Electron session partition so logins, cookies, and local storage never collide.
-
-* **Encrypted Credential Vault & 1-Click Auto-Fill:**
-
-  * Stores credentials locally using native OS encryption (**Windows DPAPI** / **macOS Keychain**).
-
-  * Supports standard username + password logins as well as password-only portals (such as Pi-hole v6).
-
-  * Trigger autofill from the toolbar key icon or via global shortcut (`Ctrl + Shift + L` on Windows / `Cmd + Shift + L` on macOS).
-
-* **App Lock Screen & Inactivity Auto-Lock:** Protects local access with a SHA-256 hashed PIN or password, custom lock-screen branding, quick idle timeout presets (`Off` / `5m` / `15m` / `30m` / `60m` or custom minutes), immediate setting persistence, and background idle polling against `getSystemIdleTime()`.
-
-* **Live Telemetry & Background Polling:** Streams real-time Nightscout Pro, SABnzbd, UniFi, unRAID, Govee, and Docker stack telemetry, with 15-second startup and 5-minute background update checks and `update-check.log` diagnostics.
-
-* **Cross-Platform Auto-Updates:**
-
-  * **Windows:** Seamless in-place NSIS installer updates via `electron-updater`, with automatic pre-install cleanup of stale per-user/per-machine legacy installs, shortcuts, and registry entries (prompting for Administrator rights only when legacy `HKLM` / `Program Files` leftovers are detected).
-
-  * **macOS (`arm64`):** Downloads `.dmg` releases into `~/Downloads` with live byte-level progress, hands off to a detached updater script that mounts the `.dmg`, replaces `/Applications/Mace Command.app`, clears quarantine attributes (`xattr -cr`), and relaunches automatically.
-
-* **Automated Release Pipeline:**
-
-  * `publish.ps1` runs pre-flight checks, updates `README.md` (retaining the 3 latest release blocks), builds and publishes Windows releases, and prunes GitHub Releases to keep the latest 5 builds.
-
-  * GitHub Actions builds and attaches `Mace.Command-<version>-arm64.dmg` (`.github/workflows/build-mac.yml`) and publishes multi-arch Unraid Docker images to GHCR (`.github/workflows/build-docker.yml`).
 
 Copyright (c) 2026 Justin Mace / Mace Audio. All rights reserved.
