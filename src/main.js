@@ -10150,3 +10150,60 @@ function __maceNormalizeGoveeColorSnapshot(snap) {
   });
 })();
 // === v1160-docker-sync-end ===
+
+// === sugarpixel-start ===
+const DEFAULT_SUGARPIXEL = {
+  topicId: '0abab948-c278-4cba-8b9d-8f989db4c6dc',
+  apiKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxcmJ5cWNhb2VvZWVkZ2tpZGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTU0MTMsImV4cCI6MjA3NzMzMTQxM30.aFkwhe0T4jQehkSxv-p7g51ll1KwOC0usqtl9lxEXVQ'
+};
+
+ipcMain.handle('get-sugarpixel-config', () => {
+  const saved = (config && config.sugarPixel) || {};
+  return {
+    topicId: saved.topicId || DEFAULT_SUGARPIXEL.topicId,
+    apiKey: saved.apiKey || DEFAULT_SUGARPIXEL.apiKey
+  };
+});
+
+ipcMain.handle('save-sugarpixel-config', (_, payload) => {
+  config.sugarPixel = {
+    ...DEFAULT_SUGARPIXEL,
+    ...((config && config.sugarPixel) || {}),
+    ...(payload || {})
+  };
+  saveConfig();
+  return { ok: true, sugarPixel: config.sugarPixel };
+});
+
+ipcMain.handle('silence-sugarpixel', async (_, payload) => {
+  try {
+    const saved = (config && config.sugarPixel) || {};
+    const topicId = String((payload && payload.topicId) || saved.topicId || DEFAULT_SUGARPIXEL.topicId).trim();
+    const apiKey  = String((payload && payload.apiKey)  || saved.apiKey  || DEFAULT_SUGARPIXEL.apiKey).trim();
+    const mins    = Math.max(0, Math.min(720, parseInt((payload && payload.mins) ?? 15, 10) || 0));
+    let target    = String((payload && payload.target) || 'all').toLowerCase();
+    if (!['low', 'high', 'no_data', 'all'].includes(target)) target = 'all';
+
+    if (!topicId || !apiKey) return { ok: false, error: 'Missing SugarPixel Topic ID or API Key.' };
+
+    const res = await httpPostJson(
+      'https://nia.sugarpixel.com/functions/v1/publish-remote-snooze',
+      { topicId, type: 'snooze', durationMinutes: mins, target },
+      8000,
+      {
+        Authorization: 'Bearer ' + apiKey,
+        apikey: apiKey,
+        'User-Agent': 'SugarPixelHub/106'
+      }
+    );
+
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      const msg = mins === 0 ? 'SugarPixel unsnoozed' : ('SugarPixel silenced for ' + mins + 'm (' + target + ')');
+      mainWindow.webContents.send('toast', msg);
+    }
+    return { ok: true, mins, target, response: res };
+  } catch (err) {
+    return { ok: false, error: (err && err.message) || 'SugarPixel request failed' };
+  }
+});
+// === sugarpixel-end ===

@@ -10282,6 +10282,27 @@ setTimeout(attachEyeButtons, 600);
     </div>
   </div>
   <div class="v1140-mc-grid">
+<!-- sugarpixel-card-html-start -->
+    <div id="mc-sugarpixel-card" class="v1140-mc-card" data-mc-key="sugarpixel">
+      <h4>SugarPixel+ - Maggie</h4>
+      <div class="sp-card-body">
+        <div class="sp-btn-row">
+          <select id="mc-sp-target" class="sp-target-sel" title="Alert Target">
+            <option value="all">All Alerts</option>
+            <option value="low">Low</option>
+            <option value="high">High</option>
+            <option value="no_data">No Data</option>
+          </select>
+          <button type="button" class="sp-btn" data-sp-mins="15">15m</button>
+          <button type="button" class="sp-btn" data-sp-mins="30">30m</button>
+          <button type="button" class="sp-btn" data-sp-mins="60">60m</button>
+          <button type="button" class="sp-btn" data-sp-mins="120">2h</button>
+          <button type="button" class="sp-btn sp-reset" data-sp-mins="0">Unsnooze</button>
+        </div>
+        <div id="mc-sugarpixel-status">Ready to silence SugarPixel alarm</div>
+      </div>
+    </div>
+<!-- sugarpixel-card-html-end -->
     <div class="v1140-mc-card"><h4><span>Homelab Services</span><span id="mc-svc-count"></span></h4><div id="mc-services" class="v1140-mc-sub">Loading...</div></div>
     <div class="v1140-mc-card"><h4><span>3D Printers (Bambu Lab)</span></h4><div id="mc-bambu" class="v1140-mc-sub">No active printers</div></div>
     <div class="v1140-mc-card"><h4><span>Climate &amp; Appliances</span></h4><div id="mc-climate" class="v1140-mc-sub">Nest / Bosch status</div></div>
@@ -16896,5 +16917,66 @@ setTimeout(attachEyeButtons, 600);
 })();
 </script>
 <!-- v1160-docker-sync-ui-end -->
+<!-- sugarpixel-mc-start -->
+<style id="sugarpixel-mc-style">
+  #v1140-mission-control .v1140-mc-card[data-mc-key="sugarpixel"] > h4 {
+    text-transform: none !important;
+  }
+  #v1140-mission-control .v1140-mc-card[data-mc-key="sugarpixel"] > .sp-card-body {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+  }
+  .sp-btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .sp-btn {
+    height: 28px; padding: 0 11px; border-radius: 6px;
+    border: 1px solid var(--border-strong); background: var(--bg-elevated);
+    color: var(--text-primary); font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .sp-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .sp-btn.sp-reset { border-color: rgba(245, 158, 11, 0.55); color: #fcd34d; }
+  .sp-target-sel {
+    height: 28px; padding: 0 8px; border-radius: 6px;
+    border: 1px solid var(--border-strong); background: var(--bg-bar);
+    color: var(--text-primary); font-size: 11.5px; outline: none;
+  }
+  #mc-sugarpixel-status { font-size: 11.5px; color: var(--text-secondary); }
+</style>
+<script id="sugarpixel-mc-script">
+(function initSugarPixelControls() {
+  const card = document.getElementById('mc-sugarpixel-card');
+  if (!card) return;
+
+  card.querySelectorAll('button[data-sp-mins]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!window.unifiAPI || !window.unifiAPI.silenceSugarPixel) return;
+      const mins = Number(btn.dataset.spMins);
+      const target = document.getElementById('mc-sp-target')?.value || 'all';
+      const st = document.getElementById('mc-sugarpixel-status');
+      card.querySelectorAll('button[data-sp-mins]').forEach((b) => { b.disabled = true; });
+      if (st) st.textContent = mins === 0 ? 'Sending unsnooze...' : `Silencing SugarPixel (${mins}m)...`;
+      try {
+        const res = await window.unifiAPI.silenceSugarPixel({ mins, target });
+        const nowStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        if (st) {
+          if (res && res.ok) {
+            st.style.color = '#4ade80';
+            st.textContent = mins === 0
+              ? `Unsnoozed at ${nowStr}`
+              : `Silenced for ${mins}m (${target}) at ${nowStr}`;
+          } else {
+            st.style.color = '#fda4af';
+            st.textContent = (res && res.error) || 'Failed to silence SugarPixel';
+          }
+        }
+      } finally {
+        card.querySelectorAll('button[data-sp-mins]').forEach((b) => { b.disabled = false; });
+      }
+    });
+  });
+})();
+</script>
+<!-- sugarpixel-mc-end -->
 </body>
 </html>

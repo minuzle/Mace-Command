@@ -1,7 +1,17 @@
-# Mace Command (v1.16.0)
+# Mace Command (v1.16.1)
 
 ---
 
+## What's New in v1.16.1
+
+#### SugarPixel+ Remote Snooze & Mission Control Card
+- **Direct SugarPixel+ NIA API Integration (`src\main.js`, `src\preload.js`, `docker\server.js`):** Added native `POST` support for `nia.sugarpixel.com/functions/v1/publish-remote-snooze` in both the Electron desktop app (`silenceSugarPixel`) and the Unraid Docker server (`/api/sugarpixel/snooze`), supporting `15m`, `30m`, `60m`, `2h`, and `Unsnooze` (`0m`) across `All Alerts`, `Low`, `High`, and `No Data` targets.
+- **Native Mission Control & Mobile PWA Card (`src\shell.html`, `docker\public\index.html`):** Added a draggable, resizable **SugarPixel+ - Maggie** card to the Mission Control freeform canvas alongside a matching quick-silence bar below Nightscout in the Docker PWA.
+
+#### iOS Home Screen PWA Chrome Redirect
+- **Open External Links in Chrome on iOS (`docker\public\index.html`):** Added automatic `googlechromes://` / `googlechrome://` URL scheme rewriting when running as a standalone iOS Home Screen PWA (`window.navigator.standalone`), routing external console and service links directly into Chrome instead of Safari's in-app viewer.
+
+---
 ## What's New in v1.16.0
 
 #### Self-Hosted Unraid Docker Server & Mobile PWA
@@ -21,19 +31,6 @@
 - **Pre-Install NSIS Cleanup Hook (`src\cleanup-legacy-installs.ps1`, `build\installer.nsh`, `package.json`):** Added a `customInit` pre-install hook that runs before installing updates to remove orphaned side-by-side installs and duplicate **Installed Apps** entries from older `appId` or per-machine builds. Silently cleans stale `HKCU` Uninstall keys, legacy `HKCU\...\Run` startup entries, and old shortcuts (repointing pinned taskbar icons to the active executable) with zero UAC prompts.
 - **Conditional Admin Prompt & Startup Safety Net (`src\main.js`):** Prompts for Windows Administrator approval **only** when legacy `HKLM` registry keys or `Program Files\Mace Command` directories are actually detected, paired with a packaged-only startup safety net in `src\main.js` that checks read-only and offers a one-time cleanup dialog if an old per-machine install remains.
 
----
-## What's New in v1.15.6
-
-#### Seerr Mission Control Card Upgrades
-- **Persistent Inline Quick-Search Bar (`src\shell.html`, `src\main.js`, `src\preload.js`):** Added a debounced quick-search input with a clear button pinned above `#mc-seerr-body` so 30-second background refreshes never interrupt typing or clicks. Queries `/api/v1/search` via the new `seerr-search` IPC handler and renders poster thumbnails, release years, media type, and current library status (`Available`, `Partial`, `Processing`, `Pending`).
-- **1-Click HD & 4K Request Submission (`seerr-create-request`):** Added inline **Request** (HD) and **4K** buttons on search results that automatically resolve your configured Radarr/Sonarr `serverId`, quality `profileId`, and `rootFolder` (falling back to a matching 4K quality profile on single-server setups). Filters out already-available or already-requested TV seasons prior to submission, surfaces Seerr HTTP `202`/rejection messages in toasts, and replaces row buttons with a **Requested (HD/4K) ✓** badge to prevent duplicate requests.
-- **Recently Available Poster Strip:** Fetches the 6 most recently added available movies and shows (`/api/v1/media?filter=available&sort=mediaAdded`) and displays a 6-column poster strip at the bottom of the card with hover tooltips for title, year, media type, and 4K status.
-- **Inline Pending Triage Retained:** Preserves 1-click Approve/Deny actions and quality profile selectors alongside the **Last 5 Approved** list.
-
-#### Mission Control & Windows Startup Fixes
-- **Alexa Header Dock Fix (`dockIntoHeader`):** Fixed a recurring `NotFoundError` during `insertBefore` by anchoring `#v1152-mc-alexa-dock` directly to `rightGroup.parentElement`.
-- **Bambu Lab RTSPS Camera Stream Fix (`src\main.js`):** Probes port `322` first for H2C/X1C printers before falling back to LAN TLS `6000`, adds `-vf format=yuvj420p -strict -1 -an` for reliable FFmpeg MJPEG framing, and reuses active camera streams so mini-previews and the **Live Video** modal don't tear each other down.
-- **Packaged-Only Windows Startup Guard (`applyLoginItemSetting`):** Added an `app.isPackaged` check in `src\main.js` so running `npm start` in development never registers `node_modules\electron\dist\electron.exe` in Windows Startup.
 
 ---
 ## Key Features

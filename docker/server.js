@@ -1118,3 +1118,54 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, HOST, () => {
   console.log(`[Mace Command Docker v1.16.0] Listening on http://${HOST}:${PORT} | Data: ${DATA_DIR}`);
 });
+
+// === docker-sugarpixel-start ===
+if (typeof app !== 'undefined' && typeof app.post === 'function') {
+  app.post('/api/sugarpixel/snooze', async (req, res) => {
+    try {
+      const https = require('https');
+      const body = req.body || {};
+      const mins = Math.max(0, Math.min(720, parseInt(body.mins ?? 15, 10) || 0));
+      let target = String(body.target || 'all').toLowerCase();
+      if (!['low', 'high', 'no_data', 'all'].includes(target)) target = 'all';
+      const saved = (typeof config !== 'undefined' && config && config.sugarPixel) || {};
+      const topicId = String(body.topicId || saved.topicId || '0abab948-c278-4cba-8b9d-8f989db4c6dc').trim();
+      const apiKey  = String(body.apiKey  || saved.apiKey  || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxcmJ5cWNhb2VvZWVkZ2tpZGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTU0MTMsImV4cCI6MjA3NzMzMTQxM30.aFkwhe0T4jQehkSxv-p7g51ll1KwOC0usqtl9lxEXVQ').trim();
+      const payloadStr = JSON.stringify({ topicId, type: 'snooze', durationMinutes: mins, target });
+
+      const spRes = await new Promise((resolve, reject) => {
+        const r = https.request({
+          hostname: 'nia.sugarpixel.com',
+          port: 443,
+          path: '/functions/v1/publish-remote-snooze',
+          method: 'POST',
+          headers: {
+            Authorization: 'Bearer ' + apiKey,
+            apikey: apiKey,
+            'Content-Type': 'application/json',
+            'Content-Length': Buffer.byteLength(payloadStr),
+            'User-Agent': 'SugarPixelHub/106'
+          },
+          timeout: 8000
+        }, (resp) => {
+          let raw = '';
+          resp.on('data', (c) => { raw += c.toString('utf8'); });
+          resp.on('end', () => {
+            try { resolve({ status: resp.statusCode, data: JSON.parse(raw) }); }
+            catch (_) { resolve({ status: resp.statusCode, data: raw }); }
+          });
+        });
+        r.on('timeout', () => { r.destroy(); reject(new Error('SugarPixel request timed out')); });
+        r.on('error', reject);
+        r.write(payloadStr);
+        r.end();
+      });
+
+      if (spRes.status >= 400) return res.status(502).json({ ok: false, error: 'HTTP ' + spRes.status });
+      res.json({ ok: true, mins, target, response: spRes.data });
+    } catch (err) {
+      res.status(500).json({ ok: false, error: (err && err.message) || 'SugarPixel error' });
+    }
+  });
+}
+// === docker-sugarpixel-end ===

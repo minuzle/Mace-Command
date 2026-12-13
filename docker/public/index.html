@@ -616,5 +616,87 @@
       }, 15000);
     })();
   </script>
+<!-- pwa-chrome-sp-start -->
+<script id="pwa-chrome-sp-script">
+(function initIosChromeAndSugarPixel() {
+  // Option 1: Open external links in Chrome when running as an iOS Home Screen PWA
+  const isIOSPWA = window.navigator.standalone === true;
+  if (localStorage.getItem('mace.iosOpenInChrome') === null) {
+    localStorage.setItem('mace.iosOpenInChrome', 'true');
+  }
+  function toChromeUrl(url) {
+    return String(url || '')
+      .replace(/^https:\/\//i, 'googlechromes://')
+      .replace(/^http:\/\//i, 'googlechrome://');
+  }
+  const origOpen = window.open.bind(window);
+  window.open = function(url, target, features) {
+    if (isIOSPWA && localStorage.getItem('mace.iosOpenInChrome') === 'true' && /^https?:\/\//i.test(String(url || ''))) {
+      window.location.href = toChromeUrl(url);
+      return null;
+    }
+    return origOpen(url, target, features);
+  };
+  document.addEventListener('click', (e) => {
+    if (!isIOSPWA || localStorage.getItem('mace.iosOpenInChrome') !== 'true') return;
+    const a = e.target && e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (!/^https?:\/\//i.test(href)) return;
+    if (a.origin === window.location.origin) return;
+    e.preventDefault();
+    e.stopPropagation();
+    window.location.href = toChromeUrl(href);
+  }, true);
+
+  // SugarPixel quick-silence bar injected below Nightscout card if present
+  function mountDockerSugarPixel() {
+    if (document.getElementById('docker-sp-card')) return;
+    const nsEl = Array.from(document.querySelectorAll('section, article, div'))
+      .find((el) => el.children.length > 0 && el.children.length < 15 && /NIGHTSCOUT/i.test(el.textContent || '') && el.offsetHeight > 120 && el.offsetHeight < 900);
+    if (!nsEl || !nsEl.parentElement) return;
+
+    const card = document.createElement('div');
+    card.id = 'docker-sp-card';
+    card.style.cssText = 'margin-top:12px; padding:12px 14px; border-radius:12px; background:rgba(29,27,48,0.95); border:1px solid #3a365e; color:#f4f3ff;';
+    card.innerHTML = `
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; color:#8b5cf6; margin-bottom:8px;">SugarPixel+ - Maggie</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+        <button type="button" data-sp="15" style="height:28px;padding:0 10px;border-radius:6px;border:1px solid #494475;background:#282542;color:#f4f3ff;font-size:12px;cursor:pointer;">15m</button>
+        <button type="button" data-sp="30" style="height:28px;padding:0 10px;border-radius:6px;border:1px solid #494475;background:#282542;color:#f4f3ff;font-size:12px;cursor:pointer;">30m</button>
+        <button type="button" data-sp="60" style="height:28px;padding:0 10px;border-radius:6px;border:1px solid #494475;background:#282542;color:#f4f3ff;font-size:12px;cursor:pointer;">60m</button>
+        <button type="button" data-sp="120" style="height:28px;padding:0 10px;border-radius:6px;border:1px solid #494475;background:#282542;color:#f4f3ff;font-size:12px;cursor:pointer;">2h</button>
+        <button type="button" data-sp="0" style="height:28px;padding:0 10px;border-radius:6px;border:1px solid rgba(245,158,11,0.55);background:#282542;color:#fcd34d;font-size:12px;cursor:pointer;">Unsnooze</button>
+      </div>
+      <div id="docker-sp-status" style="font-size:11.5px; color:#9f9bc2; margin-top:6px;">Ready</div>
+    `;
+    nsEl.insertAdjacentElement('afterend', card);
+
+    card.querySelectorAll('button[data-sp]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const mins = Number(btn.dataset.sp);
+        const st = document.getElementById('docker-sp-status');
+        if (st) st.textContent = mins === 0 ? 'Unsnoozing...' : `Silencing (${mins}m)...`;
+        try {
+          const r = await fetch('/api/sugarpixel/snooze', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mins, target: 'all' })
+          });
+          const j = await r.json();
+          if (st) {
+            st.style.color = j.ok ? '#4ade80' : '#fda4af';
+            st.textContent = j.ok ? (mins === 0 ? 'Unsnoozed' : `Silenced for ${mins}m`) : (j.error || 'Failed');
+          }
+        } catch (err) {
+          if (st) { st.style.color = '#fda4af'; st.textContent = err.message || 'Network error'; }
+        }
+      });
+    });
+  }
+  setTimeout(mountDockerSugarPixel, 1200);
+})();
+</script>
+<!-- pwa-chrome-sp-end -->
 </body>
 </html>
