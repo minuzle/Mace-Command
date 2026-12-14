@@ -1,7 +1,14 @@
-# Mace Command (v1.16.1)
+# Mace Command (v1.16.2)
 
 ---
 
+## What's New in v1.16.2
+
+#### Nightscout Loop Suspended Status (Gray Ring)
+- **Pump Suspend Detection (`src\main.js`):** Updated `devicestatus.json` parsing to detect suspended insulin delivery (`pump.suspended`, `pump.status.status === "suspended"`, or `twiist.loopRingColor === "gray"`) and emit `loopStatus: "suspended"` instead of defaulting to green/ok based solely on timestamp age.
+- **Gray Loop Ring & Tooltip (`src\shell.html`):** Updated both the top-bar and Mission Control Loop status rings to render gray (`#94a3b8`) with an **"Insulin Suspended"** tooltip whenever insulin delivery is paused.
+
+---
 ## What's New in v1.16.1
 
 #### SugarPixel+ Remote Snooze & Mission Control Card
@@ -19,18 +26,6 @@
 - **Mobile-First iOS & Android PWA (`docker/public/`):** Added an installable dark-mode Progressive Web App with quick-launch console pills, live Tautulli stream tracking, Seerr inline search with 1-click HD/4K requests and Pending Approve/Deny triage, SABnzbd queue status with Pause/Resume, Pi-hole v6/v5, UniFi Network, Sonarr/Radarr, optional PIN lock (`MACE_PIN`), and AES-256-GCM at-rest secret encryption in `/data/config.json`.
 - **Bambu Lab MQTT & Live Video in Docker:** Streams real-time printer progress, nozzle/bed/chamber temps, AMS/AMS HT swatches, and shared MJPEG live camera feeds over RTSPS port `322` (with LAN TLS port `6000` fallback and automatic `ffmpeg-static` fallback for local Windows testing).
 - **1-Click Desktop "Sync to Docker" (`src\main.js`, `src\preload.js`, `src\shell.html`):** Added a **Sync to Docker** modal in Desktop Settings that decrypts service URLs, API keys, and Bambu printer access codes in memory and pushes them directly to your Unraid container (plus a **Copy Decrypted JSON** option), avoiding manual re-entry.
-
----
-## What's New in v1.15.7
-
-#### Stale Sidebar Telemetry Pill Fixes
-- **Zero-Count Telemetry Clearing (`src\main.js`):** Fixed a `lastTelemetry` caching bug where sidebar pills stayed frozen on the last active value after playback or queues dropped to zero. Updated the **Tautulli** poller to ignore `stopped` sessions and explicitly emit an empty payload when idle, and applied the same zero-count clearing logic to **Plex**, **SABnzbd**, **Sonarr**, **Radarr**, and **Seerr** (clearing only on valid API responses so transient timeouts do not wipe active badges).
-- **Badge Visibility Reset (`src\shell.html`):** Updated `applyTelemetryBadges()` to clear text and reset `pill.style.display = 'none'` whenever a service badge is cleared.
-
-#### Automatic Legacy Windows Install & Registry Cleanup
-- **Pre-Install NSIS Cleanup Hook (`src\cleanup-legacy-installs.ps1`, `build\installer.nsh`, `package.json`):** Added a `customInit` pre-install hook that runs before installing updates to remove orphaned side-by-side installs and duplicate **Installed Apps** entries from older `appId` or per-machine builds. Silently cleans stale `HKCU` Uninstall keys, legacy `HKCU\...\Run` startup entries, and old shortcuts (repointing pinned taskbar icons to the active executable) with zero UAC prompts.
-- **Conditional Admin Prompt & Startup Safety Net (`src\main.js`):** Prompts for Windows Administrator approval **only** when legacy `HKLM` registry keys or `Program Files\Mace Command` directories are actually detected, paired with a packaged-only startup safety net in `src\main.js` that checks read-only and offers a one-time cleanup dialog if an old per-machine install remains.
-
 
 ---
 ## Key Features

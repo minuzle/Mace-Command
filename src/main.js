@@ -4155,6 +4155,7 @@ async function pollNightscoutTelemetryOnce() {
         let loopTs = null;
         let loopFailed = false;
         let loopOpen = false;
+        let loopSuspended = false;
         let basalSource = 'none';
         let twiistNetBasal = null;
         const ds = await httpGetJson(`${base}/api/v1/devicestatus.json?count=30${tokenParam ? '&' + tokenParam : ''}`, 4500).catch(() => null);
@@ -4171,6 +4172,12 @@ async function pollNightscoutTelemetryOnce() {
             if (Number.isFinite(tsCand) && tsCand > 0) {
               loopTs = tsCand;
               if (loopObj.failureReason) loopFailed = true;
+              const p0 = (list[0] && list[0].pump) || st.pump || null;
+              const p0St = p0 && p0.status;
+              const twCol = String((st.twiist && st.twiist.loopRingColor) || "").toLowerCase();
+              if ((p0 && p0.suspended === true) || (p0St && (p0St.suspended === true || String(p0St.status || "").toLowerCase() === "suspended")) || twCol === "gray" || twCol === "grey") {
+                loopSuspended = true;
+              }
               if (loopObj.dosingEnabled === false || loopObj.closedLoop === false || loopObj.openLoop === true) {
                 loopOpen = true;
               }
@@ -4287,7 +4294,7 @@ async function pollNightscoutTelemetryOnce() {
         if (loopTs !== null) {
           const lAge = Math.max(0, Math.round((Date.now() - loopTs) / 60000));
           global.__nsLastLoopAgeMin = lAge;
-          global.__nsLastLoopStatus = loopFailed ? 'error' : (lAge <= 10 ? 'ok' : (lAge <= 15 ? 'warn' : 'error'));
+          global.__nsLastLoopStatus = (loopSuspended || basalSource === 'pump-suspended') ? 'suspended' : (loopFailed ? 'error' : (lAge <= 10 ? 'ok' : (lAge <= 15 ? 'warn' : 'error')));
           global.__nsLastLoopOpen = loopOpen;
         } else {
           global.__nsLastLoopAgeMin = null;

@@ -5161,9 +5161,9 @@
         cls: 'v1130-hero-pill' + zoneCls,
         title: ns.tooltip || ns.title || 'Nightscout CGM',
         html: (() => {
-          const lCol = ns.loopStatus === 'ok' ? '#22c55e' : (ns.loopStatus === 'warn' ? '#f59e0b' : (ns.loopStatus === 'error' ? '#f43f5e' : ''));
+          const lCol = ns.loopStatus === 'suspended' ? '#94a3b8' : (ns.loopStatus === 'ok' ? '#22c55e' : (ns.loopStatus === 'warn' ? '#f59e0b' : (ns.loopStatus === 'error' ? '#f43f5e' : '')));
           const isOpenLoop = Boolean(ns.loopOpen);
-          const lTip = ns.loopAgeMin != null ? `${isOpenLoop ? 'Open Loop (Off)' : 'Closed Loop'}: ${ns.loopStatus === 'ok' ? 'Active' : (ns.loopStatus === 'warn' ? 'Aging' : 'Issue')} (${ns.loopAgeMin}m ago)` : 'Loop Status';
+          const lTip = ns.loopAgeMin != null ? `${ns.loopStatus === 'suspended' ? 'Insulin Suspended' : (isOpenLoop ? 'Open Loop (Off)' : 'Closed Loop')}: ${ns.loopStatus === 'suspended' ? 'Suspended' : (ns.loopStatus === 'ok' ? 'Active' : (ns.loopStatus === 'warn' ? 'Aging' : 'Issue'))} (${ns.loopAgeMin}m ago)` : 'Loop Status';
           const loopShape = isOpenLoop
             ? `<circle cx="10" cy="10" r="7" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="3.4"/><path d="M10 3 A7 7 0 0 1 10 17" fill="none" stroke="${lCol}" stroke-width="3.4" stroke-linecap="round"/>`
             : `<circle cx="10" cy="10" r="7" fill="none" stroke="${lCol}" stroke-width="3.4"/>`;
@@ -14563,7 +14563,7 @@ setTimeout(attachEyeButtons, 600);
     const rightHtml = rightLines.length ? `<div class="v11509-ns-right">${rightLines.join('')}</div>` : '';
     const profLabel = (nsObj && nsObj.label && nsObj.label !== 'CGM') ? nsObj.label : ((lastMcRes && lastMcRes.label) || '');
     const lStatus = (nsObj && nsObj.loopStatus) || '';
-    const lColMc = lStatus === 'ok' ? '#22c55e' : (lStatus === 'warn' ? '#f59e0b' : (lStatus === 'error' ? '#f43f5e' : ''));
+    const lColMc = lStatus === 'suspended' ? '#94a3b8' : (lStatus === 'ok' ? '#22c55e' : (lStatus === 'warn' ? '#f59e0b' : (lStatus === 'error' ? '#f43f5e' : '')));
     const isMcOpenLoop = Boolean(nsObj && nsObj.loopOpen);
     const lTipMc = (nsObj && nsObj.loopAgeMin != null) ? `${isMcOpenLoop ? 'Open Loop (Off)' : 'Closed Loop'}: ${lStatus === 'ok' ? 'Active' : (lStatus === 'warn' ? 'Aging' : 'Issue')} (${nsObj.loopAgeMin}m ago)` : 'Loop Status';
     const mcLoopShape = isMcOpenLoop
