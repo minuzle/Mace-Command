@@ -188,3 +188,12 @@ contextBridge.exposeInMainWorld("maceDeals", {
   onAlert: (cb) => onChannel("deals:alert", cb)
 });
 // === mace-house-o-deals-preload-end ===
+
+// desk-hud-preload-start
+try {
+  contextBridge.exposeInMainWorld('maceDeskHud', {
+    status: () => ipcRenderer.invoke('desk-hud:status'),
+    restart: () => ipcRenderer.invoke('desk-hud:restart')
+  });
+} catch (_) {}
+// desk-hud-preload-end

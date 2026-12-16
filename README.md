@@ -1,7 +1,18 @@
-# Mace Command (v1.16.2)
+# Mace Command (v1.16.3)
 
 ---
 
+## What's New in v1.16.3
+
+#### MACE DESK HUD Mission Control Card & COM8 Hardware Reset
+- **ESP32 T-Display Serial Reset (`src\main.js`):** Updated `desk-hud:restart` to pulse `DTR`/`RTS` on `COM8` (configurable via `MACE_DESK_HUD_SERIAL_PORT`, with HTTP endpoint fallback), hard-resetting a locked-up T-Display directly over USB serial without restarting the `desk_hud` Docker container.
+- **Native Mission Control Card (`src\shell.html`):** Added the **MACE DESK HUD** card with **Check Status** and **Restart HUD** controls plus live inline status feedback.
+
+#### Mission Control Card Hide (`×`) & Restore
+- **Flex-Aligned Card Close Buttons (`src\shell.html`):** Added compact `×` hide buttons to Mission Control card headers using inline flexbox wrapping so existing right-aligned badges and buttons (`0 STREAMS`, `Clear`, `Refresh`) stay aligned without overlap, with automatic re-attachment on dynamic card refreshes.
+- **Persistent Hide State & Quick Restore (`src\shell.html`):** Persists hidden cards in `localStorage` (`mace_mc_hidden_cards_v1`) and surfaces a **Show Hidden (N)** button beside **Reset Layout** whenever one or more cards are hidden.
+
+---
 ## What's New in v1.16.2
 
 #### Nightscout Loop Suspended Status (Gray Ring)
@@ -17,15 +28,6 @@
 
 #### iOS Home Screen PWA Chrome Redirect
 - **Open External Links in Chrome on iOS (`docker\public\index.html`):** Added automatic `googlechromes://` / `googlechrome://` URL scheme rewriting when running as a standalone iOS Home Screen PWA (`window.navigator.standalone`), routing external console and service links directly into Chrome instead of Safari's in-app viewer.
-
----
-## What's New in v1.16.0
-
-#### Self-Hosted Unraid Docker Server & Mobile PWA
-- **Companion Docker Container (`Dockerfile`, `docker/server.js`, `docker-compose.yml`, `unraid/mace-command.xml`):** Added a lightweight Node 26 Alpine server with `ffmpeg` preinstalled and multi-arch GitHub Container Registry builds (`ghcr.io/minuzle/mace-command:latest` for `linux/amd64` and `linux/arm64`) via `.github/workflows/build-docker.yml`.
-- **Mobile-First iOS & Android PWA (`docker/public/`):** Added an installable dark-mode Progressive Web App with quick-launch console pills, live Tautulli stream tracking, Seerr inline search with 1-click HD/4K requests and Pending Approve/Deny triage, SABnzbd queue status with Pause/Resume, Pi-hole v6/v5, UniFi Network, Sonarr/Radarr, optional PIN lock (`MACE_PIN`), and AES-256-GCM at-rest secret encryption in `/data/config.json`.
-- **Bambu Lab MQTT & Live Video in Docker:** Streams real-time printer progress, nozzle/bed/chamber temps, AMS/AMS HT swatches, and shared MJPEG live camera feeds over RTSPS port `322` (with LAN TLS port `6000` fallback and automatic `ffmpeg-static` fallback for local Windows testing).
-- **1-Click Desktop "Sync to Docker" (`src\main.js`, `src\preload.js`, `src\shell.html`):** Added a **Sync to Docker** modal in Desktop Settings that decrypts service URLs, API keys, and Bambu printer access codes in memory and pushes them directly to your Unraid container (plus a **Copy Decrypted JSON** option), avoiding manual re-entry.
 
 ---
 ## Key Features

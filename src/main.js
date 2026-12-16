@@ -4062,7 +4062,7 @@ async function pollNightscoutTelemetryOnce() {
         try {
           const swRes = await httpGetJson(`${base}/api/v1/treatments.json?find[eventType]=Profile%20Switch&count=1${tokenParam ? '&' + tokenParam : ''}`, 3500);
           const sw = Array.isArray(swRes) && swRes[0] ? swRes[0] : null;
-          if (sw && typeof sw.profile === 'string' && sw.profile.trim()) {
+          if (sw && typeof sw.profile === 'string' && sw.profile.trim() && sw.profile.trim().toLowerCase() !== 'default') {
             resolvedLabel = sw.profile.trim();
           }
         } catch (_) {}
@@ -4073,7 +4073,7 @@ async function pollNightscoutTelemetryOnce() {
             const p0 = Array.isArray(profRes) && profRes[0] ? profRes[0] : null;
             const defProf = p0 && typeof p0.defaultProfile === 'string' ? p0.defaultProfile.trim() : '';
             const firstStoreKey = p0 && p0.store && typeof p0.store === 'object' ? Object.keys(p0.store)[0] : '';
-            resolvedLabel = defProf || firstStoreKey || '';
+            const cand = defProf || firstStoreKey || ''; if (cand && cand.toLowerCase() !== 'default') resolvedLabel = cand;
           } catch (_) {}
         }
 
@@ -10214,3 +10214,77 @@ ipcMain.handle('silence-sugarpixel', async (_, payload) => {
   }
 });
 // === sugarpixel-end ===
+
+// desk-hud-ipc-start
+const net = require('net');
+const DESK_HUD_HOST = process.env.MACE_DESK_HUD_HOST || '192.168.0.82';
+const DESK_HUD_PORT = Number(process.env.MACE_DESK_HUD_PORT || 8787);
+const DESK_HUD_RESTART_URL = process.env.MACE_DESK_HUD_RESTART_URL || '';
+
+function probeTcpPort(host, port, timeoutMs = 1500) {
+  return new Promise((resolve) => {
+    const socket = new net.Socket();
+    let settled = false;
+    const finish = (ok, detail) => {
+      if (settled) return;
+      settled = true;
+      socket.destroy();
+      resolve({ ok, detail });
+    };
+    socket.setTimeout(timeoutMs);
+    socket.once('connect', () => finish(true, `Reachable at ${host}:${port}`));
+    socket.once('timeout', () => finish(false, `Timeout reaching ${host}:${port}`));
+    socket.once('error', (err) => finish(false, `${host}:${port} — ${err.message}`));
+    socket.connect(port, host);
+  });
+}
+
+ipcMain.handle('desk-hud:status', async () => {
+  return probeTcpPort(DESK_HUD_HOST, DESK_HUD_PORT, 1500);
+});
+
+ipcMain.handle('desk-hud:restart', async () => {
+  const serialPort = (process.env.MACE_DESK_HUD_SERIAL_PORT || 'COM8').trim();
+  if (serialPort) {
+    const safePort = serialPort.replace(/[^A-Za-z0-9_-]/g, '');
+    const psCmd = [
+      `$p = New-Object System.IO.Ports.SerialPort '${safePort}', 115200;`,
+      `$p.ReadTimeout = 500; $p.WriteTimeout = 500;`,
+      `$p.Open();`,
+      `$p.DtrEnable = $false; $p.RtsEnable = $true; Start-Sleep -Milliseconds 100;`,
+      `$p.RtsEnable = $false; Start-Sleep -Milliseconds 50;`,
+      `$p.DtrEnable = $true; Start-Sleep -Milliseconds 50; $p.DtrEnable = $false;`,
+      `$p.Close(); $p.Dispose()`
+    ].join(' ');
+    return await new Promise((resolve) => {
+      require('child_process').execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', psCmd], { timeout: 5000 }, (err) => {
+        if (err) {
+          resolve({ ok: false, error: `Serial reset failed on ${safePort}: ${err.message}` });
+        } else {
+          resolve({ ok: true, detail: `Serial reset pulsed on ${safePort}` });
+        }
+      });
+    });
+  }
+  if (DESK_HUD_RESTART_URL) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      const resp = await fetch(DESK_HUD_RESTART_URL, { method: 'POST', signal: controller.signal });
+      clearTimeout(timer);
+      if (!resp.ok) return { ok: false, error: `Restart endpoint returned HTTP ${resp.status}` };
+      return { ok: true, detail: `Restart triggered via ${DESK_HUD_RESTART_URL}` };
+    } catch (err) {
+      return { ok: false, error: `Restart request failed: ${err.message || err}` };
+    }
+  }
+  const check = await probeTcpPort(DESK_HUD_HOST, DESK_HUD_PORT, 1500);
+  if (!check.ok) {
+    return { ok: false, error: `Cannot reach ${DESK_HUD_HOST}:${DESK_HUD_PORT} to trigger restart (${check.detail})` };
+  }
+  return {
+    ok: false,
+    error: `Set MACE_DESK_HUD_SERIAL_PORT (e.g. COM8) or MACE_DESK_HUD_RESTART_URL to trigger restart`
+  };
+});
+// desk-hud-ipc-end

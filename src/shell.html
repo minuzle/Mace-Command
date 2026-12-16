@@ -10282,6 +10282,18 @@ setTimeout(attachEyeButtons, 600);
     </div>
   </div>
   <div class="v1140-mc-grid">
+<!-- desk-hud-card-html-start -->
+    <div id="mc-desk-hud-card" class="v1140-mc-card" data-mc-key="desk-hud">
+      <h4>MACE DESK HUD</h4>
+      <div class="dh-card-body">
+        <div class="dh-btn-row">
+          <button type="button" class="dh-btn" id="mc-dh-check">Check Status</button>
+          <button type="button" class="dh-btn dh-restart" id="mc-dh-restart">Restart HUD</button>
+        </div>
+        <div id="mc-desk-hud-status">HUD monitor ready — click Check Status or Restart HUD</div>
+      </div>
+    </div>
+<!-- desk-hud-card-html-end -->
 <!-- sugarpixel-card-html-start -->
     <div id="mc-sugarpixel-card" class="v1140-mc-card" data-mc-key="sugarpixel">
       <h4>SugarPixel+ - Maggie</h4>
@@ -11190,7 +11202,7 @@ setTimeout(attachEyeButtons, 600);
     if (!wrap) return;
     window.unifiAPI.getIftttRules().then((savedRules) => {
       const cards = wrap.querySelectorAll('.v1141-ifttt-card');
-      cards.forEach((card, idx) => {
+    cards.forEach((card, idx) => {
         if (card.querySelector('.v1142-time-row')) return;
         const r = (savedRules && savedRules[idx]) || {};
         const row = document.createElement('div');
@@ -11219,7 +11231,7 @@ setTimeout(attachEyeButtons, 600);
     if (!cards.length) return;
     setTimeout(async () => {
       const cur = (await window.unifiAPI.getIftttRules()) || [];
-      cards.forEach((card, idx) => {
+    cards.forEach((card, idx) => {
         if (!cur[idx]) return;
         cur[idx].startTime = card.querySelector('.ir-start')?.value || '';
         cur[idx].endTime = card.querySelector('.ir-end')?.value || '';
@@ -11359,7 +11371,7 @@ setTimeout(attachEyeButtons, 600);
     const cards = wrap.querySelectorAll('.v1141-ifttt-card');
     if (!cards.length) return;
     window.unifiAPI.getIftttRules().then((saved) => {
-      cards.forEach((card, idx) => {
+    cards.forEach((card, idx) => {
         if (card.querySelector('.v1142-time-row')) return;
         const r = (saved && saved[idx]) || {};
         const row = document.createElement('div');
@@ -16978,5 +16990,236 @@ setTimeout(attachEyeButtons, 600);
 })();
 </script>
 <!-- sugarpixel-mc-end -->
+<!-- desk-hud-mc-start -->
+<style id="desk-hud-mc-style">
+  #v1140-mission-control .v1140-mc-card[data-mc-key="desk-hud"] > .dh-card-body {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+  }
+  .dh-btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .dh-btn {
+    height: 28px; padding: 0 11px; border-radius: 6px;
+    border: 1px solid var(--border-strong); background: var(--bg-elevated);
+    color: var(--text-primary); font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .dh-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .dh-btn.dh-restart { border-color: rgba(245, 158, 11, 0.55); color: #fcd34d; }
+  #mc-desk-hud-status { font-size: 11.5px; color: var(--text-secondary); }
+</style>
+<script id="desk-hud-mc-script">
+(function initDeskHudMonitorCard() {
+  const checkBtn = document.getElementById('mc-dh-check');
+  const restartBtn = document.getElementById('mc-dh-restart');
+  const statusEl = document.getElementById('mc-desk-hud-status');
+  if (!checkBtn || !restartBtn || !statusEl) return;
+
+  function setStatus(text, color) {
+    statusEl.textContent = text;
+    statusEl.style.color = color || 'var(--text-secondary)';
+  }
+
+  checkBtn.addEventListener('click', async () => {
+    const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    if (!window.maceDeskHud || typeof window.maceDeskHud.status !== 'function') {
+      setStatus(`Checked at ${now} — wire window.maceDeskHud.status() in main.js/preload.js`, '#fbbf24');
+      return;
+    }
+    checkBtn.disabled = true;
+    setStatus('Checking Mace Desk HUD...', 'var(--text-secondary)');
+    try {
+      const res = await window.maceDeskHud.status();
+      if (res && res.ok) {
+        setStatus(res.detail || `Online at ${now}`, '#4ade80');
+      } else {
+        setStatus((res && res.error) || `HUD offline / unresponsive (${now})`, '#fda4af');
+      }
+    } catch (err) {
+      setStatus(`Status check error: ${err.message || err}`, '#fda4af');
+    } finally {
+      checkBtn.disabled = false;
+    }
+  });
+
+  restartBtn.addEventListener('click', async () => {
+    const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    if (!window.maceDeskHud || typeof window.maceDeskHud.restart !== 'function') {
+      setStatus(`Restart requested at ${now} — wire window.maceDeskHud.restart() in main.js/preload.js`, '#fbbf24');
+      return;
+    }
+    restartBtn.disabled = true;
+    setStatus('Restarting Mace Desk HUD...', '#fcd34d');
+    try {
+      const res = await window.maceDeskHud.restart();
+      if (res && res.ok) {
+        setStatus(res.detail || `Restarted HUD at ${now}`, '#4ade80');
+      } else {
+        setStatus((res && res.error) || `Restart failed at ${now}`, '#fda4af');
+      }
+    } catch (err) {
+      setStatus(`Restart error: ${err.message || err}`, '#fda4af');
+    } finally {
+      restartBtn.disabled = false;
+    }
+  });
+})();
+</script>
+<!-- desk-hud-mc-end -->
+<!-- mc-card-close-start -->
+<style id="mc-card-close-style">
+  .mc-card-hdr-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .mc-card-hdr-wrap > :first-child {
+    flex: 1 1 0% !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  .mc-card-close-btn {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(15, 23, 42, 0.65);
+    color: var(--text-secondary, #94a3b8);
+    font-size: 12px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .mc-card-close-btn:hover {
+    color: #fda4af;
+    border-color: rgba(251, 113, 133, 0.55);
+    background: rgba(127, 29, 29, 0.35);
+  }
+  #mc-restore-hidden-btn {
+    margin-left: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(129, 140, 248, 0.45);
+    background: rgba(99, 102, 241, 0.18);
+    color: #c7d2fe;
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+  }
+  #mc-restore-hidden-btn:hover {
+    background: rgba(99, 102, 241, 0.35);
+  }
+</style>
+<script id="mc-card-close-script">
+(function initMcFlexClose() {
+  const STORAGE_KEY = 'mace_mc_hidden_cards_v1';
+
+  function loadHidden() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function saveHidden(setObj) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(setObj)));
+    } catch (_) {}
+  }
+
+  function cardKey(card, idx) {
+    if (card.dataset.mcKey) return card.dataset.mcKey;
+    if (card.id) return card.id;
+    const h = card.querySelector('h4, h3, .card-title');
+    const slug = (h ? h.textContent : '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return slug || `mc-card-${idx}`;
+  }
+
+  function syncRestoreBtn(hidden) {
+    let btn = document.getElementById('mc-restore-hidden-btn');
+    if (!btn) {
+      const resetBtn = Array.from(document.querySelectorAll('#v1140-mission-control button'))
+        .find((b) => /reset layout/i.test(b.textContent || ''));
+      if (!resetBtn || !resetBtn.parentElement) return;
+      btn = document.createElement('button');
+      btn.id = 'mc-restore-hidden-btn';
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        saveHidden(new Set());
+        applyCards();
+      });
+      resetBtn.parentElement.insertBefore(btn, resetBtn.nextSibling);
+    }
+    if (hidden.size > 0) {
+      btn.textContent = `Show Hidden (${hidden.size})`;
+      btn.style.display = 'inline-flex';
+    } else {
+      btn.style.display = 'none';
+    }
+  }
+
+  function attachCloseButton(card, key) {
+    if (card.querySelector('.mc-card-close-btn')) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mc-card-close-btn';
+    btn.title = 'Hide card';
+    btn.setAttribute('aria-label', 'Hide card');
+    btn.textContent = '×';
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const cur = loadHidden();
+      cur.add(key);
+      saveHidden(cur);
+      card.style.display = 'none';
+      syncRestoreBtn(cur);
+    });
+
+    const first = card.firstElementChild;
+    if (first && !first.classList.contains('mc-card-hdr-wrap')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'mc-card-hdr-wrap';
+      card.insertBefore(wrap, first);
+      wrap.appendChild(first);
+      wrap.appendChild(btn);
+    } else if (first && first.classList.contains('mc-card-hdr-wrap')) {
+      first.appendChild(btn);
+    } else {
+      card.appendChild(btn);
+    }
+  }
+
+  function applyCards() {
+    const mc = document.getElementById('v1140-mission-control');
+    if (!mc || getComputedStyle(mc).display === 'none') return;
+    const cards = Array.from(mc.querySelectorAll('.v1140-mc-card'));
+    if (!cards.length) return;
+    const hidden = loadHidden();
+
+    cards.forEach((card, idx) => {
+      const key = cardKey(card, idx);
+      card.dataset.mcKey = key;
+      attachCloseButton(card, key);
+      card.style.display = hidden.has(key) ? 'none' : '';
+    });
+
+    syncRestoreBtn(hidden);
+  }
+
+  setTimeout(applyCards, 200);
+  setInterval(applyCards, 1500);
+})();
+</script>
+<!-- mc-card-close-end -->
 </body>
 </html>
