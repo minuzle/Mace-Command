@@ -12807,7 +12807,7 @@ setTimeout(attachEyeButtons, 600);
     const esc = (v) => String(v || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     // Top rows: unRAID, Pi-hole, Sonarr, Radarr, Seerr, Plex (no Tautulli, Network, Nightscout, Protect, SABnzbd)
-    const skip = new Set(['tautulli', 'network', 'nightscout', 'protect', 'sabnzbd']);
+    const skip = new Set(['tautulli', 'network', 'nightscout', 'protect', 'sabnzbd', 'unraid', 'pihole', 'radarr']);
     const topOrder = ['unraid', 'pihole', 'sonarr', 'radarr', 'seerr', 'plex'];
     const keys = Object.keys(telem).filter((k) => !skip.has(k) && telem[k] && telem[k].text);
     keys.sort((a, b) => {

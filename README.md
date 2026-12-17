@@ -1,7 +1,13 @@
-# Mace Command (v1.16.3)
+# Mace Command (v1.16.4)
 
 ---
 
+## What's New in v1.16.4
+
+#### Streamlined Homelab Services Card
+- **Source-Level Service Filtering (`src\shell.html`):** Added `unraid`, `pihole`, and `radarr` to the `skip` set inside `renderRebuiltHomelabCard()` so the **Homelab Services** Mission Control card focuses on UniFi Network, UniFi Protect, and SABnzbd with zero refresh flicker, while keeping background telemetry and top-bar badges intact.
+
+---
 ## What's New in v1.16.3
 
 #### MACE DESK HUD Mission Control Card & COM8 Hardware Reset
@@ -18,16 +24,6 @@
 #### Nightscout Loop Suspended Status (Gray Ring)
 - **Pump Suspend Detection (`src\main.js`):** Updated `devicestatus.json` parsing to detect suspended insulin delivery (`pump.suspended`, `pump.status.status === "suspended"`, or `twiist.loopRingColor === "gray"`) and emit `loopStatus: "suspended"` instead of defaulting to green/ok based solely on timestamp age.
 - **Gray Loop Ring & Tooltip (`src\shell.html`):** Updated both the top-bar and Mission Control Loop status rings to render gray (`#94a3b8`) with an **"Insulin Suspended"** tooltip whenever insulin delivery is paused.
-
----
-## What's New in v1.16.1
-
-#### SugarPixel+ Remote Snooze & Mission Control Card
-- **Direct SugarPixel+ NIA API Integration (`src\main.js`, `src\preload.js`, `docker\server.js`):** Added native `POST` support for `nia.sugarpixel.com/functions/v1/publish-remote-snooze` in both the Electron desktop app (`silenceSugarPixel`) and the Unraid Docker server (`/api/sugarpixel/snooze`), supporting `15m`, `30m`, `60m`, `2h`, and `Unsnooze` (`0m`) across `All Alerts`, `Low`, `High`, and `No Data` targets.
-- **Native Mission Control & Mobile PWA Card (`src\shell.html`, `docker\public\index.html`):** Added a draggable, resizable **SugarPixel+ - Maggie** card to the Mission Control freeform canvas alongside a matching quick-silence bar below Nightscout in the Docker PWA.
-
-#### iOS Home Screen PWA Chrome Redirect
-- **Open External Links in Chrome on iOS (`docker\public\index.html`):** Added automatic `googlechromes://` / `googlechrome://` URL scheme rewriting when running as a standalone iOS Home Screen PWA (`window.navigator.standalone`), routing external console and service links directly into Chrome instead of Safari's in-app viewer.
 
 ---
 ## Key Features
